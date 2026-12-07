@@ -1,0 +1,62 @@
+✔ T04 package SDK registers fixed definitions before start and runs real input/output validators only (402.7035ms)
+✔ T04 independent installed consumer creates and starts a node using only the package name (1591.8514ms)
+✔ T04 official node retries lost registration, claim and report responses with the original semantic identity (306.8081ms)
+✔ T04 active node identity conflicts, expiry replacement and incarnation fencing are durable (203.5883ms)
+✔ T04 worker node/definition grants and original business subject are checked independently (239.4367ms)
+✔ T04 lost HTTP claim response replays the exact assignment and conflicting identities are rejected (301.6976ms)
+✔ T04 two workers reassign stable jobs and fence old assignments without extending round deadline (224.635ms)
+✔ T04 worker ownership, offline reassignment and replacement incarnations isolate every former reporter (285.6917ms)
+✔ T04 catalog, original assignments and absolute preparation deadlines survive coordinator restart (269.4231ms)
+✔ T04 expired/superseded unassigned rounds close and stale reports cannot revive them (280.7707ms)
+✔ T04 stale coordinator endpoints cannot register, allocate or adopt validation conclusions (232.9539ms)
+✔ T04 creation and registration failures do not leave partially persisted atomic records (153.5821ms)
+✔ T04 preparation identity and replacement persist exact contents without restarting the total budget (203.3875ms)
+✔ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (260.7016ms)
+✔ T19 drain retains the active Action, refuses further claims, and interrupt revokes its Context (1643.8672ms)
+ℹ {"scenario":"drain-interrupt","requestKey":"t19-drain","runID":"093444e7-7a53-4018-8bff-bcd68dbe7793","actionID":"dc8e4c43-1a4d-4f7c-b509-3b45d137831d","attemptID":"125e3746-88c8-4f59-881c-672b6816440b","checkpointRevision":1,"previousExpiry":4000,"renewedExpiry":4500,"acceptedAsOutcome":false}
+✔ T19 Session.close reports an uncooperative Action and retains its original report (368.1201ms)
+ℹ {"scenario":"close-uncooperative","requestKey":"t19-close","runID":"798ab1ab-342a-44b5-bb7b-7e1f19348cf6","actionID":"6f8a72fe-b2a4-4b97-99f6-3f8c5b5ba3a9","attemptID":"31c9bd68-c8ee-4379-8c5b-ffa2f220e9e0","stopped":false}
+✔ T19 independent slots permit two Actions while a different Run's Driver is still in flight (619.8435ms)
+ℹ {"scenario":"independent-slots","runIDs":["015ed3e2-8849-48e7-beb0-cfc4b33e139c","3fa70919-8540-48d1-a56f-320c744fbfe8"],"actionIDs":["1e3ccf53-8f11-4768-ac44-3fa3e4dcbf90","b03dbf1b-2716-4677-b1db-10bac091232b"],"remainingRunIDs":["3fa70919-8540-48d1-a56f-320c744fbfe8"],"remainingActionIDs":["1e3ccf53-8f11-4768-ac44-3fa3e4dcbf90","b03dbf1b-2716-4677-b1db-10bac091232b"]}
+✔ T19 a late report is observation-only even while lease release is held in transit (605.422ms)
+ℹ {"scenario":"late-release-race","requestKey":"t19-release-race","runID":"1a96a161-b8d0-4d7b-af59-6180bac8cdab","actionID":"c122b2c2-b7eb-47cc-b08a-4cdce32662fb","attemptID":"74474c14-900a-426b-a99f-2736859a60c0","releasedBeforeReport":0,"authority":null}
+✔ T19 a delayed claim arriving after quiesce cannot assign more work (613.0897ms)
+ℹ {"scenario":"delayed-claim","requestKey":"t19-delayed-claim","runID":"5afd75d2-b7df-4072-9d8f-cb4f353cdd7c","actionID":"0d081c54-3316-4431-9eb1-40387900f72c","attemptID":"e6398440-ae48-469f-a2fd-4de061f991da","error":"NODE_STATE_INVALID"}
+✔ T19 Session.close reports a noncooperative effect while its independent provider keeps receiving requests (597.8793ms)
+ℹ {"scenario":"external-after-close","requestKey":"t19-external-close","runID":"0dfc2626-f834-45da-9ac8-2b7cbea43268","actionID":"eca6ad21-4406-4803-901a-578e66a0919a","attemptID":"b5819ef9-bc2e-4ede-99c9-959af4c638c2","providerPID":5084,"provider":{"requests":[{"sequence":1,"key":"eca6ad21-4406-4803-901a-578e66a0919a:before-close","value":"before-close","writerPID":5084,"reportedWriter":null,"observedProviderPID":5084},{"sequence":2,"key":"eca6ad21-4406-4803-901a-578e66a0919a:after-close","value":"after-close","writerPID":5084,"reportedWriter":null,"observedProviderPID":5084}],"effects":[{"id":"c5595b56-6656-42b5-b20b-ec8cfd31a312","key":"eca6ad21-4406-4803-901a-578e66a0919a:after-close","value":"after-close","createdAt":1793268340623,"reportedWriter":null,"observedProviderPID":5084},{"id":"7b62dadb-82de-463d-9d91-e1245e3dd46c","key":"eca6ad21-4406-4803-901a-578e66a0919a:before-close","value":"before-close","createdAt":1793268340581,"reportedWriter":null,"observedProviderPID":5084}]},"closeReport":{"stopped":false,"remainingRunIDs":[],"remainingActionIDs":["eca6ad21-4406-4803-901a-578e66a0919a"]}}
+✔ T19 drain fences a committed Action claim whose response is lost, without releasing an active Action (6151.3977ms)
+ℹ {"claimRequestID":"09376cda-2079-4ffe-bb65-864e79436685","activeActionID":"4d5f4b93-bce0-4551-8aab-9099abc61713","activeAttemptID":"9677e7eb-c6fe-4a89-840b-7c63f3d7d378","runID":"14d8968a-ecca-4ed0-a490-301dbe27859d","actionID":"4aac1705-3bbf-4143-9f58-921389ed92b6","oldAttemptID":"0212bff8-9c3c-49a1-9b6b-a78660d91bae","newAttemptID":"2afc5f39-8833-42f9-a091-98c9429c05b6","activeReleased":0,"pendingReleased":1}
+✔ T19 interrupt expires an unreceived validation assignment without changing its round (351.6355ms)
+ℹ {"claimRequestID":"a9136e44-586b-4ba6-a6c1-8a7acf29cd8d","roundID":"7343224b-d568-4e63-9c0a-950603d86cef","jobID":"7843bad2-5d61-4e11-aee3-032949b5acde","oldAssignment":"c9f22306-112e-417d-b804-7108b94d5c40","newAssignment":"e7ac916f-81da-4dbf-9770-88495d881a70","epoch":2}
+✔ T19 a lost Driver claim releases its lease and makes the same frame claimable (400.2269ms)
+ℹ {"claimRequestID":"d3772f59-1833-4542-93cc-2600380ac789","runID":"59355d7c-ee65-49c2-9f8c-51e48d138390","frameID":"a76d968d-bf69-4586-8851-30d08016cf6e","oldAssignmentID":"3762645b-c4d3-4c01-b900-871e4e91dc83","newAssignmentID":"cd6876b3-778f-4951-8ef8-e34aaa0b740f","oldEpoch":2}
+✔ T19 a failed quiesce does not claim that a lost assignment was released (275.4118ms)
+ℹ {"roundID":"d1fb594a-5165-4f83-a597-36925e4dd863","jobID":"89c899c7-83c4-4823-a98d-0ac18e747398","assignmentID":"6aa643ed-6186-4b99-8cc1-cbf49de6009a","deadlineAt":21000,"quiesceAttempts":8}
+✔ T19 quiesce retries when a claim commits between receipt read and the write lock (195.2745ms)
+ℹ {"claimRequestID":"race-claim","roundID":"943bba18-5418-4596-902a-75bcb7c1d648","jobID":"7ead9b30-4b61-4fda-a485-7e9c0ff094a5","assignmentID":"racing-assignment","gate":0,"expiredAt":1000}
+✔ T19 a lost start claim releases its original lease and reassigns the same job (344.2329ms)
+ℹ {"stage":"start","claimRequestID":"827612a1-60c2-4e15-8dfb-05a191eb3a20","runID":"5c849bc2-b2a1-41c5-8ed9-9f1f795c863b","jobID":"5c849bc2-b2a1-41c5-8ed9-9f1f795c863b","oldAssignmentID":"4086855d-463f-4328-9f61-f69e0acd12d3","newAssignmentID":"4bb57945-080f-44b3-b866-19cdfd411a9d","oldEpoch":1}
+✔ T19 a lost finalize claim releases its original lease and reassigns the same job (466.4932ms)
+ℹ {"stage":"finalize","claimRequestID":"cceb09d0-0a4f-49a2-940a-0ee1181b11d2","runID":"31071fa2-c39e-4e81-8fca-8792c2061159","jobID":"69718d5c-5606-428b-a3cf-0c54070ec4d7","oldAssignmentID":"78bf9753-b4eb-4c6d-a4a3-d477f393d478","newAssignmentID":"3cd10eaa-adcf-42f2-bc31-d5870a3dfe84","oldEpoch":3}
+✔ T19 a lost wake claim releases its original lease and reassigns the same job (776.9192ms)
+ℹ {"stage":"wake","claimRequestID":"a56ddaf7-0c8c-4659-a2a0-e3674757bb67","runID":"b82f14ab-6c77-47ed-9853-edfbf809a44c","jobID":"bc5ea144-2245-487c-afa0-ddac8c3e9127","oldAssignmentID":"619bc113-2ec9-4517-9051-06b732d4c933","newAssignmentID":"f54ae2de-9143-4646-baee-83ab6660d8dd","oldEpoch":4}
+✔ T19 repeats interrupt with the exact quiesce after rejected without unregistering early (337.5056ms)
+ℹ {"failure":"rejected","mode":"interrupt","claimRequestID":"a545050a-0104-438a-9168-c3b3aadb2a4b","roundID":"bc76a305-92c8-4bd4-84e3-024617b14264","jobID":"4c8819f0-18e5-4f87-bb61-750bbaa7636e","oldAssignmentID":"e720e416-90a5-4434-8a3d-722d33e11bf9","newAssignmentID":"bdb6bad7-bc65-4e82-bb62-e8242e736105","quiesceAttempts":2,"unregisters":1}
+✔ T19 repeats interrupt with the exact quiesce after lost-response without unregistering early (277.4862ms)
+ℹ {"failure":"lost-response","mode":"interrupt","claimRequestID":"208a66f0-bd87-4b86-87e8-7c4a5f767de2","roundID":"e7a3ec2c-94f1-43ba-a1d7-baa49d4b54c1","jobID":"5a655a95-d684-48aa-ab1f-cdc1ebbcaae0","oldAssignmentID":"4693f01d-4ac1-46c9-a2e5-f5ddef996ff1","newAssignmentID":"aa2544c2-ffa5-4fd7-8dd3-97abfccceedf","quiesceAttempts":2,"unregisters":1}
+✔ T19 repeats drain with the exact quiesce after rejected without unregistering early (265.7865ms)
+ℹ {"failure":"rejected","mode":"drain","claimRequestID":"6be6888f-8380-4ce6-a5d3-c7eeed770ec3","roundID":"1dc019e7-8a7d-478a-93c4-479ed99eb862","jobID":"523aea72-e895-49d1-80fe-0b7bde50f2da","oldAssignmentID":"05c5e1a8-7441-4f85-96dc-0c9925e9b419","newAssignmentID":"c4256cfc-b338-43bb-a6e6-0aa73ada8f84","quiesceAttempts":2,"unregisters":1}
+✔ T19 fatal claim replay failure keeps the original pending claim for quiesce (271.4072ms)
+ℹ {"claimRequestID":"94717fdb-1838-43ef-a547-845eb3d99eb5","roundID":"29c8081d-1c62-4f6f-b9fb-89557b122eef","jobID":"6410c85d-c6a5-49cd-9a12-f9ff06cda25f","assignmentID":"803126af-cadf-4e3d-a645-7b9db4598364","attempts":2}
+✔ T19 Session.close retains an unconfirmed claim when quiesce cannot connect (163.1941ms)
+ℹ {"roundID":"9cd5f11c-409c-4014-b28b-0219e6f5dd1d","jobID":"989370b7-5068-4f5b-9d9f-fbb5c6e54699","assignmentID":"ae2429d5-8b08-47b4-9dda-27a89f0d6a60","deadlineAt":21000,"report":{"stopped":false,"remainingRunIDs":[],"remainingActionIDs":[]}}
+✔ T20 a persisted input validation remains claimable after a lower-limit restart (342.8782ms)
+ℹ {"requestKey":"pending-validation-restart","jobID":"51ef3183-2dea-44e1-a483-c4c456006058","originalValueBytes":4002,"validationPayloadBytes":8303,"maxResponseBytes":1057330,"commandResult":{"runID":"91b8602b-9486-4635-9acd-08d278ada24f","acceptedAt":1793268336549,"agent":{"id":"test.agent","version":"1"}},"validatedOriginalValue":true,"errorCount":0}
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9600.9064

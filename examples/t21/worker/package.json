@@ -1,0 +1,8 @@
+{
+  "name": "t21-worker",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.json", "start": "node dist/main.js" },
+  "dependencies": { "@dreamweaver_ai/agent": "0.1.0" },
+  "devDependencies": { "@types/node": "24.19.2", "typescript": "6.0.2" }
+}

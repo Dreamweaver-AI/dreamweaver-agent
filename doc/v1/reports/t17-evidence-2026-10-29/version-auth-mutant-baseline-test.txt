@@ -1,0 +1,10 @@
+✔ T17 version history checks each adopted Ref and rechecks permissions on later pages (138.6138ms)
+ℹ {"firstEventID":"8a137ccc-cf35-4d99-90b7-da10691ba0dc","secondEventID":"035f4d2d-f14a-44fd-8c44-2d351f6e18ce","before":"only version 1","deniedWholePage":true,"deniedNextPage":true,"after":"only version 2","cursorReused":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 745.6602

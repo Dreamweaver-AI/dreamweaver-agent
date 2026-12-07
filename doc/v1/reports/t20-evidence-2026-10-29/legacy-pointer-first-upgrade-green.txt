@@ -1,0 +1,1 @@
+{"schema":21,"previousSDK":"file:///C:/Dev/dreamWeaver/package/.artifacts/t20-legacy-baseline/package/dist/harness/src/bootstrap.js","currentSDK":"file:///C:/Dev/dreamWeaver/package/dist/harness/src/bootstrap.js","establishedSmallWatermark":false,"oldResponseLimit":16384,"newResponseLimit":4194304,"recordBytes":6115}

@@ -1,0 +1,10 @@
+✔ T19 a delayed claim arriving after quiesce cannot assign more work (373.7185ms)
+ℹ {"scenario":"delayed-claim","requestKey":"t19-delayed-claim","runID":"b721286f-afbd-4904-8a33-71eb875d1b73","actionID":"eca8e281-3f0f-4520-8afa-451c9832541b","attemptID":"dda3d877-03b9-47af-9813-6238fbfa4888","error":"NODE_STATE_INVALID"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 926.298

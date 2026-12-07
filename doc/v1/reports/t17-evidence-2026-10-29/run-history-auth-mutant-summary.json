@@ -1,0 +1,9 @@
+{
+  "productionSourceSHA256": "0d1a47288df690c9322e5ab80225612c265f2ece6b7ceb0e4c0301180bdeeb50",
+  "baseline": "passed",
+  "mutants": [
+    "page",
+    "fragment"
+  ],
+  "result": "both assertions failed"
+}

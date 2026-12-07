@@ -1,0 +1,49 @@
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (60.6888ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (56.3143ms)
+✔ T09 exact-limit full report is preserved (59.3352ms)
+✔ T09 oversized full report is diagnosed without settlement (56.7442ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (61.42ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (69.1156ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (56.6543ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (54.6989ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (56.9901ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (61.0567ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (50.2407ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (51.7596ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (48.3594ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (46.16ms)
+✔ T19 stop between registration response and start continuation cannot revive the node (2.9839ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1283.4014ms)
+ℹ {"requestKey":"t19-start-held","runID":"cdc1ebb6-93c2-4a64-8459-5c46aaa5c6e6","assignmentID":"5a96b201-0cef-458a-8e5a-3a54753ef852","incarnation":"1336e23b-c157-42bb-8a10-eaf97cb1987e","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (108.3468ms)
+ℹ {"roundID":"c50112cc-649d-4dc3-a879-547f7792b149","jobID":"bdf759a1-eb88-456b-abc4-a0e7dc85dad7","assignmentID":"3f893e01-eed9-441a-914c-384287be3eed","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (343.7588ms)
+ℹ {"runID":"a7d9cec5-d460-4550-b300-66351558fa4f","actionID":"129b67d4-47cd-4f8d-845a-0ad0a6b46513","attemptID":"4275cc55-5b2a-4432-9872-72a06a1756dc","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (3.3837ms)
+✔ T20 retained report survives drain and a lost acknowledgement (4445.6883ms)
+ℹ {"mode":"drain","runID":"9ae96ba2-dbd5-4bbe-9df5-35ed1b0fa859","actionID":"dba27c6a-82c9-4111-a563-86be3966bc39","attemptID":"7f578c0d-903c-43ca-811e-2b6d0cb770c6","calls":1,"reports":5}
+✔ T20 retained report survives interrupt and a lost acknowledgement (3292.2691ms)
+ℹ {"mode":"interrupt","runID":"94ae3202-c409-414f-a8f2-e4f8cad834e1","actionID":"8c325bb5-5596-49a7-b454-af24d0b9eae2","attemptID":"31efedbb-3a8c-43a5-b1fe-6bf89bbccce4","calls":1,"reports":4}
+✔ T20 retained report survives close and a lost acknowledgement (2999.0638ms)
+✔ T20 retained report survives cancel and a lost acknowledgement (3522.0667ms)
+ℹ {"mode":"cancel","runID":"65ea67bd-fee5-486c-8e9b-c73c88a34406","actionID":"48459459-3c2f-4a76-aaf7-49a23303a1aa","attemptID":"818a94a8-65f7-4e0f-8ae5-0725b4479db3","calls":1,"reports":4}
+✔ retains original report after first interrupted (1410.7439ms)
+ℹ {"runID":"81bebca0-7d45-4ec6-9611-b3ab9de16933","actionID":"c3f26c5b-1965-4ff5-b3a9-c8b83c063e82","attemptID":"c1903d53-8e88-47b4-901d-2cc15fb564b9","failure":"interrupted","calls":1}
+✔ retains original report after first forbidden (1304.4129ms)
+ℹ {"runID":"ba8f6338-8e27-4c19-941a-6ef00b4a64af","actionID":"a6508b5a-61c4-4db1-a61a-90586cd7fafd","attemptID":"b7979c9b-8793-43d6-9cac-621b6f7d5b43","failure":"forbidden","calls":1}
+✔ retains original report after first serialization (386.5042ms)
+✔ retains original report after first transport-serialization (1291.8346ms)
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (362.2221ms)
+ℹ {"requestKey":"report-envelope","runID":"f2cb70cf-0f7f-4bdf-a30d-41481fe9959d","actionID":"17d69b0a-d9b9-4f29-a5d0-9346eb6205d8","attemptID":"0279c916-375b-4dff-a032-83f5318399fa","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"17d69b0a-d9b9-4f29-a5d0-9346eb6205d8 0279c916-375b-4dff-a032-83f5318399fa","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (390.7491ms)
+ℹ {"requestKey":"frame-bytes","runID":"431ca47d-830d-4097-b6fc-c1e355889b23","frameID":"22a6d79a-fcc1-4624-9290-6cc6fc367c8f","actionIDs":["d80b4213-421c-49d1-bd3a-b56d19ecf020","233b97a2-d863-4803-959e-baa75ee1132e"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (210.4497ms)
+ℹ {"requestKey":"compat","runID":"b7510aa4-2127-4c52-a8df-4de689b36278","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14867.4336

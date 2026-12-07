@@ -1,0 +1,19 @@
+✔ T20 private claim budgets require valid correlated responses and preserve legacy fallback (48.8828ms)
+✔ T20 parallel response fragments: out-of-order (74.4758ms)
+✔ T20 parallel response fragments: replayed-offset (22.4231ms)
+✔ T20 parallel response fragments: missing (19.63ms)
+✔ T20 parallel response fragments: revoked-before-confirmation (26.078ms)
+✔ T20 negotiated response fragments preserve complete UTF-8 results and recheck each source (100.4727ms)
+✔ T20 fragment snapshots expire and explicit release removes them (0.6136ms)
+✔ T20 exhausted fragment staging cannot mark a committed mutation rejected (1813.0954ms)
+✔ T20 fragmented domain rejection preserves its original code, details and disposition (6.7797ms)
+✔ T20 negotiated long bindings preserve successful and rejected RPC correlation (13.9768ms)
+✔ T20 aborting a fragmented response releases its snapshot without returning partial success (38.0508ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2961.9836

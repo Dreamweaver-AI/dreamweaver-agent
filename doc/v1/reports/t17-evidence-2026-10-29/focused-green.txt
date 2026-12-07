@@ -1,0 +1,24 @@
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (140.2323ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (973.2697ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (101.4589ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (155.6365ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (126.4761ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (89.0879ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (78.0379ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (79.0362ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (75.5694ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (182.8588ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (81.0901ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (653.3745ms)
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (529.0096ms)
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (561.9311ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (221.0499ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (110.0902ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2951.8629

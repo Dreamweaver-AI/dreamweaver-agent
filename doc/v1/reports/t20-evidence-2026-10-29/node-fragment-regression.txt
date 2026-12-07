@@ -1,0 +1,19 @@
+﻿✔ formal sources follow the D01 module dependency boundaries (175.4433ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (1.0641ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.2788ms)
+✔ public facade selects named exports instead of exposing module barrels (0.7149ms)
+✔ node fragments reconstruct exact UTF-8 bytes and accept only identical contiguous replays (1.9295ms)
+✔ node fragments reject gaps, conflicting digests, cross-principal reuse and incomplete dispatch (0.7692ms)
+✔ node fragments reject corrupt completed content and enforce both frame and staging quotas (0.2987ms)
+✔ node fragment metadata cannot grow without a separate fragment-count bound (0.1963ms)
+✔ node fragment staging expires, is owner-scoped and does not survive coordinator restart (0.2482ms)
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (3099.3815ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"4691b551-6f58-4f02-b715-b875e316f2d0","frameID":"a2bcb47b-0651-4fa9-89d7-141018b1e51e","assignmentID":"53b5142d-4fa1-43d3-a29d-b178eeecf4c0","actionID":"39ea1edb-59ed-41c7-807d-02878cff1d7c","keyBytes":600000,"transferID":"55edf853-3936-4220-a3dd-422eb44920a2","digest":"0f7e0d4feda6a07820e0a8e82b11d16747853404b12f6306e9363135b1edf63d","originalRequestID":"5e923b81-bca6-4051-b4c6-a0bbb0cc6007","fragments":3,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"39ea1edb-59ed-41c7-807d-02878cff1d7c","attempt_id":"2cd5565e-8378-493e-ba75-50008ad5cb85"}]}
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3587.4951

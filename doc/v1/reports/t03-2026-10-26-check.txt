@@ -1,0 +1,190 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (96.1702ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (1.9971ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.403ms)
+✔ public facade selects named exports instead of exposing module barrels (1.2068ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (906.6448ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (136.3494ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (129.9881ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (101.0469ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (94.2076ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (82.885ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (91.5744ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (66.6444ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (177.2853ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (68.9956ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (436.8782ms)
+ℹ {"boundary":"after-intent","killedPID":43336,"intendedWriteID":"b9965b14-95d7-4d51-a8b2-0f97945c59aa","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (368.2083ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":51964,"intendedWriteID":"2e9b201f-4f99-4ad1-9273-77a514e0e981","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (661.068ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (366.8619ms)
+ℹ {"writerPIDs":[36872,59948],"versions":[1,2],"effectWriteIDs":["11166d75-cdb7-4be9-b8c3-a305e62bf9fb","acb2116a-0f95-405b-9455-49a9ccafcaaa"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (30.0693ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (117.731ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (135.39ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"aa82847c-a86e-4ad2-8855-c64a04962b91","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793027896527,"reportedWriter":null,"observedProviderPID":80720}}
+✔ resource identity/content/version and actual writer log survive reopening (108.5681ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":80720,"writeID":"a99f286a-3aa7-4adf-bd38-6fac1af69155"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.7495ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (111.5387ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (50.4702ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (58.7314ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (75.6324ms)
+✔ startup rejects a missing schema object even with matching migration metadata (44.7083ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (30.8065ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (48.393ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (37.7746ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (61.3391ms)
+✔ busy timeout is finite and does not leave a partial commit (79.7558ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (40.6973ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (26.7447ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (28.3309ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (25.3198ms)
+✔ command identity/rejection constraints and required recovery facts are retained (38.7678ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (44.2866ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (58.1724ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (72.0887ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (87.0728ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (51.8308ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (104.6616ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (53.3832ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (31.8339ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (402.9229ms)
+ℹ {"killedPID":23332,"recoveryPID":48788,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (368.7086ms)
+ℹ {"killedPID":69228,"recoveryPID":48788,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793027897231,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (385.8365ms)
+ℹ {"results":[{"phase":"result","pid":54016,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793027897654,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":59172,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (354.8254ms)
+ℹ {"oldPID":48788,"takeoverPID":77900,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":77900,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793027898027,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (3.6889ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.5517ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.4552ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.5089ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.4805ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.693ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.6208ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.3207ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (1.1568ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.7706ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (1.1219ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (1.3914ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (2.5017ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.4945ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.9589ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.6106ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (1.5679ms)
+✔ applied command receipts contain the original operation return shape (2.6489ms)
+✔ runtime SDK exports only the contracted connection and error class (0.1435ms)
+ℹ tests 69
+ℹ suites 0
+ℹ pass 69
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2373.2523
+
+> @dreamweaver/harness@0.1.0 test:core
+> node --import tsx --test core/test/*.test.ts core/test/realSimulation/*.test.ts
+
+✔ 确认未结束时只暴露旧快照，并拒绝所有并发写入与提前解决 (4.9818ms)
+✔ 确认回调重入同一句柄时立即拒绝，不会排队等待自身确认 (0.361ms)
+✔ 完成参数的 getter 执行前已互斥，重入不能改变正在准备的迁移 (0.4984ms)
+✔ 准备阶段的参数 getter 抛错归为非法参数，保留 cause 与原状态并释放互斥 (0.3573ms)
+✔ 参数 getter 抛出的结果不明错误不能伪装成真实待解决交接 (0.3506ms)
+✔ 撤销的 Proxy 在参数形状检查时抛错也归为非法参数，且句柄不会被锁住 (0.3249ms)
+✔ 迁移校验失败释放互斥且不调用确认，后续合法操作仍然成功 (0.3287ms)
+✔ 明确拒绝保留旧快照并释放互斥，可以发起新的交接 (0.5045ms)
+✔ 结果不明冻结所有写入，错误的操作 ID 或解决结果都不会解锁 (0.5737ms)
+✔ 接受结果不明的开始时安装原候选令牌，且同一操作只能解决一次 (0.3577ms)
+✔ 拒绝结果不明的开始后仍无快照，重试产生新的操作和执行令牌 (0.2509ms)
+✔ 回调抛错或返回非法值都保留原因并冻结，不能误当成已明确拒绝 (0.3701ms)
+✔ 旧操作的迟到解决不能替代当前结果不明的交接 (0.1973ms)
+✔ 已经请求挂起的活动状态仍优先检查互斥，不绕过正在确认的完成 (0.1532ms)
+✔ 不同 Run 的确认互不阻塞，一个挂起的确认不影响另一个 Run (0.1191ms)
+✔ 确认与返回对象的迟到修改不会污染已经解决的状态或后续迁移 (0.1852ms)
+✔ 明确接受交接时正常返回，并且只调用一次确认函数 (2.9578ms)
+✔ 明确拒绝保持 REJECTED，不会被包装成 UNKNOWN (0.7021ms)
+✔ 明确返回 unknown 时携带可供后续解决的操作 ID (0.1896ms)
+✔ 同步抛错按 UNKNOWN 处理并保留原始异常 (0.2335ms)
+✔ 异步拒绝按 UNKNOWN 处理并保留原始异常 (0.4182ms)
+✔ 回调抛出的 REJECTED 错误也不能证明交接未提交 (0.6686ms)
+✔ 非 Error 抛出值仍作为原始 cause 保留 (0.3524ms)
+✔ 违反返回值契约时统一报告 UNKNOWN，并原样保存返回值 (0.867ms)
+✔ 非函数确认参数在调用前报告 INVALID_ARGUMENT (0.474ms)
+✔ 回调拿到独立的提案以及 before 和 after 快照 (0.5188ms)
+✔ 允许回调修改复制对象，但不会污染原提案与快照 (0.3647ms)
+✔ 确认返回后保留并异步修改回调副本也不影响原快照 (0.2543ms)
+✔ 回调篡改副本操作 ID 后抛错，错误仍指向原操作 (1.1033ms)
+✔ 回调篡改副本操作 ID 后返回 unknown，错误仍指向原操作 (0.2238ms)
+✔ 首次开始允许 before 为 null，并保留独立的 after 快照 (0.2292ms)
+✔ 显式解决结果只接受 accepted 与 rejected (0.2641ms)
+✔ 非法解决结果报告 INVALID_ARGUMENT，而不是确认结果不明 (0.6257ms)
+✔ 新句柄没有快照，开始后沿用原始 RunID 并取得执行资格 (2.8734ms)
+✔ RunID 必须是非空非纯空白字符串 (0.6491ms)
+✔ 开始、请求挂起、挂起、恢复和完成构成完整四态生命周期 (2.2626ms)
+✔ 未开始时非法动作不会确认或污染句柄，之后仍可以开始 (1.1884ms)
+✔ 活动态不能再次开始或直接恢复，校验失败后仍可正常完成 (0.4413ms)
+✔ 重复请求挂起保持幂等，不再次调用确认函数 (0.2452ms)
+✔ 恢复轮换令牌，旧令牌和其他 Run 的令牌不能提交 (1.1905ms)
+✔ 活动执行可以以 succeeded 完成，完成后不可再迁移 (0.6341ms)
+✔ 活动执行可以以 failed 完成，完成后不可再迁移 (0.3452ms)
+✔ 活动执行可以以 cancelled 完成，完成后不可再迁移 (0.3729ms)
+✔ 挂起态只允许使用空令牌取消，其他失败不会阻塞后续取消 (0.6839ms)
+✔ 非法完成类别不会调用确认，修正参数后可以重试 (0.2082ms)
+✔ 方法返回值与 getSnapshot 的副本不能修改内部执行状态 (0.1922ms)
+✔ 回调修改及保留 before 和 after 副本，不会改变已安装状态 (0.25ms)
+✔ 不同 Run 的生命周期和完成结果相互独立 (0.3847ms)
+✔ 提交前明确拒绝不产生半份数据，持有旧操作也不能迟到提交 (5.7565ms)
+✔ 挂起已提交但确认响应 throw，按回执安装原候选且不重复投递 (2.2766ms)
+✔ 挂起已提交但确认响应 unknown，按回执安装原候选且不重复投递 (1.2363ms)
+✔ pending 操作查不到确定回执时保持 unknown，迟到提交后才能接受原候选 (0.7622ms)
+✔ unknown 后明确终结原操作才能拒绝解决，迟到 commit 不得改变旧状态 (0.8736ms)
+✔ 消息在 before-registration 到达且重复投递，仍只唤醒并处理一次 (2.3607ms)
+✔ 消息在 before-confirm-response 到达且重复投递，仍只唤醒并处理一次 (1.5373ms)
+✔ 消息在 after-suspend 到达且重复投递，仍只唤醒并处理一次 (0.7154ms)
+✔ 实际终止第一进程后，新进程从磁盘挂起点恢复且不重复第一步骤 (507.9354ms)
+✔ 分步审批：保存进度后挂起，审批消息到达才恢复并执行下一步 (5.0482ms)
+✔ 共享 Harness：P 派生 A/B，序列化重建后 A 取回上下文得到 8，P 汇总为 15 (2.7081ms)
+✔ 取消后不合作工具仍可返回，但旧执行资格不能覆盖取消结果 (0.6029ms)
+✔ 工具失败以 failed 结束，错误详情保留在 Harness 且重建不会重跑工具 (0.5715ms)
+✔ 普通对象中的挂起快照可以重建，原始 RunID 保持不变 (2.4567ms)
+✔ 完成快照可以保留 succeeded 结果重建 (0.2236ms)
+✔ 完成快照可以保留 failed 结果重建 (0.1577ms)
+✔ 完成快照可以保留 cancelled 结果重建 (0.1522ms)
+✔ 接受 null 原型及冻结的五字段数据对象 (0.2273ms)
+✔ 重建复制外部输入，之后修改源对象不会污染句柄 (0.1518ms)
+✔ 重建只附加已交回执行权的快照，恢复须显式调用 (1.9935ms)
+✔ 重建不接受未开始数据、原始值、数组或自定义原型 (0.8495ms)
+✔ 活动态快照不能通过重建取得新的执行权 (0.2766ms)
+✔ 拒绝与挂起或完成态不匹配的字段组合 (0.4797ms)
+✔ 重建快照必须恰好包含五个 own 字段 (0.2846ms)
+✔ 拒绝访问器字段且不执行 getter (0.1719ms)
+✔ 额外的访问器字段也不会执行 getter (0.1196ms)
+✔ 检查代理对象时发生异常，统一报告 INVALID_SNAPSHOT 并保留 cause (0.5946ms)
+✔ 已撤销的代理也转换为带原始 cause 的快照错误 (0.3673ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 909.8089

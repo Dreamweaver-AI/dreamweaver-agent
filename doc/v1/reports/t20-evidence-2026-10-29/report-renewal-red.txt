@@ -1,0 +1,27 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (5510.6208ms)
+ℹ {"first":{"id":"3ed32a2b-495b-461f-9976-bde5be944d80","offset":0,"digest":"6c433a3d7f5e3dcf5d8886ef27ea894c64cbaed4da752f1853c29d7222b6fb72","expiry":1793264695508},"next":{"id":"3ed32a2b-495b-461f-9976-bde5be944d80","offset":1048576,"digest":"6c433a3d7f5e3dcf5d8886ef27ea894c64cbaed4da752f1853c29d7222b6fb72","expiry":1793264695508},"independentEffects":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5889.9737
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.test.ts:1:777
+✖ legal report resumes its confirmed offset across a five-second call deadline (5510.6208ms)
+  AssertionError [ERR_ASSERTION]: the final attempt must carry the newer confirmed lease deadline
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-resume.test.ts:67:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

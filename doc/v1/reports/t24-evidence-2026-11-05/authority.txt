@@ -1,0 +1,12 @@
+✔ invalid coordinator limits and port do not fence the running coordinator (169.8205ms)
+✔ an occupied listener port does not acquire coordinator authority (188.4437ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (252.3792ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (132.6371ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1319.8972

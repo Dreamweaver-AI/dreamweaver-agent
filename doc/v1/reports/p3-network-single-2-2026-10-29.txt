@@ -1,0 +1,21 @@
+✔ T16 live Core unknown resolves or freezes on before (483.3929ms)
+✔ T16 live Core unknown resolves or freezes on after (383.687ms)
+✔ T16 live Core unknown resolves or freezes on active (397.2792ms)
+✔ T16 live Core unknown resolves or freezes on mismatch (254.4047ms)
+✔ T16 live Core unknown resolves or freezes on before-mismatch (284.7318ms)
+✔ T16 live Core unknown resolves or freezes on no-witness (269.3813ms)
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (412.0279ms)
+✔ T16 resolves live core.suspend before COMMIT using original evidence (582.8095ms)
+✔ T16 resolves live core.suspend after COMMIT using original evidence (588.2192ms)
+✔ T16 resolves live core.resume before COMMIT using original evidence (633.1005ms)
+✔ T16 resolves live core.resume after COMMIT using original evidence (614.2319ms)
+✔ T16 resolves live core.complete before COMMIT using original evidence (629.4321ms)
+✔ T16 resolves live core.complete after COMMIT using original evidence (596.6334ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6512.3216

@@ -1,0 +1,19 @@
+✖ T20 legal checkpoints remain readable and retain consecutive identities across response chunks (3237.792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3601.7009
+
+✖ failing tests:
+
+test at harness\test\t20-response-repro.test.ts:1:568
+✖ T20 legal checkpoints remain readable and retain consecutive identities across response chunks (3237.792ms)
+  Error: Timed out waiting for first committed Action checkpoint; work=[{"kind":"action","stage":"blocked"},{"kind":"run","stage":"waiting"},{"kind":"submit","stage":"done"}]; jobs=[{"state":"accepted"}]
+      at <anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-response-repro.test.ts:45:68)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-response-repro.test.ts:40:17)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

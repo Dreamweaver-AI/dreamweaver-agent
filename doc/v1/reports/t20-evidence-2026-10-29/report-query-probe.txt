@@ -1,0 +1,18 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (12682.2826ms)
+ℹ {"first":{"id":"208c45bc-c2ae-4e7f-96d8-9ec11ea6d552","offset":0,"digest":"5031b33fe9a77feb410026e6fe55e6775eeec1c70a46ef0952247237572df31b","expiry":1793265880717},"next":{"id":"208c45bc-c2ae-4e7f-96d8-9ec11ea6d552","offset":1048576,"digest":"5031b33fe9a77feb410026e6fe55e6775eeec1c70a46ef0952247237572df31b","expiry":1793265884781},"independentEffects":1}
+ℹ report settled; starting the original SDK getAction query
+ℹ {"probeRequests":330,"probeTail":[{"path":"/v2/response-fragment","status":200,"responseVersion":"2"},{"path":"/v1/node","method":"claim","status":200},{"path":"/v2/response-fragment","status":200,"responseVersion":"2"},{"path":"/v1/node","method":"claim","status":200},{"path":"/v2/node-request-fragment"},{"path":"/v2/response-fragment","status":200,"responseVersion":"2"},{"path":"/v1/node","method":"claim","status":200},{"path":"/v2/response-fragment"}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13080.1231
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.probe.ts:1:777
+✖ legal report resumes its confirmed offset across a five-second call deadline (12682.2826ms)
+  'test timed out after 12000ms'

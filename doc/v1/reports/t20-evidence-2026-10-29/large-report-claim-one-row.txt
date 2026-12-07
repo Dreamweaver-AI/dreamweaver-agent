@@ -1,0 +1,10 @@
+✔ T20 16 MiB Report and another in-flight Action preserve their original leases (6527.8135ms)
+ℹ {"runID":"d4da0cc1-10e6-4cd8-b189-099091e2c50a","largeActionID":"d4ad1649-d370-4209-bae2-f11127fd0d89","largeAttemptID":"943fb0f0-9254-407d-9e1c-8e7622b038cb","smallActionID":"32465d1f-f62e-4f58-858e-cda5a0ec5251","smallAttemptID":"2473a701-79b0-4b31-91ca-dcf5f3c49479","largeEpoch":1,"smallEpoch":1,"reportBytes":16777216,"spoolSaveMs":241.9457,"eventLoopMaxMs":1710.227455,"eventLoopP99Ms":758.120447,"smallRenewals":[{"actionID":"32465d1f-f62e-4f58-858e-cda5a0ec5251","attemptID":"2473a701-79b0-4b31-91ca-dcf5f3c49479","epoch":1,"at":1688.5909},{"actionID":"32465d1f-f62e-4f58-858e-cda5a0ec5251","attemptID":"2473a701-79b0-4b31-91ca-dcf5f3c49479","epoch":1,"at":3691.3583},{"actionID":"32465d1f-f62e-4f58-858e-cda5a0ec5251","attemptID":"2473a701-79b0-4b31-91ca-dcf5f3c49479","epoch":1,"at":5413.8009}],"providerEffects":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6887.5589

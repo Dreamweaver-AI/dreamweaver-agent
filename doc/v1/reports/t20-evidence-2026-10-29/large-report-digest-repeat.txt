@@ -1,0 +1,50 @@
+✔ T20 16 MiB Report and another in-flight Action preserve their original leases (7796.3651ms)
+ℹ {"runID":"a940560e-14c6-4b8c-8e41-407f8aa7e322","largeActionID":"569cfc8e-d951-4f4a-8596-afcc2bc49772","largeAttemptID":"ae742b2e-da1f-4cfa-9e53-b786940d111c","smallActionID":"8e9e5f13-25bb-49c1-8890-d810ab3e819a","smallAttemptID":"d834a506-3bec-45c2-b0f5-873d061546c4","largeEpoch":1,"smallEpoch":1,"reportBytes":16777216,"spoolSaveMs":233.6900999999998,"eventLoopMaxMs":3040.870399,"eventLoopP99Ms":949.485567,"smallRenewals":[{"actionID":"8e9e5f13-25bb-49c1-8890-d810ab3e819a","attemptID":"d834a506-3bec-45c2-b0f5-873d061546c4","epoch":1,"at":1642.3656},{"actionID":"8e9e5f13-25bb-49c1-8890-d810ab3e819a","attemptID":"d834a506-3bec-45c2-b0f5-873d061546c4","epoch":1,"at":3844.2187}],"providerEffects":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8164.7402
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (11686.458ms)
+ℹ {"runID":"cdd5d090-e6c0-40af-aa5d-bc9383369467","largeActionID":"991d2921-6750-4455-b3fc-f271ebe778b6","largeAttemptID":"57009bce-d0fa-47c6-815f-27f4e96bd1a9","smallActionID":"c023c465-7ff5-40c4-9c2c-1b4ea1d3c287","smallAttemptID":"ebbdd617-bddf-4084-ba0a-3ecc7a3d1582","originalLargeEpoch":1,"originalSmallEpoch":1,"spoolSaveMs":238.41960000000017,"eventLoopMaxMs":2938.109951,"eventLoopP99Ms":460.062719,"smallAborted":true,"smallRenewals":[{"actionID":"c023c465-7ff5-40c4-9c2c-1b4ea1d3c287","attemptID":"ebbdd617-bddf-4084-ba0a-3ecc7a3d1582","epoch":1,"at":1697.5079}],"smallLease":{"epoch":1,"released":0,"attempt_id":"ebbdd617-bddf-4084-ba0a-3ecc7a3d1582","expires_at":1793267849409},"now":1793267856584,"providerEffects":2,"providerRequests":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12121.2829
+
+✖ failing tests:
+
+test at harness\test\t20-large-report-renewal.test.ts:1:1003
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (11686.458ms)
+  Error: Timed out waiting for second Action renewed after spool save
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-large-report-renewal.test.ts:63:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (8664.6313ms)
+ℹ {"runID":"30d39e9a-7975-4772-8d45-2b03e425ded6","largeActionID":"8e735601-c190-4303-b495-7121bec572af","largeAttemptID":"77c5f769-dcb0-41b5-a510-dfffb76df602","smallActionID":"c602d29f-02da-4e8a-8657-7d6578da85b4","smallAttemptID":"b5362a33-6417-40f5-ab99-5923d5a3e144","originalLargeEpoch":1,"originalSmallEpoch":1,"spoolSaveMs":226.24310000000014,"eventLoopMaxMs":3242.196991,"eventLoopP99Ms":1565.523967,"smallAborted":true,"smallRenewals":[{"actionID":"c602d29f-02da-4e8a-8657-7d6578da85b4","attemptID":"b5362a33-6417-40f5-ab99-5923d5a3e144","epoch":1,"at":1685.213}],"smallLease":{"epoch":1,"released":0,"attempt_id":"b5362a33-6417-40f5-ab99-5923d5a3e144","expires_at":1793267861610},"now":1793267865778,"providerEffects":2,"providerRequests":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9085.4125
+
+✖ failing tests:
+
+test at harness\test\t20-large-report-renewal.test.ts:1:1003
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (8664.6313ms)
+  Error: Timed out waiting for second Action renewed after spool save
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-large-report-renewal.test.ts:63:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

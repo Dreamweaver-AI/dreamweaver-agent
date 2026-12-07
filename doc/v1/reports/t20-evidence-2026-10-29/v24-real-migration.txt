@@ -1,0 +1,13 @@
+﻿v24 source commit 7ce2a38; isolated coordinator C:\Dev\dreamWeaver\package\.artifacts\t20-v24-de426e40-3418-4446-9872-2aef9a74a948\package
+✔ T20 true v24 migration with durable report receipt (510.8768ms)
+ℹ {"alreadyReceived":true,"requestKey":"real-v24-true","runID":"e144aeee-4459-46fe-9ce5-bbc53e9c6adc","actionID":"330e84af-3e58-4368-af81-f79e6d66d569","attemptID":"dcb0bef6-642c-4cec-bcc0-044b82995ed8","originalReportID":"f2d1e560-5758-4691-9a7d-4f8ca1cab736","finalReportID":"f2d1e560-5758-4691-9a7d-4f8ca1cab736","provider":[{"action_id":"330e84af-3e58-4368-af81-f79e6d66d569","attempt_id":"dcb0bef6-642c-4cec-bcc0-044b82995ed8","receipt":"provider-receipt"}]}
+✔ T20 true v24 migration with unreceived original report (373.6989ms)
+ℹ {"alreadyReceived":false,"requestKey":"real-v24-false","runID":"cadf7ab4-829a-4168-b120-b4bfab918e38","actionID":"7c59788b-a8ea-4fdc-81f5-31dbf583ac50","attemptID":"20147167-ad08-462b-b617-6a633bcbb611","originalReportID":null,"finalReportID":"061edc00-731e-4b63-b987-2013ddd7eb2d","provider":[{"action_id":"7c59788b-a8ea-4fdc-81f5-31dbf583ac50","attempt_id":"20147167-ad08-462b-b617-6a633bcbb611","receipt":"provider-receipt"}]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1478.7615

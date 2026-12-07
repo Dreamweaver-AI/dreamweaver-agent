@@ -1,0 +1,10 @@
+T20_REPORT_VIEW_REPRO {"runID":"9dfd94e2-b4f9-4561-81fa-93aa14998b22","actionID":"4eb827cf-1466-483c-99e4-7fc68343e692","attemptID":"f23bf9ef-55ef-4fc0-b1bb-bbd6ba7c3bf0","reportID":"0ec1f854-e865-4328-8776-27c8c335b9e7","observationID":"0ec1f854-e865-4328-8776-27c8c335b9e7","viewBytes":4632,"reportBytes":1093,"maxResponseBytes":2500,"maxValueBytes":5000,"executeCalls":1,"outcome":"failed","provider":{"requests":[{"sequence":1,"key":"4eb827cf-1466-483c-99e4-7fc68343e692","value":"performed","writerPID":29424,"reportedWriter":null,"observedProviderPID":29424}],"effects":[{"id":"a97dc7a5-3d61-43ba-b6a1-c28c6640393a","key":"4eb827cf-1466-483c-99e4-7fc68343e692","value":"performed","createdAt":1793255399515,"reportedWriter":null,"observedProviderPID":29424}]}}
+✔ T20 reproduction: a legal executed report may make the Action unreadable (690.6812ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1010.4498

@@ -1,0 +1,10 @@
+✔ T20 a fixed Action and checkpoint survive a lower-limit restart and a long recovery node identity (843.2686ms)
+ℹ {"runID":"863a9862-17fc-4c01-a331-df35e9ec125b","actionID":"dd7515e0-5ef1-40fb-b499-8db16a919073","firstAttempt":"700a7ae7-250a-4c56-a5a7-095df92570e3","recoveryAttempt":"209807dc-43c7-467c-b615-930ce5df3bb2","publishedMaxResponseBytes":2105185,"inputBytes":4000,"configBytes":1000,"checkpointBytes":2000,"recoveryNodeIDBytes":10005,"effects":["0bd349cf-5845-4690-8839-c030af30fb86"],"executeCalls":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1209.4865

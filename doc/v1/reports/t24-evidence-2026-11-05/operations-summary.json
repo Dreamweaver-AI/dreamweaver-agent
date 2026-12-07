@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "at": "2026-11-05T07:26:35.254Z",
+  "schema": 56,
+  "upgradeFrom": 55,
+  "taskLimit": 9,
+  "successfulTasks": 8,
+  "payloadUTF8Bytes": [
+    70000,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024,
+    1024
+  ],
+  "failedCreateTasks": 1,
+  "externalRequests": 8,
+  "externalEffects": 8,
+  "rollbackScheduling": "blocked before all runtime assembly",
+  "powerFailure": "not tested",
+  "processKill": "not performed",
+  "elapsedMs": 9750.2595
+}

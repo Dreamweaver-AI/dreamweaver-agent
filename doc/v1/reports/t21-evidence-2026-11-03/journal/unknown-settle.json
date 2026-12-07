@@ -1,0 +1,36 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-admin"
+  },
+  "request": {
+    "requestKey": "bde4d1d7-aca6-4e64-b292-3dfafd8a41b4",
+    "actionID": "7de930c7-0728-4e11-b0c8-60a2a9eb8e27",
+    "expectedRevision": 7,
+    "resolution": {
+      "kind": "settle",
+      "result": {
+        "kind": "succeeded",
+        "value": "INSPECT RECEIPT"
+      },
+      "measurements": [
+        {
+          "name": "operator.receipt_checks",
+          "value": 1,
+          "unit": "query"
+        }
+      ]
+    },
+    "evidence": {
+      "source": "independent-effect-service-audit",
+      "receipt": {
+        "id": "8fcd2c08-afa9-4990-a4a1-36d62efcad52",
+        "actionID": "7de930c7-0728-4e11-b0c8-60a2a9eb8e27",
+        "input": "inspect receipt",
+        "output": "INSPECT RECEIPT",
+        "version": "1"
+      }
+    }
+  }
+}

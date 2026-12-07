@@ -1,0 +1,52 @@
+✖ review: fixed Agent Action policy must reject child execution (827.8173ms)
+ℹ {"phases":["admission"],"childCalls":["3540c33d-bce1-4b76-84bd-ddad79e8eac3","5fb1da10-0f6c-47c8-8ec1-08cf37b9675b"],"parentOutcome":{"kind":"succeeded","value":"parent done"},"actualRequests":1,"actualEffects":1,"action":{"blocked":null,"cancelRequested":false,"cancellation":null,"checkpoint":{"revision":0,"value":null},"createdAt":1000,"executionCount":0,"id":"c707c4ab-11a0-4ea1-9ae3-5cd06f844e21","latestAttempt":null,"latestObservation":{"acceptedAsOutcome":true,"attemptID":null,"evidence":{"childRunID":"91b9e505-8bcf-4b76-9c50-b51da64c4ef7","operationID":"344a2408-ff9b-40e0-8278-ac564521f1ea"},"id":"trusted:24d0adbfeaa065a948651653dfbefea902a3ba15356913a7ac3270058505f0c3","measurements":[],"observedAt":1000,"reported":{"evidence":{"childRunID":"91b9e505-8bcf-4b76-9c50-b51da64c4ef7","operationID":"344a2408-ff9b-40e0-8278-ac564521f1ea"},"measurements":[],"payload":{"kind":"succeeded","value":"executed"}},"result":{"kind":"succeeded","value":"executed"},"source":"remote","validated":true,"validationError":null},"original":{"config":null,"input":null,"key":"child","kind":"agent","target":{"id":"test.child","version":"1"}},"outcome":{"kind":"succeeded","value":"executed"},"outcomeObservationID":"trusted:24d0adbfeaa065a948651653dfbefea902a3ba15356913a7ac3270058505f0c3","recheckRequested":false,"remoteRunID":"91b9e505-8bcf-4b76-9c50-b51da64c4ef7","request":{"config":null,"input":null,"key":"child","kind":"agent","policies":[{"config":null,"ref":{"id":"test.policy","version":"1"}}],"target":{"id":"test.child","version":"1"}},"revision":1,"runID":"765ef2da-fab8-4f71-9593-706a84f32400","settledAt":1000,"status":"settled","updatedAt":1000}}
+✖ review child admission has run.accepted history (512.268ms)
+ℹ {"childID":"744777c6-9a14-45d8-85d3-9af965647ff4","events":[{"type":"run.start_ready"},{"type":"start.reported"},{"type":"core.start"},{"type":"run.frame_created"},{"type":"run.candidate"},{"type":"run.finalize_ready"},{"type":"core.complete"},{"type":"run.decision_committed"},{"type":"run.completed"}]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1998.5663
+
+✖ failing tests:
+
+test at .artifacts\t13-agent-execution-policy-review.test.ts:1:530
+✖ review: fixed Agent Action policy must reject child execution (827.8173ms)
+  AssertionError [ERR_ASSERTION]: execution-denying Agent policy must prevent descendant effects
+
+  1 !== 0
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t13-agent-execution-policy-review.test.ts:40:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .artifacts\t13-child-history-review.test.ts:1:310
+✖ review child admission has run.accepted history (512.268ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t13-child-history-review.test.ts:20:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

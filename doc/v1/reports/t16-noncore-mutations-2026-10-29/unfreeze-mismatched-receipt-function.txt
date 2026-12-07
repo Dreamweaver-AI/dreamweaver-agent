@@ -1,0 +1,29 @@
+function recoverNonCoreStorage(): boolean {
+    const pending = store.unresolvedCommit;
+    if (!store.requiresRecovery || !pending || pending.kind.startsWith("core.") || pending.kind.startsWith("cancel.control_")
+        || transitionsInFlight.size || unknownCores.size || pausedNonCoreOperation === pending.operationID) return false;
+    try {
+      const oldEpoch = store.coordinatorEpoch;
+      const recovery = store.recoverAuthority();
+      if (recovery.newEpoch !== store.coordinatorEpoch || recovery.oldEpoch > oldEpoch) return false;
+      const proof = store.getCommit(pending.operationID);
+      // On the continuous authoritative database, every committed batch has
+      // its immutable receipt. The old connection is closed and fenced, so an
+      // absent receipt leaves no original transaction that could still commit.
+      // Unfreeze only: do not resolve a Core proposal, record a rejection or
+      // replay the batch. Callers and scanners retain their normal identities.
+      if (!proof) {
+        store.finishRecovery();
+        pausedNonCoreOperation = undefined;
+        return true;
+      }
+      const record = store.query("SELECT request_json FROM history WHERE operation_id=?", [pending.operationID])[0];
+      if (!record || proof.kind !== pending.kind || proof.subjectID !== pending.subjectID
+          || record.request_json !== canonicalJson(pending.request)
+          || canonicalJson(proof.evidence) !== canonicalJson(pending.evidence)
+          || canonicalJson(proof.result) !== canonicalJson(pending.result)) { store.finishRecovery(); return true; } // MUTATION: ignore the existing receipt mismatch
+      store.finishRecovery();
+      pausedNonCoreOperation = undefined;
+      return true;
+    } catch { return false; }
+  }

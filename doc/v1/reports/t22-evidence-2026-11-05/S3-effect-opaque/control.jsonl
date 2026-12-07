@@ -1,0 +1,52 @@
+{"at":1793857273653,"controllerPID":56960,"event":"start","pid":43484,"fixture":"t22-process.ts","role":"provider"}
+{"at":1793857273666,"controllerPID":56960,"event":"start","pid":21764,"fixture":"t22-process.ts","role":"coordinator"}
+{"at":1793857274473,"controllerPID":56960,"event":"signal","phase":"ready","pid":43484,"endpoint":"http://127.0.0.1:51106"}
+{"at":1793857274570,"controllerPID":56960,"event":"signal","phase":"ready","pid":21764,"endpoint":"http://127.0.0.1:51107"}
+{"at":1793857274601,"controllerPID":56960,"event":"start","pid":52852,"fixture":"t22-process.ts","role":"node"}
+{"at":1793857275433,"controllerPID":56960,"event":"signal","phase":"ready","pid":52852}
+{"at":1793857275555,"controllerPID":56960,"event":"signal","phase":"driver","pid":52852,"input":{"frameID":"841eb0ae-3e88-4e75-a5fa-b038431c5567","run":{"id":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","rootID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","parentActionID":null,"agent":{"id":"test.agent","version":"1"},"input":null,"config":{"fixed":"v1"},"limits":{"maxDepth":16,"maxActions":1000,"maxFrames":1000,"maxExecutionsPerAction":3,"defaultWaitTimeoutMs":null}},"continuation":{"entry":"start","state":null},"wake":{"kind":"start"}}}
+{"at":1793857275739,"controllerPID":56960,"event":"signal","phase":"lease-verified","pid":21764,"method":"verifyLease","params":{"nodeID":"node-a","incarnation":"6edf51f4-90b1-4950-8091-517202047b69","grant":{"kind":"action","subjectID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","nodeID":"node-a","incarnation":"6edf51f4-90b1-4950-8091-517202047b69","workerPrincipalID":"worker","epoch":1,"expiresAt":21000,"attemptID":"a2c2821e-6b6d-4960-8761-ab715a1feb14","attemptNumber":1}},"value":{"valid":true}}
+{"at":1793857275767,"controllerPID":56960,"event":"signal","phase":"execute","pid":52852,"runID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","actionID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","attemptID":"a2c2821e-6b6d-4960-8761-ab715a1feb14","attemptNumber":1}
+{"at":1793857275787,"controllerPID":56960,"event":"signal","phase":"effect","pid":52852,"runID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","actionID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","attemptID":"a2c2821e-6b6d-4960-8761-ab715a1feb14","attemptNumber":1,"receipt":{"id":"53ca72dc-92dd-4e46-847c-c2008869a8cf","key":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07:a2c2821e-6b6d-4960-8761-ab715a1feb14","value":"once","createdAt":1793857275779,"reportedWriter":{"attemptID":"a2c2821e-6b6d-4960-8761-ab715a1feb14","epoch":1,"pid":52852},"observedProviderPID":43484}}
+{"at":1793857275813,"controllerPID":56960,"event":"force-kill","pid":52852,"reason":"provider effect confirmed; report not delivered","command":"process.kill(52852, 'SIGKILL')","platform":"win32"}
+{"at":1793857275838,"controllerPID":56960,"event":"exit","pid":52852,"code":null,"signal":"SIGKILL"}
+{"at":1793857275839,"controllerPID":56960,"event":"confirmed-dead","pid":52852,"exit":[null,"SIGKILL"]}
+{"at":1793857275844,"controllerPID":56960,"event":"signal","phase":"clock","pid":21764,"now":22001}
+{"at":1793857275859,"controllerPID":56960,"event":"start","pid":45784,"fixture":"t22-process.ts","role":"node","nodeID":"node-b"}
+{"at":1793857276504,"controllerPID":56960,"event":"signal","phase":"ready","pid":45784}
+{"at":1793857276519,"controllerPID":56960,"event":"signal","phase":"lease-verified","pid":21764,"method":"verifyLease","params":{"nodeID":"node-b","incarnation":"c8fc0024-2ba8-4245-a585-8425ff2a3637","grant":{"kind":"action","subjectID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","nodeID":"node-b","incarnation":"c8fc0024-2ba8-4245-a585-8425ff2a3637","workerPrincipalID":"worker","epoch":2,"expiresAt":42001,"attemptID":"8718714b-0587-4b02-bbd4-6d73f807cc86","attemptNumber":2}},"value":{"valid":true}}
+{"at":1793857276528,"controllerPID":56960,"event":"signal","phase":"reconcile","pid":45784,"runID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","actionID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","attemptID":"8718714b-0587-4b02-bbd4-6d73f807cc86","attemptNumber":2}
+{"at":1793857276583,"controllerPID":56960,"event":"force-kill","pid":21764,"reason":"cancelled unknown effect restart","command":"process.kill(21764, 'SIGKILL')","platform":"win32"}
+{"at":1793857276599,"controllerPID":56960,"event":"signal","phase":"node-error","pid":45784,"code":"TRANSPORT_UNCERTAIN","disposition":"uncertain","message":"A valid RPC response was not confirmed"}
+{"at":1793857276610,"controllerPID":56960,"event":"exit","pid":21764,"code":null,"signal":"SIGKILL"}
+{"at":1793857276612,"controllerPID":56960,"event":"confirmed-dead","pid":21764,"exit":[null,"SIGKILL"]}
+{"at":1793857276624,"controllerPID":56960,"event":"start","pid":11536,"fixture":"t22-process.ts","role":"coordinator"}
+{"at":1793857277361,"controllerPID":56960,"event":"signal","phase":"ready","pid":11536,"endpoint":"http://127.0.0.1:51107"}
+{"at":1793857277412,"controllerPID":56960,"event":"force-kill","pid":45784,"reason":"cleanup","command":"process.kill(45784, 'SIGKILL')","platform":"win32"}
+{"at":1793857277425,"controllerPID":56960,"event":"exit","pid":45784,"code":null,"signal":"SIGKILL"}
+{"at":1793857277426,"controllerPID":56960,"event":"confirmed-dead","pid":45784,"exit":[null,"SIGKILL"]}
+{"at":1793857277439,"controllerPID":56960,"event":"start","pid":57244,"fixture":"t22-process.ts","role":"node","nodeID":"node-c"}
+{"at":1793857278073,"controllerPID":56960,"event":"signal","phase":"ready","pid":57244}
+{"at":1793857278114,"controllerPID":56960,"event":"signal","phase":"lease-verified","pid":11536,"method":"verifyLease","params":{"nodeID":"node-c","incarnation":"5bd8fb0a-7151-4e24-8f32-7dcc0f9a66a7","grant":{"kind":"action","subjectID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","nodeID":"node-c","incarnation":"5bd8fb0a-7151-4e24-8f32-7dcc0f9a66a7","workerPrincipalID":"worker","epoch":3,"expiresAt":42002,"attemptID":"0acae2da-8bfe-4f08-8ed7-ee7d03a9b72c","attemptNumber":3}},"value":{"valid":true}}
+{"at":1793857278121,"controllerPID":56960,"event":"signal","phase":"reconcile","pid":57244,"runID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","actionID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","attemptID":"0acae2da-8bfe-4f08-8ed7-ee7d03a9b72c","attemptNumber":3}
+{"at":1793857278123,"controllerPID":56960,"event":"force-kill","pid":57244,"reason":"recheck-only active","command":"process.kill(57244, 'SIGKILL')","platform":"win32"}
+{"at":1793857278136,"controllerPID":56960,"event":"exit","pid":57244,"code":null,"signal":"SIGKILL"}
+{"at":1793857278138,"controllerPID":56960,"event":"confirmed-dead","pid":57244,"exit":[null,"SIGKILL"]}
+{"at":1793857278139,"controllerPID":56960,"event":"force-kill","pid":11536,"reason":"recheck-only coordinator restart","command":"process.kill(11536, 'SIGKILL')","platform":"win32"}
+{"at":1793857278161,"controllerPID":56960,"event":"exit","pid":11536,"code":null,"signal":"SIGKILL"}
+{"at":1793857278163,"controllerPID":56960,"event":"confirmed-dead","pid":11536,"exit":[null,"SIGKILL"]}
+{"at":1793857278177,"controllerPID":56960,"event":"start","pid":59280,"fixture":"t22-process.ts","role":"coordinator"}
+{"at":1793857278854,"controllerPID":56960,"event":"signal","phase":"ready","pid":59280,"endpoint":"http://127.0.0.1:51107"}
+{"at":1793857278868,"controllerPID":56960,"event":"start","pid":39188,"fixture":"t22-process.ts","role":"node","nodeID":"node-d"}
+{"at":1793857279493,"controllerPID":56960,"event":"signal","phase":"ready","pid":39188}
+{"at":1793857279523,"controllerPID":56960,"event":"signal","phase":"lease-verified","pid":59280,"method":"verifyLease","params":{"nodeID":"node-d","incarnation":"04930cd9-dfb7-4268-9446-4fafb859771c","grant":{"kind":"action","subjectID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","nodeID":"node-d","incarnation":"04930cd9-dfb7-4268-9446-4fafb859771c","workerPrincipalID":"worker","epoch":4,"expiresAt":65000,"attemptID":"23cdca3f-21fa-4851-a842-6b14b25390ed","attemptNumber":4}},"value":{"valid":true}}
+{"at":1793857279533,"controllerPID":56960,"event":"signal","phase":"reconcile","pid":39188,"runID":"4f76fd4b-b230-40b3-bd3f-a07ea99597c0","actionID":"d01abad1-d01f-4c6b-8f12-7a75a69ccd07","attemptID":"23cdca3f-21fa-4851-a842-6b14b25390ed","attemptNumber":4}
+{"at":1793857279671,"controllerPID":56960,"event":"force-kill","pid":39188,"reason":"cleanup","command":"process.kill(39188, 'SIGKILL')","platform":"win32"}
+{"at":1793857279684,"controllerPID":56960,"event":"exit","pid":39188,"code":null,"signal":"SIGKILL"}
+{"at":1793857279685,"controllerPID":56960,"event":"confirmed-dead","pid":39188,"exit":[null,"SIGKILL"]}
+{"at":1793857279685,"controllerPID":56960,"event":"force-kill","pid":59280,"reason":"cleanup","command":"process.kill(59280, 'SIGKILL')","platform":"win32"}
+{"at":1793857279713,"controllerPID":56960,"event":"exit","pid":59280,"code":null,"signal":"SIGKILL"}
+{"at":1793857279714,"controllerPID":56960,"event":"confirmed-dead","pid":59280,"exit":[null,"SIGKILL"]}
+{"at":1793857279715,"controllerPID":56960,"event":"force-kill","pid":43484,"reason":"cleanup","command":"process.kill(43484, 'SIGKILL')","platform":"win32"}
+{"at":1793857279735,"controllerPID":56960,"event":"exit","pid":43484,"code":null,"signal":"SIGKILL"}
+{"at":1793857279736,"controllerPID":56960,"event":"confirmed-dead","pid":43484,"exit":[null,"SIGKILL"]}

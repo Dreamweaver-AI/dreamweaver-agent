@@ -1,0 +1,21 @@
+✖ T16 non-Core cancel before COMMIT keeps original operation identity (243.7329ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 721.5393
+
+✖ failing tests:
+
+test at harness\test\t16-noncore-unknown.test.ts:1:494
+✖ T16 non-Core cancel before COMMIT keeps original operation identity (243.7329ms)
+  Error [HarnessError]: Coordinator authority requires recovery
+      at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:261:44)
+      at IncomingMessage.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'INTERNAL_ERROR', message: 'Coordinator authority requires recovery', disposition: 'uncertain', details: null, retryAfterMs: null }
+  }

@@ -1,0 +1,6 @@
+{
+  "productionSourceSHA256": "76d8012a47c4cbbdcb259d735248b7579f98c246a68c741f4f0eeee5aaef6e2e",
+  "mutation": "authorizeDefinition(principal, subject.definitionKind, subject.id, pointer.ref!.version);",
+  "baseline": "passed",
+  "mutant": "assertion failed"
+}

@@ -1,0 +1,179 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (55.9091ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (1.5682ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.4105ms)
+✔ public facade selects named exports instead of exposing module barrels (0.7664ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (315.6943ms)
+ℹ {"boundary":"after-intent","killedPID":78100,"intendedWriteID":"5135157b-2416-40f5-a2f7-d9c8e5a67f4b","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (310.9874ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":79664,"intendedWriteID":"12d008a5-2b80-4259-892b-da0be83c0277","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (527.2289ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (259.5441ms)
+ℹ {"writerPIDs":[61964,44600],"versions":[1,2],"effectWriteIDs":["26d384a0-e64a-49a7-8723-16c82f5867a3","6f5067cf-27e9-47e3-8bfd-023fc1ca9e8d"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (26.4538ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (135.1339ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (114.469ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"372d3878-75c0-452d-98d1-08e44b65672f","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793023497616,"reportedWriter":null,"observedProviderPID":43524}}
+✔ resource identity/content/version and actual writer log survive reopening (80.7818ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":43524,"writeID":"cd538ad9-1644-4109-9368-8d39e5a95bd0"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.7626ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (96.6741ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (36.1312ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (58.4608ms)
+✔ startup rejects a missing schema object even with matching migration metadata (38.1209ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (25.7656ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (45.1514ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (32.4171ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (56.7652ms)
+✔ busy timeout is finite and does not leave a partial commit (104.0089ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (43.7792ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (24.6592ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (24.7361ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (23.8184ms)
+✔ command identity/rejection constraints and required recovery facts are retained (28.2685ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (36.9634ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (68.0133ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (61.7868ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (99.1518ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (38.2781ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (83.5571ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (57.9848ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (28.5972ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (291.8398ms)
+ℹ {"killedPID":9948,"recoveryPID":51992,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (274.3162ms)
+ℹ {"killedPID":64264,"recoveryPID":51992,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793023498134,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (316.7256ms)
+ℹ {"results":[{"phase":"result","pid":71072,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793023498457,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":27404,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (284.5121ms)
+ℹ {"oldPID":51992,"takeoverPID":40836,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":40836,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793023498745,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (2.1889ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.3765ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.3399ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.3139ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.3696ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.5094ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.4401ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.2631ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.8362ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.5493ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.4593ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.4524ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.4845ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.1743ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (1.0319ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.2521ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.6874ms)
+✔ applied command receipts contain the original operation return shape (1.2068ms)
+✔ runtime SDK only exports HarnessError while boundary helpers stay private (0.0659ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1785.5132
+
+> @dreamweaver/harness@0.1.0 test:core
+> node --import tsx --test core/test/*.test.ts core/test/realSimulation/*.test.ts
+
+✔ 确认未结束时只暴露旧快照，并拒绝所有并发写入与提前解决 (5.2163ms)
+✔ 确认回调重入同一句柄时立即拒绝，不会排队等待自身确认 (0.5728ms)
+✔ 完成参数的 getter 执行前已互斥，重入不能改变正在准备的迁移 (0.511ms)
+✔ 准备阶段的参数 getter 抛错归为非法参数，保留 cause 与原状态并释放互斥 (0.3408ms)
+✔ 参数 getter 抛出的结果不明错误不能伪装成真实待解决交接 (0.3663ms)
+✔ 撤销的 Proxy 在参数形状检查时抛错也归为非法参数，且句柄不会被锁住 (0.3334ms)
+✔ 迁移校验失败释放互斥且不调用确认，后续合法操作仍然成功 (0.6017ms)
+✔ 明确拒绝保留旧快照并释放互斥，可以发起新的交接 (0.5282ms)
+✔ 结果不明冻结所有写入，错误的操作 ID 或解决结果都不会解锁 (0.8556ms)
+✔ 接受结果不明的开始时安装原候选令牌，且同一操作只能解决一次 (0.3586ms)
+✔ 拒绝结果不明的开始后仍无快照，重试产生新的操作和执行令牌 (0.2316ms)
+✔ 回调抛错或返回非法值都保留原因并冻结，不能误当成已明确拒绝 (0.3422ms)
+✔ 旧操作的迟到解决不能替代当前结果不明的交接 (0.1953ms)
+✔ 已经请求挂起的活动状态仍优先检查互斥，不绕过正在确认的完成 (0.1429ms)
+✔ 不同 Run 的确认互不阻塞，一个挂起的确认不影响另一个 Run (0.1306ms)
+✔ 确认与返回对象的迟到修改不会污染已经解决的状态或后续迁移 (0.1698ms)
+✔ 明确接受交接时正常返回，并且只调用一次确认函数 (1.7405ms)
+✔ 明确拒绝保持 REJECTED，不会被包装成 UNKNOWN (0.8367ms)
+✔ 明确返回 unknown 时携带可供后续解决的操作 ID (0.2995ms)
+✔ 同步抛错按 UNKNOWN 处理并保留原始异常 (0.3799ms)
+✔ 异步拒绝按 UNKNOWN 处理并保留原始异常 (0.3971ms)
+✔ 回调抛出的 REJECTED 错误也不能证明交接未提交 (0.4476ms)
+✔ 非 Error 抛出值仍作为原始 cause 保留 (0.3184ms)
+✔ 违反返回值契约时统一报告 UNKNOWN，并原样保存返回值 (0.978ms)
+✔ 非函数确认参数在调用前报告 INVALID_ARGUMENT (0.4708ms)
+✔ 回调拿到独立的提案以及 before 和 after 快照 (0.5097ms)
+✔ 允许回调修改复制对象，但不会污染原提案与快照 (0.3397ms)
+✔ 确认返回后保留并异步修改回调副本也不影响原快照 (1.0582ms)
+✔ 回调篡改副本操作 ID 后抛错，错误仍指向原操作 (0.3256ms)
+✔ 回调篡改副本操作 ID 后返回 unknown，错误仍指向原操作 (0.2829ms)
+✔ 首次开始允许 before 为 null，并保留独立的 after 快照 (0.2103ms)
+✔ 显式解决结果只接受 accepted 与 rejected (0.3244ms)
+✔ 非法解决结果报告 INVALID_ARGUMENT，而不是确认结果不明 (0.405ms)
+✔ 新句柄没有快照，开始后沿用原始 RunID 并取得执行资格 (2.2292ms)
+✔ RunID 必须是非空非纯空白字符串 (0.8366ms)
+✔ 开始、请求挂起、挂起、恢复和完成构成完整四态生命周期 (2.2029ms)
+✔ 未开始时非法动作不会确认或污染句柄，之后仍可以开始 (0.709ms)
+✔ 活动态不能再次开始或直接恢复，校验失败后仍可正常完成 (0.3301ms)
+✔ 重复请求挂起保持幂等，不再次调用确认函数 (0.1885ms)
+✔ 恢复轮换令牌，旧令牌和其他 Run 的令牌不能提交 (0.6369ms)
+✔ 活动执行可以以 succeeded 完成，完成后不可再迁移 (0.4359ms)
+✔ 活动执行可以以 failed 完成，完成后不可再迁移 (0.2547ms)
+✔ 活动执行可以以 cancelled 完成，完成后不可再迁移 (0.3044ms)
+✔ 挂起态只允许使用空令牌取消，其他失败不会阻塞后续取消 (0.6656ms)
+✔ 非法完成类别不会调用确认，修正参数后可以重试 (0.1815ms)
+✔ 方法返回值与 getSnapshot 的副本不能修改内部执行状态 (0.1193ms)
+✔ 回调修改及保留 before 和 after 副本，不会改变已安装状态 (0.1899ms)
+✔ 不同 Run 的生命周期和完成结果相互独立 (0.1516ms)
+✔ 提交前明确拒绝不产生半份数据，持有旧操作也不能迟到提交 (4.0015ms)
+✔ 挂起已提交但确认响应 throw，按回执安装原候选且不重复投递 (0.9579ms)
+✔ 挂起已提交但确认响应 unknown，按回执安装原候选且不重复投递 (0.4593ms)
+✔ pending 操作查不到确定回执时保持 unknown，迟到提交后才能接受原候选 (0.4552ms)
+✔ unknown 后明确终结原操作才能拒绝解决，迟到 commit 不得改变旧状态 (0.3857ms)
+✔ 消息在 before-registration 到达且重复投递，仍只唤醒并处理一次 (0.9017ms)
+✔ 消息在 before-confirm-response 到达且重复投递，仍只唤醒并处理一次 (0.4961ms)
+✔ 消息在 after-suspend 到达且重复投递，仍只唤醒并处理一次 (0.4128ms)
+✔ 实际终止第一进程后，新进程从磁盘挂起点恢复且不重复第一步骤 (425.582ms)
+✔ 分步审批：保存进度后挂起，审批消息到达才恢复并执行下一步 (3.3172ms)
+✔ 共享 Harness：P 派生 A/B，序列化重建后 A 取回上下文得到 8，P 汇总为 15 (2.3241ms)
+✔ 取消后不合作工具仍可返回，但旧执行资格不能覆盖取消结果 (0.4409ms)
+✔ 工具失败以 failed 结束，错误详情保留在 Harness 且重建不会重跑工具 (0.4116ms)
+✔ 普通对象中的挂起快照可以重建，原始 RunID 保持不变 (1.7217ms)
+✔ 完成快照可以保留 succeeded 结果重建 (0.1984ms)
+✔ 完成快照可以保留 failed 结果重建 (0.1113ms)
+✔ 完成快照可以保留 cancelled 结果重建 (0.4136ms)
+✔ 接受 null 原型及冻结的五字段数据对象 (0.203ms)
+✔ 重建复制外部输入，之后修改源对象不会污染句柄 (0.201ms)
+✔ 重建只附加已交回执行权的快照，恢复须显式调用 (0.9048ms)
+✔ 重建不接受未开始数据、原始值、数组或自定义原型 (0.5714ms)
+✔ 活动态快照不能通过重建取得新的执行权 (0.1655ms)
+✔ 拒绝与挂起或完成态不匹配的字段组合 (0.3ms)
+✔ 重建快照必须恰好包含五个 own 字段 (0.181ms)
+✔ 拒绝访问器字段且不执行 getter (0.1217ms)
+✔ 额外的访问器字段也不会执行 getter (0.0779ms)
+✔ 检查代理对象时发生异常，统一报告 INVALID_SNAPSHOT 并保留 cause (0.1611ms)
+✔ 已撤销的代理也转换为带原始 cause 的快照错误 (0.1091ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 740.5085

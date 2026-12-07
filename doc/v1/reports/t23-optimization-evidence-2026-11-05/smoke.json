@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fullT23Acceptance": false,
+  "group": "smoke",
+  "dualHost": false,
+  "covered": [
+    "normal-isolation",
+    "committed-submit-response-loss",
+    "report-duplicate-response-loss-retry",
+    "client-forgery-rejected"
+  ],
+  "effectRequests": 1,
+  "actualEffects": 1
+}

@@ -1,0 +1,105 @@
+{
+  "provider": {
+    "hostname": "862d258a8213",
+    "platform": "linux",
+    "pid": 4649,
+    "node": "v24.17.0",
+    "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+    "endpoint": "http://127.0.0.1:43837",
+    "assembly": [
+      "independent-effect-provider"
+    ]
+  },
+  "coordinator": {
+    "hostname": "862d258a8213",
+    "platform": "linux",
+    "pid": 4657,
+    "node": "v24.17.0",
+    "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+    "endpoint": "http://127.0.0.1:39583",
+    "assembly": [
+      "single-coordinator",
+      "SQLite"
+    ],
+    "databasePath": "/root/sj-tmp/t23-20261105-144304-20746563/partition-valid/coordinator.sqlite"
+  },
+  "proxy": {
+    "hostname": "hz",
+    "platform": "win32",
+    "pid": 20000,
+    "node": "v24.17.0",
+    "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+    "endpoint": "http://127.0.0.1:59273",
+    "assembly": [
+      "fault-proxy"
+    ]
+  },
+  "proxy-target": {
+    "hostname": "862d258a8213",
+    "platform": "linux",
+    "pid": 4665,
+    "node": "v24.17.0",
+    "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+    "endpoint": "http://127.0.0.1:37239",
+    "assembly": [
+      "fault-proxy"
+    ]
+  },
+  "proxy-effect": {
+    "hostname": "862d258a8213",
+    "platform": "linux",
+    "pid": 4673,
+    "node": "v24.17.0",
+    "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+    "endpoint": "http://127.0.0.1:42457",
+    "assembly": [
+      "fault-proxy"
+    ]
+  },
+  "target": {
+    "hostname": "862d258a8213",
+    "platform": "linux",
+    "pid": 4681,
+    "node": "v24.17.0",
+    "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+    "assembly": [
+      "agent:t23.child@1",
+      "capacity:t23.effect@1",
+      "policy:t23.target-policy@1"
+    ]
+  },
+  "origin": {
+    "hostname": "hz",
+    "platform": "win32",
+    "pid": 54256,
+    "node": "v24.17.0",
+    "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+    "assembly": [
+      "agent:t23.parent@1"
+    ]
+  },
+  "caller": {
+    "hostname": "hz",
+    "platform": "win32",
+    "pid": 57912,
+    "node": "v24.17.0",
+    "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+    "binding": {
+      "domainID": "a312059e-1da7-40c6-aaa5-b1fdc69d770f",
+      "principalID": "t23-caller"
+    },
+    "assembly": []
+  },
+  "admin": {
+    "hostname": "hz",
+    "platform": "win32",
+    "pid": 51868,
+    "node": "v24.17.0",
+    "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+    "binding": {
+      "domainID": "a312059e-1da7-40c6-aaa5-b1fdc69d770f",
+      "principalID": "t23-admin"
+    },
+    "assembly": []
+  }
+}

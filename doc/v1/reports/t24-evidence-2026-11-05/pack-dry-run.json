@@ -1,0 +1,1341 @@
+[
+  {
+    "id": "@dreamweaver/harness@0.1.0",
+    "name": "@dreamweaver/harness",
+    "version": "0.1.0",
+    "size": 419765,
+    "unpackedSize": 2270013,
+    "shasum": "df0082f9619b93658adeeb30dcb0e265184567d6",
+    "integrity": "sha512-2Gub+nXPEclmgVacQk1Yug5HB0uqQrAfmcogkAr8ickCoL8k73o+KYr0QbeqHjlGh9hw2zOM2Eq+u0iwe5wWCQ==",
+    "filename": "dreamweaver-harness-0.1.0.tgz",
+    "files": [
+      {
+        "path": "README.md",
+        "size": 17675,
+        "mode": 420
+      },
+      {
+        "path": "dist/bootstrap.d.ts",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": "dist/bootstrap.js",
+        "size": 7259,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/coordinator.d.ts",
+        "size": 2630,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/coordinator.js",
+        "size": 30955,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/index.d.ts",
+        "size": 213,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/index.js",
+        "size": 115,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/node.d.ts",
+        "size": 417,
+        "mode": 420
+      },
+      {
+        "path": "dist/capacity/node.js",
+        "size": 16923,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/errors.d.ts",
+        "size": 630,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/errors.js",
+        "size": 1235,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/index.d.ts",
+        "size": 1793,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/index.js",
+        "size": 472,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/json.d.ts",
+        "size": 706,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/json.js",
+        "size": 7562,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/node.d.ts",
+        "size": 3404,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/node.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/types.d.ts",
+        "size": 15099,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/types.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/validation.d.ts",
+        "size": 1407,
+        "mode": 420
+      },
+      {
+        "path": "dist/contract/validation.js",
+        "size": 21161,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/package.json",
+        "size": 44,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/confirmation.d.ts",
+        "size": 2338,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/confirmation.js",
+        "size": 3140,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/errors.d.ts",
+        "size": 2030,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/errors.js",
+        "size": 861,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/run-core.d.ts",
+        "size": 2134,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/run-core.js",
+        "size": 6570,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/transitions.d.ts",
+        "size": 1757,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/transitions.js",
+        "size": 7180,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/types.d.ts",
+        "size": 3645,
+        "mode": 420
+      },
+      {
+        "path": "dist/core/src/types.js",
+        "size": 77,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/directory.d.ts",
+        "size": 459,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/directory.js",
+        "size": 987,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/index.d.ts",
+        "size": 110,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/index.js",
+        "size": 185,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/queries.d.ts",
+        "size": 310,
+        "mode": 420
+      },
+      {
+        "path": "dist/evolution/queries.js",
+        "size": 1266,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/index.d.ts",
+        "size": 129,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/index.js",
+        "size": 186,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/queries.d.ts",
+        "size": 278,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/queries.js",
+        "size": 11650,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/run.d.ts",
+        "size": 635,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/run.js",
+        "size": 14840,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/submit.d.ts",
+        "size": 926,
+        "mode": 420
+      },
+      {
+        "path": "dist/execution/submit.js",
+        "size": 25971,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/bootstrap.d.ts",
+        "size": 1913,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/bootstrap.js",
+        "size": 71668,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/coordinator.d.ts",
+        "size": 11320,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/coordinator.js",
+        "size": 142045,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/index.d.ts",
+        "size": 213,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/index.js",
+        "size": 115,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/lease-clock.d.ts",
+        "size": 783,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/lease-clock.js",
+        "size": 3020,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/node.d.ts",
+        "size": 1173,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/node.js",
+        "size": 96255,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool-async.d.ts",
+        "size": 1225,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool-async.js",
+        "size": 13833,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool-worker.d.ts",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool-worker.js",
+        "size": 8921,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool.d.ts",
+        "size": 3034,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/capacity/report-spool.js",
+        "size": 40292,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/dispatch-binding.d.ts",
+        "size": 1271,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/dispatch-binding.js",
+        "size": 9263,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/errors.d.ts",
+        "size": 630,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/errors.js",
+        "size": 1235,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/index.d.ts",
+        "size": 2367,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/index.js",
+        "size": 921,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json-chunks.d.ts",
+        "size": 630,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json-chunks.js",
+        "size": 4061,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json-stream.d.ts",
+        "size": 684,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json-stream.js",
+        "size": 11382,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json.d.ts",
+        "size": 1018,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/json.js",
+        "size": 9939,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/node.d.ts",
+        "size": 9146,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/node.js",
+        "size": 60,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/types.d.ts",
+        "size": 15526,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/types.js",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/validation.d.ts",
+        "size": 1621,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/contract/validation.js",
+        "size": 27524,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/adopt.d.ts",
+        "size": 607,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/adopt.js",
+        "size": 8163,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/directory.d.ts",
+        "size": 459,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/directory.js",
+        "size": 987,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/index.d.ts",
+        "size": 134,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/index.js",
+        "size": 209,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/queries.d.ts",
+        "size": 424,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/evolution/queries.js",
+        "size": 3338,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/action-effect.d.ts",
+        "size": 992,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/action-effect.js",
+        "size": 6230,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/action.d.ts",
+        "size": 7526,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/action.js",
+        "size": 71176,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/adopt-version.d.ts",
+        "size": 689,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/adopt-version.js",
+        "size": 10283,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/cancel.d.ts",
+        "size": 722,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/cancel.js",
+        "size": 12592,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/index.d.ts",
+        "size": 637,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/index.js",
+        "size": 694,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/lease.d.ts",
+        "size": 1977,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/lease.js",
+        "size": 17947,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/management.d.ts",
+        "size": 767,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/management.js",
+        "size": 16525,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/queries.d.ts",
+        "size": 1467,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/queries.js",
+        "size": 55902,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/recheck.d.ts",
+        "size": 710,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/recheck.js",
+        "size": 16157,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/remote-completion.d.ts",
+        "size": 1636,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/remote-completion.js",
+        "size": 22872,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/report-value.d.ts",
+        "size": 947,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/report-value.js",
+        "size": 3445,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/reports.d.ts",
+        "size": 1218,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/reports.js",
+        "size": 44692,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/resolve.d.ts",
+        "size": 1038,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/resolve.js",
+        "size": 45086,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/run.d.ts",
+        "size": 1341,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/run.js",
+        "size": 191589,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/submit.d.ts",
+        "size": 1059,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/submit.js",
+        "size": 33860,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/trusted-report-sources.d.ts",
+        "size": 1230,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/trusted-report-sources.js",
+        "size": 11984,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/wait-history.d.ts",
+        "size": 1257,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/execution/wait-history.js",
+        "size": 10306,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/index.d.ts",
+        "size": 1150,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/index.js",
+        "size": 101,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/auth.d.ts",
+        "size": 2002,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/auth.js",
+        "size": 7730,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-error-fragments.d.ts",
+        "size": 1079,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-error-fragments.js",
+        "size": 4306,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-report-transfer-client.d.ts",
+        "size": 1176,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-report-transfer-client.js",
+        "size": 13042,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-report-transfer.d.ts",
+        "size": 3224,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/bound-report-transfer.js",
+        "size": 16171,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-fragment-sender.d.ts",
+        "size": 893,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-fragment-sender.js",
+        "size": 3340,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-node-fragment-sender.d.ts",
+        "size": 633,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-node-fragment-sender.js",
+        "size": 1603,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-report-staging.d.ts",
+        "size": 1528,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/canonical-report-staging.js",
+        "size": 5129,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/checkpoint-echo.d.ts",
+        "size": 296,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/checkpoint-echo.js",
+        "size": 333,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/client.d.ts",
+        "size": 1452,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/client.js",
+        "size": 63794,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/disk-fragment-lease.d.ts",
+        "size": 625,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/disk-fragment-lease.js",
+        "size": 8595,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/disk-node-fragments.d.ts",
+        "size": 1061,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/disk-node-fragments.js",
+        "size": 11036,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/durable-report-fragment-sender.d.ts",
+        "size": 798,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/durable-report-fragment-sender.js",
+        "size": 1595,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/index.d.ts",
+        "size": 572,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/index.js",
+        "size": 494,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/limits.d.ts",
+        "size": 498,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/limits.js",
+        "size": 1290,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/node-fragments.d.ts",
+        "size": 1937,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/node-fragments.js",
+        "size": 7678,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/node-protocol-version.d.ts",
+        "size": 432,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/node-protocol-version.js",
+        "size": 416,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/report-transfer-concurrency.d.ts",
+        "size": 330,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/report-transfer-concurrency.js",
+        "size": 1183,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/response-fragments.d.ts",
+        "size": 1538,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/response-fragments.js",
+        "size": 5252,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/server.d.ts",
+        "size": 3446,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/message/server.js",
+        "size": 71295,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-control.d.ts",
+        "size": 1405,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-control.js",
+        "size": 4800,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-request.d.ts",
+        "size": 871,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-request.js",
+        "size": 4469,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-snapshot.d.ts",
+        "size": 3657,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/action-snapshot.js",
+        "size": 33631,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/cancellation.d.ts",
+        "size": 857,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/cancellation.js",
+        "size": 5682,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/canonical-value.d.ts",
+        "size": 642,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/canonical-value.js",
+        "size": 3209,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/checkpoint-value-migration.d.ts",
+        "size": 590,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/checkpoint-value-migration.js",
+        "size": 574,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/checkpoint-value.d.ts",
+        "size": 2039,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/checkpoint-value.js",
+        "size": 12410,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/child-input.d.ts",
+        "size": 1201,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/child-input.js",
+        "size": 5226,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/command-value.d.ts",
+        "size": 5348,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/command-value.js",
+        "size": 26014,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/completion-request.d.ts",
+        "size": 1837,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/completion-request.js",
+        "size": 10342,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/continuation-migration.d.ts",
+        "size": 208,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/continuation-migration.js",
+        "size": 3097,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/continuation.d.ts",
+        "size": 1263,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/continuation.js",
+        "size": 4535,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/diagnostic-transfer-evidence.d.ts",
+        "size": 340,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/diagnostic-transfer-evidence.js",
+        "size": 8580,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/direct-diagnostic.d.ts",
+        "size": 412,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/direct-diagnostic.js",
+        "size": 6038,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/dispatch-request.d.ts",
+        "size": 605,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/dispatch-request.js",
+        "size": 8963,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/driver-value.d.ts",
+        "size": 2018,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/driver-value.js",
+        "size": 9138,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/fact-history.d.ts",
+        "size": 868,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/fact-history.js",
+        "size": 3863,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/fixed-action-request.d.ts",
+        "size": 2550,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/fixed-action-request.js",
+        "size": 14947,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-assignment.d.ts",
+        "size": 994,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-assignment.js",
+        "size": 5334,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-input.d.ts",
+        "size": 1167,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-input.js",
+        "size": 9814,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-result.d.ts",
+        "size": 993,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/frame-result.js",
+        "size": 5777,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/index.d.ts",
+        "size": 4790,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/index.js",
+        "size": 4074,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/initial-wake.d.ts",
+        "size": 1077,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/initial-wake.js",
+        "size": 7797,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/migrations.d.ts",
+        "size": 254,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/migrations.js",
+        "size": 145375,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/policy-value-migration.d.ts",
+        "size": 1970,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/policy-value-migration.js",
+        "size": 1935,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/policy-values.d.ts",
+        "size": 2013,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/policy-values.js",
+        "size": 11086,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/preparation-values.d.ts",
+        "size": 880,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/preparation-values.js",
+        "size": 9221,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/projection.d.ts",
+        "size": 2223,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/projection.js",
+        "size": 14450,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-transfer-bindings.d.ts",
+        "size": 3781,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-transfer-bindings.js",
+        "size": 21699,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-validation-worker.d.ts",
+        "size": 11,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-validation-worker.js",
+        "size": 3900,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-value.d.ts",
+        "size": 1642,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-value.js",
+        "size": 8658,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-verifier.d.ts",
+        "size": 896,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/report-verifier.js",
+        "size": 5013,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/restore-quarantine.d.ts",
+        "size": 300,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/restore-quarantine.js",
+        "size": 1015,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-control.d.ts",
+        "size": 490,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-control.js",
+        "size": 2248,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-input.d.ts",
+        "size": 1142,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-input.js",
+        "size": 3325,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-snapshot.d.ts",
+        "size": 1725,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/run-snapshot.js",
+        "size": 10395,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/sqlite.d.ts",
+        "size": 6804,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/sqlite.js",
+        "size": 44702,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/submit-input.d.ts",
+        "size": 1927,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/submit-input.js",
+        "size": 11585,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/validation-receipt.d.ts",
+        "size": 289,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/validation-receipt.js",
+        "size": 1200,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/validation-value.d.ts",
+        "size": 4654,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/validation-value.js",
+        "size": 13545,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/value-store.d.ts",
+        "size": 3051,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/value-store.js",
+        "size": 23772,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/writes.d.ts",
+        "size": 653,
+        "mode": 420
+      },
+      {
+        "path": "dist/harness/src/persistence/writes.js",
+        "size": 7632,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.d.ts",
+        "size": 1150,
+        "mode": 420
+      },
+      {
+        "path": "dist/index.js",
+        "size": 101,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/auth.d.ts",
+        "size": 1455,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/auth.js",
+        "size": 5334,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/client.d.ts",
+        "size": 560,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/client.js",
+        "size": 16303,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/index.d.ts",
+        "size": 356,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/index.js",
+        "size": 278,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/server.d.ts",
+        "size": 1046,
+        "mode": 420
+      },
+      {
+        "path": "dist/message/server.js",
+        "size": 15182,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/index.d.ts",
+        "size": 161,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/index.js",
+        "size": 125,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/migrations.d.ts",
+        "size": 253,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/migrations.js",
+        "size": 21194,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/sqlite.d.ts",
+        "size": 3040,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/sqlite.js",
+        "size": 14731,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/writes.d.ts",
+        "size": 621,
+        "mode": 420
+      },
+      {
+        "path": "dist/persistence/writes.js",
+        "size": 6018,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 1033,
+        "mode": 420
+      }
+    ],
+    "entryCount": 265,
+    "bundled": []
+  }
+]

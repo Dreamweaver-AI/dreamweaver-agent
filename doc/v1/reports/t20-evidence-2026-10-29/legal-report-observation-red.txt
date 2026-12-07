@@ -1,0 +1,56 @@
+✖ T20 a legal report retains its complete observation and metrics when the original response budget is small (655.3164ms)
+ℹ {"runID":"a1a695bf-114c-45db-88a8-a74cf156fbf0","actionID":"50bd242a-211b-499e-a539-d70c3ebf5c74","attemptID":"5d76b91d-57c7-44f4-94e9-c63f14aa5bf5","reportID":"22d378b5-62bc-45ce-8b71-ec19917f882f","reportBytes":1112,"publishedMaxResponseBytes":2500,"storedKind":"diagnostic","providerCalls":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1048.7269
+
+✖ failing tests:
+
+test at harness\test\t20-legal-report-observation.test.ts:1:632
+✖ T20 a legal report retains its complete observation and metrics when the original response budget is small (655.3164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   code: 'RESULT_CONTRACT_VIOLATION',
+  +   kind: 'diagnostic',
+  +   phase: 'execute'
+  -   kind: 'report',
+  -   value: {
+  -     evidence: {
+  -       receiptID: '38030cca-35c9-4867-9d21-77c663f8c40e'
+  -     },
+  -     measurements: [
+  -       {
+  -         name: 'effect_count',
+  -         unit: null,
+  -         value: 1
+  -       }
+  -     ],
+  -     payload: {
+  -       error: {
+  -         code: 'EXPECTED',
+  -         details: null,
+  -         message: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm'
+  -       },
+  -       kind: 'failed'
+  -     }
+  -   }
+    }
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-legal-report-observation.test.ts:49:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'RESULT_CONTRACT_VIOLATION', kind: 'diagnostic', phase: 'execute' },
+    expected: { kind: 'report', value: { payload: [Object], evidence: [Object], measurements: [Array] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,10 @@
+✔ T24 final tool backup hashes stream, preserve closed WAL state, and support pre-epoch formal backups (437.828ms)
+✔ T24 foreground host config uses environment credentials and closes its own service (433.7878ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1107.4678

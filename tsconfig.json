@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "harness/src/**/*.ts",
+    "harness/test/**/*.ts",
+    "core/src/**/*.ts",
+    "core/test/**/*.ts",
+    "agent/**/*.ts",
+    "capacities/**/*.ts",
+    "examples/agent/**/*.ts",
+    "Lab/**/*.ts"
+  ],
+  "exclude": [
+    "harness/test/consumer"
+  ]
+}

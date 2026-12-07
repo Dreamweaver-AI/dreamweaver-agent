@@ -1,0 +1,54 @@
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (47.2681ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (41.2657ms)
+✔ T09 exact-limit full report is preserved (44.4505ms)
+✔ T09 oversized full report is diagnosed without settlement (44.2605ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (57.8451ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (45.2021ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (46.1581ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (47.3676ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (42.0433ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (43.8256ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (42.7994ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (38.0247ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (38.3059ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (44.8185ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (675.0956ms)
+T17_REPORT_EVIDENCE {"scenario":"success","requestKey":"report-success","runID":"11bf5e3e-7676-4a13-a05e-0f699e516f8e","frameID":"4f636f66-3a56-40bf-a932-515940e9a822","actionID":"a053dde3-3169-432f-9581-b1a50c1bd161","attemptID":"95adcf20-76b8-43f9-bfb3-767c76bd2fdb","observationID":"ae7b9405-8b1e-4f33-8e6f-d730a42b6462","outcomeObservationID":"ae7b9405-8b1e-4f33-8e6f-d730a42b6462","provider":{"requests":[{"sequence":1,"key":"a053dde3-3169-432f-9581-b1a50c1bd161","value":"fixed","writerPID":57188,"reportedWriter":null,"observedProviderPID":57188}],"effects":[{"id":"3d54b6f3-f172-4b67-908e-3b8ed16a4b1b","key":"a053dde3-3169-432f-9581-b1a50c1bd161","value":"fixed","createdAt":1793255567668,"reportedWriter":null,"observedProviderPID":57188}]}}
+✔ T10 success report preserves observation, deduplicates and settles through SDK (662.0263ms)
+T17_REPORT_EVIDENCE {"scenario":"failure","requestKey":"report-failure","runID":"8627241c-f02d-4413-988d-77b309e32bda","frameID":"8ba3ecec-6245-43d5-a293-43122cab282b","actionID":"848048d1-e11d-4678-a9bc-3379c2472181","attemptID":"a69de38b-8d79-41f4-82b3-a8ae2ee123a5","observationID":"33cd31f7-046a-4d4c-8594-edb31399b0a6","outcomeObservationID":"33cd31f7-046a-4d4c-8594-edb31399b0a6","provider":{"requests":[{"sequence":1,"key":"848048d1-e11d-4678-a9bc-3379c2472181","value":"fixed","writerPID":57188,"reportedWriter":null,"observedProviderPID":57188}],"effects":[{"id":"0650838d-0209-42fa-b67b-5ccb1305cba1","key":"848048d1-e11d-4678-a9bc-3379c2472181","value":"fixed","createdAt":1793255568263,"reportedWriter":null,"observedProviderPID":57188}]}}
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (510.3017ms)
+T17_REPORT_EVIDENCE {"scenario":"invalid-success","requestKey":"report-invalid-success","runID":"d050f74b-9094-4157-8b44-052cadc55c18","frameID":"643b0bf7-e8b0-4942-9a6e-de4ffba67cc6","actionID":"409bf420-9df8-4a71-8265-e8c41b079d4e","attemptID":"a4e31474-6322-4e05-9d08-2d1726e9d14a","observationID":"1455a881-e298-4b30-8813-8afa013dbe21","outcomeObservationID":"1455a881-e298-4b30-8813-8afa013dbe21","provider":{"requests":[{"sequence":1,"key":"409bf420-9df8-4a71-8265-e8c41b079d4e","value":"fixed","writerPID":57188,"reportedWriter":null,"observedProviderPID":57188}],"effects":[{"id":"f31d0e90-ae3f-417a-9ae4-a95d656c20bf","key":"409bf420-9df8-4a71-8265-e8c41b079d4e","value":"fixed","createdAt":1793255568756,"reportedWriter":null,"observedProviderPID":57188}]}}
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (522.2827ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (780.9803ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (484.4147ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (749.0089ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (681.5462ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (705.3641ms)
+✔ T16 action.execute_intent before COMMIT recovers original node identity and independent effect (726.5611ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"before","runID":"f2530408-7842-4e6e-b5b6-28660e1b429c","actionID":"dad5c729-aa82-455e-b968-a5f2a17bb18e","attemptID":"2ccd08cc-4087-4e31-8a05-8b90e3656fed","originalOperationID":"action.dispatch:58334b1e6df637d3533ebdf89ccaecbec274a577b5ec5f7ef47a66ac74121fa9","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.execute_intent after COMMIT recovers original node identity and independent effect (564.5539ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"after","runID":"27224bec-fd36-42b2-ae61-e234f7eb0697","actionID":"cc2658d1-0e92-4f6b-acb8-d934c05543ad","attemptID":"5d63ce5c-2026-4f66-bbee-5453fbe81081","originalOperationID":"action.dispatch:86208722a1f41aa4c0d604944e21d7ecd411fa4e7956776a0ec8e0821829c464","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received before COMMIT recovers original node identity and independent effect (538.8634ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"before","runID":"5de84134-aac0-406a-9d35-6d8adf316bbc","actionID":"892f8e44-67d3-41ef-b417-f1e4dd475158","attemptID":"6b7f5d62-6949-4aa7-8ad8-b843fb5d07d8","originalOperationID":"action.report:fb4a47bdcf304730f92d02b4648da56fe05a0a2b28d9056dfce365aebbc6e8ba","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received after COMMIT recovers original node identity and independent effect (531.4117ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"after","runID":"0744f96f-47bc-44d0-8b9f-0db3d761cbe0","actionID":"31383c65-28d3-4061-93ac-2bfec2725ec6","attemptID":"590f31c0-9ff6-4f8a-bf92-6511328fae05","originalOperationID":"action.report:e45f76c10b64dd8ac7680482ea7d5fa125f071c547f1445155e013bc1e59fe42","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint before COMMIT recovers original node identity and independent effect (751.3124ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"before","runID":"77f27bd8-3058-46bc-b0ba-687e53b12d53","actionID":"dc66b8e4-1afe-4dbf-8947-96778f788e6d","attemptID":"a9537b54-1e8b-4b16-93fc-dedae145b674","originalOperationID":"action.checkpoint:8f2e1e0436fff213b00130d3cf0bd10ad41c4beb3cda21a76763ae6a058ca57f","nodeCalls":2,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint after COMMIT recovers original node identity and independent effect (835.3796ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"after","runID":"d835ef2d-7a51-486f-b049-fe4fee8aa001","actionID":"4106593c-f617-4ac5-997b-6013f84a8d49","attemptID":"dd89ea40-441f-4f3e-b2d4-82ad94f6c43f","originalOperationID":"action.checkpoint:052f70f28dbd745b02f73904efc5a4607c52cdb6c6fd008af4c97f0448237fbd","nodeCalls":1,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 missing checkpoint receipt cannot revive the original operation after expire (621.5002ms)
+ℹ stale checkpoint refused: {"invalidation":"expire","actionID":"9c713199-1edb-4f5e-aa44-ac06ef60d23c","attemptID":"9391433d-1058-431a-ae73-4eff03b07c3f","operationID":"action.checkpoint:439f5e5d2b7cad432c0692e1b0b3f04e74904889c1c3ed0f017a9ac9f798a7a4","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+✔ T16 missing checkpoint receipt cannot revive the original operation after cancel (684.4858ms)
+ℹ stale checkpoint refused: {"invalidation":"cancel","actionID":"4660cf54-6122-47d3-a4c8-3f69de887c8b","attemptID":"6c971367-1b6d-4c3e-bd9f-0afbd20823d3","operationID":"action.checkpoint:adf311b844d584c3131a1df59fe1a141f2bb283cd22d79b8a5245c473e55a831","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+T20_REPORT_VIEW_GUARD {"runID":"16c6f6f4-f691-4928-b5d9-309f65bfa323","actionID":"35a8f884-1dcf-4fd1-94a5-2aa991b6e8d4","attemptID":"3bb94809-f884-446c-940b-c69df2aa95e2","reportID":"f25ea85d-cc91-42c8-a491-d11c323456d6","observationID":"f25ea85d-cc91-42c8-a491-d11c323456d6","viewBytes":1890,"reportBytes":74,"maxResponseBytes":2500,"maxValueBytes":5000,"executeCalls":1,"blocked":"RECONCILIATION_REQUIRED","reportDigest":"fb743fd546672db5a09f35b59d556f056838f9594ef93d9297e1ce0ea0e36914","provider":{"requests":[{"sequence":1,"key":"35a8f884-1dcf-4fd1-94a5-2aa991b6e8d4","value":"performed","writerPID":8372,"reportedWriter":null,"observedProviderPID":8372}],"effects":[{"id":"68044c4e-87c2-43ac-a45d-2a5548f1bfa3","key":"35a8f884-1dcf-4fd1-94a5-2aa991b6e8d4","value":"performed","createdAt":1793255571887,"reportedWriter":null,"observedProviderPID":8372}]}}
+✔ T20 oversized report projection pauses with finite diagnostic and replays the original source (641.1219ms)
+T20_RESPONSE_GUARD {"requestKey":"response-admission-repro","runID":"e91d34d9-321e-4666-9816-7001fd8121c0","actionID":"271d8f8f-9360-456f-af38-5afeb46d41b2","publishedMaxResponseBytes":2500,"inputBytes":202,"checkpointBytes":1902,"viewBytes":1267,"durableCommandStatus":"applied","rejected":"LIMIT_EXCEEDED","executeCalls":1,"committedCheckpoints":1}
+✔ T20 checkpoint response budget rejects before committing and permits a smaller checkpoint (604.9464ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8507.8425

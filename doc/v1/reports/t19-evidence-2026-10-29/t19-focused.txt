@@ -1,0 +1,20 @@
+✔ T19 drain retains the active Action, refuses further claims, and interrupt revokes its Context (1340.9298ms)
+ℹ {"scenario":"drain-interrupt","requestKey":"t19-drain","runID":"36ce5792-80f7-447d-9154-6530543e3578","actionID":"c91bb4ff-804d-4447-b566-ec368cd7a2d6","attemptID":"1c990532-63eb-402f-ac7f-52c83621c3a4","checkpointRevision":1,"previousExpiry":4000,"renewedExpiry":4500,"acceptedAsOutcome":false}
+✔ T19 Session.close reports an uncooperative Action and retains its original report (210.8395ms)
+ℹ {"scenario":"close-uncooperative","requestKey":"t19-close","runID":"1df950e2-310a-4bb0-a3a9-63d6f3b68b4f","actionID":"f3b583d2-f951-4666-b6c4-c82e7e104bf2","attemptID":"45481885-e300-487f-a211-4d49f023fc08","stopped":false}
+✔ T19 independent slots permit two Actions while a different Run's Driver is still in flight (293.9247ms)
+ℹ {"scenario":"independent-slots","runIDs":["30ed6992-f75e-44b3-b239-34687abffa9e","6a245989-4540-4df4-a79a-889c430a6221"],"actionIDs":["3e5d72e2-f76b-4ceb-8d1c-4a452ec107d0","586698b2-f99e-4e03-8329-60b657aefb19"],"remainingRunIDs":["6a245989-4540-4df4-a79a-889c430a6221"],"remainingActionIDs":["3e5d72e2-f76b-4ceb-8d1c-4a452ec107d0","586698b2-f99e-4e03-8329-60b657aefb19"]}
+✔ T19 a late report is observation-only even while lease release is held in transit (286.3622ms)
+ℹ {"scenario":"late-release-race","requestKey":"t19-release-race","runID":"f59eaf7a-578c-4ec7-a907-c2095d413ee9","actionID":"2bedefb2-a93e-41b1-b1fb-db2a8190c9a3","attemptID":"a964c379-650a-4e2a-bd3c-e154d54722a6","releasedBeforeReport":0,"authority":null}
+✔ T19 a delayed claim arriving after quiesce cannot assign more work (310.2477ms)
+ℹ {"scenario":"delayed-claim","requestKey":"t19-delayed-claim","runID":"2b78e8be-adcf-401c-a581-d0211a42ff3b","actionID":"5144a396-0fa4-4db8-8305-b35f9322cd76","attemptID":"22b6d8ae-21af-4117-bae9-95c1856b9369","error":"NODE_STATE_INVALID"}
+✔ T19 Session.close reports a noncooperative effect while its independent provider keeps receiving requests (252.5366ms)
+ℹ {"scenario":"external-after-close","requestKey":"t19-external-close","runID":"c9ec0742-93aa-4ad0-be9a-d6edc1898b3b","actionID":"4a9aa6d6-4160-4695-8b12-9c5173877e42","attemptID":"496ca057-c36d-43e4-8ab1-90ac610b7642","providerPID":76064,"provider":{"requests":[{"sequence":1,"key":"4a9aa6d6-4160-4695-8b12-9c5173877e42:before-close","value":"before-close","writerPID":76064,"reportedWriter":null,"observedProviderPID":76064},{"sequence":2,"key":"4a9aa6d6-4160-4695-8b12-9c5173877e42:after-close","value":"after-close","writerPID":76064,"reportedWriter":null,"observedProviderPID":76064}],"effects":[{"id":"44958869-40f7-4c60-9b17-0a6f5454a6c6","key":"4a9aa6d6-4160-4695-8b12-9c5173877e42:after-close","value":"after-close","createdAt":1793255056776,"reportedWriter":null,"observedProviderPID":76064},{"id":"51951b83-683f-4192-8286-d2fef178bbe0","key":"4a9aa6d6-4160-4695-8b12-9c5173877e42:before-close","value":"before-close","createdAt":1793255056739,"reportedWriter":null,"observedProviderPID":76064}]},"closeReport":{"stopped":false,"remainingRunIDs":[],"remainingActionIDs":["4a9aa6d6-4160-4695-8b12-9c5173877e42"]}}
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3060.4217

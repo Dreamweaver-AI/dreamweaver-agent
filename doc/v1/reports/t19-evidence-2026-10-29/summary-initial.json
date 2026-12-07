@@ -1,0 +1,17 @@
+{
+  "productionHash": "81840056827ef29c42b6d290479122dde90a06bd00edab93d631c9f74c68270d",
+  "targets": [
+    [
+      "if (this.store.query(\"SELECT enabled FROM node_claim_gates WHERE incarnation=?\", [params.incarnation])[0]?.enabled !== 1) throw harnessError(\"NODE_STATE_INVALID\", \"Node has stopped claiming work\");",
+      "if (false) throw harnessError(\"NODE_STATE_INVALID\", \"Node has stopped claiming work\");"
+    ],
+    [
+      "write(\"UPDATE node_claim_gates SET enabled=? WHERE incarnation=? AND enabled=?\", [1, params.incarnation, 1])",
+      "write(\"UPDATE node_claim_gates SET enabled=enabled+0 WHERE incarnation=?\", [params.incarnation])"
+    ]
+  ],
+  "baselineExit": 0,
+  "mutantExit": 1,
+  "baselineSDK": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t19-gate-mutation-5804b190-262b-4ca3-960d-e9c28562804d\\baseline\\dist\\harness\\src\\index.js",
+  "mutantSDK": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t19-gate-mutation-5804b190-262b-4ca3-960d-e9c28562804d\\mutant\\dist\\harness\\src\\index.js"
+}

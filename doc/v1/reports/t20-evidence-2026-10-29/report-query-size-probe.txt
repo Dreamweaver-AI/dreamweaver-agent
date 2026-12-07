@@ -1,0 +1,17 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (12178.7109ms)
+ℹ {"first":{"id":"4c7866e2-1213-4652-9af7-0b1a8aa47234","offset":0,"digest":"afee7367cef28d15a688c4f3f99cbbd4393ca6f7c3e70007bfc8ef24888dd5f7","expiry":1793265983767},"next":{"id":"4c7866e2-1213-4652-9af7-0b1a8aa47234","offset":1048576,"digest":"afee7367cef28d15a688c4f3f99cbbd4393ca6f7c3e70007bfc8ef24888dd5f7","expiry":1793265987837},"independentEffects":1}
+ℹ {"stage":"report settled; starting SDK getAction","sizes":{"action_snapshot":3301440,"action_request":114,"action_outcome":1100031},"runs":[{"snapshot":672}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12571.2278
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.probe.ts:1:777
+✖ legal report resumes its confirmed offset across a five-second call deadline (12178.7109ms)
+  'test timed out after 12000ms'

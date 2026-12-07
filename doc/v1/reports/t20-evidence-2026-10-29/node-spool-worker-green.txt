@@ -1,0 +1,40 @@
+✔ T19 stop between registration response and start continuation cannot revive the node (2.5977ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1252.9218ms)
+ℹ {"requestKey":"t19-start-held","runID":"640862a2-f8c9-4ec5-91a0-9f9298e4417c","assignmentID":"2909c669-3eb4-4c04-b044-194088d18d37","incarnation":"25e73dc9-f227-4d36-a73b-9e98019e310f","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (110.1578ms)
+ℹ {"roundID":"73cca385-d8ba-4874-b4f0-8baed05313ff","jobID":"23ae4d18-7380-4024-845f-c189486b0f0f","assignmentID":"9b6e95a4-6bc1-4c30-a462-9f0d1e7816f6","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (365.4055ms)
+ℹ {"runID":"f64af020-edd4-4e7c-8c4e-048ad57908e6","actionID":"35148393-1719-4e84-8ccf-26f67b765698","attemptID":"7bae38c3-4913-4d1f-9836-bb1d75c83396","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (14.447ms)
+✔ report retry uses the renewed source grant while authoritative (5562.5681ms)
+ℹ {"cancelled":false,"actionID":"39c09366-91c0-46c2-976b-1ae0f84d6f6e","attemptID":"6cc8dfff-9f68-4e75-8619-bcf1e8f43322","originalExpiry":2200,"renewalExpiry":3300,"retriedExpiry":3300}
+✔ report retry uses the renewed source grant after cancellation (6113.7345ms)
+ℹ {"cancelled":true,"actionID":"3774598a-8bbc-4914-8e4f-4191ca0ff7d7","attemptID":"149540b7-866e-46a0-b1ef-a65f3d4358f3","originalExpiry":2200,"renewalExpiry":3300,"retriedExpiry":3300}
+✔ spool reserves a logical budget, binds identity, and retains committed reports across reopen (1196.9796ms)
+✔ spool lock contention waits in a worker without blocking node timers (1274.0864ms)
+✔ invalid retained record ({corrupt) fails validation without deleting the original (29.6607ms)
+✔ invalid retained record ({}) fails validation without deleting the original (38.6705ms)
+✔ invalid retained record (null) fails validation without deleting the original (42.5457ms)
+✔ worker death after spool commit but before its receipt retains the original report (175.3358ms)
+✔ worker death before the spool write does not invent a durable report (188.2893ms)
+✔ durable report is recovered under its old source after worker process termination (3105.1315ms)
+ℹ {"runID":"d4d8aea2-abff-47ca-ab06-a089d2a963ab","actionID":"454fb312-4479-4955-8f32-06a284a65511","attemptID":"9de03870-6836-4e9d-a746-458859bb1fcc","oldIncarnation":"02bb202d-9608-4879-acaa-21a473b71f84"}
+✔ insufficient spool quota blocks execute before the independent effect (479.3468ms)
+✔ failed local spool write keeps the original report pending through interrupt (1527.2878ms)
+✔ closing a session hands its durable unconfirmed report to a new session in the same process (3298.4249ms)
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (spool=false) (339.8225ms)
+ℹ {"requestKey":"report-envelope","runID":"c530db86-840c-48c0-9068-eff5ca467a4f","actionID":"91315df6-f095-462f-b862-c717f2cec327","attemptID":"9b68604e-33bb-422d-b3e1-e55120ccb960","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"91315df6-f095-462f-b862-c717f2cec327 9b68604e-33bb-422d-b3e1-e55120ccb960","executeCalls":1}
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (spool=true) (349.4134ms)
+ℹ {"requestKey":"report-envelope","runID":"4b5455f9-87ce-4050-b040-eb61dbd30629","actionID":"501d7deb-cf77-4d38-bca9-addd64cbe6b4","attemptID":"627fd723-8f27-4595-b4a0-951e77f4700b","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"501d7deb-cf77-4d38-bca9-addd64cbe6b4 627fd723-8f27-4595-b4a0-951e77f4700b","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (366.7144ms)
+ℹ {"requestKey":"frame-bytes","runID":"1cd866a2-c89d-4535-b6a4-ba25ce6f03d5","frameID":"47e9e7b7-c9c6-4e60-b043-0b4eea20a73b","actionIDs":["23afc96f-7686-422f-b6d2-38d5a67974d7","144f72b3-f43d-49cf-bfee-828258b0f53f"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (239.514ms)
+ℹ {"requestKey":"compat","runID":"c06ce49a-5d49-40b5-8cde-0a466a3a49cd","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12241.2129

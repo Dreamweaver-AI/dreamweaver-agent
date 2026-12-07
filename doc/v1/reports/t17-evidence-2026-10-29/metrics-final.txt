@@ -1,0 +1,23 @@
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (407.8673ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (593.9916ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (655.7944ms)
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (492.3532ms)
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (540.0431ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (711.3971ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (474.5365ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (733.8173ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (622.4697ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (668.6178ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (496.933ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (375.8529ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (389.7351ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (382.509ms)
+✔ T15 operator validation report is fenced when management scope is revoked (306.4231ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5244.9977

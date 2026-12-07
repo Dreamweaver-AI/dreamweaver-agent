@@ -1,0 +1,12 @@
+✔ claim loads one large candidate at a time and concurrent identical requests replay the same receipt (199.2181ms)
+✔ quiesce wins during the candidate yield before another job can be assigned (121.1801ms)
+✔ claim rechecks deadline after yielding between candidates (107.5858ms)
+✔ claim rechecks permission after yielding between candidates (110.0708ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1047.0101

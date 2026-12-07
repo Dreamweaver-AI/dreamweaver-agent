@@ -1,0 +1,7 @@
+Reconstructed excerpt from the unredirected development tool output; this is not a complete test log.
+Command: node --import tsx --test harness/test/t20-report-transport-limit.test.ts harness/test/t17-pagination.test.ts
+Result: 4 passed, 1 failed, 0 skipped, 0 cancelled.
+Failed test: T17 history pagination counts UTF-8 bytes in the complete HTTP response.
+AssertionError: assert(bytes.length <= 2500)
+Location: harness/test/t17-pagination.test.ts:97:7
+Cause investigated: the first compatibility scanner used three times the largest stored field plus 8192 bytes, raising the effective response budget for this fixture; the unchanged 2500-byte assertion then failed.

@@ -1,0 +1,32 @@
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[{"request_key":"oversized-principal","status":"applied","result_json":"{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":200,\"config\":{\"source\":\"fixture\"},\"continuation\":{\"entry\":\"after-echo\",\"state\":{\"saved\":true}},\"createdAt\":100,\"frameCount\":1,\"id\":\"long-root\",\"input\":{\"message\":\"persisted long-root\"},\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":10,\"maxDepth\":3,\"maxExecutionsPerAction\":2,\"maxFrames\":10},\"outcome\":{\"kind\":\"succeeded\",\"value\":null},\"parentActionID\":null,\"revision\":2,\"rootActionCount\":0,\"rootID\":\"long-root\",\"updatedAt\":200,\"wait\":null}"}],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✖ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (150.8653ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 876.5155
+
+✖ failing tests:
+
+test at harness\test\t20-http-envelope-repro.test.ts:1:3124
+✖ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (150.8653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'uncertain'
+  - 'rejected'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-envelope-mutation-69e05b7e-4b26-4355-bafb-95df5e277594\mutant\harness\test\t20-http-envelope-repro.test.ts:61:91)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uncertain',
+    expected: 'rejected',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

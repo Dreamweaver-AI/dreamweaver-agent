@@ -1,0 +1,12 @@
+✔ formal sources follow the D01 module dependency boundaries (281.9919ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (0.7914ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.2256ms)
+✔ public facade selects named exports instead of exposing module barrels (0.5254ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1259.0662

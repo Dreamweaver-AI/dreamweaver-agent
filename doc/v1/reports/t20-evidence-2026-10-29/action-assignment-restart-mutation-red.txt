@@ -1,0 +1,21 @@
+Isolated mutation: remove old Action assignment startup scan; freshly built isolated SDK.
+✖ T20 a fixed Action and checkpoint survive a lower-limit restart and a long recovery node identity (3650.5292ms)
+ℹ {"runID":"d3a66427-4f82-4046-b3f9-2ad933e7c07f","actionID":"ac88935e-b54a-4aa7-a1d0-caf25405b7db","firstAttempt":"acd678cc-d9c1-4bf9-9f02-85005ee62295","publishedMaxResponseBytes":24000,"errors":[{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"uncertain","details":null,"retryAfterMs":null},{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"uncertain","details":null,"retryAfterMs":null}],"status":"running","latestAttemptID":"9803985b-45dc-4193-bafe-ec99ac577a89","checkpointRevision":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4207.7684
+
+✖ failing tests:
+
+test at harness\test\t20-action-assignment-restart.test.ts:1:632
+✖ T20 a fixed Action and checkpoint survive a lower-limit restart and a long recovery node identity (3650.5292ms)
+  Error: Timed out waiting for same Action recovered by reconciliation
+      at eventually (C:\Users\10766\AppData\Local\Temp\p4-action-bound-xida71ka\package\harness\test\fixtures\node.ts:88:9)
+      at async TestContext.<anonymous> (C:\Users\10766\AppData\Local\Temp\p4-action-bound-xida71ka\package\harness\test\t20-action-assignment-restart.test.ts:65:21)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

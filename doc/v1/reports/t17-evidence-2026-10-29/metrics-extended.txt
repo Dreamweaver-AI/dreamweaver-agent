@@ -1,0 +1,32 @@
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (511.5576ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (704.8073ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (761.2127ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (516.5629ms)
+✖ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (519.0278ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (679.558ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (653.1523ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (409.9449ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (313.4155ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (322.7019ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (405.781ms)
+✔ T15 operator validation report is fenced when management scope is revoked (352.2294ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4572.2384
+
+✖ failing tests:
+
+test at harness\test\t10-retryable.test.ts:1:778
+✖ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (519.0278ms)
+  Error [HarnessError]: Cancellation ancestry is unavailable or invalid
+      at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264:44)
+      at IncomingMessage.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'EXECUTION_FENCED', message: 'Cancellation ancestry is unavailable or invalid', disposition: 'rejected', details: null, retryAfterMs: null }
+  }

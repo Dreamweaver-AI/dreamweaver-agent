@@ -1,0 +1,44 @@
+{
+  "newAction": "ok",
+  "checkpoint": "ok",
+  "observation": "ok",
+  "utf8AndEscapes": "ok",
+  "rollback": "ok",
+  "staleCAS": "rejected",
+  "retry": "ok",
+  "restart": "ok",
+  "missingLegacySnapshot": "incomplete",
+  "isolatedBypass": "stale scan incorrectly accepted",
+  "pagedItems": 160,
+  "pages": 5,
+  "unrelatedEventLoopWork": true,
+  "finalGeneration": 5,
+  "projections": [
+    {
+      "base": 1060,
+      "copies": 4
+    },
+    {
+      "base": 1031,
+      "copies": 2
+    }
+  ],
+  "trigger": {
+    "generation": 10,
+    "noOpGuards": "unchanged",
+    "rollback": "atomic",
+    "lateObservationCAS": "rejected",
+    "triggerOnly": "fresh generation accepts stale budget",
+    "indexedBytes": 1070,
+    "actualBytes": 5065
+  },
+  "direct": {
+    "scanRace": "stale CAS rejected",
+    "beforeBytes": 6521,
+    "afterBytes": 10492,
+    "limit": 8000,
+    "reportBytes": 1877,
+    "originalReason": "retained",
+    "observation": "retained"
+  }
+}

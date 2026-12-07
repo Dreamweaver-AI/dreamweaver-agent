@@ -1,0 +1,26 @@
+{"schema":21,"previousSDK":"file:///C:/Dev/dreamWeaver/package/.artifacts/t20-legacy-baseline/package/dist/harness/src/bootstrap.js","currentSDK":"file:///C:/Dev/dreamWeaver/package/dist/harness/src/bootstrap.js","oldResponseLimit":16384,"newResponseLimit":1024,"recordBytes":6115}
+node : file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264
+所在位置 行:2 字符: 1
++ node .artifacts/t20-legacy-baseline/reproduce.mjs *> doc/v1/reports/t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/Dev/...e/client.js:264:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+                                    finish(new HarnessError(envelope.error));
+                                           ^
+
+HarnessError: RPC response exceeds the published response limit
+    at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264:44)
+    at IncomingMessage.emit (node:events:521:24)
+    at endReadableNT (node:internal/streams/readable:1735:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  info: {
+    code: 'LIMIT_EXCEEDED',
+    message: 'RPC response exceeds the published response limit',
+    disposition: 'rejected',
+    details: null,
+    retryAfterMs: null
+  }
+}
+
+Node.js v24.17.0

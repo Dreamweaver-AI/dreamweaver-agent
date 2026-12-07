@@ -1,0 +1,19 @@
+[
+  {
+    "event": "owned-process-closed",
+    "identity": {
+      "hostname": "862d258a8213",
+      "platform": "linux",
+      "pid": 4896,
+      "node": "v24.17.0",
+      "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+      "endpoint": "http://127.0.0.1:39715",
+      "assembly": [
+        "single-coordinator",
+        "SQLite"
+      ],
+      "databasePath": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/restart/coordinator.sqlite"
+    },
+    "exit": 0
+  }
+]

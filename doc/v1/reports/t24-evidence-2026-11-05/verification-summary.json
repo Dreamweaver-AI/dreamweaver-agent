@@ -1,0 +1,74 @@
+{
+  "group": "operations",
+  "status": "passed",
+  "startedAt": "2026-11-05T07:26:20.689Z",
+  "finishedAt": "2026-11-05T07:26:38.809Z",
+  "steps": [
+    {
+      "name": "build",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.build.json"
+      ],
+      "at": "2026-11-05T07:26:21.028Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "query-race",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "--import",
+        "tsx",
+        "--test",
+        "harness/test/t24-query-race.test.ts"
+      ],
+      "at": "2026-11-05T07:26:24.422Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "operations",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-concurrency=1",
+        "harness/test/t24-operations.test.mjs"
+      ],
+      "at": "2026-11-05T07:26:25.155Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "architecture",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "--import",
+        "tsx",
+        "--test",
+        "harness/test/architecture.test.ts"
+      ],
+      "at": "2026-11-05T07:26:36.079Z",
+      "exitCode": 0,
+      "signal": null
+    },
+    {
+      "name": "authority",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "--import",
+        "tsx",
+        "--test",
+        "--test-name-pattern=invalid coordinator|occupied listener|takeover fences|failed authority activation",
+        "harness/test/coordinator-authority.test.ts"
+      ],
+      "at": "2026-11-05T07:26:37.416Z",
+      "exitCode": 0,
+      "signal": null
+    }
+  ]
+}

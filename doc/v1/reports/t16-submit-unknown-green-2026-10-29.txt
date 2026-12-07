@@ -1,0 +1,12 @@
+✔ T05 before-COMMIT unknown cannot be guessed as rejected (228.2105ms)
+ℹ {"boundary":"before","originalOperationID":"submit.applied:[\"alice\",\"unknown\"]","oldEpoch":1,"recoveredEpoch":2,"roundID":"01499649-1e75-4991-897c-510ea18debcc","deadlineAt":1500,"now":1500,"status":"rejected","heldAppliedRetries":6,"runs":[]}
+✔ T05 after-COMMIT unknown cannot be guessed as rejected (163.3621ms)
+ℹ {"boundary":"after","originalOperationID":"submit.applied:[\"alice\",\"unknown\"]","oldEpoch":1,"recoveredEpoch":2,"roundID":"64d5bb92-3879-4d66-bc2a-fa5be2e6bb1c","deadlineAt":1500,"now":2000,"status":"applied","heldAppliedRetries":0,"runs":["b82acd88-517c-4a30-8317-698bb77a8980"]}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 841.3959

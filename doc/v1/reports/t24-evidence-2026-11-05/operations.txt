@@ -1,0 +1,10 @@
+✔ T24 controlled upgrade, stopped backup, rollback quarantine and explicit new domain (9761.8863ms)
+✔ T24 operation CLI rejects empty/unknown groups, relative paths, overwrite and corrupt backup (753.7778ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10853.7043

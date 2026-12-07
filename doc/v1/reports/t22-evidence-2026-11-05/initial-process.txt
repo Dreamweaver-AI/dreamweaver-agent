@@ -1,0 +1,75 @@
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["--import","tsx","--test","--test-concurrency=1","harness/test/t22-process-boundaries.test.ts"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:33:56.609Z"}
+✔ T22 S1-active-core-cold-bridge (3624.8058ms)
+✔ T22 S1-before-accept (3503.5812ms)
+✔ T22 S1-accepted-before-dispatch (3551.9957ms)
+✔ T22 S2-before-intent (3702.8786ms)
+✔ T22 S2-after-intent (3306.9471ms)
+✖ T22 S3-effect-idempotent (2003.0056ms)
+✖ T22 S3-effect-opaque (2056.0856ms)
+✖ T22 S3-effect-spooled (2035.4086ms)
+✔ T22 S4-result-before-followup (3182.6391ms)
+✔ T22 S4-long-wait-timeout (3253.7007ms)
+✔ T22 S7-preparation-total-deadline (4381.1039ms)
+✖ T22 S5-cancel-first-late-success (12853.0036ms)
+✔ T22 S8-restart-lease-valid (8727.064ms)
+✔ T22 S8-restart-lease-expired (3886.9369ms)
+✔ T22 S5-deep-cleanup-restart (3616.2602ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 11
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64395.7999
+
+✖ failing tests:
+
+test at harness\test\t22-process-boundaries.test.ts:1:6148
+✖ T22 S3-effect-idempotent (2003.0056ms)
+  Error: database is locked
+      at readSpool (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:95:145)
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:96:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 5,
+    errstr: 'database is locked'
+  }
+
+test at harness\test\t22-process-boundaries.test.ts:1:6148
+✖ T22 S3-effect-opaque (2056.0856ms)
+  Error: database is locked
+      at readSpool (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:95:145)
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:96:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 5,
+    errstr: 'database is locked'
+  }
+
+test at harness\test\t22-process-boundaries.test.ts:1:6148
+✖ T22 S3-effect-spooled (2035.4086ms)
+  Error: database is locked
+      at readSpool (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:95:145)
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:96:23)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 5,
+    errstr: 'database is locked'
+  }
+
+test at harness\test\t22-process-boundaries.test.ts:1:16283
+✖ T22 S5-cancel-first-late-success (12853.0036ms)
+  Error: Timed out waiting for late success retained as observation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:90:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t22-process-boundaries.test.ts:227:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+{"exit":1,"ended":"2026-11-05T05:35:01.117Z"}

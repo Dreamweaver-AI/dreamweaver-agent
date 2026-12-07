@@ -1,0 +1,20 @@
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (195.9544ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (101.6166ms)
+✔ T17 Run history authorizes original and rewritten Action refs per page and fragment, including restart (935.3327ms)
+ℹ {"runID":"c485a09a-37bc-461a-81f8-301f9f077323","eventID":"ed5f60e6-ba50-4901-ad6e-7885fcd7ed55","sequence":42,"actionID":"4690edf6-674d-4f86-8e1a-2992107b682b","originalRef":{"id":"test.original","version":"1"},"fixedRef":{"id":"test.echo","version":"1"},"decisionCursor":"eyJoaWdoIjo0NCwicG9zaXRpb24iOjE2fQ.VCVHlladCauSy3tsMUPLuRlnObu3kTEliS_Itnc-qwU","fragmentBlocked":true,"revokedOriginal":"FORBIDDEN","revokedFixed":"FORBIDDEN","fragmentRevocation":"TRANSPORT_UNCERTAIN","afterRestart":"ed5f60e6-ba50-4901-ad6e-7885fcd7ed55"}
+✔ T17 version history checks each adopted Ref and rechecks permissions on later pages (112.356ms)
+ℹ {"firstEventID":"9a40eddd-1df3-4f35-8413-a9ff46e97b54","secondEventID":"7fbe5c18-ce36-4a45-ac66-ca41b259cbcc","before":"only version 1","deniedWholePage":true,"deniedNextPage":true,"after":"only version 2","cursorReused":true}
+T20_WAIT_HISTORY_GUARD {"runID":"f8b55075-8e91-4343-b247-c5143748db9d","waitID":"eb63c0aa-1226-41ae-bfca-27ba294065b1","eventID":"cf9a7cd1-f53c-4452-86cb-7eae87d8ec7a","sequence":154,"eventDataBytes":108,"maxResponseBytes":2500,"facts":[{"id":"0bd66fbb-dfa6-4b08-9a65-161f3201bc9a","action_id":"8ed367ac-55e0-489f-8e5b-3bcf66262d42"},{"id":"2ea886ce-5b82-4b9e-b75b-1734cd5d83c4","action_id":"c853c87a-584b-4e92-9a78-6bb09d9b0f76"},{"id":"39ba02f8-5223-4333-813f-ef86f6928196","action_id":"afc08abd-6077-43e9-87d4-acc176ea3428"},{"id":"4f3230f4-72f9-4bda-8909-b16714752630","action_id":"9be7c456-fe84-43ee-a87b-c3b33f36cb69"},{"id":"6a575076-dd79-47b8-9f5a-545827539aec","action_id":"e9ec6c4c-1c47-4cff-a83e-2f86950a3972"},{"id":"74627309-9190-4355-b7a6-3a78665bca27","action_id":"83bf48de-a789-428d-bc4c-3a58b9e19589"},{"id":"967ae10c-aa4e-4b86-9150-824a7044c670","action_id":"ff80f7a9-a608-4a01-9236-7a6f625c3ede"},{"id":"dc9e0162-fe6c-400b-8040-07cf3d57ef8a","action_id":"6d1736fa-fab4-4d46-a805-405b892ee9d9"}],"effects":[{"id":"94613f43-480a-4999-9e24-69165b8e9b31","key":"6d1736fa-fab4-4d46-a805-405b892ee9d9"},{"id":"d6f75abf-afa9-4dd6-b06e-0daf3c6e60fe","key":"83bf48de-a789-428d-bc4c-3a58b9e19589"},{"id":"876bb6b9-dda2-4721-8e24-fe910a021109","key":"8ed367ac-55e0-489f-8e5b-3bcf66262d42"},{"id":"93f53ad7-1334-4072-a806-09449df119aa","key":"9be7c456-fe84-43ee-a87b-c3b33f36cb69"},{"id":"e3628c59-30da-46be-9d92-ce99bf265f77","key":"afc08abd-6077-43e9-87d4-acc176ea3428"},{"id":"9285b376-36a8-4d93-aa37-be64d71da95e","key":"c853c87a-584b-4e92-9a78-6bb09d9b0f76"},{"id":"486196ab-3668-4940-8569-d4ce3e28c467","key":"e9ec6c4c-1c47-4cff-a83e-2f86950a3972"},{"id":"3bde21fe-7351-436a-bfbe-b23236dec3d2","key":"ff80f7a9-a608-4a01-9236-7a6f625c3ede"}],"calls":8}
+✔ T20 oversized wait history preserves every fact in ordered SDK pages (963.7271ms)
+✔ T20 timeout history proof reconstructs ordered facts and pending keys after reopening (47.5494ms)
+✔ T20 wait history remains complete for a long administrator identity and request ID, including after restart (1169.5981ms)
+ℹ {"runID":"db3672d3-c52c-4fbf-afc9-04dc150b5caa","waitID":"9b59a6eb-1285-4a45-9a5d-40c25ce089b0","eventBytes":6486,"maxResponseBytes":8000,"adminPrincipalBytes":2806,"facts":["64fda5bc-4501-4f23-809d-b13b933a352b","cb37bd02-1400-4b7a-a497-b13c3aaff426","b7aed61b-18f9-4908-bdf5-53bdd291a7ff","e127857c-26ef-4487-96e7-2e2bc6ef3b55","81c7e964-9cc7-44a9-af22-29caacc5ca0b","5a788f8f-0123-4e29-8b1c-e59ab63aab95","48fce41c-99f2-48f1-aeda-e1e5e40b507b","4ecd9c53-920d-4f09-bb99-b93ba6c80797"]}
+ℹ {"adminQuery":"success","longRequestIDQuery":"success"}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2811.8047

@@ -1,0 +1,10 @@
+✔ T20 a persisted input validation remains claimable after a lower-limit restart (201.4343ms)
+ℹ {"requestKey":"pending-validation-restart","jobID":"e7a8171d-2505-445f-9d6b-b004e259acf2","originalValueBytes":4002,"validationPayloadBytes":8303,"maxResponseBytes":1057330,"commandResult":{"runID":"efa4180c-89fc-4ed2-8389-7b2e8ef469a7","acceptedAt":1793258326017,"agent":{"id":"test.agent","version":"1"}},"validatedOriginalValue":true,"errorCount":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 568.7456

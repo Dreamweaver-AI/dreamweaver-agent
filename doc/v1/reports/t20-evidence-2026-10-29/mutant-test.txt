@@ -1,0 +1,32 @@
+✖ T20 oversized wake frame preserves every committed fact and does not advance the driver (421.2563ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.7566
+
+✖ failing tests:
+
+test at harness\test\t20-report-transport-limit.test.ts:3:395
+✖ T20 oversized wake frame preserves every committed fact and does not advance the driver (421.2563ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'LIMIT_EXCEEDED'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-frame-mutation-e570dcab-8ff6-49e7-8d8b-2a8778e90c3f\mutant\harness\test\t20-report-transport-limit.test.ts:79:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'LIMIT_EXCEEDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

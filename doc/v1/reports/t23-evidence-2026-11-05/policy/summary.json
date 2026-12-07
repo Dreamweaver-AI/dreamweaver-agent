@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "dualHost": true,
+  "fullT23Acceptance": false,
+  "covered": [
+    "policy"
+  ],
+  "scenario": "policy"
+}

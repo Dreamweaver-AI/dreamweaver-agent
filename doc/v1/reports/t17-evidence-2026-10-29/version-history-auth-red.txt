@@ -1,0 +1,27 @@
+✖ version-limited grant cannot read unauthorized version history (92.4411ms)
+ℹ {"allowedVersions":["1"],"currentVersionQuery":"FORBIDDEN","returnedHistory":[{"id":"7bab463d-5b85-425f-a5a5-a6babb21162f","sequence":5,"at":1793256465018,"runID":null,"actionID":null,"attemptID":null,"type":"version.adopted","data":{"pointer":{"evidence":{"version":1},"id":"a","kind":"agent","ref":{"id":"a","version":"1"},"revision":1,"updatedAt":1793256465018},"principalID":"admin","requestKey":"first"}},{"id":"08825c15-b389-4fb1-a96d-52042bba4938","sequence":7,"at":1793256465021,"runID":null,"actionID":null,"attemptID":null,"type":"version.adopted","data":{"pointer":{"evidence":{"secret":"version-2-data"},"id":"a","kind":"agent","ref":{"id":"a","version":"2"},"revision":2,"updatedAt":1793256465021},"principalID":"admin","requestKey":"second"}}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 458.3067
+
+✖ failing tests:
+
+test at .artifacts\p4-review-version-auth.test.ts:1:451
+✖ version-limited grant cannot read unauthorized version history (92.4411ms)
+  AssertionError [ERR_ASSERTION]: unauthorized version evidence was returned
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\p4-review-version-auth.test.ts:30:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

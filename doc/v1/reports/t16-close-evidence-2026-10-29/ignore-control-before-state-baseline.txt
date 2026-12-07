@@ -1,0 +1,10 @@
+✔ T16 live cancel.control_arm before-state-mismatch COMMIT in initial Run (237.8285ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"before-state-mismatch","runID":"621d28d6-dbcd-48a9-84ae-2f329302856b","operationID":"b4059a14-8aa3-4387-b88d-666505570e1f","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.66

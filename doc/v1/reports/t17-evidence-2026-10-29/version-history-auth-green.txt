@@ -1,0 +1,16 @@
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (197.6197ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (130.9272ms)
+✔ T17 version history checks each adopted Ref and rechecks permissions on later pages (111.0533ms)
+ℹ {"firstEventID":"27b29778-868a-4072-acc4-7ddc5495eebc","secondEventID":"d3e2360c-8dbd-46f2-a509-92b7d6660239","before":"only version 1","deniedWholePage":true,"deniedNextPage":true,"after":"only version 2","cursorReused":true}
+✔ T18 durable adoption, CAS, offline rollback, lost response and authorization (197.6007ms)
+✔ T18 pointer, command and history roll back together on a history write failure (103.7886ms)
+✔ T18 accepted Run keeps its old Ref and reports unavailable when only the new version remains online (148.7908ms)
+✔ T18 rejects oversize evidence and response projections before writing the version command (62.384ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1438.1277

@@ -1,0 +1,10 @@
+✔ T17 Run history authorizes original and rewritten Action refs per page and fragment, including restart (959.7462ms)
+ℹ {"runID":"95f817a9-4ebf-4ef4-b648-4d5f4f4a68d7","eventID":"6348d582-dbc2-49cf-9a77-db2cdcd716f0","sequence":42,"actionID":"18ca630f-66f0-4513-a0ec-95058e083039","originalRef":{"id":"test.original","version":"1"},"fixedRef":{"id":"test.echo","version":"1"},"decisionCursor":"eyJoaWdoIjo0NCwicG9zaXRpb24iOjE2fQ.Bh_AAOyDkY4X1Snbn5p6FfxDNPEr8SFhpwz_53m2Pm8","fragmentBlocked":true,"revokedOriginal":"FORBIDDEN","revokedFixed":"FORBIDDEN","fragmentRevocation":"TRANSPORT_UNCERTAIN","afterRestart":"6348d582-dbc2-49cf-9a77-db2cdcd716f0"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1524.3498

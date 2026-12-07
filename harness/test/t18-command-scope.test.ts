@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { connectHarness } from "@dreamweaver_ai/agent/harness";
+import { agentRef, nodeCredentials, nodesFixture, rejects } from "./fixtures/node.js";
+
+test("T18 request keys conflict across operations but remain scoped to each principal", async t => {
+  const f = await nodesFixture(t);
+  const credentials = nodeCredentials();
+  credentials[0]!.grant.roles = ["client", "admin"];
+  credentials[0]!.grant.operations = ["client.submit", "client.getCommand", "admin.adoptVersion"];
+  credentials[0]!.grant.domainVersion = true;
+  credentials.push({ token: "other-admin", grant: { principalID: "other", roles: ["admin"], operations: ["client.getCommand", "admin.adoptVersion"], domainVersion: true, definitions: [{ kind: "agent", id: agentRef.id }] } });
+  f.auth.replace(credentials);
+  const worker = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "worker-token" }));
+  const node = worker.createNode({ nodeID: "node-a", concurrency: { runs: 1, actions: 1 } });
+  node.registerAgent({ ref: agentRef, validateInput() {}, validateOutput() {}, advance() { return { kind: "complete", outcome: { kind: "succeeded", value: null }, remainingActions: "cancel" }; } });
+  await node.start();
+  const alice = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "alice-token" }));
+  const other = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "other-admin" }));
+  const key = "shared-key";
+  const receipt = await alice.client.submit({ requestKey: key, agent: agentRef, input: null, config: null });
+  const request = { requestKey: key, kind: "agent" as const, ref: agentRef, expectedRevision: 0, evidence: { from: "other" } };
+  await assert.rejects(alice.admin.adoptVersion(request), rejects("REQUEST_CONFLICT"));
+  assert.equal((await alice.client.getCommand({ requestKey: key }))?.operation, "submit");
+  assert.equal((await alice.client.getCommand({ requestKey: key }))?.result && ((await alice.client.getCommand({ requestKey: key }))!.result as { runID: string }).runID, receipt.runID);
+  assert.equal(await other.client.getCommand({ requestKey: key }), null);
+  const result = await other.admin.adoptVersion(request);
+  assert.equal(result.revision, 1);
+  assert.equal((await other.client.getCommand({ requestKey: key }))?.operation, "adoptVersion");
+  assert.equal((await alice.client.getCommand({ requestKey: key }))?.operation, "submit");
+  t.diagnostic(JSON.stringify({ requestKey: key, principals: ["alice", "other"], submitRunID: receipt.runID, revision: result.revision }));
+});

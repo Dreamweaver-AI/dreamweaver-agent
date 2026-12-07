@@ -1,0 +1,131 @@
+{
+  "claim": {
+    "phase": "cancelled-action-claim",
+    "pid": 58944,
+    "at": 1793858972028,
+    "params": {
+      "nodeID": "node-b",
+      "incarnation": "aa7cdb02-b2c5-4037-80f6-a8cc7b0bf5bc",
+      "claimRequestID": "d6c8321f-350a-4bbb-999f-1407337982e6",
+      "validationAvailable": true,
+      "runAvailable": true,
+      "actionAvailable": true
+    },
+    "value": {
+      "assignment": null
+    }
+  },
+  "attempts": [
+    {
+      "id": "7deb88e2-3ce0-466a-9d71-ef132076b7d9",
+      "action_id": "dc042386-d64b-49b5-946f-c5503d694425",
+      "number": 1,
+      "epoch": 1,
+      "node_id": "node-a",
+      "worker_principal_id": "worker",
+      "incarnation": "50d4d965-be17-4b61-9d6f-83d1d0784320",
+      "started_at": 1000
+    },
+    {
+      "id": "11dc69df-d65c-458d-8c6e-70eaa13ffe48",
+      "action_id": "dc042386-d64b-49b5-946f-c5503d694425",
+      "number": 2,
+      "epoch": 2,
+      "node_id": "node-b",
+      "worker_principal_id": "worker",
+      "incarnation": "aa7cdb02-b2c5-4037-80f6-a8cc7b0bf5bc",
+      "started_at": 22001
+    }
+  ],
+  "action": {
+    "blocked": {
+      "code": "OPAQUE_EFFECT",
+      "details": null,
+      "message": "External effect cannot be established by this capability"
+    },
+    "cancelRequested": true,
+    "cancellation": {
+      "reason": "stop",
+      "requestedAt": 22001,
+      "source": "parent"
+    },
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "createdAt": 1000,
+    "executionCount": 1,
+    "id": "dc042386-d64b-49b5-946f-c5503d694425",
+    "latestAttempt": {
+      "executeDispatched": false,
+      "finishedAt": 22001,
+      "id": "11dc69df-d65c-458d-8c6e-70eaa13ffe48",
+      "mode": "automatic-recovery",
+      "nodeID": "node-b",
+      "number": 2,
+      "recovering": true,
+      "startedAt": 22001
+    },
+    "latestObservation": {
+      "acceptedAsOutcome": false,
+      "attemptID": "11dc69df-d65c-458d-8c6e-70eaa13ffe48",
+      "evidence": null,
+      "id": "a9f67f43-79a2-4c6b-a88d-eb29cbd178de",
+      "measurements": [],
+      "observedAt": 22001,
+      "reported": {
+        "evidence": null,
+        "measurements": [],
+        "payload": {
+          "kind": "unresolved",
+          "reason": {
+            "code": "OPAQUE_EFFECT",
+            "details": null,
+            "message": "External effect cannot be established by this capability"
+          }
+        }
+      },
+      "result": null,
+      "source": "reconcile",
+      "validated": true,
+      "validationError": null
+    },
+    "original": {
+      "config": {
+        "fixed": "v1"
+      },
+      "input": "once",
+      "key": "effect",
+      "kind": "capacity",
+      "target": {
+        "id": "test.echo",
+        "version": "1"
+      }
+    },
+    "outcome": {
+      "kind": "cancelled",
+      "reason": "stop"
+    },
+    "outcomeObservationID": null,
+    "recheckRequested": false,
+    "remoteRunID": null,
+    "request": {
+      "config": {
+        "fixed": "v1"
+      },
+      "input": "once",
+      "key": "effect",
+      "kind": "capacity",
+      "policies": [],
+      "target": {
+        "id": "test.echo",
+        "version": "1"
+      }
+    },
+    "revision": 5,
+    "runID": "8e1cdbb2-056e-4744-bac3-509bea286336",
+    "settledAt": 22001,
+    "status": "settled",
+    "updatedAt": 22001
+  }
+}

@@ -1,0 +1,29 @@
+✖ T20 original submit response budget survives pointer reprepare, competing caller, and coordinator restart (287.6619ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 843.0418
+
+✖ failing tests:
+
+test at harness\test\t20-submit-budget-restart.test.ts:1:849
+✖ T20 original submit response budget survives pointer reprepare, competing caller, and coordinator restart (287.6619ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-submit-budget-mutation-2d829f93-d61c-4ee9-ac08-89923bd38387\mutant\harness\test\t20-submit-budget-restart.test.ts:79:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

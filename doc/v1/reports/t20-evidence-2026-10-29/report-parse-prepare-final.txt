@@ -1,0 +1,45 @@
+✔ restricted JSON scans escaped and multibyte strings without changing their values (18.0813ms)
+✔ restricted JSON rejects invalid strings, truncation and duplicate decoded keys (0.6522ms)
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (2.1068ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.3274ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.294ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.2724ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.2947ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.414ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.3264ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.1957ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.7459ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.49ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.3781ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.4022ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.4189ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.155ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.3514ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.1957ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.6507ms)
+✔ applied command receipts contain the original operation return shape (1.1105ms)
+✔ runtime SDK exports only the contracted connection and error class (0.057ms)
+✔ T10 revoked worker authorization during output policy await cannot run the validator (646.7001ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (426.4119ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (396.6856ms)
+✔ T10 valid report losing its lease during validation preserves authority and effects (624.0067ms)
+✔ T10 invalid report losing its lease during validation preserves authority and effects (507.7583ms)
+✔ T10 rollback report losing its lease during validation preserves authority and effects (484.2905ms)
+✔ T10 cancel-race report losing its lease during validation preserves authority and effects (478.3143ms)
+✔ T10 epoch-race report losing its lease during validation preserves authority and effects (439.8462ms)
+T17_REPORT_EVIDENCE {"scenario":"success","requestKey":"report-success","runID":"9d0de687-c6d9-4715-9a42-6971e4b0ce8f","frameID":"f9da29e1-2353-4df3-8823-e4be54803bc2","actionID":"aca9531f-f06f-4e5c-adc5-dc462fad71f6","attemptID":"cde06ea7-449b-46ef-9ba2-e2d54f545d17","observationID":"0c0518f0-e6dd-4299-9ef4-63bf4e22d820","outcomeObservationID":"0c0518f0-e6dd-4299-9ef4-63bf4e22d820","provider":{"requests":[{"sequence":1,"key":"aca9531f-f06f-4e5c-adc5-dc462fad71f6","value":"fixed","writerPID":83608,"reportedWriter":null,"observedProviderPID":83608}],"effects":[{"id":"0dce5fc6-5dd5-422d-bcd8-02e96ec3318d","key":"aca9531f-f06f-4e5c-adc5-dc462fad71f6","value":"fixed","createdAt":1793268256633,"reportedWriter":null,"observedProviderPID":83608}]}}
+✔ T10 success report preserves observation, deduplicates and settles through SDK (761.6063ms)
+T17_REPORT_EVIDENCE {"scenario":"failure","requestKey":"report-failure","runID":"3979df88-56a9-4232-9766-00d06178ea4d","frameID":"54500e08-73eb-4299-901d-cbfa1a6f42de","actionID":"f471899b-8338-49d4-b7cc-85d95f2e90fc","attemptID":"96e8fa18-ac8d-4fbd-96a2-4f4f4cb25d61","observationID":"c3a3ea28-8f94-409f-b5c6-e5bd0d83bd86","outcomeObservationID":"c3a3ea28-8f94-409f-b5c6-e5bd0d83bd86","provider":{"requests":[{"sequence":1,"key":"f471899b-8338-49d4-b7cc-85d95f2e90fc","value":"fixed","writerPID":83608,"reportedWriter":null,"observedProviderPID":83608}],"effects":[{"id":"fbc000a8-a99b-4afe-b7c2-e81898a1dea2","key":"f471899b-8338-49d4-b7cc-85d95f2e90fc","value":"fixed","createdAt":1793268257229,"reportedWriter":null,"observedProviderPID":83608}]}}
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (504.9878ms)
+T17_REPORT_EVIDENCE {"scenario":"invalid-success","requestKey":"report-invalid-success","runID":"15403034-1c43-4001-9712-37a5e0cef2c1","frameID":"bfe4bba1-278f-4fe3-81de-b8b6d9eaf04b","actionID":"a779cd80-f5d8-43f1-a83c-0046ec7ddeea","attemptID":"f1a013d2-3145-4704-9e96-7ef715306307","observationID":"51d5aea2-d617-4e53-9f8d-871c164aeec8","outcomeObservationID":"51d5aea2-d617-4e53-9f8d-871c164aeec8","provider":{"requests":[{"sequence":1,"key":"a779cd80-f5d8-43f1-a83c-0046ec7ddeea","value":"fixed","writerPID":83608,"reportedWriter":null,"observedProviderPID":83608}],"effects":[{"id":"6ec3dd01-20aa-4d4f-846b-6a19c2f9ded2","key":"a779cd80-f5d8-43f1-a83c-0046ec7ddeea","value":"fixed","createdAt":1793268257773,"reportedWriter":null,"observedProviderPID":83608}]}}
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (569.8091ms)
+✔ T20 report preparation digest receipt preserves original identity (379.8171ms)
+✔ T20 report preparation legacy receipt preserves original identity (308.012ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10740.9494

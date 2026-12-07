@@ -1,0 +1,16 @@
+✔ T20 v3 report finalization protects observation-first and rejects forged source (1908.1273ms)
+ℹ {"scenario":"observation-first","runID":"18547328-1664-4bac-90d6-c7698ddb81d7","actionID":"419002da-a991-4e7d-9186-1de1ae786c49","attemptID":"7e6936fc-f076-4f4a-ac53-372c0867658a","transferID":"a53c56a7-2c5c-4a2a-8185-ddcec0f99f03","forbidden":"FORBIDDEN","forgedBinding":"SESSION_MISMATCH","forgedEpoch":"FORBIDDEN","forgedExpiry":9007199254740991,"originalRequestID":"9d674b5f-50a2-4141-b653-a9799224da15","laterAuthority":null,"reportCount":1,"providerEffects":1}
+✔ T20 v3 report finalization protects forged-expiry and rejects forged source (1835.253ms)
+ℹ {"scenario":"forged-expiry","runID":"e13a0f1e-f324-4836-bf46-c9969a66cf77","actionID":"330061b1-3f60-4522-8b0e-a19d17a7e8f7","attemptID":"79aa8a48-892c-4840-bee8-0e579322c0d2","transferID":"2c33df25-7b8b-4580-bc22-048a4df13b0c","forbidden":"FORBIDDEN","forgedBinding":"SESSION_MISMATCH","forgedEpoch":"FORBIDDEN","forgedExpiry":9007199254740991,"originalRequestID":"552d1378-72e7-468e-a06c-6b6936ffded5","laterAuthority":null,"reportCount":1,"providerEffects":1}
+✔ T20 durable original report survives revoked worker report permission during recovery (2170.8874ms)
+ℹ {"runID":"2d684ca6-d2fc-4b8e-a52b-af424c2c9d13","actionID":"6486182f-dc3f-41b5-8fe6-2faf61f3dfd2","attemptID":"e89c6552-63f5-4527-80d5-6283ad1a4f77","incarnation":"a416f1b1-7b69-4d95-8a59-a93ba8b48c55","epoch":1,"forbiddenRecoveries":1,"reports":3,"actionReports":1,"providerEffects":1,"authority":"observation-only"}
+✔ T20 an unisolated Capacity return is not written as a durable report (711.7617ms)
+ℹ {"runID":"3c8f3290-51ad-411c-b743-2aa79958fc67","actionID":"8be6372b-0411-4fea-874f-d1848eb7ff5a","attemptID":"97ee0213-a9f9-4111-8426-41c340d15cdf","state":"reserved","reportCount":0,"providerEffects":1,"result":"unknown"}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4216.6409

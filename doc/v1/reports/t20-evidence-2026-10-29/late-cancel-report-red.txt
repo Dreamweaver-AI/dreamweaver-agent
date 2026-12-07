@@ -1,0 +1,48 @@
+✖ T20 cancellation plus legal late observation remains queryable (812.1887ms)
+ℹ {"requestKey":"late-size-cancel","runID":"814e85ae-a183-4772-999d-2aa12595b6d0","actionID":"8e99fdd8-8e0f-4402-8759-b6b33e2a053c","attemptID":"ca89e391-5738-4b8a-a629-16a1fffcd7e1","reportBytes":1923,"actionViewBytes":11025,"maxValueBytes":4096,"maxResponseBytes":8000,"response":{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"rejected","details":null,"retryAfterMs":null},"resultRetained":true,"provider":{"requests":[{"sequence":1,"key":"8e99fdd8-8e0f-4402-8759-b6b33e2a053c","value":"effect","writerPID":74280,"reportedWriter":{"attemptID":"ca89e391-5738-4b8a-a629-16a1fffcd7e1","epoch":1,"pid":74280},"observedProviderPID":74280}],"effects":[{"id":"04d5283c-7683-4e59-87e1-7e4e5d09e6ed","key":"8e99fdd8-8e0f-4402-8759-b6b33e2a053c","value":"effect","createdAt":1793256754710,"reportedWriter":{"attemptID":"ca89e391-5738-4b8a-a629-16a1fffcd7e1","epoch":1,"pid":74280},"observedProviderPID":74280}]}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1226.4324
+
+✖ failing tests:
+
+test at harness\test\t20-late-cancel-report-size.test.ts:1:701
+✖ T20 cancellation plus legal late observation remains queryable (812.1887ms)
+  AssertionError [ERR_ASSERTION]: a legal late observation and the committed cancellation must both remain queryable
+  + actual - expected
+
+  + HarnessError: RPC response exceeds the published response limit
+  +     at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264:44)
+  +     at IncomingMessage.emit (node:events:521:24)
+  +     at endReadableNT (node:internal/streams/readable:1735:12)
+  +     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  +   info: {
+  +     code: 'LIMIT_EXCEEDED',
+  +     details: null,
+  +     disposition: 'rejected',
+  +     message: 'RPC response exceeds the published response limit',
+  +     retryAfterMs: null
+  +   }
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-late-cancel-report-size.test.ts:51:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: RPC response exceeds the published response limit
+        at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264:44)
+        at IncomingMessage.emit (node:events:521:24)
+        at endReadableNT (node:internal/streams/readable:1735:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

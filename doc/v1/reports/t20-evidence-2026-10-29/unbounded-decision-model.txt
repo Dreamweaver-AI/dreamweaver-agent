@@ -1,0 +1,12 @@
+﻿{"field":"key","n":1000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":2193,"actionResponseBytes":2712,"runResponseBytes":1654}
+{"field":"key","n":10000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":20193,"actionResponseBytes":20712,"runResponseBytes":10654}
+{"field":"key","n":100000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":200193,"actionResponseBytes":200712,"runResponseBytes":100654}
+{"field":"key","n":1000000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":2000193,"actionResponseBytes":2000712,"runResponseBytes":1000654}
+{"field":"entry","n":1000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":1195,"actionResponseBytes":718,"runResponseBytes":1653}
+{"field":"entry","n":10000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":10195,"actionResponseBytes":718,"runResponseBytes":10653}
+{"field":"entry","n":100000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":100195,"actionResponseBytes":718,"runResponseBytes":100653}
+{"field":"entry","n":1000000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":1000195,"actionResponseBytes":718,"runResponseBytes":1000653}
+{"field":"ref","n":1000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":1191,"actionResponseBytes":2702,"runResponseBytes":657}
+{"field":"ref","n":10000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":10191,"actionResponseBytes":20702,"runResponseBytes":657}
+{"field":"ref","n":100000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":100191,"actionResponseBytes":200702,"runResponseBytes":657}
+{"field":"ref","n":1000000,"P":1024,"V":64,"F":1024,"maxActions":1,"submitBytes":333,"frameBytes":317,"decisionBytes":1000191,"actionResponseBytes":2000702,"runResponseBytes":657}

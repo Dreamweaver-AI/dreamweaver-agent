@@ -1,0 +1,30 @@
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (420.8838ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (1967.9489ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"4fbdd2b6-eb06-4fc8-94b4-59b2b795238e","actionID":"264abce3-279c-4ba2-92f8-e60e959d47f4","attemptID":"3041d6c7-3480-4b29-8bd3-84bb84c9d5f1","frameIDs":["d3c759a2-c30c-4428-8cc1-ff9992819a65"],"waitID":"ec75ca37-8e55-4a3a-9476-2eb924d7462e","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"b379c718-1286-4cff-8069-e698f5a95c24","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["8fa5f5de-8a26-41e9-a69d-b76e3e7a4e95"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (352.2196ms)
+✔ T12 a committed complete wins over a later cancellation (221.6162ms)
+✔ T12 cancellation wins over a Driver completion held in flight (244.0362ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (2173.6532ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (424.2114ms)
+✔ T14 ancestor barrier fences real grandchild lease, checkpoint and dispatch before propagation (98.9737ms)
+ℹ ancestor gate evidence: {"runIDs":["root","child","grand"],"actionID":"effect","attemptID":"cee66fde-5c92-41f5-809f-ac125ac58773","barrierID":"root-cancel","providerRequests":0}
+✔ T14 real process death resumes partially committed deep cleanup through a completed middle Run (1629.9709ms)
+ℹ {"oldPID":13340,"recoveryPID":66112,"rootID":"fdf7a235-6b03-4b8b-9546-13de89369b01","middleID":"b3af16f5-e91e-4c8a-9ee8-a094f990caa4","grandID":"ac4aad7c-b9b3-4cc8-a79e-6f96a6db7228","partialActionID":"08f31cad-a8af-4841-a9e4-97853d987bc7","recoveredActionID":"4f4b99ff-d962-41fa-917d-7ca17a80ef1c","blockedBatches":3,"rootCancellation":{"reason":"later root cancellation","requestedAt":1000,"source":"client"},"grandCancellation":{"reason":null,"requestedAt":1000,"source":"parent"},"middleOutcome":{"kind":"succeeded","value":"middle-result"},"actionCount":4,"attemptIDs":["85cf5f2e-20ba-4260-a549-911bda3e1db8"],"provider":{"requests":[{"sequence":1,"key":"4f4b99ff-d962-41fa-917d-7ca17a80ef1c","value":"second","writerPID":16048,"reportedWriter":{"attemptID":"85cf5f2e-20ba-4260-a549-911bda3e1db8","epoch":1,"pid":13340},"observedProviderPID":16048}],"effects":[{"id":"f0a4fe70-8a7a-4208-a74c-50190e3ae9bd","key":"4f4b99ff-d962-41fa-917d-7ca17a80ef1c","value":"second","createdAt":1793256155365,"reportedWriter":{"attemptID":"85cf5f2e-20ba-4260-a549-911bda3e1db8","epoch":1,"pid":13340},"observedProviderPID":16048}]}}
+✔ T14 a target claiming after parent cancellation never starts the original child or a replacement (366.5897ms)
+ℹ {"rootID":"8b05ec84-aa2a-41b0-9e0b-8f5e93ff7d95","actionID":"a9e5dd99-74c3-43f7-891a-394a72a118db","childRunID":"43e2e76a-5aeb-4db9-b048-5b5796e69350","heldClaims":1,"claimHighWater":53,"driverCalls":0,"providerRequests":0,"cancellation":{"source":"parent","reason":"first parent cause","requestedAt":1000}}
+✔ T20 oversized operator settlement is rejected before command registration (704.3022ms)
+ℹ {"runID":"926e03ae-88e1-42d8-856d-112b1108ce39","actionID":"1efb2a33-b74d-4849-aade-14cf5ac3b7c5","attemptID":"f7e52d74-26e7-49a7-b7ab-6e717a8f6840","requestKey":"oversize-operator","provider":{"requests":[{"sequence":1,"key":"1efb2a33-b74d-4849-aade-14cf5ac3b7c5","value":"done","writerPID":62404,"reportedWriter":{"attemptID":"f7e52d74-26e7-49a7-b7ab-6e717a8f6840","epoch":1,"pid":62404},"observedProviderPID":62404}],"effects":[{"id":"61b8d9f7-97c5-45f6-bc91-b6549d8d19d0","key":"1efb2a33-b74d-4849-aade-14cf5ac3b7c5","value":"done","createdAt":1793256154995,"reportedWriter":{"attemptID":"f7e52d74-26e7-49a7-b7ab-6e717a8f6840","epoch":1,"pid":62404},"observedProviderPID":62404}]}}
+✔ T20 oversized remote outcome leaves original child and parent queryable without partial settlement (885.754ms)
+ℹ {"runID":"73e8993d-7e3a-45bb-afd6-4ab58d93f7bf","actionID":"923e47e0-ae77-4796-b78f-8a809488bcdd","childRunID":"a2002191-e922-4c6b-a4f3-0c082bf25331","blocked":{"code":"LIMIT_EXCEEDED","details":{"frameID":"ed9610f4-14ba-45d8-8a2f-361b33a9e1ac"},"message":"Remote completion exceeds the response budget"},"childCalls":1}
+✔ T20 operator receipt replays after restart with a lower value limit (764.0991ms)
+ℹ {"runID":"2917d435-4c9d-4418-9ab8-c0f3d55c47df","actionID":"ca6f321e-b281-4ff2-a81f-c4fa4ea0c3b1","attemptID":"42c28ed9-d36e-4580-92c2-05d3f62036ae","requestKey":"operator-replay","provider":{"requests":[{"sequence":1,"key":"ca6f321e-b281-4ff2-a81f-c4fa4ea0c3b1","value":"done","writerPID":62404,"reportedWriter":{"attemptID":"42c28ed9-d36e-4580-92c2-05d3f62036ae","epoch":1,"pid":62404},"observedProviderPID":62404}],"effects":[{"id":"1ef73e2f-b4cf-47d2-86c8-e980627a55a2","key":"ca6f321e-b281-4ff2-a81f-c4fa4ea0c3b1","value":"done","createdAt":1793256156588,"reportedWriter":{"attemptID":"42c28ed9-d36e-4580-92c2-05d3f62036ae","epoch":1,"pid":62404},"observedProviderPID":62404}]}}
+✔ T20 oversized child cancellation reason is rejected before the original cancellation is accepted (788.9898ms)
+ℹ {"runID":"0f154064-0708-4183-919c-dbd16546ff97","actionID":"d8e74c14-d07f-4658-ac40-95dd37e896ab","childRunID":"f86ae291-a8d8-41d5-9139-67ddcaf058d0","requestKey":"oversize-cancel"}
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6211.3677

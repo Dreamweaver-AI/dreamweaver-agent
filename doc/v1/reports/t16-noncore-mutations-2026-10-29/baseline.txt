@@ -1,0 +1,14 @@
+✔ T16 non-Core active rollback is closed before original receipt lookup and unfreeze (229.014ms)
+ℹ {"boundary":"active-rollback","runID":"e4c458fd-99ed-41fc-8498-6e94043bf472","operationID":"cancel:[\"alice\",\"fencing-active-rollback\"]","oldEpoch":1,"recoveredEpoch":2,"frameIDs":["7e2e3d01-ebae-4869-b1ce-f98fd6703d93"],"sawActive":true,"guardedOldRead":true,"recoveredLookup":true,"frozen":false}
+✔ T16 non-Core existing receipt kind never becomes absence (174.4757ms)
+ℹ {"boundary":"wrong-kind","runID":"d74f6ce2-4e33-4ea9-8662-8a6d4c1c8428","operationID":"cancel:[\"alice\",\"fencing-wrong-kind\"]","oldEpoch":1,"recoveredEpoch":2,"originalReceiptExists":true,"frozen":true}
+✔ T16 non-Core absent receipt never releases another live Core unknown (169.4931ms)
+ℹ {"boundary":"other-live-Core-unknown","runID":"017ed3f1-cfd8-4583-a816-de66d5433d54","unresolvedRunID":"2b7f6025-191c-44e5-9cda-aa309422f81f","operationID":"cancel:[\"alice\",\"fencing-unknown-cancel\"]","oldEpoch":1,"recoveredEpoch":1,"frozen":true}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1641.5064

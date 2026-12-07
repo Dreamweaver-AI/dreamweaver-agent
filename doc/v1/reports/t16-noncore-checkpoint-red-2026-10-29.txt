@@ -1,0 +1,22 @@
+✖ T16 action.checkpoint before COMMIT recovers original node identity and independent effect (5491.1124ms)
+ℹ recovery stalled: {"target":"action.checkpoint","boundary":"before","executeCalls":1,"reconcileCalls":0,"checkpointSaves":1,"nullCheckpointLookups":353,"originalOperationID":"action.checkpoint:76c206aaca44156330e662947cf0313088210a2c87f456d7f984766c231edfcf","historyRecords":0,"effects":{"requests":[],"effects":[]}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5856.3212
+
+✖ failing tests:
+
+test at harness\test\t16-noncore-effects.test.ts:1:826
+✖ T16 action.checkpoint before COMMIT recovers original node identity and independent effect (5491.1124ms)
+  Error: Timed out waiting for Run completes using original non-Core operation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-noncore-effects.test.ts:85:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

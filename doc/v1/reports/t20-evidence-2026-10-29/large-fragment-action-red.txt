@@ -1,0 +1,22 @@
+✖ a megabyte Action is reassembled within the existing deadline and rejects revoked continuations (10979.015ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11385.4413
+
+✖ failing tests:
+
+test at harness\test\t20-large-fragment-action.test.ts:1:568
+✖ a megabyte Action is reassembled within the existing deadline and rejects revoked continuations (10979.015ms)
+  Error [HarnessError]: RPC wait ended after the request may have been sent
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at abort (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:246:19)
+      at Timeout.wait (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:260:25)
+      at listOnTimeout (node:internal/timers:605:17)
+      at process.processTimers (node:internal/timers:541:7) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'RPC wait ended after the request may have been sent', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }

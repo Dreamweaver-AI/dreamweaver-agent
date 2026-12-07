@@ -1,0 +1,249 @@
+{
+  "files": [
+    {
+      "name": "architecture.txt",
+      "bytes": 458,
+      "sha256": "bf3d64fe8c3e125c3959dd3105748f83b3ce8b3061586e0adce1ccc6405c5030",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\architecture.txt",
+      "originalSHA256": "bf3d64fe8c3e125c3959dd3105748f83b3ce8b3061586e0adce1ccc6405c5030",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "authority.txt",
+      "bytes": 499,
+      "sha256": "5bd66a916aab74b011e3af751b806411c5b7c7e5792cf4680a8b160ca36b4ba1",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\authority.txt",
+      "originalSHA256": "5bd66a916aab74b011e3af751b806411c5b7c7e5792cf4680a8b160ca36b4ba1",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "backup-manifest.json",
+      "bytes": 14264,
+      "sha256": "d0c5317da685177b756181549fc26d454649da901cb1d7b35d82787e1b3f9691",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\backup\\manifest.json",
+      "originalSHA256": "d0c5317da685177b756181549fc26d454649da901cb1d7b35d82787e1b3f9691",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "backup-result.json",
+      "bytes": 677,
+      "sha256": "130b4d02d31b6be4eae7700876760a9415f72b625c941e2aa59b1382b06df209",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\backup-result.json",
+      "originalSHA256": "130b4d02d31b6be4eae7700876760a9415f72b625c941e2aa59b1382b06df209",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "before-backup.json",
+      "bytes": 142174,
+      "sha256": "f4355d794fedc8ef97a90b3557961510e8a1cc64f96f7a48c63f6ac233f8ac83",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\before-backup.json",
+      "originalSHA256": "f4355d794fedc8ef97a90b3557961510e8a1cc64f96f7a48c63f6ac233f8ac83",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "capacity.json",
+      "bytes": 697,
+      "sha256": "6e62f8506a4573871d2b153ba28c6b3c416a48b5d40bd9c5a86bf2bad0124ef1",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\capacity.json",
+      "originalSHA256": "6e62f8506a4573871d2b153ba28c6b3c416a48b5d40bd9c5a86bf2bad0124ef1",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "environment.json",
+      "bytes": 411,
+      "sha256": "dae794968803abeabec58374a828a6cfdce2e94e1a8ba137f79cb6dd0579f3f2",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\environment.json",
+      "originalSHA256": "dae794968803abeabec58374a828a6cfdce2e94e1a8ba137f79cb6dd0579f3f2",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "external-effects.json",
+      "bytes": 159554,
+      "sha256": "e8241b964f481de151d3e31c5e726be3a1864f13dc2f8c0b35ff2d94859ecc27",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\external-effects.json",
+      "originalSHA256": "e8241b964f481de151d3e31c5e726be3a1864f13dc2f8c0b35ff2d94859ecc27",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "final-checks.json",
+      "bytes": 1261,
+      "sha256": "93af4135946610fbc303360306c824368fbb5bddc899f20526b894fef44d3856"
+    },
+    {
+      "name": "final-types.txt",
+      "bytes": 608,
+      "sha256": "31e73a7798bcd51efe3f2f0ca95d540e9650d4a4309b8caa675343d2396f47ce"
+    },
+    {
+      "name": "historical-source-comparison.json",
+      "bytes": 7174,
+      "sha256": "79de8ac1955b1f234d8f786038edd43de31bfe13afe2eba0001e971131499ea3",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-audit-final-02\\historical-source-comparison.json",
+      "originalSHA256": "79de8ac1955b1f234d8f786038edd43de31bfe13afe2eba0001e971131499ea3",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "host-check.json",
+      "bytes": 586,
+      "sha256": "a7d148765a5b3b5eaa060003b373f8de175cf07f09bedb0ba28b2c4daa3a184c",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\host-launcher\\host-check.json",
+      "originalSHA256": "a7d148765a5b3b5eaa060003b373f8de175cf07f09bedb0ba28b2c4daa3a184c",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "operations-summary.json",
+      "bytes": 479,
+      "sha256": "53259b74904017baceff99ec8f8ae7ade4449e7b44042aa4c0ba7c7ac6f295e5",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\operations-summary.json",
+      "originalSHA256": "53259b74904017baceff99ec8f8ae7ade4449e7b44042aa4c0ba7c7ac6f295e5",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "operations.txt",
+      "bytes": 327,
+      "sha256": "b05a3b2dde118d4c05c53f8341ae2fe3e87c07c535573284355aece577dce6ce",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\operations.txt",
+      "originalSHA256": "b05a3b2dde118d4c05c53f8341ae2fe3e87c07c535573284355aece577dce6ce",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "pack-dry-run.json",
+      "bytes": 33068,
+      "sha256": "3c207e5e680fd2dfbac7af799383712e417239faaaeadbc129b396b8d5d2e147",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\pack-dry-run.json",
+      "originalSHA256": "e2e512b5a57327083e084cb78777a17134893ec0c4d1627406c5b4ada698cd0e",
+      "normalizedToUTF8": true
+    },
+    {
+      "name": "public-results.json",
+      "bytes": 854708,
+      "sha256": "f2613523ddc81dc2a3209b442a92e29ad22b92ac53c69cf16a8b1bcfd99b9254",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\public-results.json",
+      "originalSHA256": "f2613523ddc81dc2a3209b442a92e29ad22b92ac53c69cf16a8b1bcfd99b9254",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "query-race-red.txt",
+      "bytes": 2264,
+      "sha256": "3f6ee4942343030979b540a4f29a405d8af2b0375bf40d0cd4273deab2774441",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-05\\query-race-red.txt",
+      "originalSHA256": "0591bcde973d2245fe36cc9c881216fff5bac5a333108093e0ca470eb4421948",
+      "normalizedToUTF8": true
+    },
+    {
+      "name": "query-race.txt",
+      "bytes": 286,
+      "sha256": "636235e9548b470737229f984c0d6c0b7121683f6438e891377efe558a60df38",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\query-race.txt",
+      "originalSHA256": "636235e9548b470737229f984c0d6c0b7121683f6438e891377efe558a60df38",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "query-regression.txt",
+      "bytes": 528,
+      "sha256": "4aacd3ae1d12a80f9c9032d6f4183ce1ab272aefb573d518dc7ccb2b77fbb932",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\query-regression.txt",
+      "originalSHA256": "6f2b37e845ab80661a2e1dc83f64ebd49d2a53a3583bc31e86b1b14801dd15c3",
+      "normalizedToUTF8": true
+    },
+    {
+      "name": "report-hashes.json",
+      "bytes": 7311,
+      "sha256": "830ef0e0e49298c8044bc01cce14e9071b75cc3de7fcca70b9548b1b221f7940",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-audit-final-02\\report-hashes.json",
+      "originalSHA256": "830ef0e0e49298c8044bc01cce14e9071b75cc3de7fcca70b9548b1b221f7940",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "reset-barrier.json",
+      "bytes": 2032,
+      "sha256": "29bcab0acea586c556b2acf4663cf251e12792d58e5970abf2dbab802d722156",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\reset-barrier.json",
+      "originalSHA256": "29bcab0acea586c556b2acf4663cf251e12792d58e5970abf2dbab802d722156",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "reset-result.json",
+      "bytes": 329,
+      "sha256": "5581201f47395591524f01d1c7fbfcfd427b599f381b279fcd72a97a39e09614",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\reset-result.json",
+      "originalSHA256": "5581201f47395591524f01d1c7fbfcfd427b599f381b279fcd72a97a39e09614",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "restore-barrier.json",
+      "bytes": 1906,
+      "sha256": "a803e8d7bc34dc27aacecf19b69dbf17b8a3a3643d3c27f2907759a7f84e4f90",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\restore-barrier.json",
+      "originalSHA256": "a803e8d7bc34dc27aacecf19b69dbf17b8a3a3643d3c27f2907759a7f84e4f90",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "restore-result.json",
+      "bytes": 247,
+      "sha256": "30cdd43fa6cfe24038e82e2c09090360da8a9ce5a0edb01bf97b390bea909fb4",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\restore-result.json",
+      "originalSHA256": "30cdd43fa6cfe24038e82e2c09090360da8a9ce5a0edb01bf97b390bea909fb4",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "secret-scan.json",
+      "bytes": 59,
+      "sha256": "b38b05b774353201d9f185db2f057222be7704081abae6d2fbf4aca6183db656",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\secret-scan.json",
+      "originalSHA256": "b38b05b774353201d9f185db2f057222be7704081abae6d2fbf4aca6183db656",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "source-hashes.json",
+      "bytes": 48996,
+      "sha256": "301cba7b2462a05e16fa93b52b0a6f5636ff7779f6011404f91e1bc1a9c1f9bf",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-audit-final-02\\source-hashes.json",
+      "originalSHA256": "301cba7b2462a05e16fa93b52b0a6f5636ff7779f6011404f91e1bc1a9c1f9bf",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "tool-check.json",
+      "bytes": 2366,
+      "sha256": "0d02adc089e7f4186b9d9b7254327605286485a54969d57b5cb41e9f76661290",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\tooling\\tool-check.json",
+      "originalSHA256": "0d02adc089e7f4186b9d9b7254327605286485a54969d57b5cb41e9f76661290",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "tooling.txt",
+      "bytes": 341,
+      "sha256": "78faf57232a5d1d2db3018cdaaa9eb56f6a64cbbacf6cbf3dc2b20dedbeb0717",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\tooling.txt",
+      "originalSHA256": "cad92efb675159380ffa76c93380371b9e396eacb0753cc413d0cf3d39a7f8b2",
+      "normalizedToUTF8": true
+    },
+    {
+      "name": "types-steps.json",
+      "bytes": 773,
+      "sha256": "de5c9c1f8da1f8dc6ede9d037556f98dec6db5758586e8229c634329fb8a68e4",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-final-types\\steps.json",
+      "originalSHA256": "de5c9c1f8da1f8dc6ede9d037556f98dec6db5758586e8229c634329fb8a68e4",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "verification-steps.json",
+      "bytes": 1451,
+      "sha256": "746ee9294f3d034ebb45d7ef258fcdc861d566eab828211d0328730cdb80e694",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\steps.json",
+      "originalSHA256": "746ee9294f3d034ebb45d7ef258fcdc861d566eab828211d0328730cdb80e694",
+      "normalizedToUTF8": false
+    },
+    {
+      "name": "verification-summary.json",
+      "bytes": 1734,
+      "sha256": "89a0f4f46bc355118017ca8d47c2b24821b00dc4dba4e5a6e9a1de5461026ac3",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\summary.json",
+      "originalSHA256": "89a0f4f46bc355118017ca8d47c2b24821b00dc4dba4e5a6e9a1de5461026ac3",
+      "normalizedToUTF8": false
+    }
+  ],
+  "completeRawEvidence": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08",
+  "finalAudit": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-audit-final-02",
+  "finalTypes": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-final-types"
+}

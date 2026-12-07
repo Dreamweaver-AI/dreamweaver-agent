@@ -1,0 +1,15 @@
+{"at":1793856897459,"controllerPID":49344,"event":"start","pid":44288,"fixture":"t22-process.ts","role":"provider"}
+{"at":1793856898088,"controllerPID":49344,"event":"signal","phase":"ready","pid":44288,"endpoint":"http://127.0.0.1:56345"}
+{"at":1793856898105,"controllerPID":49344,"event":"start","pid":57176,"fixture":"t14-cleanup-coordinator.ts"}
+{"at":1793856900215,"controllerPID":49344,"event":"signal","phase":"boundary","pid":57176,"endpoint":"http://127.0.0.1:56347","rootID":"39ca4bdd-8e61-4308-a158-bf6a29c2e909","middleID":"692ae24e-4796-4319-8e2f-83bfd684b061","grandID":"4f450efa-d8a2-4d12-b60b-8e3613844fd8","partialActionID":"4704cfef-87b7-4c7d-844f-565230054811","blockedBatches":3}
+{"at":1793856900241,"controllerPID":49344,"event":"force-kill","pid":57176,"reason":"one descendant cleanup committed, next held","command":"process.kill(57176, 'SIGKILL')","platform":"win32"}
+{"at":1793856900268,"controllerPID":49344,"event":"exit","pid":57176,"code":null,"signal":"SIGKILL"}
+{"at":1793856900269,"controllerPID":49344,"event":"confirmed-dead","pid":57176,"exit":[null,"SIGKILL"]}
+{"at":1793856900288,"controllerPID":49344,"event":"start","pid":23736,"fixture":"t14-cleanup-coordinator.ts"}
+{"at":1793856900970,"controllerPID":49344,"event":"signal","phase":"recover","pid":23736,"endpoint":"http://127.0.0.1:56355"}
+{"at":1793856901008,"controllerPID":49344,"event":"force-kill","pid":23736,"reason":"cleanup","command":"process.kill(23736, 'SIGKILL')","platform":"win32"}
+{"at":1793856901030,"controllerPID":49344,"event":"exit","pid":23736,"code":null,"signal":"SIGKILL"}
+{"at":1793856901031,"controllerPID":49344,"event":"confirmed-dead","pid":23736,"exit":[null,"SIGKILL"]}
+{"at":1793856901032,"controllerPID":49344,"event":"force-kill","pid":44288,"reason":"cleanup","command":"process.kill(44288, 'SIGKILL')","platform":"win32"}
+{"at":1793856901053,"controllerPID":49344,"event":"exit","pid":44288,"code":null,"signal":"SIGKILL"}
+{"at":1793856901054,"controllerPID":49344,"event":"confirmed-dead","pid":44288,"exit":[null,"SIGKILL"]}

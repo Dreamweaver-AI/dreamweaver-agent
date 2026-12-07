@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "fullT23Acceptance": false,
+  "group": "dual",
+  "dualHost": true,
+  "scenarios": [
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "restart"
+      ],
+      "scenario": "restart"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "partition-expired"
+      ],
+      "scenario": "partition-expired"
+    }
+  ]
+}

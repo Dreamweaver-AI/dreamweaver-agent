@@ -1,0 +1,14 @@
+✔ T20 Action fragments recheck current task and target authorization (635.5685ms)
+✔ T20 cached version snapshots recheck the originally returned Ref (36.0082ms)
+✔ T20 a fragmented adoption rechecks authorization without reapplying its command (92.3618ms)
+✔ T20 an oversized version rejection remains a deterministic error and receipt (85.3392ms)
+✔ a megabyte Action is reassembled within the existing deadline and rejects revoked continuations (8769.4612ms)
+ℹ {"actionID":"8ceaef58-c22c-4720-bc2e-036f4972c8da","reportBytes":1100137,"responseBudget":10000,"unrelatedWrites":331,"elapsedMs":6909.338399999999}
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9222.5966

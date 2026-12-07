@@ -1,0 +1,10 @@
+✔ T15 recheck-only survives actual worker process termination without execute (893.1581ms)
+ℹ recheck process termination: {"oldPID":71596,"recoveryPID":81904,"runID":"78e2f7e8-7bd4-434b-a263-19e0c538ccfa","actionID":"26c94560-0adb-4bd1-9232-584488f69739","oldAttemptID":"6bb84e03-e1fb-4b37-8542-4f58d1774833","recoveredAttemptID":"82f840b6-4340-4186-af23-5c25acba198e","requestKey":"recheck-process","providerReceipt":"1f9aa7ed-bd67-44fe-831a-ad28a73d2800","providerRequests":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1274.5475

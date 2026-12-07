@@ -1,0 +1,14 @@
+{
+  "startedAt": "2026-11-05T07:26:20.689Z",
+  "timezone": "Asia/Shanghai",
+  "output": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08",
+  "cwd": "C:\\Dev\\dreamWeaver\\package\\",
+  "node": "v24.17.0",
+  "sqlite": "3.53.0",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "arch": "x64",
+  "baseCommit": "8b1352888e010b58ce57ee983cf6b0d38fb32b6f",
+  "typescript": "6.0.2",
+  "tsx": "4.23.15"
+}

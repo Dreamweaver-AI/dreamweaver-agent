@@ -1,0 +1,41 @@
+{
+    "root":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093",
+    "formalSource":  "C:\\Dev\\dreamWeaver\\package\\harness\\src\\execution\\run.ts",
+    "originalSha256":  "B96462DAFF49AB274D36702CC96F7B0F489083235DEBEB16249DEDD4DB756700",
+    "finalSha256":  "B96462DAFF49AB274D36702CC96F7B0F489083235DEBEB16249DEDD4DB756700",
+    "formalSourceUnchanged":  true,
+    "results":  [
+                    {
+                        "name":  "baseline",
+                        "exitCode":  0,
+                        "expectedFailure":  false,
+                        "pattern":  "active rollback|existing receipt kind|absent receipt never releases",
+                        "log":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\baseline.txt",
+                        "workspace":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\baseline"
+                    },
+                    {
+                        "name":  "remove-live-core-unknown-gate",
+                        "exitCode":  1,
+                        "expectedFailure":  true,
+                        "pattern":  "absent receipt never releases",
+                        "log":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\remove-live-core-unknown-gate.txt",
+                        "workspace":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\remove-live-core-unknown-gate"
+                    },
+                    {
+                        "name":  "read-original-before-fence",
+                        "exitCode":  1,
+                        "expectedFailure":  true,
+                        "pattern":  "active rollback",
+                        "log":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\read-original-before-fence.txt",
+                        "workspace":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\read-original-before-fence"
+                    },
+                    {
+                        "name":  "unfreeze-mismatched-receipt",
+                        "exitCode":  1,
+                        "expectedFailure":  true,
+                        "pattern":  "existing receipt kind",
+                        "log":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\unfreeze-mismatched-receipt.txt",
+                        "workspace":  "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\\unfreeze-mismatched-receipt"
+                    }
+                ]
+}

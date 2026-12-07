@@ -1,0 +1,79 @@
+{
+  "previousDomainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+  "newDomainID": "e6c524af-00d8-4a4e-9fd1-9a78cd838c1d",
+  "oldSessionRejected": true,
+  "oldRequestRejected": true,
+  "oldSpoolRejected": true,
+  "oldNodeResponse": {
+    "binding": {
+      "domainID": "e6c524af-00d8-4a4e-9fd1-9a78cd838c1d",
+      "principalID": "t24-worker"
+    },
+    "error": {
+      "code": "SESSION_MISMATCH",
+      "details": null,
+      "disposition": "rejected",
+      "message": "Session binding does not match the current domain and authenticated principal",
+      "retryAfterMs": null
+    },
+    "ok": false,
+    "protocolVersion": "harness/1",
+    "requestID": "old-worker-reset"
+  },
+  "newDomain": {
+    "path": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\new-domain\\coordinator.sqlite",
+    "domainID": "e6c524af-00d8-4a4e-9fd1-9a78cd838c1d",
+    "schema": 56,
+    "coordinatorEpoch": 1,
+    "historyHighWater": 6,
+    "quarantined": false,
+    "sizes": {
+      "database": 880640,
+      "-wal": 296672,
+      "-shm": 32768
+    },
+    "counts": {
+      "runs": 0,
+      "actions": 0,
+      "business_attempts": 0,
+      "facts": 0,
+      "history": 6,
+      "work_items": 0,
+      "value_manifests": 1,
+      "value_chunks": 2
+    },
+    "valueBytes": 70024,
+    "workStates": []
+  },
+  "retainedOldDomain": {
+    "path": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\domain\\coordinator.sqlite",
+    "domainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+    "schema": 56,
+    "coordinatorEpoch": 2,
+    "historyHighWater": 725,
+    "quarantined": false,
+    "sizes": {
+      "database": 4423680,
+      "-wal": 4194192,
+      "-shm": 32768
+    },
+    "counts": {
+      "runs": 9,
+      "actions": 9,
+      "business_attempts": 9,
+      "facts": 9,
+      "history": 725,
+      "work_items": 28,
+      "value_manifests": 5,
+      "value_chunks": 10
+    },
+    "valueBytes": 351116,
+    "workStates": [
+      {
+        "stage": "done",
+        "n": 28
+      }
+    ]
+  },
+  "independentEffectsRetained": 8
+}

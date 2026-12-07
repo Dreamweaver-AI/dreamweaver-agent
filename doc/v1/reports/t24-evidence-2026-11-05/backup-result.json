@@ -1,0 +1,24 @@
+{
+  "output": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\backup",
+  "domainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+  "schema": 56,
+  "coordinatorEpoch": 1,
+  "historyHighWater": 57,
+  "files": [
+    {
+      "name": "coordinator.sqlite",
+      "bytes": 1310720,
+      "sha256": "8219a496a5fb66032e1773d78f5dfffeaa543bf53e7e523746f877d34b9fb2b2"
+    },
+    {
+      "name": "isolation.json",
+      "bytes": 286,
+      "sha256": "3ac6e1cf61b0d4482e506b79cf4dc79de32644e538faf65c6ff27c06b0b7221c"
+    },
+    {
+      "name": "spool-0.sqlite",
+      "bytes": 40960,
+      "sha256": "8f0aa7a5520fc9b5a1a0e7f2c20cdf160d5412da71bb66c86d440d4634d0cc8b"
+    }
+  ]
+}

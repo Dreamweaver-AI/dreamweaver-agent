@@ -1,0 +1,58 @@
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on before (475.1568ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on after (385.7966ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on active (408.0973ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on mismatch (271.9822ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on before-mismatch (259.3237ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on no-witness (253.0522ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (356.1209ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.suspend before COMMIT using original evidence (491.0542ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.suspend after COMMIT using original evidence (571.0429ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.resume before COMMIT using original evidence (576.6045ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.resume after COMMIT using original evidence (618.7026ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.complete before COMMIT using original evidence (619.9251ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.complete after COMMIT using original evidence (564.3967ms)
+✔ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (303.0185ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"before","runID":"335caad5-d075-48a4-b5f0-9382d52587b5","frameID":"94083c71-9f4f-4901-bcda-2f622bc53ac6","originalOperationID":"662b2cf5-dcbc-4718-b0ce-86ea4fccbee0","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (251.172ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"after","runID":"aa30635d-4bae-4c39-88da-b6c88d85e0aa","frameID":"846ca317-e568-494f-af96-904dff60a132","originalOperationID":"17aa9167-77d9-4ad5-9917-79b02a74d2f3","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (250.5167ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"before","runID":"85c9ac3b-3249-4e54-af9c-f0e4ee235774","frameID":"4c90afae-ff8f-492c-bdd3-83283dae5c7a","originalOperationID":"8e0bb067-11f0-4b90-89c2-ec025fea9f44","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (243.2692ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"after","runID":"0d399d74-a86a-4622-8420-4064783fbb26","frameID":"0883482e-8231-4241-955b-23f50654f323","originalOperationID":"9cdc5a68-dfe8-4de6-89b1-7297066578ed","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 real coordinator process termination with independent files evidence (1493.4222ms)
+ℹ {"mode":"files","oldPID":71400,"recoveryPID":46524,"runID":"307fbdc5-30c0-4013-866d-ce5b3f717991","actionID":"e9341486-5930-443a-8c05-48e40c9be324","oldAttemptID":"39854374-f7e3-4cf9-aa2e-4039cab602fe","recoveryCalls":[{"phase":"reconcile","attemptID":"384f77f9-308f-4593-813e-00c210d8a9bb","actionID":"e9341486-5930-443a-8c05-48e40c9be324"},{"phase":"execute","attemptID":"384f77f9-308f-4593-813e-00c210d8a9bb","actionID":"e9341486-5930-443a-8c05-48e40c9be324"}],"oldWriterStopped":true,"initialFrame":{"id":"ebf9ca9b-5d4f-4c57-b4b2-e479fed30201","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"ebf9ca9b-5d4f-4c57-b4b2-e479fed30201\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"307fbdc5-30c0-4013-866d-ce5b3f717991\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"307fbdc5-30c0-4013-866d-ce5b3f717991\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"three files"},"blocked":null,"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":71400,"writeID":"83f4f56c-3be8-4779-b359-351649acadc7"},{"resourceID":"file/three","version":1,"content":"content-three","writerPID":46524,"writeID":"23f077c6-af19-4183-872a-88caeef02f27"},{"resourceID":"file/two","version":1,"content":"content-two","writerPID":46524,"writeID":"d575e467-f237-42e9-848e-78e8aa82be8a"}]}
+✔ T16 real coordinator process termination with independent opaque evidence (1227.3593ms)
+ℹ {"mode":"opaque","oldPID":59776,"recoveryPID":46524,"runID":"256a0b8a-dfaf-46c9-84b3-cb517cf25896","actionID":"816201aa-ace5-4760-968c-df9a9f3675d4","oldAttemptID":"4bd23d3a-32fe-436a-9c2e-8620d85a6101","recoveryCalls":[{"phase":"reconcile","attemptID":"3fe3643c-ba14-4c4c-b8a7-96171b0e5539","actionID":"816201aa-ace5-4760-968c-df9a9f3675d4"}],"oldWriterStopped":true,"initialFrame":{"id":"dbb46922-1858-4593-aae6-4871b100d6ed","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"dbb46922-1858-4593-aae6-4871b100d6ed\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"256a0b8a-dfaf-46c9-84b3-cb517cf25896\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"256a0b8a-dfaf-46c9-84b3-cb517cf25896\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":null,"blocked":{"code":"OPAQUE_TOOL","details":null,"message":"tool cannot prove completed operations"},"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":59776,"writeID":"d2b4259e-3788-4eae-81a1-7981105e9737"}]}
+✔ T16 real coordinator process termination with independent idempotent evidence (1508.4429ms)
+ℹ {"mode":"idempotent","oldPID":27432,"recoveryPID":46524,"runID":"57c8105d-f094-413b-ab0b-0de187872059","actionID":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c","oldAttemptID":"037b2fd6-a3cf-4403-91ff-ac22a54353f2","recoveryCalls":[{"phase":"reconcile","attemptID":"4f1612c2-0351-4a2c-a666-3c7da9263762","actionID":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c"},{"phase":"execute","attemptID":"4f1612c2-0351-4a2c-a666-3c7da9263762","actionID":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c"}],"oldWriterStopped":true,"initialFrame":{"id":"17a190f0-7942-4778-86e3-5e0902252ab8","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"17a190f0-7942-4778-86e3-5e0902252ab8\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"57c8105d-f094-413b-ab0b-0de187872059\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"57c8105d-f094-413b-ab0b-0de187872059\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"provider recovered"},"blocked":null,"evidenceDirectory":null,"provider":{"requests":[{"sequence":1,"key":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c","value":"once","writerPID":46524,"reportedWriter":null,"observedProviderPID":46524},{"sequence":2,"key":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c","value":"once","writerPID":46524,"reportedWriter":null,"observedProviderPID":46524}],"effects":[{"id":"888b3e23-429e-4bc5-a58b-ed25f1944229","key":"89fac3fd-f090-4df6-9f4d-bce3609f2f9c","value":"once","createdAt":1793202766908,"reportedWriter":null,"observedProviderPID":46524}]}}
+✔ T16 child completion unknown unchanged (584.2239ms)
+✔ T16 child completion unknown changed (440.9819ms)
+✔ T16 child completion unknown bypass (470.2316ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7918.0716

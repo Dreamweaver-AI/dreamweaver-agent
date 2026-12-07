@@ -1,0 +1,33 @@
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (47.7596ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (42.6005ms)
+✔ T09 exact-limit full report is preserved (42.4247ms)
+✔ T09 oversized full report is diagnosed without settlement (45.4116ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (44.6998ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (44.0289ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (42.8789ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (47.3153ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (41.5052ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (46.2573ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (44.7474ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (38.8307ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (39.3064ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (36.3391ms)
+✔ T20 a report formed under the original value limit survives lower-limit coordinator restart (414.389ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"56cedf77-f632-44b3-a141-4723798bce96","actionID":"512d01f3-76f4-4bc0-a270-910e55710576","attemptID":"e36ee0db-e1b3-4798-a7ac-b94b6f11e12b","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"512d01f3-76f4-4bc0-a270-910e55710576 e36ee0db-e1b3-4798-a7ac-b94b6f11e12b"}
+✔ T20 legacy unknown-limit report is quarantined (346.9206ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"2104b11b-baac-4ab1-b4f1-5422ebb4cbcf","actionID":"d84e96df-df4e-44df-9f00-c02ad04301bd","attemptID":"925f42c9-a9fd-4d78-918c-ff9e5584a3c6","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"d84e96df-df4e-44df-9f00-c02ad04301bd 925f42c9-a9fd-4d78-918c-ff9e5584a3c6"}
+✔ T20 a legal report larger than public P survives node transport with its original identity (356.4591ms)
+ℹ {"requestKey":"legal-report-over-p","runID":"e02459dd-4d9e-4a0d-a06c-53567222fbe4","actionID":"8280df27-a040-4468-a649-e68f13a934d3","attemptID":"a2f70e6a-949e-40a6-89c5-680ad017e2d0","reportBytes":4490,"maxPayloadBytes":4096,"maxValueBytes":5000,"calls":1,"publicOversize":413,"nodeRegistrationOversize":413,"provider":"8280df27-a040-4468-a649-e68f13a934d3 a2f70e6a-949e-40a6-89c5-680ad017e2d0"}
+✔ T20 private node transport enforces its exact finite byte boundary (10.1566ms)
+ℹ {"privateLimitBytes":13312,"exactBytes":13312,"rejectedBytes":13313,"dispatched":1}
+✔ T20 private claim budgets require valid correlated responses and preserve legacy fallback (42.1222ms)
+✔ T20 an existing worker Session uses the new Attempt value limit after an increase (375.8479ms)
+ℹ {"requestKey":"raised-v-old-session","runID":"569045fa-bb38-47e3-ae29-b2d8b03c4b64","actionID":"fb57cba5-63cf-4f20-8cbb-f81c107d59ed","attemptID":"19c7c286-8f6f-40af-9922-3c011afd8888","oldNodeLimit":24704,"oldResponseLimit":1024,"assignmentResponseBytes":2632,"newAttemptValueLimit":28800,"reportRequestBytes":26619,"calls":1}
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1998.4363

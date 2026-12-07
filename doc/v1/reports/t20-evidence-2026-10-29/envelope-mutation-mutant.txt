@@ -1,0 +1,126 @@
+T20_HTTP_ID_OBSERVED {"requestKey":"oversized-request-id","requestIDBytes":3000,"command":{"requestKey":"oversized-request-id","operation":"submit","status":"applied","result":{"runID":"993fa6ad-34d5-49a1-8bf7-13d5d413950f","acceptedAt":1793256488146,"agent":{"id":"test.agent","version":"1"}},"error":null,"createdAt":1793256488075,"updatedAt":1793256488146},"runCount":1,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✖ T20 an impossible correlated HTTP envelope is rejected before submit writes (258.5838ms)
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[{"request_key":"oversized-principal","status":"applied","result_json":"{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":200,\"config\":{\"source\":\"fixture\"},\"continuation\":{\"entry\":\"after-echo\",\"state\":{\"saved\":true}},\"createdAt\":100,\"frameCount\":1,\"id\":\"long-root\",\"input\":{\"message\":\"persisted long-root\"},\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":10,\"maxDepth\":3,\"maxExecutionsPerAction\":2,\"maxFrames\":10},\"outcome\":{\"kind\":\"succeeded\",\"value\":null},\"parentActionID\":null,\"revision\":2,\"rootActionCount\":0,\"rootID\":\"long-root\",\"updatedAt\":200,\"wait\":null}"}],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✖ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (70.9926ms)
+T20_HTTP_CANCEL_WINDOW_OBSERVED {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"commands":[{"status":"applied"}],"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null}}
+✖ T20 cancellation checks the actual response before writing but preserves existing receipts (70.0924ms)
+T20_HTTP_SUBMIT_WINDOW_OBSERVED {"requestKey":"submit-window","requestIDBytes":2150,"refVersionBytes":400,"commandStatus":"applied","result":{"runID":"4eaf2be8-4569-4d79-9629-923a558cad90","acceptedAt":1793256488493,"agent":{"id":"test.agent","version":"vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"}},"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null}}
+✖ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (192.2713ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1241.491
+
+✖ failing tests:
+
+test at harness\test\t20-http-envelope-repro.test.ts:1:634
+✖ T20 an impossible correlated HTTP envelope is rejected before submit writes (258.5838ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   createdAt: 1793256488075,
+  +   error: null,
+  +   operation: 'submit',
+  +   requestKey: 'oversized-request-id',
+  +   result: {
+  +     acceptedAt: 1793256488146,
+  +     agent: {
+  +       id: 'test.agent',
+  +       version: '1'
+  +     },
+  +     runID: '993fa6ad-34d5-49a1-8bf7-13d5d413950f'
+  +   },
+  +   status: 'applied',
+  +   updatedAt: 1793256488146
+  + }
+  - null
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-envelope-mutation-4926fdb1-ea97-463d-ab78-9679029d6d30\mutant\harness\test\t20-http-envelope-repro.test.ts:33:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { requestKey: 'oversized-request-id', operation: 'submit', status: 'applied', result: { runID: '993fa6ad-34d5-49a1-8bf7-13d5d413950f', acceptedAt: 1793256488146, agent: [Object] }, error: null, createdAt: 1793256488075, updatedAt: 1793256488146 },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-http-envelope-repro.test.ts:1:3124
+✖ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (70.9926ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'uncertain'
+  - 'rejected'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-envelope-mutation-4926fdb1-ea97-463d-ab78-9679029d6d30\mutant\harness\test\t20-http-envelope-repro.test.ts:61:91)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uncertain',
+    expected: 'rejected',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-http-envelope-repro.test.ts:1:5697
+✖ T20 cancellation checks the actual response before writing but preserves existing receipts (70.0924ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-envelope-mutation-4926fdb1-ea97-463d-ab78-9679029d6d30\mutant\harness\test\t20-http-envelope-repro.test.ts:87:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-http-envelope-repro.test.ts:1:9403
+✖ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (192.2713ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   createdAt: 1793256488394,
+  +   error: null,
+  +   operation: 'submit',
+  +   requestKey: 'submit-window',
+  +   result: {
+  +     acceptedAt: 1793256488493,
+  +     agent: {
+  +       id: 'test.agent',
+  +       version: 'vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv'
+  +     },
+  +     runID: '4eaf2be8-4569-4d79-9629-923a558cad90'
+  +   },
+  +   status: 'applied',
+  +   updatedAt: 1793256488493
+  + }
+  - null
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-envelope-mutation-4926fdb1-ea97-463d-ab78-9679029d6d30\mutant\harness\test\t20-http-envelope-repro.test.ts:124:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { requestKey: 'submit-window', operation: 'submit', status: 'applied', result: { runID: '4eaf2be8-4569-4d79-9629-923a558cad90', acceptedAt: 1793256488493, agent: [Object] }, error: null, createdAt: 1793256488394, updatedAt: 1793256488493 },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

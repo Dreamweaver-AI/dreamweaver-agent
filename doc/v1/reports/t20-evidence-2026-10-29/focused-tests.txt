@@ -1,0 +1,33 @@
+✔ T08 continuation state exact enforces canonical JSON byte limit before dispatch (776.6975ms)
+✔ T08 continuation state ascii-over enforces canonical JSON byte limit before dispatch (160.3503ms)
+✔ T08 continuation state utf8-over enforces canonical JSON byte limit before dispatch (146.1708ms)
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (59.8879ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (46.5592ms)
+✔ T09 exact-limit full report is preserved (50.2499ms)
+✔ T09 oversized full report is diagnosed without settlement (42.0557ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (44.2178ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (45.1038ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (39.6339ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (42.5773ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (40.0957ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (45.7525ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (50.9387ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (43.3264ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (493.2993ms)
+✔ T09 concurrent checkpoint is busy and missing lookup safely replays the original operation (393.8167ms)
+✔ T09 rejected cycle checkpoint releases the Context for a valid save (219.1464ms)
+✔ T09 rejected bigint checkpoint releases the Context for a valid save (208.7977ms)
+✔ T20 a report that exceeds the transport envelope leaves a bounded diagnostic without re-execution (290.536ms)
+ℹ {"requestKey":"report-envelope","runID":"4b965113-377f-45bc-b0ba-1972d77afe70","actionID":"c9c720a5-4f93-47cc-bc08-c806706a9bda","attemptID":"df97d3c5-438c-410a-86bd-7b7adbe39d10","reportDigest":"f3f86f84e35d3796eb191251f5c428a3a3b229143829473080509cfea7ef828f","providerLog":"c9c720a5-4f93-47cc-bc08-c806706a9bda df97d3c5-438c-410a-86bd-7b7adbe39d10","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (291.2054ms)
+ℹ {"requestKey":"frame-bytes","runID":"169568b1-cf53-40f3-8452-02f4b4106ad0","frameID":"b63f6d40-a3e4-40de-9e98-497ed287d20c","actionIDs":["5d6e3097-9dc9-44ca-a4fa-ba407eaa73f8","fedf1bd6-c094-4c83-8350-9519a675902b"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (323.2711ms)
+ℹ {"requestKey":"compat","runID":"9bc874df-e5d4-4172-b7fc-f60490b52793","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2731.9212

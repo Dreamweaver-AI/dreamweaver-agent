@@ -1,0 +1,10 @@
+✔ T19 quiesce retries when a claim commits between receipt read and the write lock (162.152ms)
+ℹ {"claimRequestID":"race-claim","roundID":"f352c3c3-3314-4e12-bb7e-cd6f0ede5a8f","jobID":"89f1216c-4230-426f-a578-b3c0e4297732","assignmentID":"racing-assignment","gate":0,"expiredAt":1000}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 759.729

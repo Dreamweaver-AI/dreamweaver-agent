@@ -1,0 +1,60 @@
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (49.5341ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (42.2041ms)
+✔ T09 exact-limit full report is preserved (43.3178ms)
+✔ T09 oversized full report is diagnosed without settlement (47.363ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (52.2415ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (50.9739ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (46.6263ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (42.4231ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (39.9009ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (43.6948ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (40.4834ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (39.867ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (40.2953ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (38.7156ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (488.4397ms)
+✔ T09 concurrent checkpoint is busy and missing lookup safely replays the original operation (425.1467ms)
+✔ T09 rejected cycle checkpoint releases the Context for a valid save (217.527ms)
+✔ T09 rejected bigint checkpoint releases the Context for a valid save (229.3893ms)
+✔ T17 Run history authorizes original and rewritten Action refs per page and fragment, including restart (934.4344ms)
+ℹ {"runID":"c3cb46be-bea9-42c2-8544-1b34ddf51316","eventID":"208decc9-d8a7-45d3-ad30-710fbb36d9b6","sequence":42,"actionID":"61ec1b77-8d72-41ec-9e10-186a300e7f86","originalRef":{"id":"test.original","version":"1"},"fixedRef":{"id":"test.echo","version":"1"},"decisionCursor":"eyJoaWdoIjo0NCwicG9zaXRpb24iOjE2fQ.QOY-hx62S0F1grYWgdxqZ5aceAQMKwmfhMT17ihOjQw","fragmentBlocked":true,"revokedOriginal":"FORBIDDEN","revokedFixed":"FORBIDDEN","fragmentRevocation":"TRANSPORT_UNCERTAIN","afterRestart":"208decc9-d8a7-45d3-ad30-710fbb36d9b6"}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: normal (463.3411ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"9fb5d351-361c-49d4-807a-6aa1ef4b370a","actionID":"a115df53-af55-43fc-9ef1-245d25284ff6","attemptID":"ba32fc00-619a-41c6-bf4a-23c5795a52e3","operationID":"58496887-0f28-4bb9-9cb7-68eb09a64229","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"saved","executeCalls":1}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: tampered (454.1868ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"754947f2-4e21-4af1-ad0e-2c89897eeacd","actionID":"692c8194-8b43-4c95-bd28-499e77b7629d","attemptID":"8a8d652b-429e-4281-a784-270d7af7e2a4","operationID":"b0024a4e-a91f-45b4-9003-6665bb6681ae","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"readCheckpoint","executeCalls":1}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: lost (448.6322ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"cbac7111-4de3-4a3c-aa2c-19ad35d92ff6","actionID":"c9c7a7ca-959d-4287-bd2e-0b637dfc92e7","attemptID":"dff9e345-ded1-4c55-b4c0-f2c5598ce638","operationID":"d25e7a81-4230-41c8-9f52-54c0459aa047","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"readCheckpoint","executeCalls":1}
+✔ T20 Action fragments recheck current task and target authorization (673.8572ms)
+✔ T20 cached version snapshots recheck the originally returned Ref (34.0998ms)
+✔ T20 a fragmented adoption rechecks authorization without reapplying its command (99.958ms)
+✔ T20 an oversized version rejection remains a deterministic error and receipt (79.728ms)
+✔ T20 large checkpoint upload confirms the original receipt (572.0176ms)
+ℹ {"runID":"e539c017-8de6-4dee-a0a8-c770a16193ec","actionID":"ed7400ea-c2a4-4e49-8ec7-f4e32164e527","attemptID":"3e40be0a-6b15-4f8e-8efd-fd1543af909c","operationID":"cd7a5c21-749c-479c-9164-ea42a10949a1","requestID":"a2c15af4-1b7f-4edf-a869-fb93a279c359","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":false,"lookupOperationID":null,"checkpointCount":1,"executed":1}
+✔ T20 large checkpoint upload confirms the original receipt after response loss (494.3617ms)
+ℹ {"runID":"bdb1a43b-4d15-4b29-bbf9-5177beddc210","actionID":"eae187b9-d7d1-4edb-9825-d23c217295ab","attemptID":"fc5d100f-a95f-418d-b4f9-6723acfadf84","operationID":"25ca7fbc-ceaf-4a32-af21-e90a03eec2ae","requestID":"a2805f6f-997f-4229-8f36-eb959bcbd419","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":true,"lookupOperationID":"25ca7fbc-ceaf-4a32-af21-e90a03eec2ae","checkpointCount":1,"executed":1}
+✔ T20 checkpoint fragments preserve the original receipt: authorization (434.7869ms)
+ℹ {"scenario":"authorization","actionID":"852e19d2-02d3-446a-a457-8d9a0bcbe2aa","attemptID":"d5faa282-25d5-4abb-9778-56c5a104fb20","operationID":"b64306d4-2e89-4a07-aac5-6ca667a44ea7","requestID":"da7bf3a5-a345-4fa9-bc29-205faa4abd2e","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: expired (390.5556ms)
+ℹ {"scenario":"expired","actionID":"8d59d4b5-6d9f-4fd5-a8b8-b268f038faa9","attemptID":"ebaa187a-a057-412f-91e0-f9180d122452","operationID":"7430851d-e4c3-44d6-a83b-7ae6bb34894b","requestID":"7b168da8-5bed-4785-ac91-d308bdafd7b4","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: session-expired (345.5245ms)
+ℹ {"scenario":"session-expired","actionID":"95868ebf-fa58-45dc-bcb2-b98ca4d21715","attemptID":"086917ca-3c2c-4dcc-936a-1947c6f2fa90","operationID":"d4000fee-8025-45f9-8f31-c7bb6f94c1ea","requestID":"616ca735-aac3-4da6-b6ff-325bde9c6429","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: lost-response (345.4606ms)
+ℹ {"scenario":"lost-response","actionID":"3e4d1c31-216f-4635-9f18-2f1ed76160a8","attemptID":"0a217414-45b9-458b-9474-684add67dec0","operationID":"14bbfff1-f443-48a3-86a6-a57215adc6c5","requestID":"950f2bcf-9f56-48f5-ab1d-e1ae1a3d6315","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":1,"checkpointCommits":1}
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (3796.3847ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"ebbfb5fe-c1f3-4e6f-94e0-77491d20bce7","frameID":"6b463c34-ca89-4fc4-a118-accb3903259c","assignmentID":"972aafca-1dc9-43c8-8a9b-17b520003ec1","actionID":"6536f3de-b4c4-4b85-86cc-cecfcec31cde","keyBytes":600000,"transferID":"10d38d93-3536-418f-81cc-09a2bbc5fdd8","digest":"5e185a08837e9c5cd164c28b66d86020fe4e3c902111c6c076a02ebd52035177","originalRequestID":"c9ff75c9-d03f-48bb-a96b-08877a9d7fbd","fragments":3,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"6536f3de-b4c4-4b85-86cc-cecfcec31cde","attempt_id":"6705022d-ac1b-4685-b9fd-388eb7d462ac"}]}
+✔ T20 a small rewrite request receives a bounded exact report acknowledgement (976.5551ms)
+ℹ {"runID":"11b63323-5ed3-4c99-8abc-fae9aab223c1","actionID":"1a6a0dc7-d446-45cd-93d3-8f8679cd2fa5","attemptID":"2a812e80-2b73-4172-89a9-2147f17dcbce","rewriteBytes":17482,"receiptBytes":264,"echoVersion":"2","executeCalls":1}
+✔ T20 negotiated response fragments preserve complete UTF-8 results and recheck each source (140.3456ms)
+✔ T20 fragment snapshots expire and explicit release removes them (1.1866ms)
+✔ T20 exhausted fragment staging cannot mark a committed mutation rejected (1866.2127ms)
+✔ T20 fragmented domain rejection preserves its original code, details and disposition (7.2263ms)
+✔ T20 negotiated long bindings preserve successful and rejected RPC correlation (16.5461ms)
+✔ T20 aborting a fragmented response releases its snapshot without returning partial success (21.9716ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9104.2105

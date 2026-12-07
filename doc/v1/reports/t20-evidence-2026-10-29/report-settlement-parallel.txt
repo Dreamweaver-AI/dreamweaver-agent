@@ -1,0 +1,12 @@
+✔ legal report resumes its confirmed offset across a five-second call deadline (12367.5009ms)
+ℹ {"first":{"id":"145dd12d-9563-4224-983f-db6a4a1c0f66","offset":0,"digest":"3da08d300132a796cb9ea8c5c32bfb138aaf858126c521dd75d41c66e170fe3b","expiry":1793266134688},"next":{"id":"145dd12d-9563-4224-983f-db6a4a1c0f66","offset":1048576,"digest":"3da08d300132a796cb9ea8c5c32bfb138aaf858126c521dd75d41c66e170fe3b","expiry":1793266138759},"independentEffects":1}
+ℹ {"stage":"report settled; starting SDK getAction","sizes":{"action_snapshot":3301440,"action_request":114,"action_outcome":1100031},"runs":[{"snapshot":672}]}
+ℹ SDK getAction query completed
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12759.5111

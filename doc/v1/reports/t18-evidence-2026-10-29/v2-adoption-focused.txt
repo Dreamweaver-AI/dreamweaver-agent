@@ -1,0 +1,12 @@
+✔ T18 durable adoption, CAS, offline rollback, lost response and authorization (182.7445ms)
+✔ T18 pointer, command and history roll back together on a history write failure (100.6139ms)
+✔ T18 accepted Run keeps its old Ref and reports unavailable when only the new version remains online (143.089ms)
+✔ T18 preserves value limits and legacy rejection while v2 returns complete version receipts (125.7823ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 906.0837

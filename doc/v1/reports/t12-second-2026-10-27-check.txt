@@ -1,0 +1,889 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json && node -e "require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')"
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (346.913ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (2.1705ms)
+✔ private entries allow assembly and the Execution-only Core seam (2.0371ms)
+✔ public facade selects named exports instead of exposing module barrels (1.7278ms)
+✔ reused options changed to another signal: success removes the original abort listener (98.9204ms)
+✔ reused options changed to another signal: rejected removes the original abort listener (17.3403ms)
+✔ reused options changed to another signal: disconnect removes the original abort listener (20.4413ms)
+✔ reused options changed to another signal: close removes the original abort listener (16.8599ms)
+✔ credential provider pending with another signal: original abort stays pre-send and cleans up (12.7446ms)
+✔ credential provider pending with another signal: close stays pre-send and cleans up (10.6899ms)
+✔ reused options changed to undefined: success removes the original abort listener (15.4418ms)
+✔ reused options changed to undefined: rejected removes the original abort listener (13.5246ms)
+✔ reused options changed to undefined: disconnect removes the original abort listener (18.0214ms)
+✔ reused options changed to undefined: close removes the original abort listener (12.7074ms)
+✔ credential provider pending with undefined: original abort stays pre-send and cleans up (11.4798ms)
+✔ credential provider pending with undefined: close stays pre-send and cleans up (12.2838ms)
+✔ pre-aborted signal and zero timeout retain rejected pre-send classification (9.867ms)
+✔ signal and timeout are read once before credential and network work (10.4755ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (3377.5834ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (347.4936ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (204.8707ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (191.3785ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (191.1791ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (155.4276ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (192.7213ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (137.0312ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (250.6089ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (158.1801ms)
+✔ invalid coordinator limits and port do not fence the running coordinator (232.7372ms)
+✔ an occupied listener port does not acquire coordinator authority (171.8281ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (264.7728ms)
+✔ takeover while the request body is arriving is fenced before dispatch (130.3672ms)
+✔ a read-only handler paused across takeover cannot return data from the old endpoint (129.4093ms)
+✔ a prepared listener rejects handshakes until the deferred store claims authority (158.6333ms)
+✔ the transport preserves a known mutation receipt instead of rejecting it after authority changes (21.6456ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (127.1957ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (628.4791ms)
+ℹ {"boundary":"after-intent","killedPID":9956,"intendedWriteID":"424ac585-2138-406c-96bf-9a323691678e","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (1075.1725ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":38156,"intendedWriteID":"80458667-46f4-4e51-a412-90b10c18aa4b","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (3372.2776ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (1001.83ms)
+ℹ {"writerPIDs":[74632,72020],"versions":[1,2],"effectWriteIDs":["ce4a5b3d-d286-4fb4-8602-73f6db6c6425","3cfa4a97-1e26-45eb-a296-3c571374d2b1"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (116.2186ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (300.0593ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (157.1515ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"fe8f7b57-71c1-4e42-9f17-445d615dd52d","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793088756564,"reportedWriter":null,"observedProviderPID":86460}}
+✔ resource identity/content/version and actual writer log survive reopening (125.7733ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":86460,"writeID":"8c3404de-5ed1-4eaa-8a54-d951145a9f43"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.8643ms)
+✔ closing during a delayed registration fences its later arrival and leaves no online session (392.6807ms)
+✔ closing after a committed registration loses its response still unregisters the original incarnation (175.1016ms)
+✔ Session close bounds an already draining asynchronous contract violation and retains its first report (188.0609ms)
+✔ SDK createNode rejects a policy config one byte above maxValueBytes before any registration (300.9888ms)
+✔ raw node registration cannot bypass the per-value policy config limit or persist a rejected request (173.8441ms)
+✔ SDK and raw registration accept the exact UTF-8 JSON byte boundary for each policy config (228.7349ms)
+✔ maxValueBytes applies to each policy config rather than their aggregate or registration metadata (166.7995ms)
+✔ validated policy configs are copied before callers mutate their original input (130.9953ms)
+✔ lowering maxValueBytes preserves an accepted registration replay while rejecting a new oversized registration (151.8225ms)
+✔ T06 private Driver eligibility prevents pre-confirmation, blocked and prior-epoch work (159.356ms)
+✔ internal node protocol uses a separate authenticated endpoint and current explicit worker grants (266.8647ms)
+✔ node registration cannot bypass policy definition authorization (90.9018ms)
+✔ node protocol strictly rejects invalid assignments, contradictory conclusions and unknown fields before dispatch (119.0416ms)
+✔ old coordinator endpoint cannot dispatch internal node requests after a real SQLite takeover (108.6051ms)
+✔ node mutation preserves a committed receipt and treats an invalid post-handler response as uncertain (213.3412ms)
+✔ original business authorization is current, complete and independent of the worker credential (1.5131ms)
+✔ SDK pure validation preserves class receivers and the registered callbacks for Agent and Capacity (533.4883ms)
+✔ SDK node assembly checks policy config JSON bytes and accepts the exact published limit (164.3596ms)
+✔ revoked subjects at the head of a bounded claim scan do not starve a later eligible job (1827.3493ms)
+✔ a report cannot be accepted when its assignment expires between use-case preparation and the atomic commit (177.7465ms)
+✔ worker definition revocation while a claim scan yields prevents allocation and its receipt (1784.5626ms)
+✔ node assembly checks fixed definitions, dependency factories and required selected policies (7.9942ms)
+✔ pure node work selects the registered fixed callback and preserves the full assignment against callback mutations (1.5595ms)
+✔ uncertain claims retry the same request identity and reports reuse the real rejection (7.6465ms)
+✔ a returned asynchronous validator remains unfinished until its promise actually exits (14.9423ms)
+✔ T04 v5 upgrade retains all published checksums and typed node configuration bindings (89.3041ms)
+✔ T04 deadline guards include SQLite lock waiting without invoking host clock under the lock (70.4594ms)
+✔ T04 a deadline cannot change semantic identity or erase an already determined receipt (76.3922ms)
+✔ T04 package SDK registers fixed definitions before start and runs real input/output validators only (478.8056ms)
+✔ T04 independent installed consumer creates and starts a node using only the package name (3415.0934ms)
+✔ T04 official node retries lost registration, claim and report responses with the original semantic identity (317.9357ms)
+✔ T04 active node identity conflicts, expiry replacement and incarnation fencing are durable (186.2329ms)
+✔ T04 worker node/definition grants and original business subject are checked independently (187.8979ms)
+✔ T04 lost HTTP claim response replays the exact assignment and conflicting identities are rejected (273.8407ms)
+✔ T04 two workers reassign stable jobs and fence old assignments without extending round deadline (223.7807ms)
+✔ T04 worker ownership, offline reassignment and replacement incarnations isolate every former reporter (252.3226ms)
+✔ T04 catalog, original assignments and absolute preparation deadlines survive coordinator restart (241.557ms)
+✔ T04 expired/superseded unassigned rounds close and stale reports cannot revive them (291.3169ms)
+✔ T04 stale coordinator endpoints cannot register, allocate or adopt validation conclusions (218.361ms)
+✔ T04 creation and registration failures do not leave partially persisted atomic records (108.0691ms)
+✔ T04 preparation identity and replacement persist exact contents without restarting the total budget (186.4293ms)
+✖ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (161.1991ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (180.0395ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (95.1606ms)
+✔ T05 v7 upgrade preserves pending commands and uses a covering index for bounded submit scans (118.9337ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (96.906ms)
+✔ submit preparation migration retains existing records and fixes its owner, round and limits (92.1255ms)
+✔ absence conditions and mutations share the write lock, and receipt replay skips current conditions (78.6811ms)
+✔ domain history is atomic with its operation and is not duplicated by replay (102.9146ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (95.743ms)
+✔ startup rejects a missing schema object even with matching migration metadata (91.6177ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (60.9237ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (88.0773ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (85.2067ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (130.7245ms)
+✔ busy timeout is finite and does not leave a partial commit (120.8447ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (85.8877ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (58.5995ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (59.7297ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (61.2492ms)
+✔ command identity/rejection constraints and required recovery facts are retained (67.0461ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (93.84ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (116.3644ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (133.5994ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (138.9399ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (97.992ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (197.5129ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (94.5217ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (68.3291ms)
+✔ deferred coordinator preparation cannot claim or commit before explicit activation (93.2746ms)
+✔ explicit activation is monotonic and single-use; read-only observers remain readable (102.6802ms)
+✔ activation acknowledgement loss freezes the prepared store and never rolls the epoch back (119.4964ms)
+✔ T06 Driver queues use bounded route and deadline indexes without sorting (92.2525ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (870.93ms)
+ℹ {"killedPID":16496,"recoveryPID":22692,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (1069.5705ms)
+ℹ {"killedPID":10816,"recoveryPID":22692,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793088758686,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (1705.4496ms)
+ℹ {"results":[{"phase":"result","pid":72440,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793088760375,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":33676,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (1222.2296ms)
+ℹ {"oldPID":22692,"takeoverPID":86488,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":86488,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793088761669,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (22.7923ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (1.2752ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.7586ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.6391ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (6.0638ms)
+✔ SDK copies values and omits undefined only at declared optional fields (1.423ms)
+✔ V02 public schemas reject unknown fields, including nested structures (1.0952ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.5189ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (1.8556ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (1.1118ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.9157ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.9468ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.9426ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.3716ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.7943ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.4087ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (1.3613ms)
+✔ applied command receipts contain the original operation return shape (2.6254ms)
+✔ runtime SDK exports only the contracted connection and error class (0.1532ms)
+✔ T05 replay survives changed limits, offline node and lost response (550.0537ms)
+✔ T05 old coordinator is fenced and late input validation cannot accept after deadline (275.3661ms)
+✔ T05 credential rotation leaves an in-flight pending submit uncertain and the refreshed caller recovers one Run (487.9701ms)
+✔ T05 takeover leaves an already pending old call uncertain and the replacement recovers one Run (413.286ms)
+✔ T05 first unauthenticated requests and new requests to a fenced endpoint remain rejected without registering commands (133.7786ms)
+✔ T05 revoked access cannot reveal a pending command's rejection, but restored access replays its durable rejection (165.0757ms)
+✔ T05 pending submit resolves current defaults at admission, preserves overrides and fixes applied limits (594.7684ms)
+✔ T05 pending submit rechecks the current deployment maximum and durably rejects without a Run (285.4522ms)
+✔ T05 pending submit waiters share one scheduled scan instead of each rescanning the queue (203.2834ms)
+✔ T05 bounded keyset batches yield between pages and reach a ready tail behind pending commands (596.6774ms)
+✔ T05 before-COMMIT unknown cannot be guessed as rejected (451.4057ms)
+✔ T05 after-COMMIT unknown cannot be guessed as rejected (252.6818ms)
+✔ T05 real SDK submit executes fixed validator, atomically accepts and replays the durable receipt (737.1763ms)
+✔ T05 invalid input and unknown version reject without creating a Run (249.0888ms)
+✔ T05 pending submission survives caller abort and coordinator restart using the original deadline (264.944ms)
+✔ T05 preparation deadline rejects durably and never creates a Run after the node returns (174.6144ms)
+✔ T05 default pointer changes require real revalidation within the original preparation round (241.7473ms)
+✔ T05 authorization is checked before replay and denied calls do not reserve another principal's key (189.8702ms)
+✔ T05 a key already occupied by a different command cannot be reused for submit (154.6514ms)
+✔ T05 acceptance write failures roll back command, Run, work item and history as one transaction (568.5664ms)
+✔ T05 an invalid conclusion for the old default cannot reject a newly selected version (228.1635ms)
+✔ T05 querying pending or rejected default-version commands requires access to their fixed candidate (174.6528ms)
+✔ T05 an oversized request for an unauthorized default version cannot reserve a command key (163.9311ms)
+✔ T05 uncertain authority reads cannot claim a pending submit was rejected, while takeover fences the old endpoint (167.1995ms)
+✔ T06 core.start atomic batch rolls back at its last write and can then complete (697.4763ms)
+✔ T06 core.complete atomic batch rolls back at its last write and can then complete (397.8142ms)
+✔ T06 core.start before COMMIT unknown preserves original evidence and stops the use case (195.8206ms)
+✔ T06 core.start after COMMIT unknown preserves original evidence and stops the use case (201.4055ms)
+✔ T06 core.complete before COMMIT unknown preserves original evidence and stops the use case (269.6494ms)
+✔ T06 core.complete after COMMIT unknown preserves original evidence and stops the use case (279.9601ms)
+✔ T06 throw retains its frame and blocks without fabricating a terminal outcome (588.6982ms)
+✔ T06 illegal retains its frame and blocks without fabricating a terminal outcome (284.2856ms)
+✔ T06 output retains its frame and blocks without fabricating a terminal outcome (292.9523ms)
+✔ T06 dispatch retains its frame and blocks without fabricating a terminal outcome (252.4776ms)
+✔ T06 missing fixed Agent version blocks and retains the accepted receipt and initial frame (226.6609ms)
+✔ T07 missing fixed Agent before start blocks without creating a frame (198.1266ms)
+✔ T06 independent consumer registers an echo Agent and completes through SDK, HTTP and SQLite; receipt survives restart (3975.6379ms)
+✔ T06 internal maxFrames gate preserves the original Run without start or frame (178.6562ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: before (89.7039ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: after (82.0237ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: mismatch (77.869ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: work-mismatch (117.1993ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: grant-mismatch (87.3981ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: before (115.0079ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: after (110.3132ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: mismatch (113.1336ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: business-mismatch (112.9012ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: grant-mismatch (114.8465ms)
+✔ T06 successful unknown completion checks durable output validation: valid (120.0091ms)
+✔ T06 successful unknown completion checks durable output validation: validation-mismatch (130.1653ms)
+✔ T06 expired Driver assignment re-evaluates the same immutable frame and late report cannot overwrite completion (812.6036ms)
+✔ T06 duplicate and altered Driver reports cannot overwrite the completed Run (1071.4005ms)
+✔ T07 real node replays a Driver claim whose HTTP response was lost (744.4937ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (655.5073ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (424.8877ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (470.7399ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (406.3612ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (441.1489ms)
+✔ disconnect fences new operations while the in-flight context survives until its conservative deadline (1.6036ms)
+✔ only a confirmed renewal extends the deadline, from its send time (0.3536ms)
+✔ reconnection needs verification and cannot revive a context expired while awaiting it (0.3967ms)
+✔ a later disconnect invalidates an in-flight verification (0.3825ms)
+✔ a rejected revalidation permanently aborts the original context (0.3533ms)
+✔ T07 lost claim response replays the original Action attempt and expiry without extending it (92.3538ms)
+✔ T07 an empty claim receipt remains empty after the owner releases (78.9912ms)
+✔ T07 Run and Action leases are independent and stale transaction guard rolls back business writes (83.9579ms)
+✔ T07 revoked incarnation cannot assert, renew, release, or commit under its old grant (73.162ms)
+✔ T07 renewal requires the exact owner and extends only the confirmed grant (75.7956ms)
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (85.7858ms)
+✔ T07 v10 upgrade derives terminal state from an already completed Run (98.207ms)
+✔ T07 formal completion atomically marks the Run terminal for business claims (554.6826ms)
+✔ T07 concurrent identical claim requests return the persisted receipt to both callers (1151.1165ms)
+✔ T07 concurrent identical renew requests return the persisted receipt to both callers (1215.6777ms)
+✔ T07 expired initial start owner is replaced before Core.start and its late acknowledgement is rejected (880.7085ms)
+✔ T07 lost start acknowledgement response revalidates and replays the same acknowledgement (436.5107ms)
+✔ T07 start confirmation unknown before commit keeps the original operation isolated (295.0988ms)
+✔ T07 start confirmation unknown after commit keeps the original operation isolated (301.2659ms)
+✔ T08 duplicate rejects the whole batch without external dispatch (726.9926ms)
+✔ T08 budget rejects the whole batch without external dispatch (371.2374ms)
+✔ T08 mixed-agent rejects the whole batch without external dispatch (370.5236ms)
+✔ T08 rewrite-key rejects the whole batch without external dispatch (380.138ms)
+✔ T08 rewrite-kind rejects the whole batch without external dispatch (376.1266ms)
+✔ T08 rewrite-forbidden rejects the whole batch without external dispatch (405.6125ms)
+✔ T08 missing-fixed rejects the whole batch without external dispatch (366.1054ms)
+✔ T08 missing-pointer rejects the whole batch without external dispatch (451.2118ms)
+✔ T08 two rewritten Capacity actions commit together with suspension after atomic rollback (1146.3383ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: valid (222.5933ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-wait-event (140.8665ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-action-event (140.3093ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: preparation-mismatch (145.3946ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: validation-mismatch (152.5303ms)
+✔ T08 offline validation retains its original deadline until timeout (688.0782ms)
+✔ T08 offline validation retains its original deadline across coordinator restart (368.4953ms)
+✔ T08 remote preparation reassignment keeps the round deadline and fences the old report (594.2964ms)
+✔ T08 suspend unknown before commit retains original identity (1099.7263ms)
+✔ T08 suspend unknown after commit retains original identity (744.7248ms)
+✔ T08 suspend atomicity negative control (772.2044ms)
+✔ T08 changing a default pointer during remote admission revalidates inside the original deadline (1120.9914ms)
+✔ T08 subject authorization revoked after finalize ack blocks batch commit (996.1171ms)
+✔ T08 worker-node authorization revoked after finalize ack blocks batch commit (860.1194ms)
+✔ T08 worker-definition authorization revoked after finalize ack blocks batch commit (790.6112ms)
+✔ T08 asynchronous admission releases the Driver slot and serializes preparations (1319.6504ms)
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (119.6923ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (83.9821ms)
+✔ T09 exact-limit full report is preserved (85.105ms)
+✔ T09 oversized full report is diagnosed without settlement (81.2183ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (86.9026ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (93.1456ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (93.1814ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (102.8129ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (97.9448ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (100.0601ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (68.4976ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (72.3071ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (1292.9141ms)
+✔ T09 concurrent checkpoint is busy and missing receipt blocks until recovery (878.6449ms)
+✔ T09 before execute intent uncertainty revalidates and replays its identity (1196.5023ms)
+✔ T09 before execute intent uncertainty cannot dispatch after expiry (906.341ms)
+✔ T09 after execute intent uncertainty revalidates and replays its identity (814.3965ms)
+✔ T09 after execute intent uncertainty cannot dispatch after expiry (1000.2267ms)
+✔ T09 a dispatched external request may take effect after its original lease expires (1011.6839ms)
+✔ T09 create-failed preserves the managed dispatch boundary (1088.2398ms)
+✔ T09 create-expired preserves the managed dispatch boundary (840.9199ms)
+✔ T09 create-cancel preserves the managed dispatch boundary (952.7044ms)
+✔ T09 authorize-expired preserves the managed dispatch boundary (1031.807ms)
+✖ T09 authorize-revoke-capacity preserves the managed dispatch boundary (3314.8093ms)
+✖ T09 authorize-revoke-policy preserves the managed dispatch boundary (3246.0859ms)
+✖ T09 execution-input-invalid preserves the managed dispatch boundary (95.2693ms)
+✖ T09 execution-policy-reject preserves the managed dispatch boundary (90.1737ms)
+✖ T09 execution-policy-failed preserves the managed dispatch boundary (89.0428ms)
+✖ T09 dispose-failed preserves the managed dispatch boundary (106.3024ms)
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (1074.459ms)
+✔ T09 start queue yields after filtered page and reaches eligible tail (146.8328ms)
+✔ T09 start queue yields after filtered page and rechecks worker access (120.7008ms)
+✔ T09 finalize queue yields after filtered page and reaches eligible tail (169.9376ms)
+✔ T09 finalize queue yields after filtered page and rechecks worker access (156.6927ms)
+✔ T09 action queue yields after filtered page and reaches eligible tail (198.0326ms)
+✔ T09 action queue yields after filtered page and rechecks worker access (182.616ms)
+✔ T09 a new Attempt reconciles an uncertain prior execution with fresh dependencies (1239.2235ms)
+✔ T09 suspend unknown complete evidence permits Action execution (983.6975ms)
+✔ T09 suspend unknown missing evidence isolates Action execution (878.955ms)
+✔ T10 observation, measurement, result, fact and results winner roll back and commit together (1093.8233ms)
+✔ T10 negative control: bypassing execute source receipt and uniqueness duplicates the same report's observation and metrics (1320.2961ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (1546.616ms)
+✔ T10 revoked worker authorization during output policy await cannot run the validator (1236.877ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (1318.5519ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (972.0589ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (1731.8825ms)
+✖ T10 failure report preserves observation, deduplicates and settles through SDK (3415.3486ms)
+✖ T10 invalid-success report preserves observation, deduplicates and settles through SDK (3297.4608ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (2054.1531ms)
+✖ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (3413.5054ms)
+✖ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (159.8814ms)
+✖ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (144.5122ms)
+✖ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (344.4407ms)
+✔ T10 trusted operator source identities cannot collide when principal and request key contain separators (320.1782ms)
+✔ T10 internal trusted operator observation comes from an authorized pending command and deduplicates (83.9341ms)
+✔ T10 negative control: replacing the trusted source identity on replay breaks the same-source uniqueness oracle (88.4937ms)
+✔ T10 internal remote source requires persisted child and validation evidence: valid (138.8901ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-link (79.9315ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-ref (73.9209ms)
+✔ T10 internal remote source requires persisted child and validation evidence: bad-validation (108.6194ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-proof (84.2415ms)
+✔ T10 internal remote source requires persisted child and validation evidence: illegal-core (74.8011ms)
+✔ T11 maxFrames prevents resume while retaining the winner and fact (1058.6726ms)
+✖ T11 SDK two-Capacity batch suspends, consumes fixed results and completes with queryable checkpoint (1910.3956ms)
+✖ T11 service restart at waiting retains wait and creates the next frame once (4439.8829ms)
+✖ T11 service restart at winner retains wait and creates the next frame once (3400.8562ms)
+✔ T11 Core.resume unknown before preserves original evidence and isolates unresolved work (1491.8821ms)
+✖ T11 Core.resume unknown after preserves original evidence and isolates unresolved work (216.1741ms)
+✖ T11 Core.resume unknown facts-mismatch preserves original evidence and isolates unresolved work (3282.3722ms)
+✖ T11 Core.resume unknown grant-mismatch preserves original evidence and isolates unresolved work (112.4523ms)
+✖ T11 timeout preserves fixed facts and rewaits the pending key (3583.9297ms)
+✖ T11 timeout preserves fixed facts and reuses the original Action key (3411.6232ms)
+✔ T11 timeout preserves fixed facts and retries a changed fact snapshot (7794.2028ms)
+✖ T11 timeout preserves fixed facts and rewaits the pending key (82.7207ms)
+✖ T11 lost wake claim and acknowledgement responses replay their original identities (4467.635ms)
+✖ T11 timeout wins the results/timeout race exactly once (3618.6189ms)
+✖ T11 results wins the results/timeout race exactly once (3417.7055ms)
+✔ T12 ancestor cancellation is visible in the same snapshot and fences a later child write (127.341ms)
+✔ T12 first ancestor barrier retains its cause after a later child barrier (78.5501ms)
+✔ T12 a first direct child cancellation keeps its cause despite a later ancestor cancellation (88.4299ms)
+✔ T12 cancels blocked through Core without Driver or new frame (563.8168ms)
+✔ T12 cancels missing-start-version through Core without Driver or new frame (230.1127ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (1329.8924ms)
+✖ T12 cancel-before-dispatch preserves cancellation and real provider evidence (1135.3801ms)
+✖ T12 cancel-before-report preserves cancellation and real provider evidence (159.2383ms)
+✖ T12 report-before-cancel preserves cancellation and real provider evidence (3254.7412ms)
+✖ T12 a committed complete wins over a later cancellation (3177.0391ms)
+✖ T12 cancellation wins over a Driver completion held in flight (65.8446ms)
+✖ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (80.0325ms)
+✖ T12 cancellation retains an existing Action block without inventing an unknown effect (79.2304ms)
+✔ T12 cancellation Core completion unknown before commit preserves the original operation (491.9588ms)
+✔ T12 cancellation Core completion unknown after commit preserves the original operation (371.0317ms)
+✖ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (102.2474ms)
+✖ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (132.2302ms)
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (125.0003ms)
+✖ T12 conflict late report retains unresolved cancellation block (3475.026ms)
+✖ T12 invalid-output late report retains unresolved cancellation block (236.373ms)
+✖ T12 business revocation after dispatch retains only authorized source evidence (3612.4416ms)
+✖ T12 worker revocation after dispatch retains only authorized source evidence (128.1514ms)
+✖ T12 coordinator restart scans cancelled unknown effects without automatic reconcile or execute (3418.8247ms)
+ℹ tests 343
+ℹ suites 0
+ℹ pass 304
+ℹ fail 39
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20994.3354
+
+✖ failing tests:
+
+test at harness\test\nodes.test.ts:1:26307
+✖ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (161.1991ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  TypeError: fetch failed
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\nodes.test.ts:405:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [TypeError: fetch failed] {
+      [cause]: Error: connect EADDRINUSE 127.0.0.1:49152
+          at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1706:16)
+    },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 authorize-revoke-capacity preserves the managed dispatch boundary (3314.8093ms)
+  Error: Timed out waiting for execution authorization reached
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t09-managed.test.ts:76:47)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 authorize-revoke-policy preserves the managed dispatch boundary (3246.0859ms)
+  Error: Timed out waiting for execution authorization reached
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t09-managed.test.ts:76:47)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 execution-input-invalid preserves the managed dispatch boundary (95.2693ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketOnEnd (node:_http_client:617:5)
+      at Socket.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 execution-policy-reject preserves the managed dispatch boundary (90.1737ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 execution-policy-failed preserves the managed dispatch boundary (89.0428ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t09-managed.test.ts:1:906
+✖ T09 dispose-failed preserves the managed dispatch boundary (106.3024ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t10-reports-http.test.ts:1:719
+✖ T10 failure report preserves observation, deduplicates and settles through SDK (3415.3486ms)
+  Error: Timed out waiting for Action observation and outcome; preparationErrors=[]; reports=[]; processing=[]; rounds=[{"id":"67eefdab-6a88-414f-9aee-d2f589298b36","owner_kind":"command","phase":"input","state":"accepted"},{"id":"7ec80d7e-8479-4186-9504-abc6c0319484","owner_kind":"frame","phase":"dispatch","state":"accepted"}]
+      at <anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-reports-http.test.ts:66:65)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-reports-http.test.ts:61:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t10-reports-http.test.ts:1:719
+✖ T10 invalid-success report preserves observation, deduplicates and settles through SDK (3297.4608ms)
+  Error: Timed out waiting for Action observation and outcome; preparationErrors=[]; reports=[]; processing=[]; rounds=[{"id":"4034bcf4-4326-437b-8919-2a87ee05ad7d","owner_kind":"command","phase":"input","state":"accepted"}]
+      at <anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-reports-http.test.ts:66:65)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-reports-http.test.ts:61:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t10-retryable.test.ts:1:778
+✖ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (3413.5054ms)
+  Error: Timed out waiting for first execute held before external request
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-retryable.test.ts:87:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t10-retryable.test.ts:1:778
+✖ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (159.8814ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t10-retryable.test.ts:1:778
+✖ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (144.5122ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t10-retryable.test.ts:1:778
+✖ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (344.4407ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t11-e2e.test.ts:1:502
+✖ T11 SDK two-Capacity batch suspends, consumes fixed results and completes with queryable checkpoint (1910.3956ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t11-restart.test.ts:1:688
+✖ T11 service restart at waiting retains wait and creates the next frame once (4439.8829ms)
+  Error: Timed out waiting for Run completes after service restart
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-restart.test.ts:77:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t11-restart.test.ts:1:688
+✖ T11 service restart at winner retains wait and creates the next frame once (3400.8562ms)
+  Error: Timed out waiting for wait at winner restart boundary
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-restart.test.ts:63:20)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t11-resume-unknown.test.ts:1:660
+✖ T11 Core.resume unknown after preserves original evidence and isolates unresolved work (216.1741ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t11-resume-unknown.test.ts:1:660
+✖ T11 Core.resume unknown facts-mismatch preserves original evidence and isolates unresolved work (3282.3722ms)
+  Error: Timed out waiting for original resume became uncertain
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-resume-unknown.test.ts:50:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t11-resume-unknown.test.ts:1:660
+✖ T11 Core.resume unknown grant-mismatch preserves original evidence and isolates unresolved work (112.4523ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t11-timeout.test.ts:1:627
+✖ T11 timeout preserves fixed facts and rewaits the pending key (3583.9297ms)
+  Error: Timed out waiting for one result and one in-flight Capacity
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-timeout.test.ts:81:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t11-timeout.test.ts:1:627
+✖ T11 timeout preserves fixed facts and reuses the original Action key (3411.6232ms)
+  Error: Timed out waiting for one result and one in-flight Capacity
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-timeout.test.ts:81:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t11-timeout.test.ts:1:627
+✖ T11 timeout preserves fixed facts and rewaits the pending key (82.7207ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t11-wake-http.test.ts:1:478
+✖ T11 lost wake claim and acknowledgement responses replay their original identities (4467.635ms)
+  Error: Timed out waiting for wake then complete
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-wake-http.test.ts:63:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t11-winner-race.test.ts:1:579
+✖ T11 timeout wins the results/timeout race exactly once (3618.6189ms)
+  Error: Timed out waiting for partial results before race
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-winner-race.test.ts:46:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t11-winner-race.test.ts:1:579
+✖ T11 results wins the results/timeout race exactly once (3417.7055ms)
+  Error: Timed out waiting for partial results before race
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t11-winner-race.test.ts:46:18)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t12-cancel-http.test.ts:1:705
+✖ T12 cancel-before-dispatch preserves cancellation and real provider evidence (1135.3801ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  HarnessError: A valid RPC response was not confirmed
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-cancel-http.test.ts:61:7)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: A valid RPC response was not confirmed
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+        at ClientRequest.emit (node:events:509:28)
+        at emitErrorEvent (node:_http_client:109:11)
+        at Socket.socketErrorListener (node:_http_client:593:5)
+        at Socket.emit (node:events:509:28)
+        at emitErrorNT (node:internal/streams/destroy:170:8)
+        at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at harness\test\t12-cancel-http.test.ts:1:705
+✖ T12 cancel-before-report preserves cancellation and real provider evidence (159.2383ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-cancel-http.test.ts:1:705
+✖ T12 report-before-cancel preserves cancellation and real provider evidence (3254.7412ms)
+  Error: Timed out waiting for dependency create
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-cancel-http.test.ts:45:23)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t12-cancel-http.test.ts:1:8508
+✖ T12 a committed complete wins over a later cancellation (3177.0391ms)
+  Error: Timed out waiting for Core complete before cancellation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-cancel-http.test.ts:100:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t12-cancel-http.test.ts:1:9849
+✖ T12 cancellation wins over a Driver completion held in flight (65.8446ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-cancel-http.test.ts:1:11777
+✖ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (80.0325ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-cancel-http.test.ts:1:15519
+✖ T12 cancellation retains an existing Action block without inventing an unknown effect (79.2304ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-cancel-unknown.test.ts:1:3682
+✖ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (102.2474ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-cancel-unknown.test.ts:1:3682
+✖ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (132.2302ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-late-conflict.test.ts:1:651
+✖ T12 conflict late report retains unresolved cancellation block (3475.026ms)
+  Error: Timed out waiting for original effect sent
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-late-conflict.test.ts:47:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t12-late-conflict.test.ts:1:651
+✖ T12 invalid-output late report retains unresolved cancellation block (236.373ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-report-source-auth.test.ts:1:610
+✖ T12 business revocation after dispatch retains only authorized source evidence (3612.4416ms)
+  Error: Timed out waiting for dispatched provider effect
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-report-source-auth.test.ts:44:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t12-report-source-auth.test.ts:1:610
+✖ T12 worker revocation after dispatch retains only authorized source evidence (128.1514ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketOnEnd (node:_http_client:617:5)
+      at Socket.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t12-restart-unknown-effect.test.ts:1:568
+✖ T12 coordinator restart scans cancelled unknown effects without automatic reconcile or execute (3418.8247ms)
+  Error: Timed out waiting for provider effect completed but execution report held
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t12-restart-unknown-effect.test.ts:45:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

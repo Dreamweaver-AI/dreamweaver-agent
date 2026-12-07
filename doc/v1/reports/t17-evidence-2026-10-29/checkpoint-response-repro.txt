@@ -1,0 +1,10 @@
+T20_RESPONSE_REPRO {"requestKey":"response-admission-repro","runID":"3bc8750b-6f67-42e6-983f-a556c6194311","actionID":"e51f2957-09ca-40da-a900-d798c5702fbd","publishedMaxResponseBytes":2500,"inputBytes":202,"checkpointBytes":1902,"viewBytes":3162,"durableCommandStatus":"applied","readError":"LIMIT_EXCEEDED"}
+✔ T20 reproduction: a legal committed Action may exceed the published single-response budget (675.7354ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 968.2121

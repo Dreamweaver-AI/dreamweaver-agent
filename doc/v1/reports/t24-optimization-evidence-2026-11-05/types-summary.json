@@ -1,0 +1,59 @@
+{
+  "group": "types",
+  "status": "passed",
+  "startedAt": "2026-11-05T09:10:38.654Z",
+  "finishedAt": "2026-11-05T09:10:52.565Z",
+  "steps": [
+    {
+      "name": "build",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.build.json"
+      ],
+      "at": "2026-11-05T09:10:39.420Z",
+      "finishedAt": "2026-11-05T09:10:43.459Z",
+      "elapsedMs": 4038,
+      "timeoutMs": 120000,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "name": "types-source",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "at": "2026-11-05T09:10:43.464Z",
+      "finishedAt": "2026-11-05T09:10:51.767Z",
+      "elapsedMs": 8303,
+      "timeoutMs": 120000,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "error": null
+    },
+    {
+      "name": "types-consumer",
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "-p",
+        "harness/test/consumer/tsconfig.json"
+      ],
+      "at": "2026-11-05T09:10:51.770Z",
+      "finishedAt": "2026-11-05T09:10:52.562Z",
+      "elapsedMs": 792,
+      "timeoutMs": 120000,
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "error": null
+    }
+  ]
+}

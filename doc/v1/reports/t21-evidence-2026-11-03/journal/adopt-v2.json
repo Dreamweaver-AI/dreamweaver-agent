@@ -1,0 +1,21 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-admin"
+  },
+  "request": {
+    "requestKey": "db85d3b2-439e-41ed-b8f7-1f004cea53cb",
+    "kind": "capacity",
+    "ref": {
+      "id": "t21.process-text",
+      "version": "2"
+    },
+    "expectedRevision": 1,
+    "evidence": {
+      "reason": "Explicit fixed-v2 probe matches ASCII contract",
+      "runID": "7f94dbcf-c657-419f-bb37-b19e9ab0fb11",
+      "receiptID": "1af3b188-af06-4561-9bf9-b99982840ada"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+✖ T10 unavailable output validation preserves the original side-effect report past its deadline (505.1213ms)
+✖ T10 revoked output validation preserves the original side-effect report past its deadline (367.3156ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1258.7763
+
+✖ failing tests:
+
+test at harness\test\t10-pending-report.test.ts:1:611
+✖ T10 unavailable output validation preserves the original side-effect report past its deadline (505.1213ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'VERSION_UNAVAILABLE'
+  
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-pending-report.test.ts:71:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'VERSION_UNAVAILABLE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t10-pending-report.test.ts:1:611
+✖ T10 revoked output validation preserves the original side-effect report past its deadline (367.3156ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'VERSION_UNAVAILABLE'
+  
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t10-pending-report.test.ts:71:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'VERSION_UNAVAILABLE',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

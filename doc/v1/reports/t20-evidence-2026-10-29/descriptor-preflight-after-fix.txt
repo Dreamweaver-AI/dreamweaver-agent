@@ -1,0 +1,12 @@
+✔ T20 Action fragment descriptor checks large ancestry bytes before materializing dependencies (300.5466ms)
+ℹ {"actionID":"alice-action","runID":"alice-root","snapshotBytes":1500618,"descriptorBudget":1780,"descriptorReads":0,"revoked":"FORBIDDEN"}
+✔ T20 descriptor refuses an ancestor that grows between preflight and fetch (119.1057ms)
+ℹ {"actionID":"alice-action","runID":"alice-root","mutatedBetweenReads":true,"oversizedReads":0,"descriptorBudget":1780}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 640.7425

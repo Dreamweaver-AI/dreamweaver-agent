@@ -1,0 +1,12 @@
+Command: node --import tsx --test harness/test/t20-checkpoint-fragment-deadline.test.ts
+Excerpt captured before the checkpoint acknowledgement change, Windows x64, Node.js 24.17.0.
+
+✖ T20 legal checkpoint confirmation is not lost during many bounded response fragments (5394.0071ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"af331920-172f-4e58-a442-76083113b1f8","actionID":"85645e29-e2bd-42fb-9988-96b2e3e42e64","attemptID":"6c7e6174-3753-412b-97d0-512fdd395321","operationID":"cecf2bfd-d762-45c7-b420-40d74b2ccf2c","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":73,"first":"readCheckpoint","executeCalls":1}
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+
+AssertionError: an already committed legal checkpoint should confirm without restarting its transfer
+actual: 'readCheckpoint'
+expected: 'saved'

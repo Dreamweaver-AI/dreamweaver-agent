@@ -1,0 +1,23 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (20388.5975ms)
+ℹ {"first":{"id":"7c5db9fe-c7c7-4e9c-a5f9-11b8a148a902","offset":0,"digest":"bee15393ed8a810603779c337296132e5fc80288c250f60fcc9f1d15785634a9","expiry":1793264978720},"next":{"id":"7c5db9fe-c7c7-4e9c-a5f9-11b8a148a902","offset":1048576,"digest":"bee15393ed8a810603779c337296132e5fc80288c250f60fcc9f1d15785634a9","expiry":1793264982822},"independentEffects":1}
+ℹ {"errors":["TRANSPORT_UNCERTAIN:RPC wait ended after the request may have been sent","TRANSPORT_UNCERTAIN:A valid RPC response was not confirmed","REQUEST_CONFLICT:Operation identity is bound to different content"],"work":[{"kind":"action","stage":"report_pending"},{"kind":"run","stage":"waiting"},{"kind":"submit","stage":"done"}],"validations":[{"state":"accepted"},{"state":"accepted"},{"state":"assigned"}],"reports":[{"state":"validation"}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20766.6864
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.test.ts:1:777
+✖ legal report resumes its confirmed offset across a five-second call deadline (20388.5975ms)
+  Error: Timed out waiting for authoritative report settlement
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-resume.test.ts:79:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

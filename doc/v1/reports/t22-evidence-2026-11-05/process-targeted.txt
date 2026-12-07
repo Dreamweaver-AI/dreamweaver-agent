@@ -1,0 +1,9 @@
+Console transcript captured from exec_command (exit 0), cwd C:\Dev\dreamWeaver\package:
+HARNESS_T22_DIR=.artifacts/t22-targeted-2026-11-05-g
+node --import tsx --test --test-concurrency=1 --test-name-pattern="S3|S5-cancel|S8-restart-lease-expired" harness/test/t22-process-boundaries.test.ts
+✔ T22 S3-effect-idempotent (3140.3666ms)
+✔ T22 S3-effect-opaque (6002.3801ms)
+✔ T22 S3-effect-spooled (3363.4822ms)
+✔ T22 S5-cancel-first-late-success (3241.2255ms)
+✔ T22 S8-restart-lease-expired (4244.1591ms)
+tests 5; pass 5; fail 0; cancelled 0; skipped 0; duration_ms 20692.3814

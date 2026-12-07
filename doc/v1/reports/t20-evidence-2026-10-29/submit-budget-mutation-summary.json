@@ -1,0 +1,5 @@
+{
+  "baselineExit": 0,
+  "mutantExit": 1,
+  "mutation": "ignore persisted original response budget"
+}

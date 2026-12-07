@@ -1,0 +1,39 @@
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (141.6407ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (914.4954ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (90.9167ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (151.4158ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (96.0041ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (87.5109ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (72.876ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (80.879ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (74.1295ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (176.2854ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (71.3882ms)
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (425.0619ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (609.96ms)
+T17_REPORT_EVIDENCE {"scenario":"success","requestKey":"report-success","runID":"6ac04626-2a35-4167-b5cf-613ec025bcbe","frameID":"a301fccc-4fb3-44b4-863b-6790db94b68c","actionID":"6aa6928e-f6e5-4992-b07e-6681c7f90728","attemptID":"ae01c9c2-2960-490f-9878-ef35160e54ef","observationID":"64fa1b24-e970-4a48-9c08-26ac7e92a2da","outcomeObservationID":"64fa1b24-e970-4a48-9c08-26ac7e92a2da","provider":{"requests":[{"sequence":1,"key":"6aa6928e-f6e5-4992-b07e-6681c7f90728","value":"fixed","writerPID":5272,"reportedWriter":null,"observedProviderPID":5272}],"effects":[{"id":"9c2b3236-5ffe-4002-bba8-ac772f856227","key":"6aa6928e-f6e5-4992-b07e-6681c7f90728","value":"fixed","createdAt":1793254806703,"reportedWriter":null,"observedProviderPID":5272}]}}
+✔ T10 success report preserves observation, deduplicates and settles through SDK (617.8924ms)
+T17_REPORT_EVIDENCE {"scenario":"failure","requestKey":"report-failure","runID":"46540a7a-e2fe-4935-975b-34fee15061ee","frameID":"a68fba39-5606-4e44-b27b-7dc601f760b9","actionID":"228628d6-54d9-4731-b3d9-b03e9af8cb69","attemptID":"39a6ef64-9130-4243-885f-058ff593e4db","observationID":"8aa9b197-c400-46c2-a9dc-e24260231e50","outcomeObservationID":"8aa9b197-c400-46c2-a9dc-e24260231e50","provider":{"requests":[{"sequence":1,"key":"228628d6-54d9-4731-b3d9-b03e9af8cb69","value":"fixed","writerPID":5272,"reportedWriter":null,"observedProviderPID":5272}],"effects":[{"id":"29b1aae2-7d7d-47be-83b8-a9c232d522d2","key":"228628d6-54d9-4731-b3d9-b03e9af8cb69","value":"fixed","createdAt":1793254807232,"reportedWriter":null,"observedProviderPID":5272}]}}
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (462.3908ms)
+T17_REPORT_EVIDENCE {"scenario":"invalid-success","requestKey":"report-invalid-success","runID":"a6e06130-220b-4bf0-8b58-dc7afa87dffd","frameID":"429f008e-020e-42ee-b382-cc2c1b013d4f","actionID":"dabe2ff6-6a0a-4719-a58b-74738ea198ae","attemptID":"95d7c46d-f569-4baa-b078-530730f8a4d3","observationID":"0185e726-b0f7-43ec-b981-dfcd92ec3049","outcomeObservationID":"0185e726-b0f7-43ec-b981-dfcd92ec3049","provider":{"requests":[{"sequence":1,"key":"dabe2ff6-6a0a-4719-a58b-74738ea198ae","value":"fixed","writerPID":5272,"reportedWriter":null,"observedProviderPID":5272}],"effects":[{"id":"b45c17dd-849c-4e7a-907c-1e5ef8020299","key":"dabe2ff6-6a0a-4719-a58b-74738ea198ae","value":"fixed","createdAt":1793254807702,"reportedWriter":null,"observedProviderPID":5272}]}}
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (521.4966ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (698.6162ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (462.4494ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (770.2888ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (628.209ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (616.1998ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (470.9457ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (374.387ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (361.2194ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (351.185ms)
+✔ T15 operator validation report is fenced when management scope is revoked (270.8865ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (197.6857ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (112.6909ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6546.1414

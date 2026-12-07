@@ -1,0 +1,4 @@
+Console transcript captured from exec_command (exit 0), cwd C:\Dev\dreamWeaver\package:
+node node_modules/typescript/bin/tsc -p tsconfig.json
+No diagnostics; exit 0. Executed after the final S3/S6 fixture change.
+Repeated once after the TMP/TEMP/TMPDIR containment change: no diagnostics; exit 0.

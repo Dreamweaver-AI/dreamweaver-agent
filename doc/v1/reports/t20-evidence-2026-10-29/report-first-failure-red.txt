@@ -1,0 +1,95 @@
+✖ retains original report after first interrupted (353.3413ms)
+✖ retains original report after first forbidden (277.8792ms)
+✖ retains original report after first serialization (313.9653ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1443.1424
+
+✖ failing tests:
+
+test at harness\t20-report-first-failure-repro.ts:1:769
+✖ retains original report after first interrupted (353.3413ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\t20-report-first-failure-repro.ts:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\t20-report-first-failure-repro.ts:1:769
+✖ retains original report after first forbidden (277.8792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\t20-report-first-failure-repro.ts:74:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\t20-report-first-failure-repro.ts:1:769
+✖ retains original report after first serialization (313.9653ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   code: 'RESULT_CONTRACT_VIOLATION',
+  +   digest: '0c421fcc4d944064452a448ccc70191c60c73a504fdbb24cc0f97bd33fb0ae8b',
+  +   kind: 'diagnostic',
+  +   phase: 'execute'
+  -   kind: 'report',
+  -   value: {
+  -     evidence: {
+  -       receipt: 'effect-once'
+  -     },
+  -     measurements: [
+  -       {
+  -         name: 'performed',
+  -         unit: null,
+  -         value: 1
+  -       }
+  -     ],
+  -     payload: {
+  -       error: {
+  -         code: 'EXPECTED',
+  -         details: null,
+  -         message: 'original'
+  -       },
+  -       kind: 'failed'
+  -     }
+  -   }
+    }
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\t20-report-first-failure-repro.ts:66:86)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'RESULT_CONTRACT_VIOLATION', digest: '0c421fcc4d944064452a448ccc70191c60c73a504fdbb24cc0f97bd33fb0ae8b', kind: 'diagnostic', phase: 'execute' },
+    expected: { kind: 'report', value: { payload: [Object], evidence: [Object], measurements: [Array] } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

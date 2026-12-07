@@ -1,0 +1,25 @@
+node : node:internal/modules/run_main:107
+所在位置 行:3 字符: 1
++ node .artifacts/t20-legacy-baseline/reproduce.mjs *> doc/v1/reports/t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+4194304 !== 1024
+
+    at file:///C:/Dev/dreamWeaver/package/.artifacts/t20-legacy-baseline/reproduce.mjs:33:12
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 4194304,
+  expected: 1024,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

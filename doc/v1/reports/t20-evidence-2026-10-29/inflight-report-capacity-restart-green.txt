@@ -1,0 +1,10 @@
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (392.1515ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"2be00b46-ac77-4cfd-b579-2d5f3e6d3ac2","actionID":"8d769dda-79e2-4fb5-ba6c-d45e6ee72bf9","attemptID":"f0230460-83d4-4436-9ecc-3e8d5b77d4ba","reportID":"6ca5853a-9a78-4d4e-bc5d-1ca735d99445","oldV":5000,"newV":128,"oldB":8000,"newB":49625,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["fc3c1d9c-bee1-4855-9f73-f31a4f051d47"]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 701.543

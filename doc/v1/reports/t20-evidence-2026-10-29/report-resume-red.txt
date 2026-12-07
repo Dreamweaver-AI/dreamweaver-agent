@@ -1,0 +1,32 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (5457.9994ms)
+ℹ {"first":{"id":"fc58c520-2696-497a-90b5-98d1be443b8f","offset":0,"digest":"859a48e647b2a10053cf1be7467e180a2123395adbd7fb6a4089e2a2326f5bf5"},"next":{"id":"43b4b95d-c0a5-441c-bf6d-bd814535635a","offset":0,"digest":"2955457a64fffb2c1e6ac977ce5b3d9965d36dbd14d7173eca0f2da50f59c88e"},"independentEffects":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5940.9389
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.test.ts:1:766
+✖ legal report resumes its confirmed offset across a five-second call deadline (5457.9994ms)
+  AssertionError [ERR_ASSERTION]: same report must retain its transfer identity across the bounded call deadline
+  + actual - expected
+
+  + '43b4b95d-c0a5-441c-bf6d-bd814535635a'
+  - 'fc58c520-2696-497a-90b5-98d1be443b8f'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-resume.test.ts:62:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '43b4b95d-c0a5-441c-bf6d-bd814535635a',
+    expected: 'fc58c520-2696-497a-90b5-98d1be443b8f',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

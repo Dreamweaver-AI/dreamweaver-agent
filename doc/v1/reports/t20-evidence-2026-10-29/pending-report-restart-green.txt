@@ -1,0 +1,12 @@
+✔ T20 a pending original report survives lower limits after restart after cancellation cleanup (696.6671ms)
+ℹ {"runID":"8558c5c0-8bfe-491b-849a-0dce16ba4545","actionID":"464569fb-5858-499e-8c4f-71f5c064f824","attemptID":"3b229e4c-7a6b-4849-89b7-7954e537a507","reportID":"baa66e07-9a4e-4658-96b8-b7097a4c2ffa","observationID":"baa66e07-9a4e-4658-96b8-b7097a4c2ffa","originalReportBytes":2012,"publishedMaxResponseBytes":1060499,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"464569fb-5858-499e-8c4f-71f5c064f824","value":"performed","writerPID":40852,"reportedWriter":null,"observedProviderPID":40852}],"effects":[{"id":"fcdedd9c-40db-427e-b929-89bbf5e19aae","key":"464569fb-5858-499e-8c4f-71f5c064f824","value":"performed","createdAt":1793257996743,"reportedWriter":null,"observedProviderPID":40852}]}}
+✔ T20 a pending original report survives lower limits after restart before cancellation cleanup (627.9042ms)
+ℹ {"runID":"7358bce9-095e-4521-9722-a1977d0fcd67","actionID":"ca7ba78f-2c65-492e-9e93-04b84113061f","attemptID":"b4210854-0ef7-469e-a299-23dd858e60f2","reportID":"d87fb15c-b725-4b9a-a30b-de9e434fd49d","observationID":"d87fb15c-b725-4b9a-a30b-de9e434fd49d","originalReportBytes":2012,"publishedMaxResponseBytes":1060502,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"ca7ba78f-2c65-492e-9e93-04b84113061f","value":"performed","writerPID":40852,"reportedWriter":null,"observedProviderPID":40852}],"effects":[{"id":"3abe01d9-46c7-49c2-a8fb-190451742b8d","key":"ca7ba78f-2c65-492e-9e93-04b84113061f","value":"performed","createdAt":1793257997400,"reportedWriter":null,"observedProviderPID":40852}]}}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1783.8152

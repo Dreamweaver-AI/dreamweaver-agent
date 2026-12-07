@@ -1,0 +1,1658 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json && node -e "require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')"
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test --test-concurrency=2 harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (168.6678ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (1.0001ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.3025ms)
+✔ public facade selects named exports instead of exposing module barrels (0.6732ms)
+✔ reused options changed to another signal: success removes the original abort listener (44.8261ms)
+✔ reused options changed to another signal: rejected removes the original abort listener (7.0895ms)
+✔ reused options changed to another signal: disconnect removes the original abort listener (5.2862ms)
+✔ reused options changed to another signal: close removes the original abort listener (4.3807ms)
+✔ credential provider pending with another signal: original abort stays pre-send and cleans up (4.3301ms)
+✔ credential provider pending with another signal: close stays pre-send and cleans up (3.7534ms)
+✔ reused options changed to undefined: success removes the original abort listener (4.9675ms)
+✔ reused options changed to undefined: rejected removes the original abort listener (4.8991ms)
+✔ reused options changed to undefined: disconnect removes the original abort listener (4.3901ms)
+✔ reused options changed to undefined: close removes the original abort listener (3.7315ms)
+✔ credential provider pending with undefined: original abort stays pre-send and cleans up (3.2987ms)
+✔ credential provider pending with undefined: close stays pre-send and cleans up (2.9738ms)
+✔ pre-aborted signal and zero timeout retain rejected pre-send classification (3.9662ms)
+✔ signal and timeout are read once before credential and network work (4.3088ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (1007.431ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (100.2099ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (202.1276ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (93.3009ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (99.7259ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (80.1204ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (93.0444ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (76.8723ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (189.3486ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (79.3209ms)
+✔ invalid coordinator limits and port do not fence the running coordinator (98.9358ms)
+✔ an occupied listener port does not acquire coordinator authority (71.9999ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (112.4773ms)
+✔ takeover while the request body is arriving is fenced before dispatch (61.3034ms)
+✔ a read-only handler paused across takeover cannot return data from the old endpoint (66.3692ms)
+✔ a prepared listener rejects handshakes until the deferred store claims authority (74.1618ms)
+✔ the transport preserves a known mutation receipt instead of rejecting it after authority changes (5.7416ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (55.5343ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (233.5555ms)
+ℹ {"boundary":"after-intent","killedPID":86988,"intendedWriteID":"748ebd33-ac0f-4af9-afdd-1bd72a1ff042","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (239.7908ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":36044,"intendedWriteID":"48b5a722-a71d-4da1-812e-bc9df1692802","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (450.3756ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (261.2799ms)
+ℹ {"writerPIDs":[3868,78244],"versions":[1,2],"effectWriteIDs":["94ee389b-f346-4464-89cf-0337fae8387c","b27e0984-5d56-4d56-baf4-931ce254863f"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (25.9809ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (130.0772ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (100.0134ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"feab39bb-fba3-4c95-bcc2-77d785cf3d3d","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793202783808,"reportedWriter":null,"observedProviderPID":62812}}
+✔ resource identity/content/version and actual writer log survive reopening (56.1782ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":62812,"writeID":"766d60b5-3158-45be-9cd2-d6fef8d12b42"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.5819ms)
+✔ closing during a delayed registration fences its later arrival and leaves no online session (132.2671ms)
+✔ closing after a committed registration loses its response still unregisters the original incarnation (88.691ms)
+✔ Session close bounds an already draining asynchronous contract violation and retains its first report (92.5681ms)
+✔ SDK createNode rejects a policy config one byte above maxValueBytes before any registration (90.1228ms)
+✔ raw node registration cannot bypass the per-value policy config limit or persist a rejected request (81.6335ms)
+✔ SDK and raw registration accept the exact UTF-8 JSON byte boundary for each policy config (106.6116ms)
+✔ maxValueBytes applies to each policy config rather than their aggregate or registration metadata (70.9155ms)
+✔ validated policy configs are copied before callers mutate their original input (68.4605ms)
+✔ lowering maxValueBytes preserves an accepted registration replay while rejecting a new oversized registration (91.6688ms)
+✔ T06 private Driver eligibility prevents pre-confirmation, blocked and prior-epoch work (76.4613ms)
+✔ internal node protocol uses a separate authenticated endpoint and current explicit worker grants (99.1963ms)
+✔ node registration cannot bypass policy definition authorization (45.9455ms)
+✔ node protocol strictly rejects invalid assignments, contradictory conclusions and unknown fields before dispatch (42.7509ms)
+✔ old coordinator endpoint cannot dispatch internal node requests after a real SQLite takeover (64.1943ms)
+✔ node mutation preserves a committed receipt and treats an invalid post-handler response as uncertain (98.6274ms)
+✔ original business authorization is current, complete and independent of the worker credential (0.7484ms)
+✔ SDK pure validation preserves class receivers and the registered callbacks for Agent and Capacity (284.9589ms)
+✔ SDK node assembly checks policy config JSON bytes and accepts the exact published limit (93.5136ms)
+✔ revoked subjects at the head of a bounded claim scan do not starve a later eligible job (927.2671ms)
+✔ a report cannot be accepted when its assignment expires between use-case preparation and the atomic commit (97.4788ms)
+✔ worker definition revocation while a claim scan yields prevents allocation and its receipt (799.4533ms)
+✔ node assembly checks fixed definitions, dependency factories and required selected policies (2.9493ms)
+✔ pure node work selects the registered fixed callback and preserves the full assignment against callback mutations (0.7023ms)
+✔ uncertain claims retry the same request identity and reports reuse the real rejection (3.0852ms)
+✔ a returned asynchronous validator remains unfinished until its promise actually exits (16.9449ms)
+✔ operator report validation binds original command and uses fixed policy: success (1.3567ms)
+✔ operator report validation binds original command and uses fixed policy: invalid-output (0.3975ms)
+✔ operator report validation binds original command and uses fixed policy: failure (0.5058ms)
+✔ operator report validation binds original command and uses fixed policy: tampered (0.3319ms)
+✔ T04 v5 upgrade retains all published checksums and typed node configuration bindings (47.7982ms)
+✔ T04 deadline guards include SQLite lock waiting without invoking host clock under the lock (30.7742ms)
+✔ T04 a deadline cannot change semantic identity or erase an already determined receipt (36.4705ms)
+✔ T04 package SDK registers fixed definitions before start and runs real input/output validators only (214.7774ms)
+✔ T04 independent installed consumer creates and starts a node using only the package name (934.708ms)
+✔ T04 official node retries lost registration, claim and report responses with the original semantic identity (188.1182ms)
+✔ T04 active node identity conflicts, expiry replacement and incarnation fencing are durable (82.4793ms)
+✔ T04 worker node/definition grants and original business subject are checked independently (102.3684ms)
+✔ T04 lost HTTP claim response replays the exact assignment and conflicting identities are rejected (172.5461ms)
+✔ T04 two workers reassign stable jobs and fence old assignments without extending round deadline (89.4072ms)
+✔ T04 worker ownership, offline reassignment and replacement incarnations isolate every former reporter (141.5436ms)
+✔ T04 catalog, original assignments and absolute preparation deadlines survive coordinator restart (126.4676ms)
+✔ T04 expired/superseded unassigned rounds close and stale reports cannot revive them (127.6791ms)
+✔ T04 stale coordinator endpoints cannot register, allocate or adopt validation conclusions (113.2774ms)
+✔ T04 creation and registration failures do not leave partially persisted atomic records (67.781ms)
+✔ T04 preparation identity and replacement persist exact contents without restarting the total budget (95.1367ms)
+✔ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (99.578ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (89.1538ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (47.0764ms)
+✔ T05 v7 upgrade preserves pending commands and uses a covering index for bounded submit scans (61.4795ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (53.9871ms)
+✔ submit preparation migration retains existing records and fixes its owner, round and limits (44.4555ms)
+✔ absence conditions and mutations share the write lock, and receipt replay skips current conditions (37.6936ms)
+✔ domain history is atomic with its operation and is not duplicated by replay (51.0334ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (45.1484ms)
+✔ startup rejects a missing schema object even with matching migration metadata (45.7709ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (33.6315ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (44.0568ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (37.5539ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (51.4805ms)
+✔ busy timeout is finite and does not leave a partial commit (84.5068ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (53.8054ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (31.1857ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (30.843ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (30.371ms)
+✔ command identity/rejection constraints and required recovery facts are retained (35.5926ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (44.5642ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (55.5999ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (60.5221ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (76.5874ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (47.8363ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (94.8668ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (57.9984ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (33.5906ms)
+✔ deferred coordinator preparation cannot claim or commit before explicit activation (56.6692ms)
+✔ explicit activation is monotonic and single-use; read-only observers remain readable (50.9795ms)
+✔ activation acknowledgement loss freezes the prepared store and never rolls the epoch back (65.9955ms)
+✔ T06 Driver queues use bounded route and deadline indexes without sorting (49.996ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (261.2937ms)
+ℹ {"killedPID":46412,"recoveryPID":45772,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (240.535ms)
+ℹ {"killedPID":84500,"recoveryPID":45772,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793202789756,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (274.292ms)
+ℹ {"results":[{"phase":"result","pid":55448,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793202790031,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":38656,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (244.9899ms)
+ℹ {"oldPID":45772,"takeoverPID":40952,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":40952,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793202790290,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (2.6825ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.4074ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.3676ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.3465ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.4055ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.499ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.3885ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.2269ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.9327ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.6233ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.4869ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.5264ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.4999ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.1947ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.3857ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.2333ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.7619ms)
+✔ applied command receipts contain the original operation return shape (1.2701ms)
+✔ runtime SDK exports only the contracted connection and error class (0.0812ms)
+✔ T05 replay survives changed limits, offline node and lost response (239.6502ms)
+✔ T05 old coordinator is fenced and late input validation cannot accept after deadline (118.9047ms)
+✔ T05 credential rotation leaves an in-flight pending submit uncertain and the refreshed caller recovers one Run (246.1999ms)
+✔ T05 takeover leaves an already pending old call uncertain and the replacement recovers one Run (286.2965ms)
+✔ T05 first unauthenticated requests and new requests to a fenced endpoint remain rejected without registering commands (76.4798ms)
+✔ T05 revoked access cannot reveal a pending command's rejection, but restored access replays its durable rejection (88.4108ms)
+✔ T05 pending submit resolves current defaults at admission, preserves overrides and fixes applied limits (263.6841ms)
+✔ T05 pending submit rechecks the current deployment maximum and durably rejects without a Run (242.9635ms)
+✔ T05 pending submit waiters share one scheduled scan instead of each rescanning the queue (84.0369ms)
+✔ T05 bounded keyset batches yield between pages and reach a ready tail behind pending commands (261.5444ms)
+✔ T05 before-COMMIT unknown cannot be guessed as rejected (192.3478ms)
+✔ T05 after-COMMIT unknown cannot be guessed as rejected (161.1396ms)
+✔ T05 real SDK submit executes fixed validator, atomically accepts and replays the durable receipt (281.0177ms)
+✔ T05 invalid input and unknown version reject without creating a Run (121.402ms)
+✔ T05 pending submission survives caller abort and coordinator restart using the original deadline (142.5484ms)
+✔ T05 preparation deadline rejects durably and never creates a Run after the node returns (94.9831ms)
+✔ T05 default pointer changes require real revalidation within the original preparation round (132.9653ms)
+✔ T05 authorization is checked before replay and denied calls do not reserve another principal's key (116.4395ms)
+✔ T05 a key already occupied by a different command cannot be reused for submit (86.8975ms)
+✔ T05 acceptance write failures roll back command, Run, work item and history as one transaction (371.0807ms)
+✔ T05 an invalid conclusion for the old default cannot reject a newly selected version (137.3074ms)
+✔ T05 querying pending or rejected default-version commands requires access to their fixed candidate (99.0359ms)
+✔ T05 an oversized request for an unauthorized default version cannot reserve a command key (87.8372ms)
+✔ T05 uncertain authority reads cannot claim a pending submit was rejected, while takeover fences the old endpoint (80.9598ms)
+✔ T06 core.start atomic batch rolls back at its last write and can then complete (253.4521ms)
+✔ T06 core.complete atomic batch rolls back at its last write and can then complete (192.4463ms)
+✔ T06 core.start before COMMIT unknown preserves original evidence and stops the use case (128.2989ms)
+✔ T06 core.start after COMMIT unknown preserves original evidence and stops the use case (142.1574ms)
+✔ T06 core.complete before COMMIT unknown preserves original evidence and stops the use case (173.2185ms)
+✔ T06 core.complete after COMMIT unknown preserves original evidence and stops the use case (198.8334ms)
+✔ T06 throw retains its frame and blocks without fabricating a terminal outcome (194.6848ms)
+✔ T06 illegal retains its frame and blocks without fabricating a terminal outcome (141.1073ms)
+✔ T06 output retains its frame and blocks without fabricating a terminal outcome (146.7888ms)
+✔ T06 dispatch retains its frame and blocks without fabricating a terminal outcome (133.6046ms)
+✔ T06 missing fixed Agent version blocks and retains the accepted receipt and initial frame (280.4878ms)
+✔ T07 missing fixed Agent before start blocks without creating a frame (112.4229ms)
+✔ T06 independent consumer registers an echo Agent and completes through SDK, HTTP and SQLite; receipt survives restart (1046.1113ms)
+✔ T06 internal maxFrames gate preserves the original Run without start or frame (62.4195ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: before (51.9485ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: after (55.2318ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: mismatch (49.0973ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: work-mismatch (53.1449ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: grant-mismatch (53.3187ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: before (73.1694ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: after (65.3465ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: mismatch (70.2577ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: business-mismatch (66.833ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: grant-mismatch (66.3737ms)
+✔ T06 successful unknown completion checks durable output validation: valid (71.0914ms)
+✔ T06 successful unknown completion checks durable output validation: validation-mismatch (71.9162ms)
+✔ T06 expired Driver assignment re-evaluates the same immutable frame and late report cannot overwrite completion (254.1103ms)
+✔ T06 duplicate and altered Driver reports cannot overwrite the completed Run (373.4168ms)
+✔ T07 real node replays a Driver claim whose HTTP response was lost (290.3905ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (517.2291ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (204.2752ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (246.0887ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (232.3925ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (241.3514ms)
+✔ disconnect fences new operations while the in-flight context survives until its conservative deadline (0.7712ms)
+✔ only a confirmed renewal extends the deadline, from its send time (0.1508ms)
+✔ reconnection needs verification and cannot revive a context expired while awaiting it (0.1631ms)
+✔ a later disconnect invalidates an in-flight verification (0.2079ms)
+✔ a rejected revalidation permanently aborts the original context (0.1509ms)
+✔ T07 lost claim response replays the original Action attempt and expiry without extending it (46.3246ms)
+✔ T07 an empty claim receipt remains empty after the owner releases (45.1453ms)
+✔ T07 Run and Action leases are independent and stale transaction guard rolls back business writes (40.4053ms)
+✔ T07 revoked incarnation cannot assert, renew, release, or commit under its old grant (40.5835ms)
+✔ T07 renewal requires the exact owner and extends only the confirmed grant (40.0923ms)
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (41.9016ms)
+✔ T07 v10 upgrade derives terminal state from an already completed Run (51.3241ms)
+✔ T07 formal completion atomically marks the Run terminal for business claims (255.3014ms)
+✔ T07 concurrent identical claim requests return the persisted receipt to both callers (287.8009ms)
+✔ T07 concurrent identical renew requests return the persisted receipt to both callers (284.3999ms)
+✔ T07 expired initial start owner is replaced before Core.start and its late acknowledgement is rejected (311.2743ms)
+✔ T07 lost start acknowledgement response revalidates and replays the same acknowledgement (208.958ms)
+✔ T07 start confirmation unknown before commit keeps the original operation isolated (217.8523ms)
+✔ T07 start confirmation unknown after commit keeps the original operation isolated (231.1782ms)
+✔ T08 duplicate rejects the whole batch without external dispatch (234.0722ms)
+✔ T08 budget rejects the whole batch without external dispatch (207.0353ms)
+✔ T08 mixed-agent rejects the whole batch without external dispatch (210.8663ms)
+✔ T08 rewrite-key rejects the whole batch without external dispatch (205.9839ms)
+✔ T08 rewrite-kind rejects the whole batch without external dispatch (230.385ms)
+✔ T08 rewrite-forbidden rejects the whole batch without external dispatch (223.1899ms)
+✔ T08 missing-fixed rejects the whole batch without external dispatch (193.8066ms)
+✔ T08 missing-pointer rejects the whole batch without external dispatch (172.5012ms)
+✔ T08 two rewritten Capacity actions commit together with suspension after atomic rollback (466.4066ms)
+✔ T08 continuation state exact enforces canonical JSON byte limit before dispatch (871.7782ms)
+✔ T08 continuation state ascii-over enforces canonical JSON byte limit before dispatch (173.0369ms)
+✔ T08 continuation state utf8-over enforces canonical JSON byte limit before dispatch (149.225ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: valid (94.0443ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-wait-event (83.9901ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-action-event (93.7706ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: preparation-mismatch (83.6358ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: validation-mismatch (83.9035ms)
+✔ T08 offline validation retains its original deadline until timeout (240.1056ms)
+✔ T08 offline validation retains its original deadline across coordinator restart (211.3728ms)
+✔ T08 remote preparation reassignment keeps the round deadline and fences the old report (328.3875ms)
+✔ T08 suspend unknown before commit retains original identity (517.957ms)
+✔ T08 suspend unknown after commit retains original identity (422.533ms)
+✔ T08 suspend atomicity negative control (437.9099ms)
+✔ T08 changing a default pointer during remote admission revalidates inside the original deadline (358.1667ms)
+✔ T08 subject authorization revoked after finalize ack blocks batch commit (613.1568ms)
+✔ T08 worker-node authorization revoked after finalize ack blocks batch commit (563.2399ms)
+✔ T08 worker-definition authorization revoked after finalize ack blocks batch commit (533.3525ms)
+✔ T08 asynchronous admission releases the Driver slot and serializes preparations (628.1498ms)
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (54.6606ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (46.3678ms)
+✔ T09 exact-limit full report is preserved (45.4159ms)
+✔ T09 oversized full report is diagnosed without settlement (56.5598ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (49.4323ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (49.1411ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (45.0197ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (44.5796ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (42.5403ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (46.8718ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (39.3448ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (44.4893ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (515.7316ms)
+✔ T09 concurrent checkpoint is busy and missing receipt blocks until recovery (417.4445ms)
+✔ T09 rejected cycle checkpoint releases the Context for a valid save (231.7122ms)
+✔ T09 rejected bigint checkpoint releases the Context for a valid save (224.2706ms)
+✔ T09 before execute intent uncertainty revalidates and replays its identity (457.6679ms)
+✔ T09 before execute intent uncertainty cannot dispatch after expiry (569.1778ms)
+✔ T09 after execute intent uncertainty revalidates and replays its identity (416.2187ms)
+✔ T09 after execute intent uncertainty cannot dispatch after expiry (618.7538ms)
+✔ T09 a dispatched external request may take effect after its original lease expires (499.3888ms)
+✔ T09 create-failed preserves the managed dispatch boundary (621.1211ms)
+✔ T09 create-expired preserves the managed dispatch boundary (561.4973ms)
+✔ T09 create-cancel preserves the managed dispatch boundary (545.0808ms)
+✔ T09 authorize-expired preserves the managed dispatch boundary (529.7448ms)
+✔ T09 authorize-revoke-capacity preserves the managed dispatch boundary (535.1615ms)
+✔ T09 authorize-revoke-policy preserves the managed dispatch boundary (579.3053ms)
+✔ T09 execution-input-invalid preserves the managed dispatch boundary (266.5694ms)
+✔ T09 execution-policy-reject preserves the managed dispatch boundary (287.4082ms)
+✔ T09 execution-policy-failed preserves the managed dispatch boundary (277.9422ms)
+✔ T09 dispose-failed preserves the managed dispatch boundary (543.819ms)
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (440.7218ms)
+✔ T09 start queue yields after filtered page and reaches eligible tail (72.2411ms)
+✔ T09 start queue yields after filtered page and rechecks worker access (56.2956ms)
+✔ T09 finalize queue yields after filtered page and reaches eligible tail (75.7308ms)
+✔ T09 finalize queue yields after filtered page and rechecks worker access (75.3377ms)
+✔ T09 action queue yields after filtered page and reaches eligible tail (97.0616ms)
+✔ T09 action queue yields after filtered page and rechecks worker access (92.9446ms)
+✔ T15 explicit recheck of a cancelled Action: unresolved (130.7598ms)
+✔ T15 explicit recheck of a cancelled Action: expired (120.802ms)
+✔ T15 explicit recheck of a cancelled Action: settled (121.8599ms)
+✔ T15 explicit recheck of a cancelled Action: invalid (115.3364ms)
+✔ T09 a new Attempt reconciles an uncertain prior execution with fresh dependencies (564.8437ms)
+✔ T09 suspend unknown complete evidence permits Action execution (342.8599ms)
+✔ T09 suspend unknown missing evidence isolates Action execution (539.1907ms)
+✔ T10 observation, measurement, result, fact and results winner roll back and commit together (430.2704ms)
+✔ T10 negative control: bypassing execute source receipt and uniqueness duplicates the same report's observation and metrics (516.1574ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (641.4947ms)
+✔ T10 revoked worker authorization during output policy await cannot run the validator (722.5827ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (543.313ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (391.6831ms)
+✔ T10 valid report losing its lease during validation preserves authority and effects (529.7999ms)
+✔ T10 invalid report losing its lease during validation preserves authority and effects (452.8289ms)
+✔ T10 rollback report losing its lease during validation preserves authority and effects (513.8194ms)
+✔ T10 cancel-race report losing its lease during validation preserves authority and effects (477.5563ms)
+✔ T10 epoch-race report losing its lease during validation preserves authority and effects (450.4812ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (666.656ms)
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (554.9144ms)
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (547.9302ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (740.9136ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (457.5759ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (736.0051ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (629.443ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (430.1106ms)
+✔ T10 trusted operator source identities cannot collide when principal and request key contain separators (46.8029ms)
+✔ T10 internal trusted operator observation comes from an authorized pending command and deduplicates (42.8584ms)
+✔ T10 negative control: replacing the trusted source identity on replay breaks the same-source uniqueness oracle (44.2463ms)
+✔ T10 internal remote source requires persisted child and validation evidence: valid (43.9ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-link (35.5068ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-mapping (35.0602ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-principal (35.559ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-ref (36.7212ms)
+✔ T10 internal remote source requires persisted child and validation evidence: bad-validation (37.6428ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-proof (34.2411ms)
+✔ T10 internal remote source requires persisted child and validation evidence: illegal-core (36.5681ms)
+✔ T11 maxFrames prevents resume while retaining the winner and fact (428.6665ms)
+✔ T11 SDK two-Capacity batch suspends, consumes fixed results and completes with queryable checkpoint (726.2727ms)
+ℹ T11 evidence {"submitRequestKey":"t11-two-action","runID":"ccba7cc4-fc38-402b-bd05-21128914b160","frameIDs":["e575e067-f317-4874-818e-83f88c44ac99","3ee99b78-a15f-4a40-b5ca-4199e5e387db"],"waitID":"15937a4f-c724-4be8-a797-4b89c140c6fe","winner":"results","actions":[{"actionID":"033a8950-0e89-447c-9e42-1b10157430ae","attemptID":"86919a4a-6e08-4c0a-87b0-63085f7b3644","outcome":"succeeded","observationID":"529c9ac5-bd4e-4142-a682-ba24242dbf77","acceptedAsOutcome":true},{"actionID":"e5ae7a4e-de13-46e1-b72a-8964aad09af4","attemptID":"41d6e28f-e0bb-4929-964a-58525f058058","outcome":"succeeded","observationID":"3a88c98e-ea32-4d59-865d-5db6a2394106","acceptedAsOutcome":true}],"coreOperations":[{"type":"core.start","operation_id":"e8eab983-dd3e-4f63-8373-9b8e574bfad2"},{"type":"core.suspend","operation_id":"84e9a684-93cf-44cc-b25e-af6ff5dfa599"},{"type":"core.resume","operation_id":"2c62804a-b046-4cca-819a-afba638d49e1"},{"type":"core.complete","operation_id":"95fae4ab-7719-44f5-b4fc-e34ff0aac920"}],"providerRequests":2,"providerEffects":2,"providerReceiptIDs":["464092d4-0293-4c01-9f93-d17351ac7296","59dfc49b-55e5-45ed-a7dc-a98a6efba42e"],"runOutcome":"succeeded"}
+✔ T11 service restart at waiting retains wait and creates the next frame once (915.8154ms)
+✔ T11 service restart at winner retains wait and creates the next frame once (773.3072ms)
+✔ T11 Core.resume unknown before preserves original evidence and isolates unresolved work (762.9075ms)
+✔ T11 Core.resume unknown after preserves original evidence and isolates unresolved work (524.4734ms)
+✔ T11 Core.resume unknown facts-mismatch preserves original evidence and isolates unresolved work (676.4507ms)
+✔ T11 Core.resume unknown grant-mismatch preserves original evidence and isolates unresolved work (668.4163ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1073.6266ms)
+✔ T11 timeout preserves fixed facts and reuses the original Action key (1058.7788ms)
+✔ T11 timeout preserves fixed facts and retries a changed fact snapshot (1081.1167ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1059.0224ms)
+✔ T11 lost wake claim and acknowledgement responses replay their original identities (680.3958ms)
+✔ T11 timeout wins the results/timeout race exactly once (803.8416ms)
+✔ T11 results wins the results/timeout race exactly once (607.6247ms)
+✔ T12 ancestor cancellation is visible in the same snapshot and fences a later child write (56.4296ms)
+✔ T12 first ancestor barrier retains its cause after a later child barrier (43.2303ms)
+✔ T12 a first direct child cancellation keeps its cause despite a later ancestor cancellation (41.2629ms)
+✔ T14 V24 negative control detects a child business write that omits the cancellation guard (40.8228ms)
+✔ T13 child Run queries project the current root-wide Action count (36.9087ms)
+✔ T12 cancels blocked through Core without Driver or new frame (235.1473ms)
+✔ T12 cancels missing-start-version through Core without Driver or new frame (136.377ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (527.2255ms)
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (471.5461ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (2014.0631ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"f7de357e-573d-43dc-9367-b0cd6530a3dd","actionID":"61ce19cd-12c3-49f6-8c8e-f540b07f4e91","attemptID":"61566952-0b54-43a0-a8e7-9e7fd1000a3d","frameIDs":["de26c6d9-95f7-4224-b6a9-73945aeb13d9"],"waitID":"a1426c4d-4082-439c-99a3-d55f4d96361f","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"5cb2cc4d-bb76-41a5-a666-0b3544e5191a","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["169b01b6-c4da-4afc-ba1c-e7ccac4fc13d"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (444.6029ms)
+✔ T12 a committed complete wins over a later cancellation (177.6105ms)
+✔ T12 cancellation wins over a Driver completion held in flight (204.7118ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (1983.2174ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (339.13ms)
+✔ T12 cancellation control intent unknown before commit preserves target identity and safe recovery (220.3725ms)
+✔ T12 cancellation control intent unknown after commit preserves target identity and safe recovery (174.6728ms)
+✔ T12 cancellation Core completion unknown before commit preserves the original operation (316.6142ms)
+✔ T12 cancellation Core completion unknown after commit preserves the original operation (258.7432ms)
+✔ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (144.3092ms)
+✔ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (138.1743ms)
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (54.6608ms)
+✔ T12 invalid-output observed before cancellation cleanup uses the same effect evidence (672.9407ms)
+✔ T12 conflict observed before cancellation cleanup uses the same effect evidence (481.0204ms)
+✔ T12 conflict-at-commit observed before cancellation cleanup uses the same effect evidence (384.033ms)
+✔ T12 valid-output observed before cancellation cleanup uses the same effect evidence (398.6029ms)
+✔ T12 conflict late report retains unresolved cancellation block (733.8105ms)
+✔ T12 invalid-output late report retains unresolved cancellation block (612.3305ms)
+✔ T12 business revocation after dispatch retains only authorized source evidence (618.1601ms)
+✔ T12 worker revocation after dispatch retains only authorized source evidence (435.7571ms)
+✔ T12 coordinator restart scans cancelled unknown effects without automatic reconcile or execute (568.499ms)
+✔ T13 concurrent children compete for the shared root Action budget (825.3458ms)
+✔ T13 child failed preserves remote outcome and root limits (660.5527ms)
+✔ T13 child blocked preserves remote outcome and root limits (442.0021ms)
+✔ T13 child cancelled preserves remote outcome and root limits (558.9523ms)
+✔ T13 child depth preserves remote outcome and root limits (501.0801ms)
+✔ T13 child actions preserves remote outcome and root limits (392.7098ms)
+✔ T13 child frames preserves remote outcome and root limits (610.4791ms)
+✔ T13 normal child admission history shares the unique dispatch transaction (720.3479ms)
+✔ T13 rollback child admission history shares the unique dispatch transaction (618.1475ms)
+✔ T13 unknown-after child admission history shares the unique dispatch transaction (593.8281ms)
+✔ T13 Agent dispatch creates one child atomically with suspension (409.6892ms)
+✔ T13 unknown dispatch before commit keeps the original child identity (373.5311ms)
+✔ T13 unknown dispatch after commit keeps the original child identity (627.8293ms)
+✔ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (684.4109ms)
+✔ T13 allowed reauthorizes the fixed Agent Action before child business execution (1253.0321ms)
+✔ T13 node-deny reauthorizes the fixed Agent Action before child business execution (529.0392ms)
+✔ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (495.9943ms)
+✔ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (429.6249ms)
+✔ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (468.8967ms)
+✔ T13 independent SDK processes execute a child Agent and its Capacity over HTTP (2056.1954ms)
+ℹ T13 evidence {"parentPID":31532,"targetPID":38284,"requestKey":"t13-independent","parentID":"e515072d-970b-45b2-86e7-e9a7fac747ed","actionID":"078391a7-54c1-467d-a718-225d3de3f545","childID":"1748eb4b-8408-4806-a548-98d2649a4e9e","childActionID":"ffc4223a-b4cf-4fea-9bfb-f59a2e1d3939","parentFrames":["b30eec1c-8285-4417-b7a3-dcd6dc5bb196","4111730d-f29f-48c7-b3e0-1c46b36bc16f"],"childFrames":["517b3ae3-fe77-4b32-8aad-dfffe98bd3f7","a75b9166-7649-4845-8df9-99ecb7444cdd"],"operations":[{"subject_id":"e515072d-970b-45b2-86e7-e9a7fac747ed","type":"core.start","operation_id":"1137a9e9-b91a-46bf-9b65-074f7f3096b7"},{"subject_id":"e515072d-970b-45b2-86e7-e9a7fac747ed","type":"core.suspend","operation_id":"13e1ef9b-21ec-441d-93af-f447535e7080"},{"subject_id":"1748eb4b-8408-4806-a548-98d2649a4e9e","type":"core.start","operation_id":"f8d34d1b-7071-4547-b1f0-b9b6ef454569"},{"subject_id":"1748eb4b-8408-4806-a548-98d2649a4e9e","type":"core.suspend","operation_id":"f069b809-a50d-4460-9c34-1326c73ad02c"},{"subject_id":"1748eb4b-8408-4806-a548-98d2649a4e9e","type":"core.resume","operation_id":"cd138bab-ee26-47f6-85fd-412c038ca1ec"},{"subject_id":"1748eb4b-8408-4806-a548-98d2649a4e9e","type":"core.complete","operation_id":"25382adf-8d3c-4a51-bf25-0b025264506c"},{"subject_id":"e515072d-970b-45b2-86e7-e9a7fac747ed","type":"core.resume","operation_id":"f95679ee-0b37-4e84-81e8-fd4083431116"},{"subject_id":"e515072d-970b-45b2-86e7-e9a7fac747ed","type":"core.complete","operation_id":"ceee3b42-167f-4ca3-a761-9dc6637f6ada"}],"provider":{"requests":[{"sequence":1,"key":"ffc4223a-b4cf-4fea-9bfb-f59a2e1d3939","value":{"message":"child input"},"writerPID":63608,"reportedWriter":null,"observedProviderPID":63608}],"effects":[{"id":"6e36c504-9423-4a37-8b4d-7759f444d1db","key":"ffc4223a-b4cf-4fea-9bfb-f59a2e1d3939","value":{"message":"child input"},"createdAt":1793202841717,"reportedWriter":null,"observedProviderPID":63608}]}}
+✔ T13 a replacement node missing the fixed Agent Action policy blocks before Driver execution (530.6715ms)
+✔ T13 mixed batch survives target shutdown after child completion and before parent resume (827.6529ms)
+✔ T13 child authorization survives a successful lease renewal while verification is in flight (1100.4101ms)
+✔ T13 child completion and parent result roll back together on final write failure (60.29ms)
+✔ T13 child completion rejects a different fixed Agent Ref (41.9554ms)
+✔ T13 direct child cancellation reaches the parent, while ancestor cancellation wins a race (100.3849ms)
+✔ T13 unknown completion proof is bound to the original operation and parent evidence (48.5647ms)
+✔ T13 completion atomically resolves a waiting parent and retains winner evidence (48.1758ms)
+✔ T13 completion rejects a child owned by a different principal (39.4502ms)
+✔ T13 timeout re-wait reuses the unique child and root budget (816.0071ms)
+✔ T14 ancestor barrier fences real grandchild lease, checkpoint and dispatch before propagation (107.1912ms)
+ℹ ancestor gate evidence: {"runIDs":["root","child","grand"],"actionID":"effect","attemptID":"97ed999f-7337-43cb-9659-d296279dc590","barrierID":"root-cancel","providerRequests":0}
+✔ T14 real process death resumes partially committed deep cleanup through a completed middle Run (1902.5154ms)
+ℹ {"oldPID":86100,"recoveryPID":18664,"rootID":"dbeb2509-bd0b-4c3c-a03a-f3da8cac87e4","middleID":"e7a03629-5dd2-4998-af9e-7bb98c9101e0","grandID":"6ef54f3f-c8f6-4d5e-9d24-c805e235b9fa","partialActionID":"01847b0e-faf5-4dd7-b915-90771cf66506","recoveredActionID":"221d03da-c1bb-4d90-8dac-ac77ed36fc4e","blockedBatches":4,"rootCancellation":{"reason":"later root cancellation","requestedAt":1000,"source":"client"},"grandCancellation":{"reason":null,"requestedAt":1000,"source":"parent"},"middleOutcome":{"kind":"succeeded","value":"middle-result"},"actionCount":4,"attemptIDs":["fb0e05e2-3193-4d85-8d08-5076f3e59407"],"provider":{"requests":[{"sequence":1,"key":"01847b0e-faf5-4dd7-b915-90771cf66506","value":"first","writerPID":32844,"reportedWriter":{"attemptID":"fb0e05e2-3193-4d85-8d08-5076f3e59407","epoch":1,"pid":86100},"observedProviderPID":32844}],"effects":[{"id":"8f003f66-9f3e-46e9-adb5-7efc1ee8209f","key":"01847b0e-faf5-4dd7-b915-90771cf66506","value":"first","createdAt":1793202846846,"reportedWriter":{"attemptID":"fb0e05e2-3193-4d85-8d08-5076f3e59407","epoch":1,"pid":86100},"observedProviderPID":32844}]}}
+✔ T14 a target claiming after parent cancellation never starts the original child or a replacement (479.7935ms)
+ℹ {"rootID":"680b1a1c-e1c5-4232-9fc4-c4f8424977da","actionID":"0f01a05f-673c-4bca-a15d-7ae2b1f65d09","childRunID":"4b8b6015-374b-45f5-af01-bcad8e8a8d16","heldClaims":1,"claimHighWater":44,"driverCalls":0,"providerRequests":0,"cancellation":{"source":"parent","reason":"first parent cause","requestedAt":1000}}
+✔ T14 cancellation propagates through three Runs and retries an interrupted cleanup batch (771.8635ms)
+✔ T14 a completed intermediate Run retains its result while its registered descendant cleanup resumes (584.2684ms)
+✔ T14 cleanup scans past the first page while earlier batches still have work (199.3174ms)
+✔ T14 cancellation cleanup preserves queued recheck work (580.0656ms)
+✔ T14 cancellation cleanup preserves running recheck work (507.4108ms)
+✔ T14 cancellation cleanup preserves report_pending recheck work (441.9416ms)
+✔ T15 Agent Action resolution has a durable INVALID_ARGUMENT receipt without Capacity work (394.2732ms)
+✔ T15 operator closes a known cancelled effect, preserving terminal identity and replay (460.2127ms)
+✔ T15 reconcile closes a known cancelled effect, preserving terminal identity and replay (436.8ms)
+✔ T15 retryable then settled can close the same cancelled effect (476.411ms)
+✔ T15 unresolved then settled can close the same cancelled effect (430.9135ms)
+✔ T15 operator preserves cancelled unknown effect: in-flight (353.8371ms)
+✔ T15 operator preserves cancelled unknown effect: invalid-output (355.3855ms)
+✔ T15 operator preserves cancelled unknown effect: conflict (370.8814ms)
+✔ T15 reconcile preserves cancelled unknown effect: in-flight (366.5771ms)
+✔ T15 reconcile preserves cancelled unknown effect: invalid-output (371.5653ms)
+✔ T15 reconcile preserves cancelled unknown effect: conflict (378.0464ms)
+✔ T15 effect proof is rechecked against a conflict introduced at the commit boundary (363.0411ms)
+✔ T15 an extra unprocessed execute report cannot close or prevent recording a cancelled observation (369.0449ms)
+✔ T15 lost admin.recheckAction response recovers original command receipt (476.8898ms)
+ℹ lost response: {"method":"admin.recheckAction","runID":"62095b40-e07b-4899-ba42-299c41720907","actionID":"2a6e886b-b060-4eb9-ad3c-9fd407add47d","requestKey":"lost-recheck","receiptID":"99efd345-58e0-4853-b15f-40f5f01a993f","providerRequests":1}
+✔ T15 lost admin.resolveAction response recovers original command receipt (441.9056ms)
+ℹ lost response: {"method":"admin.resolveAction","runID":"369d16fe-c64d-4c7c-ac0e-402c8e397c42","actionID":"82aad4de-008a-4ff6-b255-1fdb36c85eb2","requestKey":"lost-resolve","receiptID":"38d5eaea-3403-41b7-9f3a-86b42054576b","providerRequests":1}
+✔ T15 recheck-only survives actual worker process termination without execute (895.0164ms)
+ℹ recheck process termination: {"oldPID":49600,"recoveryPID":73536,"runID":"099e4b05-1ac1-4422-9549-48183006e7c9","actionID":"533dff35-36ad-4436-84bd-35b778a6dfe9","oldAttemptID":"809167ad-c443-4794-9b43-2bb20e43a09e","recoveredAttemptID":"a026d5e4-f8ad-4ac4-937d-df97eaaab5f8","requestKey":"recheck-process","providerReceipt":"c4bca2be-5fb1-4c41-9ae7-1d8e7a361e58","providerRequests":1}
+✔ T15 conflicting fixed Capacity capability registrations compete under the write lock (52.3045ms)
+✔ T15 upgrade backfills known support and keeps older declarations unknown (44.5641ms)
+✔ T15 recheck admission and current authority: settle (530.934ms)
+✔ T15 recheck admission and current authority: revoke (400.4919ms)
+✔ T15 recheck admission and current authority: unsupported (335.7745ms)
+✖ T15 recheck admission and current authority: business-revoke (303.2178ms)
+✖ T15 recheck admission and current authority: diagnostic (86.3808ms)
+✖ T15 authorized recheck after cancellation observes provider success without replacing terminal outcome (80.301ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (482.0356ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (401.0977ms)
+✖ T15 operator settlement via HTTP uses fixed output validation: failed (3144.8651ms)
+✖ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (3143.6467ms)
+✖ T15 operator validation report is fenced when management scope is revoked (95.2866ms)
+✔ operator report remains pending then atomically accepts valid output (65.4847ms)
+✔ operator report remains pending then atomically accepts invalid output (62.7173ms)
+✔ operator timeout is a durable rejection and a late validator cannot apply the command (47.9917ms)
+✔ operator command loses revision race to cancellation without adding an observation (59.831ms)
+✔ operator loses authority while pending: caller receives uncertain and no output is accepted (63.0525ms)
+✔ cancelled operator settlement preserves the prior unknown reason and terminal time (61.0873ms)
+✔ pending operator work times out even after manager authority is revoked (46.8207ms)
+✔ operator admission rereads a lease that changes at the commit boundary: release (62.2902ms)
+✔ operator admission rereads a lease that changes at the commit boundary: expire (61.3268ms)
+✔ recheck admission rereads a lease changed at the commit boundary: release (46.1888ms)
+✔ recheck admission rereads a lease changed at the commit boundary: expire (42.8204ms)
+✔ operator state conflict committed before the deadline wins over a late scan (48.9418ms)
+✖ T15 resume reuses expired dispatch candidate and frame with durable receipt (115.4909ms)
+✖ T15 output preparation resumes original frame and fences late validation (74.2982ms)
+✖ T15 cancellation wins against resume and the terminal rejection is replayed (64.7302ms)
+✔ T15 v17 upgrade preserves candidate and only advances its expired preparation (69.6756ms)
+✖ T15 resumes original dispatch candidate after business authorization is restored (96.924ms)
+✔ T15 child resume receipt projects the root budget and retries a concurrent root update (127.2728ms)
+✖ T15 resumes the original child frame after its fixed execution policy allows it (67.5303ms)
+✖ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (115.0943ms)
+✖ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (75.9327ms)
+✖ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (66.3571ms)
+✖ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (68.1041ms)
+✔ T16 coordinator fixture exit before readiness fails promptly (100.7448ms)
+✔ T16 upgrades existing job identities and permits only forward current-epoch transfer (76.3637ms)
+✖ T16 cancellation can suspend a proven active frame after coordinator restart (108.6966ms)
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 1 with the same request identity
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 2 with the same request identity
+T16 fixture client handshake: TRANSPORT_UNCERTAIN, retry 1 with the same request identity
+T16 fixture submit: TRANSPORT_UNCERTAIN, retry 1 with the same request identity
+T16 fixture submit: TRANSPORT_UNCERTAIN, retry 2 with the same request identity
+T16 fixture submit: TRANSPORT_UNCERTAIN, retry 3 with the same request identity
+✖ T16 cancellation cold bridge after real coordinator process termination (20057.8358ms)
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 1 with the same request identity
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 2 with the same request identity
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 3 with the same request identity
+T16 fixture worker handshake: TRANSPORT_UNCERTAIN, retry 4 with the same request identity
+file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12
+    return new HarnessError({ code, message, details, disposition, retryAfterMs });
+           ^
+
+HarnessError: A valid RPC response was not confirmed
+    at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+    at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  info: {
+    code: 'TRANSPORT_UNCERTAIN',
+    message: 'A valid RPC response was not confirmed',
+    details: null,
+    disposition: 'uncertain',
+    retryAfterMs: null
+  }
+}
+
+Node.js v24.17.0
+✖ T16 recovers a Driver's original frame after coordinator process termination (747.9953ms)
+✖ T16 retains an accepted Driver report across coordinator recovery (74.3841ms)
+✖ T16 retains the prepared decision and finalization job across coordinator recovery (56.8231ms)
+✖ T16 missing authoritative active-transition evidence keeps the cold Run isolated (64.0849ms)
+✖ T16 cancellation cold bridge verifies a resumed frame's wait and facts (63.8855ms)
+✖ T16 cold cancellation resolves intent with the original evidence (113.7729ms)
+✖ T16 cold cancellation resolves complete-before with the original evidence (82.5141ms)
+✖ T16 cold cancellation resolves complete-after with the original evidence (71.311ms)
+✖ T16 cold cancellation resolves missing-intent with the original evidence (74.9248ms)
+✖ T16 live cancel.control_arm before COMMIT in initial Run (377.9552ms)
+✖ T16 live cancel.control_arm after COMMIT in initial Run (65.7652ms)
+✖ T16 live cancel.control_arm missing-proof COMMIT in initial Run (69.2036ms)
+✖ T16 live cancel.control_arm wrong-proof COMMIT in initial Run (93.254ms)
+✖ T16 live cancel.control_arm before COMMIT in active Run (62.187ms)
+✖ T16 live cancel.control_arm after COMMIT in active Run (71.1612ms)
+✖ T16 live cancel.control_arm missing-proof COMMIT in active Run (64.6493ms)
+✖ T16 live cancel.control_arm wrong-proof COMMIT in active Run (69.8501ms)
+✖ T16 live cancel.control_intent before COMMIT in initial Run (64.3373ms)
+✖ T16 live cancel.control_intent after COMMIT in initial Run (64.244ms)
+✖ T16 live cancel.control_intent missing-proof COMMIT in initial Run (77.3486ms)
+✖ T16 live cancel.control_intent wrong-proof COMMIT in initial Run (66.9933ms)
+✖ T16 live cancel.control_intent before COMMIT in active Run (62.7562ms)
+✖ T16 live cancel.control_intent after COMMIT in active Run (72.176ms)
+✖ T16 live cancel.control_intent missing-proof COMMIT in active Run (70.6685ms)
+✖ T16 live cancel.control_intent wrong-proof COMMIT in active Run (66.3654ms)
+✖ T16 cancel.control_arm recovery never releases another live Core unknown (383.0602ms)
+✖ T16 cancel.control_intent recovery never releases another live Core unknown (66.845ms)
+✖ T16 control recovery reset before COMMIT remains evidence bound (65.1322ms)
+✖ T16 control recovery reset after COMMIT remains evidence bound (87.1313ms)
+file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12
+    return new HarnessError({ code, message, details, disposition, retryAfterMs });
+           ^
+
+HarnessError: A valid RPC response was not confirmed
+    at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+    at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  info: {
+    code: 'TRANSPORT_UNCERTAIN',
+    message: 'A valid RPC response was not confirmed',
+    details: null,
+    disposition: 'uncertain',
+    retryAfterMs: null
+  }
+}
+
+Node.js v24.17.0
+✖ T16 real coordinator process termination with independent files evidence (539.4916ms)
+file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12
+    return new HarnessError({ code, message, details, disposition, retryAfterMs });
+           ^
+
+HarnessError: A valid RPC response was not confirmed
+    at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+    at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  info: {
+    code: 'TRANSPORT_UNCERTAIN',
+    message: 'A valid RPC response was not confirmed',
+    details: null,
+    disposition: 'uncertain',
+    retryAfterMs: null
+  }
+}
+
+Node.js v24.17.0
+✖ T16 real coordinator process termination with independent opaque evidence (524.2945ms)
+file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12
+    return new HarnessError({ code, message, details, disposition, retryAfterMs });
+           ^
+
+HarnessError: A valid RPC response was not confirmed
+    at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+    at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+    at ClientRequest.emit (node:events:509:28)
+    at emitErrorEvent (node:_http_client:109:11)
+    at Socket.socketErrorListener (node:_http_client:593:5)
+    at Socket.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  info: {
+    code: 'TRANSPORT_UNCERTAIN',
+    message: 'A valid RPC response was not confirmed',
+    details: null,
+    disposition: 'uncertain',
+    retryAfterMs: null
+  }
+}
+
+Node.js v24.17.0
+✖ T16 real coordinator process termination with independent idempotent evidence (498.9934ms)
+✖ T16 child completion unknown unchanged (123.3951ms)
+✖ T16 child completion unknown changed (70.7657ms)
+✖ T16 child completion unknown bypass (79.1796ms)
+✖ T16 live Core unknown resolves or freezes on before (118.1539ms)
+✖ T16 live Core unknown resolves or freezes on after (90.298ms)
+✖ T16 live Core unknown resolves or freezes on active (307.1681ms)
+✖ T16 live Core unknown resolves or freezes on mismatch (85.1729ms)
+✖ T16 live Core unknown resolves or freezes on before-mismatch (83.3006ms)
+✖ T16 live Core unknown resolves or freezes on no-witness (3825.8973ms)
+✖ T16 reopening preserves another live Core without a new migration and fences its old grant (67.5003ms)
+✖ T16 resolves live core.suspend before COMMIT using original evidence (77.5504ms)
+✖ T16 resolves live core.suspend after COMMIT using original evidence (3532.2391ms)
+✖ T16 resolves live core.resume before COMMIT using original evidence (92.2243ms)
+✖ T16 resolves live core.resume after COMMIT using original evidence (77.4438ms)
+✖ T16 resolves live core.complete before COMMIT using original evidence (80.4503ms)
+✖ T16 resolves live core.complete after COMMIT using original evidence (81.5325ms)
+✖ T16 non-Core cancel before COMMIT keeps original operation identity (97.0933ms)
+✖ T16 non-Core cancel after COMMIT keeps original operation identity (85.5363ms)
+✖ T16 non-Core recovery respects cold-evidence isolation (66.62ms)
+✖ T16 non-Core recovery respects live-core-unknown isolation (67.729ms)
+✔ T16 frozen store closes and reopens after before COMMIT uncertainty (85.1341ms)
+✔ T16 frozen store closes and reopens after after COMMIT uncertainty (84.6366ms)
+✔ T16 frozen store closes and reopens after active COMMIT uncertainty (78.6128ms)
+✔ T16 failed old close retains frozen state until old path is closed (47.5385ms)
+✔ T16 frozen store cannot steal a newer coordinator epoch (74.006ms)
+✔ T16 acknowledgement loss after old close cannot be treated as a proof of closure (38.7399ms)
+✔ T16 takeover during recovery prevents unfreezing old authority (85.083ms)
+✔ T16 data-version witness detects unchanged committed state before the epoch fence (71.2713ms)
+✔ T16 data-version witness detects a concurrent commit before the epoch fence (82.7828ms)
+ℹ tests 527
+ℹ suites 0
+ℹ pass 458
+ℹ fail 68
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99100.535
+
+✖ failing tests:
+
+test at harness\test\t15-recheck.test.ts:1:596
+✖ T15 recheck admission and current authority: business-revoke (303.2178ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-recheck.test.ts:1:596
+✖ T15 recheck admission and current authority: diagnostic (86.3808ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-recheck.test.ts:1:7515
+✖ T15 authorized recheck after cancellation observes provider success without replacing terminal outcome (80.301ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resolve-http.test.ts:1:618
+✖ T15 operator settlement via HTTP uses fixed output validation: failed (3144.8651ms)
+  Error: Timed out waiting for unknown effect blocked
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t15-resolve-http.test.ts:35:15)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t15-resolve-http.test.ts:1:3921
+✖ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (3143.6467ms)
+  Error: Timed out waiting for unknown effect
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t15-resolve-http.test.ts:79:15)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t15-resolve-http.test.ts:1:8249
+✖ T15 operator validation report is fenced when management scope is revoked (95.2866ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resume.test.ts:1:836
+✖ T15 resume reuses expired dispatch candidate and frame with durable receipt (115.4909ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resume.test.ts:1:6400
+✖ T15 output preparation resumes original frame and fences late validation (74.2982ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resume.test.ts:1:10511
+✖ T15 cancellation wins against resume and the terminal rejection is replayed (64.7302ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resume.test.ts:8:557
+✖ T15 resumes original dispatch candidate after business authorization is restored (96.924ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t15-resume.test.ts:8:8127
+✖ T15 resumes the original child frame after its fixed execution policy allows it (67.5303ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-bridge-unknown.test.ts:1:493
+✖ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (115.0943ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-bridge-unknown.test.ts:1:493
+✖ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (75.9327ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-bridge-unknown.test.ts:1:493
+✖ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (66.3571ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-bridge-unknown.test.ts:1:493
+✖ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (68.1041ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:3796
+✖ T16 cancellation can suspend a proven active frame after coordinator restart (108.6966ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:6628
+✖ T16 cancellation cold bridge after real coordinator process termination (20057.8358ms)
+  'test timed out after 20000ms'
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:9329
+✖ T16 recovers a Driver's original frame after coordinator process termination (747.9953ms)
+  Error: Coordinator fixture exited before readiness (code=1, signal=null)
+      at ChildProcess.onExit (C:\Dev\dreamWeaver\package\harness\test\t16-cancel-cold-bridge.test.ts:23:96)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:12673
+✖ T16 retains an accepted Driver report across coordinator recovery (74.3841ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:15373
+✖ T16 retains the prepared decision and finalization job across coordinator recovery (56.8231ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:18305
+✖ T16 missing authoritative active-transition evidence keeps the cold Run isolated (64.0849ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-cold-bridge.test.ts:1:20363
+✖ T16 cancellation cold bridge verifies a resumed frame's wait and facts (63.8855ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-intent-restart.test.ts:1:500
+✖ T16 cold cancellation resolves intent with the original evidence (113.7729ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-intent-restart.test.ts:1:500
+✖ T16 cold cancellation resolves complete-before with the original evidence (82.5141ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-intent-restart.test.ts:1:500
+✖ T16 cold cancellation resolves complete-after with the original evidence (71.311ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-cancel-intent-restart.test.ts:1:500
+✖ T16 cold cancellation resolves missing-intent with the original evidence (74.9248ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm before COMMIT in initial Run (377.9552ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm after COMMIT in initial Run (65.7652ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm missing-proof COMMIT in initial Run (69.2036ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm wrong-proof COMMIT in initial Run (93.254ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm before COMMIT in active Run (62.187ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm after COMMIT in active Run (71.1612ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm missing-proof COMMIT in active Run (64.6493ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm wrong-proof COMMIT in active Run (69.8501ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent before COMMIT in initial Run (64.3373ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent after COMMIT in initial Run (64.244ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent missing-proof COMMIT in initial Run (77.3486ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent wrong-proof COMMIT in initial Run (66.9933ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent before COMMIT in active Run (62.7562ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent after COMMIT in active Run (72.176ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent missing-proof COMMIT in active Run (70.6685ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent wrong-proof COMMIT in active Run (66.3654ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:5248
+✖ T16 cancel.control_arm recovery never releases another live Core unknown (383.0602ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:5248
+✖ T16 cancel.control_intent recovery never releases another live Core unknown (66.845ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:8550
+✖ T16 control recovery reset before COMMIT remains evidence bound (65.1322ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:8550
+✖ T16 control recovery reset after COMMIT remains evidence bound (87.1313ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-effect-process.test.ts:1:1451
+✖ T16 real coordinator process termination with independent files evidence (539.4916ms)
+  Error: fixture exited before effect boundary: 1/null
+      at ChildProcess.onExit (C:\Dev\dreamWeaver\package\harness\test\t16-effect-process.test.ts:23:95)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+test at harness\test\t16-effect-process.test.ts:1:1451
+✖ T16 real coordinator process termination with independent opaque evidence (524.2945ms)
+  Error: fixture exited before effect boundary: 1/null
+      at ChildProcess.onExit (C:\Dev\dreamWeaver\package\harness\test\t16-effect-process.test.ts:23:95)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+test at harness\test\t16-effect-process.test.ts:1:1451
+✖ T16 real coordinator process termination with independent idempotent evidence (498.9934ms)
+  Error: fixture exited before effect boundary: 1/null
+      at ChildProcess.onExit (C:\Dev\dreamWeaver\package\harness\test\t16-effect-process.test.ts:23:95)
+      at Object.onceWrapper (node:events:631:26)
+      at ChildProcess.emit (node:events:509:28)
+      at ChildProcess._handle.onexit (node:internal/child_process:295:12)
+
+test at harness\test\t16-live-parent-witness.test.ts:1:504
+✖ T16 child completion unknown unchanged (123.3951ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-parent-witness.test.ts:1:504
+✖ T16 child completion unknown changed (70.7657ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-parent-witness.test.ts:1:504
+✖ T16 child completion unknown bypass (79.1796ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on before (118.1539ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on after (90.298ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on active (307.1681ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on mismatch (85.1729ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on before-mismatch (83.3006ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:684
+✖ T16 live Core unknown resolves or freezes on no-witness (3825.8973ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:5086
+✖ T16 reopening preserves another live Core without a new migration and fences its old grant (67.5003ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.suspend before COMMIT using original evidence (77.5504ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.suspend after COMMIT using original evidence (3532.2391ms)
+  Error: Timed out waiting for core.suspend resolved and Run completed
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-live-unknown.test.ts:160:15)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.resume before COMMIT using original evidence (92.2243ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.resume after COMMIT using original evidence (77.4438ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.complete before COMMIT using original evidence (80.4503ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-live-unknown.test.ts:1:9992
+✖ T16 resolves live core.complete after COMMIT using original evidence (81.5325ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-noncore-unknown.test.ts:1:494
+✖ T16 non-Core cancel before COMMIT keeps original operation identity (97.0933ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-noncore-unknown.test.ts:1:494
+✖ T16 non-Core cancel after COMMIT keeps original operation identity (85.5363ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-noncore-unknown.test.ts:1:4322
+✖ T16 non-Core recovery respects cold-evidence isolation (66.62ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t16-noncore-unknown.test.ts:1:4322
+✖ T16 non-Core recovery respects live-core-unknown isolation (67.729ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at ClientRequest.uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:167:44)
+      at ClientRequest.emit (node:events:509:28)
+      at emitErrorEvent (node:_http_client:109:11)
+      at Socket.socketErrorListener (node:_http_client:593:5)
+      at Socket.emit (node:events:509:28)
+      at emitErrorNT (node:internal/streams/destroy:170:8)
+      at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }

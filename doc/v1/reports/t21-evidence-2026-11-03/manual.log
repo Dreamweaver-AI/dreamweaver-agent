@@ -1,0 +1,610 @@
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json && node -e "require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')"
+
+npm notice
+npm notice 📦  @dreamweaver/harness@0.1.0
+npm notice Tarball Contents
+npm notice 17.0kB README.md
+npm notice 1.1kB dist/bootstrap.d.ts
+npm notice 7.3kB dist/bootstrap.js
+npm notice 2.6kB dist/capacity/coordinator.d.ts
+npm notice 31.0kB dist/capacity/coordinator.js
+npm notice 213B dist/capacity/index.d.ts
+npm notice 115B dist/capacity/index.js
+npm notice 417B dist/capacity/node.d.ts
+npm notice 16.9kB dist/capacity/node.js
+npm notice 630B dist/contract/errors.d.ts
+npm notice 1.2kB dist/contract/errors.js
+npm notice 1.8kB dist/contract/index.d.ts
+npm notice 472B dist/contract/index.js
+npm notice 706B dist/contract/json.d.ts
+npm notice 7.6kB dist/contract/json.js
+npm notice 3.4kB dist/contract/node.d.ts
+npm notice 11B dist/contract/node.js
+npm notice 15.1kB dist/contract/types.d.ts
+npm notice 11B dist/contract/types.js
+npm notice 1.4kB dist/contract/validation.d.ts
+npm notice 21.2kB dist/contract/validation.js
+npm notice 44B dist/core/package.json
+npm notice 2.3kB dist/core/src/confirmation.d.ts
+npm notice 3.1kB dist/core/src/confirmation.js
+npm notice 2.0kB dist/core/src/errors.d.ts
+npm notice 861B dist/core/src/errors.js
+npm notice 2.1kB dist/core/src/run-core.d.ts
+npm notice 6.6kB dist/core/src/run-core.js
+npm notice 1.8kB dist/core/src/transitions.d.ts
+npm notice 7.2kB dist/core/src/transitions.js
+npm notice 3.6kB dist/core/src/types.d.ts
+npm notice 77B dist/core/src/types.js
+npm notice 459B dist/evolution/directory.d.ts
+npm notice 987B dist/evolution/directory.js
+npm notice 110B dist/evolution/index.d.ts
+npm notice 185B dist/evolution/index.js
+npm notice 310B dist/evolution/queries.d.ts
+npm notice 1.3kB dist/evolution/queries.js
+npm notice 129B dist/execution/index.d.ts
+npm notice 186B dist/execution/index.js
+npm notice 278B dist/execution/queries.d.ts
+npm notice 11.7kB dist/execution/queries.js
+npm notice 635B dist/execution/run.d.ts
+npm notice 14.8kB dist/execution/run.js
+npm notice 926B dist/execution/submit.d.ts
+npm notice 26.0kB dist/execution/submit.js
+npm notice 1.9kB dist/harness/src/bootstrap.d.ts
+npm notice 71.6kB dist/harness/src/bootstrap.js
+npm notice 11.3kB dist/harness/src/capacity/coordinator.d.ts
+npm notice 142.0kB dist/harness/src/capacity/coordinator.js
+npm notice 213B dist/harness/src/capacity/index.d.ts
+npm notice 115B dist/harness/src/capacity/index.js
+npm notice 783B dist/harness/src/capacity/lease-clock.d.ts
+npm notice 3.0kB dist/harness/src/capacity/lease-clock.js
+npm notice 1.2kB dist/harness/src/capacity/node.d.ts
+npm notice 96.3kB dist/harness/src/capacity/node.js
+npm notice 1.2kB dist/harness/src/capacity/report-spool-async.d.ts
+npm notice 13.8kB dist/harness/src/capacity/report-spool-async.js
+npm notice 11B dist/harness/src/capacity/report-spool-worker.d.ts
+npm notice 8.9kB dist/harness/src/capacity/report-spool-worker.js
+npm notice 3.0kB dist/harness/src/capacity/report-spool.d.ts
+npm notice 40.3kB dist/harness/src/capacity/report-spool.js
+npm notice 1.3kB dist/harness/src/contract/dispatch-binding.d.ts
+npm notice 9.3kB dist/harness/src/contract/dispatch-binding.js
+npm notice 630B dist/harness/src/contract/errors.d.ts
+npm notice 1.2kB dist/harness/src/contract/errors.js
+npm notice 2.4kB dist/harness/src/contract/index.d.ts
+npm notice 921B dist/harness/src/contract/index.js
+npm notice 630B dist/harness/src/contract/json-chunks.d.ts
+npm notice 4.1kB dist/harness/src/contract/json-chunks.js
+npm notice 684B dist/harness/src/contract/json-stream.d.ts
+npm notice 11.4kB dist/harness/src/contract/json-stream.js
+npm notice 1.0kB dist/harness/src/contract/json.d.ts
+npm notice 9.9kB dist/harness/src/contract/json.js
+npm notice 9.1kB dist/harness/src/contract/node.d.ts
+npm notice 60B dist/harness/src/contract/node.js
+npm notice 15.5kB dist/harness/src/contract/types.d.ts
+npm notice 11B dist/harness/src/contract/types.js
+npm notice 1.6kB dist/harness/src/contract/validation.d.ts
+npm notice 27.5kB dist/harness/src/contract/validation.js
+npm notice 607B dist/harness/src/evolution/adopt.d.ts
+npm notice 8.2kB dist/harness/src/evolution/adopt.js
+npm notice 459B dist/harness/src/evolution/directory.d.ts
+npm notice 987B dist/harness/src/evolution/directory.js
+npm notice 134B dist/harness/src/evolution/index.d.ts
+npm notice 209B dist/harness/src/evolution/index.js
+npm notice 424B dist/harness/src/evolution/queries.d.ts
+npm notice 3.3kB dist/harness/src/evolution/queries.js
+npm notice 992B dist/harness/src/execution/action-effect.d.ts
+npm notice 6.2kB dist/harness/src/execution/action-effect.js
+npm notice 7.5kB dist/harness/src/execution/action.d.ts
+npm notice 71.2kB dist/harness/src/execution/action.js
+npm notice 689B dist/harness/src/execution/adopt-version.d.ts
+npm notice 10.3kB dist/harness/src/execution/adopt-version.js
+npm notice 722B dist/harness/src/execution/cancel.d.ts
+npm notice 12.6kB dist/harness/src/execution/cancel.js
+npm notice 637B dist/harness/src/execution/index.d.ts
+npm notice 694B dist/harness/src/execution/index.js
+npm notice 2.0kB dist/harness/src/execution/lease.d.ts
+npm notice 17.9kB dist/harness/src/execution/lease.js
+npm notice 767B dist/harness/src/execution/management.d.ts
+npm notice 16.5kB dist/harness/src/execution/management.js
+npm notice 1.5kB dist/harness/src/execution/queries.d.ts
+npm notice 55.5kB dist/harness/src/execution/queries.js
+npm notice 710B dist/harness/src/execution/recheck.d.ts
+npm notice 16.2kB dist/harness/src/execution/recheck.js
+npm notice 1.6kB dist/harness/src/execution/remote-completion.d.ts
+npm notice 22.9kB dist/harness/src/execution/remote-completion.js
+npm notice 947B dist/harness/src/execution/report-value.d.ts
+npm notice 3.4kB dist/harness/src/execution/report-value.js
+npm notice 1.2kB dist/harness/src/execution/reports.d.ts
+npm notice 44.7kB dist/harness/src/execution/reports.js
+npm notice 1.0kB dist/harness/src/execution/resolve.d.ts
+npm notice 45.1kB dist/harness/src/execution/resolve.js
+npm notice 1.3kB dist/harness/src/execution/run.d.ts
+npm notice 191.6kB dist/harness/src/execution/run.js
+npm notice 1.1kB dist/harness/src/execution/submit.d.ts
+npm notice 33.9kB dist/harness/src/execution/submit.js
+npm notice 1.2kB dist/harness/src/execution/trusted-report-sources.d.ts
+npm notice 12.0kB dist/harness/src/execution/trusted-report-sources.js
+npm notice 1.3kB dist/harness/src/execution/wait-history.d.ts
+npm notice 10.3kB dist/harness/src/execution/wait-history.js
+npm notice 1.1kB dist/harness/src/index.d.ts
+npm notice 101B dist/harness/src/index.js
+npm notice 2.0kB dist/harness/src/message/auth.d.ts
+npm notice 7.7kB dist/harness/src/message/auth.js
+npm notice 1.1kB dist/harness/src/message/bound-error-fragments.d.ts
+npm notice 4.3kB dist/harness/src/message/bound-error-fragments.js
+npm notice 1.2kB dist/harness/src/message/bound-report-transfer-client.d.ts
+npm notice 13.0kB dist/harness/src/message/bound-report-transfer-client.js
+npm notice 3.2kB dist/harness/src/message/bound-report-transfer.d.ts
+npm notice 16.2kB dist/harness/src/message/bound-report-transfer.js
+npm notice 893B dist/harness/src/message/canonical-fragment-sender.d.ts
+npm notice 3.3kB dist/harness/src/message/canonical-fragment-sender.js
+npm notice 633B dist/harness/src/message/canonical-node-fragment-sender.d.ts
+npm notice 1.6kB dist/harness/src/message/canonical-node-fragment-sender.js
+npm notice 1.5kB dist/harness/src/message/canonical-report-staging.d.ts
+npm notice 5.1kB dist/harness/src/message/canonical-report-staging.js
+npm notice 296B dist/harness/src/message/checkpoint-echo.d.ts
+npm notice 333B dist/harness/src/message/checkpoint-echo.js
+npm notice 1.5kB dist/harness/src/message/client.d.ts
+npm notice 63.8kB dist/harness/src/message/client.js
+npm notice 625B dist/harness/src/message/disk-fragment-lease.d.ts
+npm notice 8.6kB dist/harness/src/message/disk-fragment-lease.js
+npm notice 1.1kB dist/harness/src/message/disk-node-fragments.d.ts
+npm notice 11.0kB dist/harness/src/message/disk-node-fragments.js
+npm notice 798B dist/harness/src/message/durable-report-fragment-sender.d.ts
+npm notice 1.6kB dist/harness/src/message/durable-report-fragment-sender.js
+npm notice 572B dist/harness/src/message/index.d.ts
+npm notice 494B dist/harness/src/message/index.js
+npm notice 498B dist/harness/src/message/limits.d.ts
+npm notice 1.3kB dist/harness/src/message/limits.js
+npm notice 1.9kB dist/harness/src/message/node-fragments.d.ts
+npm notice 7.7kB dist/harness/src/message/node-fragments.js
+npm notice 432B dist/harness/src/message/node-protocol-version.d.ts
+npm notice 416B dist/harness/src/message/node-protocol-version.js
+npm notice 330B dist/harness/src/message/report-transfer-concurrency.d.ts
+npm notice 1.2kB dist/harness/src/message/report-transfer-concurrency.js
+npm notice 1.5kB dist/harness/src/message/response-fragments.d.ts
+npm notice 5.3kB dist/harness/src/message/response-fragments.js
+npm notice 3.3kB dist/harness/src/message/server.d.ts
+npm notice 70.9kB dist/harness/src/message/server.js
+npm notice 1.4kB dist/harness/src/persistence/action-control.d.ts
+npm notice 4.8kB dist/harness/src/persistence/action-control.js
+npm notice 871B dist/harness/src/persistence/action-request.d.ts
+npm notice 4.5kB dist/harness/src/persistence/action-request.js
+npm notice 3.7kB dist/harness/src/persistence/action-snapshot.d.ts
+npm notice 33.6kB dist/harness/src/persistence/action-snapshot.js
+npm notice 857B dist/harness/src/persistence/cancellation.d.ts
+npm notice 5.7kB dist/harness/src/persistence/cancellation.js
+npm notice 642B dist/harness/src/persistence/canonical-value.d.ts
+npm notice 3.2kB dist/harness/src/persistence/canonical-value.js
+npm notice 590B dist/harness/src/persistence/checkpoint-value-migration.d.ts
+npm notice 574B dist/harness/src/persistence/checkpoint-value-migration.js
+npm notice 2.0kB dist/harness/src/persistence/checkpoint-value.d.ts
+npm notice 12.4kB dist/harness/src/persistence/checkpoint-value.js
+npm notice 1.2kB dist/harness/src/persistence/child-input.d.ts
+npm notice 5.2kB dist/harness/src/persistence/child-input.js
+npm notice 5.3kB dist/harness/src/persistence/command-value.d.ts
+npm notice 26.0kB dist/harness/src/persistence/command-value.js
+npm notice 1.8kB dist/harness/src/persistence/completion-request.d.ts
+npm notice 10.3kB dist/harness/src/persistence/completion-request.js
+npm notice 208B dist/harness/src/persistence/continuation-migration.d.ts
+npm notice 3.1kB dist/harness/src/persistence/continuation-migration.js
+npm notice 1.3kB dist/harness/src/persistence/continuation.d.ts
+npm notice 4.5kB dist/harness/src/persistence/continuation.js
+npm notice 340B dist/harness/src/persistence/diagnostic-transfer-evidence.d.ts
+npm notice 8.6kB dist/harness/src/persistence/diagnostic-transfer-evidence.js
+npm notice 412B dist/harness/src/persistence/direct-diagnostic.d.ts
+npm notice 6.0kB dist/harness/src/persistence/direct-diagnostic.js
+npm notice 605B dist/harness/src/persistence/dispatch-request.d.ts
+npm notice 9.0kB dist/harness/src/persistence/dispatch-request.js
+npm notice 2.0kB dist/harness/src/persistence/driver-value.d.ts
+npm notice 9.1kB dist/harness/src/persistence/driver-value.js
+npm notice 868B dist/harness/src/persistence/fact-history.d.ts
+npm notice 3.9kB dist/harness/src/persistence/fact-history.js
+npm notice 2.5kB dist/harness/src/persistence/fixed-action-request.d.ts
+npm notice 14.9kB dist/harness/src/persistence/fixed-action-request.js
+npm notice 994B dist/harness/src/persistence/frame-assignment.d.ts
+npm notice 5.3kB dist/harness/src/persistence/frame-assignment.js
+npm notice 1.2kB dist/harness/src/persistence/frame-input.d.ts
+npm notice 9.8kB dist/harness/src/persistence/frame-input.js
+npm notice 993B dist/harness/src/persistence/frame-result.d.ts
+npm notice 5.8kB dist/harness/src/persistence/frame-result.js
+npm notice 4.8kB dist/harness/src/persistence/index.d.ts
+npm notice 4.1kB dist/harness/src/persistence/index.js
+npm notice 1.1kB dist/harness/src/persistence/initial-wake.d.ts
+npm notice 7.8kB dist/harness/src/persistence/initial-wake.js
+npm notice 254B dist/harness/src/persistence/migrations.d.ts
+npm notice 145.4kB dist/harness/src/persistence/migrations.js
+npm notice 2.0kB dist/harness/src/persistence/policy-value-migration.d.ts
+npm notice 1.9kB dist/harness/src/persistence/policy-value-migration.js
+npm notice 2.0kB dist/harness/src/persistence/policy-values.d.ts
+npm notice 11.1kB dist/harness/src/persistence/policy-values.js
+npm notice 880B dist/harness/src/persistence/preparation-values.d.ts
+npm notice 9.2kB dist/harness/src/persistence/preparation-values.js
+npm notice 2.2kB dist/harness/src/persistence/projection.d.ts
+npm notice 14.4kB dist/harness/src/persistence/projection.js
+npm notice 3.8kB dist/harness/src/persistence/report-transfer-bindings.d.ts
+npm notice 21.7kB dist/harness/src/persistence/report-transfer-bindings.js
+npm notice 11B dist/harness/src/persistence/report-validation-worker.d.ts
+npm notice 3.9kB dist/harness/src/persistence/report-validation-worker.js
+npm notice 1.6kB dist/harness/src/persistence/report-value.d.ts
+npm notice 8.7kB dist/harness/src/persistence/report-value.js
+npm notice 896B dist/harness/src/persistence/report-verifier.d.ts
+npm notice 5.0kB dist/harness/src/persistence/report-verifier.js
+npm notice 490B dist/harness/src/persistence/run-control.d.ts
+npm notice 2.2kB dist/harness/src/persistence/run-control.js
+npm notice 1.1kB dist/harness/src/persistence/run-input.d.ts
+npm notice 3.3kB dist/harness/src/persistence/run-input.js
+npm notice 1.7kB dist/harness/src/persistence/run-snapshot.d.ts
+npm notice 10.4kB dist/harness/src/persistence/run-snapshot.js
+npm notice 6.8kB dist/harness/src/persistence/sqlite.d.ts
+npm notice 44.4kB dist/harness/src/persistence/sqlite.js
+npm notice 1.9kB dist/harness/src/persistence/submit-input.d.ts
+npm notice 11.6kB dist/harness/src/persistence/submit-input.js
+npm notice 289B dist/harness/src/persistence/validation-receipt.d.ts
+npm notice 1.2kB dist/harness/src/persistence/validation-receipt.js
+npm notice 4.7kB dist/harness/src/persistence/validation-value.d.ts
+npm notice 13.5kB dist/harness/src/persistence/validation-value.js
+npm notice 3.1kB dist/harness/src/persistence/value-store.d.ts
+npm notice 23.8kB dist/harness/src/persistence/value-store.js
+npm notice 653B dist/harness/src/persistence/writes.d.ts
+npm notice 7.6kB dist/harness/src/persistence/writes.js
+npm notice 1.1kB dist/index.d.ts
+npm notice 101B dist/index.js
+npm notice 1.5kB dist/message/auth.d.ts
+npm notice 5.3kB dist/message/auth.js
+npm notice 560B dist/message/client.d.ts
+npm notice 16.3kB dist/message/client.js
+npm notice 356B dist/message/index.d.ts
+npm notice 278B dist/message/index.js
+npm notice 1.0kB dist/message/server.d.ts
+npm notice 15.2kB dist/message/server.js
+npm notice 161B dist/persistence/index.d.ts
+npm notice 125B dist/persistence/index.js
+npm notice 253B dist/persistence/migrations.d.ts
+npm notice 21.2kB dist/persistence/migrations.js
+npm notice 3.0kB dist/persistence/sqlite.d.ts
+npm notice 14.7kB dist/persistence/sqlite.js
+npm notice 621B dist/persistence/writes.d.ts
+npm notice 6.0kB dist/persistence/writes.js
+npm notice 1.0kB package.json
+npm notice Tarball Details
+npm notice name: @dreamweaver/harness
+npm notice version: 0.1.0
+npm notice filename: dreamweaver-harness-0.1.0.tgz
+npm notice package size: 418.7 kB
+npm notice unpacked size: 2.3 MB
+npm notice shasum: fe922a46c6084388d6d3eb7f6ffd4e02f8048b87
+npm notice integrity: sha512-FlbxISyCnkYUs[...]nzh+OvUMVNSoA==
+npm notice total files: 263
+npm notice
+dreamweaver-harness-0.1.0.tgz
+
+added 4 packages in 4s
+
+> build
+> tsc -p tsconfig.json
+
+
+added 4 packages in 4s
+
+> build
+> tsc -p tsconfig.json
+
+{"event":"prepared","directory":"C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03"}
+{"event":"started","directory":"C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03","hostPID":45236,"workerPID":1964,"endpoint":"http://127.0.0.1:61839","coordinator":"http://127.0.0.1:61838","effects":"http://127.0.0.1:61837"}
+{"label":"session","value":{"binding":{"domainID":"d825bf0c-2bbe-4cb5-b73b-fffdd514deb1","principalID":"t21-caller"},"callerPID":33660}}
+{"label":"registered-default","value":{"kind":"capacity","id":"t21.process-text","ref":null,"revision":0,"evidence":null,"updatedAt":null}}
+{"label":"initial-adoption","value":{"kind":"capacity","id":"t21.process-text","ref":{"id":"t21.process-text","version":"1"},"revision":1,"evidence":{"reason":"Local baseline: reviewed ASCII uppercase contract, version 1; not a production evaluation"},"updatedAt":1793639117200}}
+{"label":"normal","value":{"state":"completed","requestKey":"2f3c6116-b2e8-441b-8211-df718e783434","runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","run":{"id":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","rootID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","parentActionID":null,"revision":5,"agent":{"id":"t21.text-agent","version":"1"},"input":"  hello harness  ","config":{},"lifecycle":"completed","continuation":{"entry":"finish","state":{"actionKey":"process"}},"wait":null,"outcome":{"kind":"succeeded","value":"HELLO HARNESS"},"cancelRequested":false,"cancellation":null,"blocked":null,"limits":{"maxDepth":16,"maxActions":1000,"maxFrames":1000,"maxExecutionsPerAction":3,"defaultWaitTimeoutMs":null},"rootActionCount":1,"frameCount":2,"createdAt":1793639117298,"updatedAt":1793639118438,"completedAt":1793639118438},"actions":[{"id":"e8efb4bc-e452-40db-9f99-c910bc7e3854","runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","revision":4,"original":{"key":"process","kind":"capacity","target":{"id":"t21.process-text"},"input":"  hello harness  ","config":{}},"request":{"key":"process","kind":"capacity","target":{"id":"t21.process-text","version":"1"},"input":"hello harness","config":{},"policies":[{"ref":{"id":"t21.text-policy","version":"1"},"config":{}}]},"status":"settled","latestAttempt":{"id":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","number":1,"nodeID":"t21-worker","recovering":false,"mode":"automatic-recovery","executeDispatched":true,"startedAt":1793639117850,"finishedAt":1793639118033},"executionCount":1,"checkpoint":{"revision":1,"value":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854"}},"outcome":{"kind":"succeeded","value":"HELLO HARNESS"},"outcomeObservationID":"ff13ba4f-41c6-4df1-adc1-e417c36feba5","cancelRequested":false,"cancellation":null,"blocked":null,"recheckRequested":false,"remoteRunID":null,"latestObservation":{"id":"ff13ba4f-41c6-4df1-adc1-e417c36feba5","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","source":"execute","observedAt":1793639117910,"result":{"kind":"succeeded","value":"HELLO HARNESS"},"evidence":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854","receiptID":"10668bef-42e1-4ae5-b321-ab655967eecc"},"validationError":null,"measurements":[{"name":"text.characters","value":13,"unit":"character"}],"reported":{"evidence":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854","receiptID":"10668bef-42e1-4ae5-b321-ab655967eecc"},"measurements":[{"name":"text.characters","unit":"character","value":13}],"payload":{"kind":"succeeded","value":"HELLO HARNESS"}},"validated":true,"acceptedAsOutcome":true},"createdAt":1793639117815,"updatedAt":1793639118033,"settledAt":1793639118033}]}}
+{"label":"normal-history","value":[{"id":"ae6e3b29-c0dc-430e-8e78-d917baac57cd","sequence":56,"at":1793639117823,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":null,"type":"action.accepted","data":{"actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","frameID":"8976804d-487c-45e1-a5e7-6296d8646d63","original":{"config":{},"input":"  hello harness  ","key":"process","kind":"capacity","target":{"id":"t21.process-text"}},"request":{"config":{},"input":"hello harness","key":"process","kind":"capacity","policies":[{"config":{},"ref":{"id":"t21.text-policy","version":"1"}}],"target":{"id":"t21.process-text","version":"1"}},"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8"}},{"id":"cb72732e-e63b-41ac-9337-763b7a033ee7","sequence":58,"at":1793639117852,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","type":"attempt.started","data":{"actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","mode":"automatic-recovery","nodeID":"t21-worker","number":1,"recovering":false,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","stage":"execute"}},{"id":"ec71814d-33df-40cc-babc-3e55dd052c5e","sequence":63,"at":1793639117885,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","type":"checkpoint.committed","data":{"actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","checkpoint":{"revision":1,"value":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854"}}}},{"id":"d64cc1cc-5b40-4374-9c28-adb36df4b5c9","sequence":74,"at":1793639118036,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","type":"action.observed","data":{"actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","observation":{"acceptedAsOutcome":true,"attemptID":"e476c71a-dbb9-4b7a-889c-7e28a6b226c4","evidence":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854","receiptID":"10668bef-42e1-4ae5-b321-ab655967eecc"},"id":"ff13ba4f-41c6-4df1-adc1-e417c36feba5","measurements":[{"name":"text.characters","unit":"character","value":13}],"observedAt":1793639117910,"reported":{"evidence":{"providerKey":"e8efb4bc-e452-40db-9f99-c910bc7e3854","receiptID":"10668bef-42e1-4ae5-b321-ab655967eecc"},"measurements":[{"name":"text.characters","unit":"character","value":13}],"payload":{"kind":"succeeded","value":"HELLO HARNESS"}},"result":{"kind":"succeeded","value":"HELLO HARNESS"},"source":"execute","validated":true,"validationError":null}}},{"id":"78fa86d3-81b0-49eb-a1cc-879647ddb31f","sequence":75,"at":1793639118036,"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","attemptID":null,"type":"action.settled","data":{"actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","outcome":{"kind":"succeeded","value":"HELLO HARNESS"},"settledAt":1793639118033,"sourceObservationID":"ff13ba4f-41c6-4df1-adc1-e417c36feba5"}}]}
+{"label":"expected-error","value":{"code":"FORBIDDEN","disposition":"rejected"}}
+{"label":"expected-error","value":{"code":"FORBIDDEN","disposition":"rejected"}}
+{"label":"expected-error","value":{"code":"INVALID_ARGUMENT","disposition":"rejected"}}
+{"label":"final-policy-denied","value":{"state":"blocked","requestKey":"48c2d80d-ed7b-426b-ac37-bc7c35ba902a","runID":"da0e450b-f4de-4142-9f65-f80a4b2e4318","run":{"id":"da0e450b-f4de-4142-9f65-f80a4b2e4318","rootID":"da0e450b-f4de-4142-9f65-f80a4b2e4318","parentActionID":null,"revision":2,"agent":{"id":"t21.text-agent","version":"1"},"input":"  private:document  ","config":{},"lifecycle":"started","continuation":{"entry":"start","state":null},"wait":null,"outcome":null,"cancelRequested":false,"cancellation":null,"blocked":{"code":"FORBIDDEN","message":"Action input validation or authorization failed","details":{"frameID":"fa30833c-af22-4666-8a9d-41c08097ccf4","key":"process"}},"limits":{"maxDepth":16,"maxActions":1000,"maxFrames":1000,"maxExecutionsPerAction":3,"defaultWaitTimeoutMs":null},"rootActionCount":0,"frameCount":1,"createdAt":1793639119399,"updatedAt":1793639119747,"completedAt":null},"actions":[]}}
+{"label":"provider-audit","value":{"requests":[{"event":"effect.request","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","input":"hello harness","output":"HELLO HARNESS","version":"1","mode":"normal"}],"receipts":[{"id":"10668bef-42e1-4ae5-b321-ab655967eecc","actionID":"e8efb4bc-e452-40db-9f99-c910bc7e3854","input":"hello harness","output":"HELLO HARNESS","version":"1"}],"held":[]}}
+{"label":"passed","value":{"mode":"normal"}}
+{
+  "state": "completed",
+  "requestKey": "2f3c6116-b2e8-441b-8211-df718e783434",
+  "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+  "run": {
+    "id": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "rootID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "parentActionID": null,
+    "revision": 5,
+    "agent": {
+      "id": "t21.text-agent",
+      "version": "1"
+    },
+    "input": "  hello harness  ",
+    "config": {},
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "finish",
+      "state": {
+        "actionKey": "process"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "HELLO HARNESS"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 16,
+      "maxActions": 1000,
+      "maxFrames": 1000,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 2,
+    "createdAt": 1793639117298,
+    "updatedAt": 1793639118438,
+    "completedAt": 1793639118438
+  },
+  "actions": [
+    {
+      "id": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+      "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "revision": 4,
+      "original": {
+        "key": "process",
+        "kind": "capacity",
+        "target": {
+          "id": "t21.process-text"
+        },
+        "input": "  hello harness  ",
+        "config": {}
+      },
+      "request": {
+        "key": "process",
+        "kind": "capacity",
+        "target": {
+          "id": "t21.process-text",
+          "version": "1"
+        },
+        "input": "hello harness",
+        "config": {},
+        "policies": [
+          {
+            "ref": {
+              "id": "t21.text-policy",
+              "version": "1"
+            },
+            "config": {}
+          }
+        ]
+      },
+      "status": "settled",
+      "latestAttempt": {
+        "id": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+        "number": 1,
+        "nodeID": "t21-worker",
+        "recovering": false,
+        "mode": "automatic-recovery",
+        "executeDispatched": true,
+        "startedAt": 1793639117850,
+        "finishedAt": 1793639118033
+      },
+      "executionCount": 1,
+      "checkpoint": {
+        "revision": 1,
+        "value": {
+          "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854"
+        }
+      },
+      "outcome": {
+        "kind": "succeeded",
+        "value": "HELLO HARNESS"
+      },
+      "outcomeObservationID": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+      "cancelRequested": false,
+      "cancellation": null,
+      "blocked": null,
+      "recheckRequested": false,
+      "remoteRunID": null,
+      "latestObservation": {
+        "id": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+        "attemptID": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+        "source": "execute",
+        "observedAt": 1793639117910,
+        "result": {
+          "kind": "succeeded",
+          "value": "HELLO HARNESS"
+        },
+        "evidence": {
+          "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+          "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+        },
+        "validationError": null,
+        "measurements": [
+          {
+            "name": "text.characters",
+            "value": 13,
+            "unit": "character"
+          }
+        ],
+        "reported": {
+          "evidence": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+            "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+          },
+          "measurements": [
+            {
+              "name": "text.characters",
+              "unit": "character",
+              "value": 13
+            }
+          ],
+          "payload": {
+            "kind": "succeeded",
+            "value": "HELLO HARNESS"
+          }
+        },
+        "validated": true,
+        "acceptedAsOutcome": true
+      },
+      "createdAt": 1793639117815,
+      "updatedAt": 1793639118033,
+      "settledAt": 1793639118033
+    }
+  ]
+}
+{"event":"command.query","requestKey":"2f3c6116-b2e8-441b-8211-df718e783434","command":{"requestKey":"2f3c6116-b2e8-441b-8211-df718e783434","operation":"submit","status":"applied","result":{"runID":"9ee78ed4-6f96-48a4-965a-f6354c8f59c8","acceptedAt":1793639117298,"agent":{"id":"t21.text-agent","version":"1"}},"error":null,"createdAt":1793639117215,"updatedAt":1793639117298}}
+{
+  "state": "completed",
+  "requestKey": "2f3c6116-b2e8-441b-8211-df718e783434",
+  "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+  "run": {
+    "id": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "rootID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "parentActionID": null,
+    "revision": 5,
+    "agent": {
+      "id": "t21.text-agent",
+      "version": "1"
+    },
+    "input": "  hello harness  ",
+    "config": {},
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "finish",
+      "state": {
+        "actionKey": "process"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "HELLO HARNESS"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 16,
+      "maxActions": 1000,
+      "maxFrames": 1000,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 2,
+    "createdAt": 1793639117298,
+    "updatedAt": 1793639118438,
+    "completedAt": 1793639118438
+  },
+  "actions": [
+    {
+      "id": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+      "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "revision": 4,
+      "original": {
+        "key": "process",
+        "kind": "capacity",
+        "target": {
+          "id": "t21.process-text"
+        },
+        "input": "  hello harness  ",
+        "config": {}
+      },
+      "request": {
+        "key": "process",
+        "kind": "capacity",
+        "target": {
+          "id": "t21.process-text",
+          "version": "1"
+        },
+        "input": "hello harness",
+        "config": {},
+        "policies": [
+          {
+            "ref": {
+              "id": "t21.text-policy",
+              "version": "1"
+            },
+            "config": {}
+          }
+        ]
+      },
+      "status": "settled",
+      "latestAttempt": {
+        "id": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+        "number": 1,
+        "nodeID": "t21-worker",
+        "recovering": false,
+        "mode": "automatic-recovery",
+        "executeDispatched": true,
+        "startedAt": 1793639117850,
+        "finishedAt": 1793639118033
+      },
+      "executionCount": 1,
+      "checkpoint": {
+        "revision": 1,
+        "value": {
+          "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854"
+        }
+      },
+      "outcome": {
+        "kind": "succeeded",
+        "value": "HELLO HARNESS"
+      },
+      "outcomeObservationID": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+      "cancelRequested": false,
+      "cancellation": null,
+      "blocked": null,
+      "recheckRequested": false,
+      "remoteRunID": null,
+      "latestObservation": {
+        "id": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+        "attemptID": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+        "source": "execute",
+        "observedAt": 1793639117910,
+        "result": {
+          "kind": "succeeded",
+          "value": "HELLO HARNESS"
+        },
+        "evidence": {
+          "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+          "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+        },
+        "validationError": null,
+        "measurements": [
+          {
+            "name": "text.characters",
+            "value": 13,
+            "unit": "character"
+          }
+        ],
+        "reported": {
+          "evidence": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+            "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+          },
+          "measurements": [
+            {
+              "name": "text.characters",
+              "unit": "character",
+              "value": 13
+            }
+          ],
+          "payload": {
+            "kind": "succeeded",
+            "value": "HELLO HARNESS"
+          }
+        },
+        "validated": true,
+        "acceptedAsOutcome": true
+      },
+      "createdAt": 1793639117815,
+      "updatedAt": 1793639118033,
+      "settledAt": 1793639118033
+    }
+  ]
+}
+{"event":"stopped","directory":"C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03"}

@@ -1,0 +1,13 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-admin"
+  },
+  "request": {
+    "requestKey": "132b3213-709b-447d-9741-7aa50861bf74",
+    "actionID": "61af9e83-6a30-40ac-a9c2-63893eaf20ff",
+    "expectedRevision": 5,
+    "reason": "Query the provider receipt for this original Action; do not execute again"
+  }
+}

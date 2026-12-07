@@ -1,0 +1,19 @@
+✔ T13 normal child admission history shares the unique dispatch transaction (626.979ms)
+✔ T13 rollback child admission history shares the unique dispatch transaction (535.813ms)
+✔ T13 unknown-after child admission history shares the unique dispatch transaction (489.6648ms)
+✔ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (577.3468ms)
+✔ T13 allowed reauthorizes the fixed Agent Action before child business execution (1084.5658ms)
+✔ T13 node-deny reauthorizes the fixed Agent Action before child business execution (476.0915ms)
+✔ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (433.4142ms)
+✔ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (422.7702ms)
+✔ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (379.2074ms)
+✔ T13 a replacement node missing the fixed Agent Action policy blocks before Driver execution (476.7214ms)
+✔ T13 child authorization survives a successful lease renewal while verification is in flight (904.642ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4058.3979

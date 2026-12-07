@@ -1,0 +1,42 @@
+✖ report retry uses the renewed source grant while authoritative (7093.4547ms)
+✖ report retry uses the renewed source grant after cancellation (7034.5526ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14510.0119
+
+✖ failing tests:
+
+test at harness\test\t20-report-renewed-grant.test.ts:1:780
+✖ report retry uses the renewed source grant while authoritative (7093.4547ms)
+  AssertionError [ERR_ASSERTION]: retry must use a confirmed renewed grant
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-renewed-grant.test.ts:66:3)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-report-renewed-grant.test.ts:1:780
+✖ report retry uses the renewed source grant after cancellation (7034.5526ms)
+  AssertionError [ERR_ASSERTION]: retry must use a confirmed renewed grant
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-renewed-grant.test.ts:66:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

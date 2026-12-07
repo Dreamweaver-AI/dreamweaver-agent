@@ -1,0 +1,61 @@
+✔ copyJson iteratively preserves shared children without treating them as cycles (1.1381ms)
+✔ copyJson continues rejecting cycles, custom prototypes, accessors and sparse arrays (0.4577ms)
+✖ copyJson handles deeply nested legal plain JSON without recursive call-stack overflow (8.6678ms)
+✖ copyJson preserves a non-stack RangeError from a snapshot resource failure (1.699ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 353.0528
+
+✖ failing tests:
+
+test at harness\test\t20-copy-json-resource.test.ts:1:1051
+✖ copyJson handles deeply nested legal plain JSON without recursive call-stack overflow (8.6678ms)
+  Error [HarnessError]: JSON nesting is too deep
+      at harnessError (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\errors.ts:23:10)
+      at invalid (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\json.ts:7:9)
+      at copyJson (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\json.ts:56:38)
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\test\t20-copy-json-resource.test.ts:23:21)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    info: { code: 'INVALID_ARGUMENT', message: 'JSON nesting is too deep', details: null, disposition: 'rejected', retryAfterMs: null }
+  }
+
+test at harness\test\t20-copy-json-resource.test.ts:1:1364
+✖ copyJson preserves a non-stack RangeError from a snapshot resource failure (1.699ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  HarnessError: JSON nesting is too deep
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\test\t20-copy-json-resource.test.ts:32:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:897:18)
+      at Test.postRun (node:internal/test_runner/test:1447:19)
+      at Test.run (node:internal/test_runner/test:1372:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: JSON nesting is too deep
+        at harnessError (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\errors.ts:23:10)
+        at invalid (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\json.ts:7:9)
+        at copyJson (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\src\contract\json.ts:56:38)
+        at Object.getOwnPropertyDescriptors (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\test\t20-copy-json-resource.test.ts:32:29)
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t20-copy-json-isolated\harness\test\t20-copy-json-resource.test.ts:32:16)
+        at Test.runInAsyncScope (node:async_hooks:227:14)
+        at Test.run (node:internal/test_runner/test:1306:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:897:18),
+    operator: 'throws',
+    diff: 'simple'
+  }

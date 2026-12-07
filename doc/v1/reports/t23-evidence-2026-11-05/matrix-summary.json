@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "fullT23Acceptance": true,
+  "group": "dual",
+  "dualHost": true,
+  "scenarios": [
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "normal-isolation",
+        "committed-submit-response-loss",
+        "report-duplicate-response-loss-retry",
+        "client-forgery-rejected"
+      ],
+      "effectRequests": 1,
+      "actualEffects": 1
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "cancel-before-claim"
+      ],
+      "scenario": "cancel-before-claim"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "cancel-late"
+      ],
+      "scenario": "cancel-late"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "partition-valid"
+      ],
+      "scenario": "partition-valid"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "partition-expired"
+      ],
+      "scenario": "partition-expired"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "restart"
+      ],
+      "scenario": "restart"
+    },
+    {
+      "passed": true,
+      "dualHost": true,
+      "fullT23Acceptance": false,
+      "covered": [
+        "policy"
+      ],
+      "scenario": "policy"
+    }
+  ]
+}

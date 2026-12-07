@@ -1,0 +1,29 @@
+✔ T19 stop between registration response and start continuation cannot revive the node (2.2733ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1227.3395ms)
+ℹ {"requestKey":"t19-start-held","runID":"14e3788c-4b14-4f4f-9794-423c94495370","assignmentID":"54fccbf6-15a3-4386-babc-637d23507b49","incarnation":"60de1bb2-7af1-40c5-964c-a74983c77e11","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (109.0852ms)
+ℹ {"roundID":"94625861-6eb4-479f-847c-a8f57763569d","jobID":"748e9ded-7a50-4b4f-bcfe-1738a7afbaf2","assignmentID":"e6bb49c7-45d2-426b-b287-a65279be5998","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (371.3904ms)
+ℹ {"runID":"cd9ec046-9df3-4798-9825-54fefbd708d5","actionID":"e61736c2-22c6-430d-8225-0ba2051eba2f","attemptID":"bdd486ec-9b20-4a8c-8b03-b83847efc2f8","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (2.1023ms)
+✔ report retry uses the renewed source grant while authoritative (5525.1965ms)
+ℹ {"cancelled":false,"actionID":"fc66272b-a372-4b15-8d08-39ff6b6d05e6","attemptID":"795419bf-a85a-4c58-9345-127e5cb8e155","originalExpiry":2200,"renewalExpiry":3300,"retriedExpiry":3300}
+✔ report retry uses the renewed source grant after cancellation (6082.4684ms)
+ℹ {"cancelled":true,"actionID":"5f2291f9-e628-43b8-83ef-37a36e09ece6","attemptID":"a9af10d2-80e0-4852-8888-8592af186f39","originalExpiry":2200,"renewalExpiry":3300,"retriedExpiry":3300}
+✔ spool reserves a logical budget, binds identity, and retains committed reports across reopen (1210.8262ms)
+✔ invalid retained record ({corrupt) fails validation without deleting the original (34.9357ms)
+✔ invalid retained record ({}) fails validation without deleting the original (34.5552ms)
+✔ invalid retained record (null) fails validation without deleting the original (36.0047ms)
+✔ durable report is recovered under its old source after worker process termination (2782.5014ms)
+ℹ {"runID":"95dd9848-8521-45d4-986e-308a3f89a0c8","actionID":"baa8c9f5-cc20-4b12-8792-0b3865137533","attemptID":"ab295e40-c8ab-4e2d-8c71-084daf9f1971","oldIncarnation":"8761e5af-468f-4356-be74-37c732ab37ce"}
+✔ insufficient spool quota blocks execute before the independent effect (270.619ms)
+✔ failed local spool write keeps the original report pending through interrupt (1263.7986ms)
+✔ closing a session hands its durable unconfirmed report to a new session in the same process (2800.3935ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12096.5014

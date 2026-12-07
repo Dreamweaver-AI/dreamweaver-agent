@@ -1,0 +1,44 @@
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (165.5602ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (1004.2884ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (96.8481ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (119.1508ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (108.9522ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (80.2005ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (72.6035ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (85.0039ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (79.9599ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (187.3169ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (74.1957ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (697.0927ms)
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (504.4781ms)
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (559.6826ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (190.6642ms)
+✖ T17 history pagination counts UTF-8 bytes in the complete HTTP response (75.1638ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2882.4149
+
+✖ failing tests:
+
+test at harness\test\t17-pagination.test.ts:1:5999
+✖ T17 history pagination counts UTF-8 bytes in the complete HTTP response (75.1638ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(bytes.length <= 2500)
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t17-pagination.test.ts:94:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

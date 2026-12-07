@@ -1,0 +1,27 @@
+✖ revoked capacity definition is not leaked through Run history (594.6451ms)
+ℹ {"runID":"26c5a9ce-4f16-4560-85d4-cc6c17c85847","actionID":"40ff8f7a-b98e-4613-bda7-adbc758e01c8","getAction":"FORBIDDEN","history":{"items":[{"id":"118c9105-93bb-4fc3-bec9-3b021c68de2d","sequence":10,"at":1793256653661,"runID":"26c5a9ce-4f16-4560-85d4-cc6c17c85847","actionID":null,"attemptID":null,"type":"run.accepted","data":{"agent":{"id":"a","version":"1"},"limits":{"defaultWaitTimeoutMs":null,"maxActions":1000,"maxDepth":16,"maxExecutionsPerAction":3,"maxFrames":1000},"principalID":"alice","requestKey":"run-history-auth"}},{"id":"0e554b1f-bd76-4108-a828-be1ee18d0172","sequence":17,"at":1793256653760,"runID":"26c5a9ce-4f16-4560-85d4-cc6c17c85847","actionID":null,"attemptID":null,"type":"run.frame_created","data":{"frameCount":1,"frameID":"1e40f1f0-39b9-4a42-95af-4c105a3003fe"}},{"id":"0ce4bd18-6b70-4e46-89ff-7590283e10c6","sequence":38,"at":1793256654013,"runID":"26c5a9ce-4f16-4560-85d4-cc6c17c85847","actionID":null,"attemptID":null,"type":"run.decision_committed","data":{"decision":{"actions":[{"config":null,"input":"capacity-secret","key":"x","kind":"capacity","target":{"id":"c","version":"1"}}],"continuation":{"entry":"next","state":null},"kind":"dispatch","wait":{"all":["x"]}},"frameID":"1e40f1f0-39b9-4a42-95af-4c105a3003fe"}},{"id":"187d2410-4629-423b-85e9-31479a4c46fa","sequence":40,"at":1793256654013,"runID":"26c5a9ce-4f16-4560-85d4-cc6c17c85847","actionID":null,"attemptID":null,"type":"wait.created","data":{"actionKeys":["x"],"deadlineAt":null,"frameID":"1e40f1f0-39b9-4a42-95af-4c105a3003fe","waitID":"176ea170-0237-4f4f-93de-22d1c2a47c22"}}],"nextCursor":null}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 978.3188
+
+✖ failing tests:
+
+test at harness\scripts\reproduce-run-history-auth.test.ts:1:537
+✖ revoked capacity definition is not leaked through Run history (594.6451ms)
+  AssertionError [ERR_ASSERTION]: revoked Action input leaked through Run history
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\scripts\reproduce-run-history-auth.test.ts:36:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

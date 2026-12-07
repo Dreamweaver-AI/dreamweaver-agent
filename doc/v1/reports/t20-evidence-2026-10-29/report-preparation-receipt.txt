@@ -1,0 +1,10 @@
+✔ T20 report preparation digest receipt preserves original identity (451.8014ms)
+✔ T20 report preparation legacy receipt preserves original identity (533.3889ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1561.0843

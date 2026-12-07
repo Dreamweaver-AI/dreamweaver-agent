@@ -1,0 +1,12 @@
+✔ T20 large checkpoint upload confirms the original receipt (501.3253ms)
+ℹ {"runID":"9ea6bbc1-2456-4274-b3c7-da95669004bd","actionID":"8d7683fa-e464-4f4a-9117-8a0d59d43881","attemptID":"b56ebb2b-25cd-46df-b67b-4f5f257a0a57","operationID":"c12223b6-b29e-48e2-b828-2af01fffeef2","requestID":"64d3c49c-8f7d-44f5-87f1-9d1ea7682ee4","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":false,"lookupOperationID":null,"checkpointCount":1,"executed":1}
+✔ T20 large checkpoint upload confirms the original receipt after response loss (515.9209ms)
+ℹ {"runID":"febd0865-5199-4348-8506-a2bc20ccbe81","actionID":"c315b554-70d4-4c4a-b369-54ae9c0915b9","attemptID":"f0a5f870-6936-4b81-80ff-ca18f57eda41","operationID":"9508061a-373e-4437-a013-62ddcfbb8077","requestID":"054df7b1-eab9-4a44-9656-1793a31e4d56","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":true,"lookupOperationID":"9508061a-373e-4437-a013-62ddcfbb8077","checkpointCount":1,"executed":1}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1331.1306

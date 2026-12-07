@@ -1,0 +1,25 @@
+✔ T07 real node replays a Driver claim whose HTTP response was lost (251.5027ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (530.0033ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (211.5113ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (227.388ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (235.9787ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (225.0922ms)
+✔ disconnect fences new operations while the in-flight context survives until its conservative deadline (1.0632ms)
+✔ only a confirmed renewal extends the deadline, from its send time (0.1851ms)
+✔ reconnection needs verification and cannot revive a context expired while awaiting it (0.2072ms)
+✔ a later disconnect invalidates an in-flight verification (0.1954ms)
+✔ a rejected revalidation permanently aborts the original context (0.1692ms)
+✔ T16 non-Core lease.renew before COMMIT keeps identity and confirmed lifetime (69.6934ms)
+ℹ {"boundary":"before","originalOperationID":"lease.renew:8cfb8ea346552a128b12ccef03f02d94cc671061a3b1cfb61ca18982ddecec4e","renewRequestID":"original-renew-before","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1750,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":false}
+✔ T16 non-Core lease.renew after COMMIT keeps identity and confirmed lifetime (57.9702ms)
+ℹ {"boundary":"after","originalOperationID":"lease.renew:39b7fa3cc802dc81f750adf98db1bcdbcb8bf4dbaa4fcf36703d3bb759d22c31","renewRequestID":"original-renew-after","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1700,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":false}
+✔ T16 non-Core lease.renew rollback COMMIT keeps identity and confirmed lifetime (56.3252ms)
+ℹ {"boundary":"rollback","originalOperationID":"lease.renew:e16eb37521ad980f9d862fdd3a84ccc263ef986d06ca6977919341c972c1a0f7","renewRequestID":"original-renew-rollback","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1750,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":true}
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2098.3819

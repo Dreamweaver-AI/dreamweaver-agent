@@ -1,0 +1,983 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json && node -e "require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')"
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test --test-concurrency=2 harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (171.8619ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (0.8991ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.2316ms)
+✔ public facade selects named exports instead of exposing module barrels (0.7669ms)
+✔ reused options changed to another signal: success removes the original abort listener (35.2521ms)
+✔ reused options changed to another signal: rejected removes the original abort listener (5.2258ms)
+✔ reused options changed to another signal: disconnect removes the original abort listener (3.7443ms)
+✔ reused options changed to another signal: close removes the original abort listener (2.9606ms)
+✔ credential provider pending with another signal: original abort stays pre-send and cleans up (2.9183ms)
+✔ credential provider pending with another signal: close stays pre-send and cleans up (2.7014ms)
+✔ reused options changed to undefined: success removes the original abort listener (3.2335ms)
+✔ reused options changed to undefined: rejected removes the original abort listener (3.1303ms)
+✔ reused options changed to undefined: disconnect removes the original abort listener (2.8505ms)
+✔ reused options changed to undefined: close removes the original abort listener (3.2211ms)
+✔ credential provider pending with undefined: original abort stays pre-send and cleans up (2.5326ms)
+✔ credential provider pending with undefined: close stays pre-send and cleans up (2.3184ms)
+✔ pre-aborted signal and zero timeout retain rejected pre-send classification (2.221ms)
+✔ signal and timeout are read once before credential and network work (2.4713ms)
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (146.7122ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (944.4372ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (90.9582ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (148.0328ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (96.2714ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (94.5077ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (84.7666ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (110.0634ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (76.4019ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (178.036ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (80.3165ms)
+✔ invalid coordinator limits and port do not fence the running coordinator (104.6407ms)
+✔ an occupied listener port does not acquire coordinator authority (100.0124ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (106.5551ms)
+✔ takeover while the request body is arriving is fenced before dispatch (60.64ms)
+✔ a read-only handler paused across takeover cannot return data from the old endpoint (63.032ms)
+✔ a prepared listener rejects handshakes until the deferred store claims authority (66.9732ms)
+✔ the transport preserves a known mutation receipt instead of rejecting it after authority changes (6.805ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (56.43ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (211.0414ms)
+ℹ {"boundary":"after-intent","killedPID":68580,"intendedWriteID":"144a66e9-0eb2-4580-a603-4c56d6851aa1","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (229.0983ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":53712,"intendedWriteID":"a5270d7e-671a-485d-a501-69433261f27d","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (418.4478ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (227.3628ms)
+ℹ {"writerPIDs":[49696,5000],"versions":[1,2],"effectWriteIDs":["f0f1d475-3b27-47bd-8207-562e2daddaa0","4f9d31b2-336d-4463-8f3e-00b568cf98ca"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (26.3189ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (118.5821ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (90.0295ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"5337b46b-5fed-4db6-9c85-9514a507f3e7","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793262176528,"reportedWriter":null,"observedProviderPID":71676}}
+✔ resource identity/content/version and actual writer log survive reopening (52.3255ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":71676,"writeID":"32ee83e3-aaf3-44fb-9d74-474b8db9fa12"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.4864ms)
+✔ closing during a delayed registration fences its later arrival and leaves no online session (138.012ms)
+✔ closing after a committed registration loses its response still unregisters the original incarnation (103.1155ms)
+✔ Session close bounds an already draining asynchronous contract violation and retains its first report (89.7068ms)
+✔ SDK createNode rejects a policy config one byte above maxValueBytes before any registration (101.2458ms)
+✔ raw node registration cannot bypass the per-value policy config limit or persist a rejected request (82.8314ms)
+✔ SDK and raw registration accept the exact UTF-8 JSON byte boundary for each policy config (125.7469ms)
+✔ maxValueBytes applies to each policy config rather than their aggregate or registration metadata (72.0494ms)
+✔ validated policy configs are copied before callers mutate their original input (69.5007ms)
+✔ lowering maxValueBytes preserves an accepted registration replay while rejecting a new oversized registration (78.6849ms)
+✔ T06 private Driver eligibility prevents pre-confirmation, blocked and prior-epoch work (79.3464ms)
+✔ node fragments reconstruct exact UTF-8 bytes and accept only identical contiguous replays (1.8414ms)
+✔ node fragments reject gaps, conflicting digests, cross-principal reuse and incomplete dispatch (0.6869ms)
+✔ node fragments reject corrupt completed content and enforce both frame and staging quotas (0.2696ms)
+✔ node fragment metadata cannot grow without a separate fragment-count bound (0.1691ms)
+✔ node fragment staging expires, is owner-scoped and does not survive coordinator restart (0.2437ms)
+✔ internal node protocol uses a separate authenticated endpoint and current explicit worker grants (157.4266ms)
+✔ node registration cannot bypass policy definition authorization (44.8699ms)
+✔ node protocol strictly rejects invalid assignments, contradictory conclusions and unknown fields before dispatch (60.9613ms)
+✔ old coordinator endpoint cannot dispatch internal node requests after a real SQLite takeover (55.6894ms)
+✔ node mutation preserves a committed receipt and treats an invalid post-handler response as uncertain (101.8191ms)
+✔ original business authorization is current, complete and independent of the worker credential (0.6936ms)
+✔ SDK pure validation preserves class receivers and the registered callbacks for Agent and Capacity (183.7269ms)
+✔ SDK node assembly checks policy config JSON bytes and accepts the exact published limit (92.7351ms)
+✔ revoked subjects at the head of a bounded claim scan do not starve a later eligible job (857.7908ms)
+✔ a report cannot be accepted when its assignment expires between use-case preparation and the atomic commit (95.561ms)
+✔ worker definition revocation while a claim scan yields prevents allocation and its receipt (762.3585ms)
+(node:62304) TimeoutNaNWarning: NaN is not a number.
+Timeout duration was set to 1.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ node assembly checks fixed definitions, dependency factories and required selected policies (3.7357ms)
+✔ pure node work selects the registered fixed callback and preserves the full assignment against callback mutations (0.9408ms)
+✔ uncertain claims retry the same request identity and reports reuse the real rejection (4.2718ms)
+✔ a returned asynchronous validator remains unfinished until its promise actually exits (12.097ms)
+✔ operator report validation binds original command and uses fixed policy: success (1.5948ms)
+✔ operator report validation binds original command and uses fixed policy: invalid-output (0.5759ms)
+✔ operator report validation binds original command and uses fixed policy: failure (0.6868ms)
+✔ operator report validation binds original command and uses fixed policy: tampered (0.4023ms)
+✔ T04 v5 upgrade retains all published checksums and typed node configuration bindings (41.8854ms)
+✔ T04 deadline guards include SQLite lock waiting without invoking host clock under the lock (36.4046ms)
+✔ T04 a deadline cannot change semantic identity or erase an already determined receipt (36.3589ms)
+✔ T04 package SDK registers fixed definitions before start and runs real input/output validators only (183.5116ms)
+✔ T04 independent installed consumer creates and starts a node using only the package name (922.8482ms)
+✔ T04 official node retries lost registration, claim and report responses with the original semantic identity (204.2381ms)
+✔ T04 active node identity conflicts, expiry replacement and incarnation fencing are durable (122.63ms)
+✔ T04 worker node/definition grants and original business subject are checked independently (186.5685ms)
+✔ T04 lost HTTP claim response replays the exact assignment and conflicting identities are rejected (328.6123ms)
+✔ T04 two workers reassign stable jobs and fence old assignments without extending round deadline (145.7959ms)
+✔ T04 worker ownership, offline reassignment and replacement incarnations isolate every former reporter (222.4821ms)
+✔ T04 catalog, original assignments and absolute preparation deadlines survive coordinator restart (119.445ms)
+✔ T04 expired/superseded unassigned rounds close and stale reports cannot revive them (128.5647ms)
+✔ T04 stale coordinator endpoints cannot register, allocate or adopt validation conclusions (112.2286ms)
+✔ T04 creation and registration failures do not leave partially persisted atomic records (60.3138ms)
+✔ T04 preparation identity and replacement persist exact contents without restarting the total budget (106.7539ms)
+✔ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (99.1426ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (91.3141ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (44.3652ms)
+✔ T05 v7 upgrade preserves pending commands and uses a covering index for bounded submit scans (56.1945ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (49.6429ms)
+✔ submit preparation migration retains existing records and fixes its owner, round and limits (47.0982ms)
+✔ absence conditions and mutations share the write lock, and receipt replay skips current conditions (33.8764ms)
+✔ domain history is atomic with its operation and is not duplicated by replay (52.4234ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (43.8857ms)
+✔ startup rejects a missing schema object even with matching migration metadata (40.9039ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (38.2918ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (44.6089ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (41.0677ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (61.7177ms)
+✔ busy timeout is finite and does not leave a partial commit (79.5924ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (51.2097ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (34.7478ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (32.2025ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (30.6624ms)
+✔ command identity/rejection constraints and required recovery facts are retained (33.7006ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (47.0805ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (60.2313ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (62.1711ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (77.6553ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (49.0747ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (85.5928ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (49.6009ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (36.6893ms)
+✔ deferred coordinator preparation cannot claim or commit before explicit activation (47.3575ms)
+✔ explicit activation is monotonic and single-use; read-only observers remain readable (159.6637ms)
+✔ activation acknowledgement loss freezes the prepared store and never rolls the epoch back (60.2073ms)
+✔ T06 Driver queues use bounded route and deadline indexes without sorting (45.2151ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (241.7503ms)
+ℹ {"killedPID":66064,"recoveryPID":59560,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (232.588ms)
+ℹ {"killedPID":71660,"recoveryPID":59560,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793262182652,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (268.7038ms)
+ℹ {"results":[{"phase":"result","pid":75356,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793262182924,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":10416,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (244.4336ms)
+ℹ {"oldPID":59560,"takeoverPID":30040,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":30040,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793262183181,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (2.0814ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.3222ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.3087ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.2969ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.3188ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.5567ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.3514ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.2172ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.7935ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.5261ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.4032ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.4041ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.4506ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.1636ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.333ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.2257ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.606ms)
+✔ applied command receipts contain the original operation return shape (1.2525ms)
+✔ runtime SDK exports only the contracted connection and error class (0.066ms)
+✔ T05 replay survives changed limits, offline node and lost response (289.4613ms)
+✔ T05 old coordinator is fenced and late input validation cannot accept after deadline (107.7526ms)
+✔ T05 credential rotation leaves an in-flight pending submit uncertain and the refreshed caller recovers one Run (208.477ms)
+✔ T05 takeover leaves an already pending old call uncertain and the replacement recovers one Run (172.2401ms)
+✔ T05 first unauthenticated requests and new requests to a fenced endpoint remain rejected without registering commands (66.2741ms)
+✔ T05 revoked access cannot reveal a pending command's rejection, but restored access replays its durable rejection (82.9399ms)
+✔ T05 pending submit resolves current defaults at admission, preserves overrides and fixes applied limits (252.3444ms)
+✔ T05 pending submit rechecks the current deployment maximum and durably rejects without a Run (128.9366ms)
+✔ T05 pending submit waiters share one scheduled scan instead of each rescanning the queue (80.355ms)
+✔ T05 bounded keyset batches yield between pages and reach a ready tail behind pending commands (229.8642ms)
+✔ T05 before-COMMIT unknown cannot be guessed as rejected (180.2124ms)
+ℹ {"boundary":"before","originalOperationID":"submit.applied:[\"alice\",\"unknown\"]","oldEpoch":1,"recoveredEpoch":2,"roundID":"876e5936-85ec-49e0-8f84-0dd494e548cd","deadlineAt":1500,"now":1500,"status":"rejected","heldAppliedRetries":6,"runs":[]}
+✔ T05 after-COMMIT unknown cannot be guessed as rejected (153.0014ms)
+ℹ {"boundary":"after","originalOperationID":"submit.applied:[\"alice\",\"unknown\"]","oldEpoch":1,"recoveredEpoch":2,"roundID":"44923ee5-f4c0-428a-b3a6-ddc4ce930ee4","deadlineAt":1500,"now":2000,"status":"applied","heldAppliedRetries":0,"runs":["bd5d77eb-a77b-4f9b-bf96-790dae154775"]}
+✔ T05 real SDK submit executes fixed validator, atomically accepts and replays the durable receipt (247.5205ms)
+✔ T05 invalid input and unknown version reject without creating a Run (93.4362ms)
+✔ T05 pending submission survives caller abort and coordinator restart using the original deadline (131.8886ms)
+✔ T05 preparation deadline rejects durably and never creates a Run after the node returns (94.6244ms)
+✔ T05 default pointer changes require real revalidation within the original preparation round (138.161ms)
+✔ T05 authorization is checked before replay and denied calls do not reserve another principal's key (98.385ms)
+✔ T05 a key already occupied by a different command cannot be reused for submit (82.5379ms)
+✔ T05 acceptance write failures roll back command, Run, work item and history as one transaction (298.4385ms)
+✔ T05 an invalid conclusion for the old default cannot reject a newly selected version (137.7201ms)
+✔ T05 querying pending or rejected default-version commands requires access to their fixed candidate (84.5815ms)
+✔ T05 an oversized request for an unauthorized default version cannot reserve a command key (82.871ms)
+✔ T05 uncertain authority reads cannot claim a pending submit was rejected, while takeover fences the old endpoint (80.78ms)
+✔ T06 core.start atomic batch rolls back at its last write and can then complete (217.4458ms)
+✔ T06 core.complete atomic batch rolls back at its last write and can then complete (174.6748ms)
+✔ T06 core.start before COMMIT unknown preserves original evidence and stops the use case (128.1068ms)
+✔ T06 core.start after COMMIT unknown preserves original evidence and stops the use case (127.3094ms)
+✔ T06 core.complete before COMMIT unknown preserves original evidence and stops the use case (163.0632ms)
+✔ T06 core.complete after COMMIT unknown preserves original evidence and stops the use case (177.6608ms)
+✔ T06 throw retains its frame and blocks without fabricating a terminal outcome (185.2485ms)
+✔ T06 illegal retains its frame and blocks without fabricating a terminal outcome (129.5037ms)
+✔ T06 output retains its frame and blocks without fabricating a terminal outcome (145.8434ms)
+✔ T06 dispatch retains its frame and blocks without fabricating a terminal outcome (141.791ms)
+✔ T06 missing fixed Agent version blocks and retains the accepted receipt and initial frame (128.8206ms)
+✔ T07 missing fixed Agent before start blocks without creating a frame (115.19ms)
+✔ T06 independent consumer registers an echo Agent and completes through SDK, HTTP and SQLite; receipt survives restart (1102.2221ms)
+✔ T06 internal maxFrames gate preserves the original Run without start or frame (61.4078ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: before (52.5072ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: after (50.7981ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: mismatch (57.563ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: work-mismatch (56.5293ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: grant-mismatch (55.1561ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: before (72.8985ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: after (75.1917ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: mismatch (89.5356ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: business-mismatch (82.5441ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: grant-mismatch (79.709ms)
+✔ T06 successful unknown completion checks durable output validation: valid (77.6508ms)
+✔ T06 successful unknown completion checks durable output validation: validation-mismatch (82.012ms)
+✔ T06 expired Driver assignment re-evaluates the same immutable frame and late report cannot overwrite completion (278.4611ms)
+✔ T06 duplicate and altered Driver reports cannot overwrite the completed Run (284.9602ms)
+✔ T07 real node replays a Driver claim whose HTTP response was lost (249.068ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (568.534ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (213.9217ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (233.9298ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (245.7178ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (236.8425ms)
+✔ disconnect fences new operations while the in-flight context survives until its conservative deadline (0.7161ms)
+✔ only a confirmed renewal extends the deadline, from its send time (0.151ms)
+✔ reconnection needs verification and cannot revive a context expired while awaiting it (0.1648ms)
+✔ a later disconnect invalidates an in-flight verification (0.1838ms)
+✔ a rejected revalidation permanently aborts the original context (0.1427ms)
+✔ T07 lost claim response replays the original Action attempt and expiry without extending it (51.8741ms)
+✔ T07 an empty claim receipt remains empty after the owner releases (45.2036ms)
+✔ T07 Run and Action leases are independent and stale transaction guard rolls back business writes (43.3144ms)
+✔ T07 revoked incarnation cannot assert, renew, release, or commit under its old grant (40.9078ms)
+✔ T07 renewal requires the exact owner and extends only the confirmed grant (41.3028ms)
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (40.4526ms)
+✔ T07 v10 upgrade derives terminal state from an already completed Run (47.0864ms)
+✔ T07 formal completion atomically marks the Run terminal for business claims (207.9067ms)
+✔ T07 concurrent identical claim requests return the persisted receipt to both callers (253.5581ms)
+✔ T07 concurrent identical renew requests return the persisted receipt to both callers (260.5237ms)
+✔ release accepts an unexpired prior renewal grant only for the same owner epoch (48.2311ms)
+✔ T07 expired initial start owner is replaced before Core.start and its late acknowledgement is rejected (332.075ms)
+✔ T07 lost start acknowledgement response revalidates and replays the same acknowledgement (232.9093ms)
+✔ T07 start confirmation unknown before commit keeps the original operation isolated (237.622ms)
+✔ T07 start confirmation unknown after commit keeps the original operation isolated (219.0828ms)
+✔ T08 duplicate rejects the whole batch without external dispatch (271.65ms)
+✔ T08 budget rejects the whole batch without external dispatch (200.3012ms)
+✔ T08 mixed-agent rejects the whole batch without external dispatch (211.2766ms)
+✔ T08 rewrite-key rejects the whole batch without external dispatch (202.6737ms)
+✔ T08 rewrite-kind rejects the whole batch without external dispatch (214.0956ms)
+✔ T08 rewrite-forbidden rejects the whole batch without external dispatch (224.0109ms)
+✔ T08 missing-fixed rejects the whole batch without external dispatch (233.8333ms)
+✔ T08 missing-pointer rejects the whole batch without external dispatch (241.0685ms)
+✔ T08 two rewritten Capacity actions commit together with suspension after atomic rollback (548.863ms)
+✔ T08 continuation state exact enforces canonical JSON byte limit before dispatch (901.8087ms)
+✔ T08 continuation state ascii-over enforces canonical JSON byte limit before dispatch (180.6887ms)
+✔ T08 continuation state utf8-over enforces canonical JSON byte limit before dispatch (176.7944ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: valid (113.8494ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-wait-event (97.839ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-action-event (97.274ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: preparation-mismatch (101.1076ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: validation-mismatch (99.5638ms)
+✔ T08 offline validation retains its original deadline until timeout (261.9505ms)
+✔ T08 offline validation retains its original deadline across coordinator restart (247.9623ms)
+✔ T08 remote preparation reassignment keeps the round deadline and fences the old report (355.5275ms)
+✔ T08 suspend unknown before commit retains original identity (538.2663ms)
+✔ T08 suspend unknown after commit retains original identity (438.5553ms)
+✔ T08 suspend atomicity negative control (421.7212ms)
+✔ T08 changing a default pointer during remote admission revalidates inside the original deadline (359.9146ms)
+✔ T08 subject authorization revoked after finalize ack blocks batch commit (597.167ms)
+✔ T08 worker-node authorization revoked after finalize ack blocks batch commit (538.8089ms)
+✔ T08 worker-definition authorization revoked after finalize ack blocks batch commit (507.8375ms)
+✔ T08 asynchronous admission releases the Driver slot and serializes preparations (512.6127ms)
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (44.689ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (41.7248ms)
+✔ T09 exact-limit full report is preserved (41.9937ms)
+✔ T09 oversized full report is diagnosed without settlement (39.9008ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (44.0541ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (47.0497ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (40.1372ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (42.5482ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (38.8714ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (44.7947ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (37.3027ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (39.3486ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (36.8386ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (39.1102ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (466.6749ms)
+✔ T09 concurrent checkpoint is busy and missing lookup safely replays the original operation (422.2648ms)
+✔ T09 rejected cycle checkpoint releases the Context for a valid save (242.3996ms)
+✔ T09 rejected bigint checkpoint releases the Context for a valid save (210.373ms)
+✔ T09 before execute intent uncertainty revalidates and replays its identity (440.6269ms)
+✔ T09 before execute intent uncertainty cannot dispatch after expiry (561.8958ms)
+✔ T09 after execute intent uncertainty revalidates and replays its identity (345.0875ms)
+✔ T09 after execute intent uncertainty cannot dispatch after expiry (587.6247ms)
+✔ T09 a dispatched external request may take effect after its original lease expires (454.9075ms)
+✔ T09 create-failed preserves the managed dispatch boundary (651.1481ms)
+✔ T09 create-expired preserves the managed dispatch boundary (579.8764ms)
+✔ T09 create-cancel preserves the managed dispatch boundary (552.4364ms)
+✔ T09 authorize-expired preserves the managed dispatch boundary (555.7096ms)
+✔ T09 authorize-revoke-capacity preserves the managed dispatch boundary (553.3644ms)
+✔ T09 authorize-revoke-policy preserves the managed dispatch boundary (548.5745ms)
+✔ T09 execution-input-invalid preserves the managed dispatch boundary (280.2491ms)
+✔ T09 execution-policy-reject preserves the managed dispatch boundary (284.8005ms)
+✔ T09 execution-policy-failed preserves the managed dispatch boundary (310.0222ms)
+✔ T09 dispose-failed preserves the managed dispatch boundary (523.4176ms)
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (456.2095ms)
+✔ T09 start queue yields after filtered page and reaches eligible tail (72.0636ms)
+✔ T09 start queue yields after filtered page and rechecks worker access (54.3819ms)
+✔ T09 finalize queue yields after filtered page and reaches eligible tail (77.4977ms)
+✔ T09 finalize queue yields after filtered page and rechecks worker access (74.5409ms)
+✔ T09 action queue yields after filtered page and reaches eligible tail (89.9598ms)
+✔ T09 action queue yields after filtered page and rechecks worker access (81.7238ms)
+✔ T15 explicit recheck of a cancelled Action: unresolved (128.4258ms)
+✔ T15 explicit recheck of a cancelled Action: expired (124.3082ms)
+✔ T15 explicit recheck of a cancelled Action: settled (123.9408ms)
+✔ T15 explicit recheck of a cancelled Action: invalid (114.3915ms)
+✔ T09 a new Attempt reconciles an uncertain prior execution with fresh dependencies (527.9867ms)
+✔ T09 suspend unknown complete evidence permits Action execution (373.1061ms)
+✔ T09 suspend unknown missing evidence isolates Action execution (555.1378ms)
+✔ T10 observation, measurement, result, fact and results winner roll back and commit together (426.5374ms)
+✔ T10 negative control: bypassing execute source receipt and uniqueness duplicates the same report's observation and metrics (515.9779ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (628.3434ms)
+✔ T10 revoked worker authorization during output policy await cannot run the validator (694.38ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (454.3402ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (390.7903ms)
+✔ T10 valid report losing its lease during validation preserves authority and effects (490.6881ms)
+✔ T10 invalid report losing its lease during validation preserves authority and effects (403.9452ms)
+✔ T10 rollback report losing its lease during validation preserves authority and effects (415.4069ms)
+✔ T10 cancel-race report losing its lease during validation preserves authority and effects (362.6594ms)
+✔ T10 epoch-race report losing its lease during validation preserves authority and effects (361.7138ms)
+T17_REPORT_EVIDENCE {"scenario":"success","requestKey":"report-success","runID":"6d0d4a88-e884-421d-9be3-c53d2d772d23","frameID":"1f59879e-e4d0-4afd-9aae-e4480ca117a4","actionID":"360c5115-5e6e-4be1-a406-bb2f7c19bbba","attemptID":"f841f6a6-03cf-411e-babf-ae829f2fbeac","observationID":"bf61eef1-cca1-4f98-9127-20fdb55a43d8","outcomeObservationID":"bf61eef1-cca1-4f98-9127-20fdb55a43d8","provider":{"requests":[{"sequence":1,"key":"360c5115-5e6e-4be1-a406-bb2f7c19bbba","value":"fixed","writerPID":79296,"reportedWriter":null,"observedProviderPID":79296}],"effects":[{"id":"26e172a5-ccd8-4414-a6df-33adfdffca77","key":"360c5115-5e6e-4be1-a406-bb2f7c19bbba","value":"fixed","createdAt":1793262208545,"reportedWriter":null,"observedProviderPID":79296}]}}
+✔ T10 success report preserves observation, deduplicates and settles through SDK (698.3434ms)
+T17_REPORT_EVIDENCE {"scenario":"failure","requestKey":"report-failure","runID":"75e66792-b563-44ef-b435-ea07963994b3","frameID":"7604908c-fa58-427f-a9af-e5b9b0364c5f","actionID":"b940483f-71f4-49b0-bf02-086cf5f45ba9","attemptID":"54f797f0-04d6-4375-9174-964978630e44","observationID":"9f09ca63-dca5-4563-869b-e8ecb0eb4e13","outcomeObservationID":"9f09ca63-dca5-4563-869b-e8ecb0eb4e13","provider":{"requests":[{"sequence":1,"key":"b940483f-71f4-49b0-bf02-086cf5f45ba9","value":"fixed","writerPID":79296,"reportedWriter":null,"observedProviderPID":79296}],"effects":[{"id":"0d9f68db-e08d-482b-9c27-0074f22612a4","key":"b940483f-71f4-49b0-bf02-086cf5f45ba9","value":"fixed","createdAt":1793262209125,"reportedWriter":null,"observedProviderPID":79296}]}}
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (488.451ms)
+T17_REPORT_EVIDENCE {"scenario":"invalid-success","requestKey":"report-invalid-success","runID":"e1104875-1363-4b7d-aa87-4fc8829c73c7","frameID":"98490ca1-ed36-4a72-bae9-b30d7006d89c","actionID":"0c8cd1d6-de52-4895-b6a1-c757d1fc7dd7","attemptID":"e31e294f-ac3e-49a9-a069-0e4f6a3d5959","observationID":"2c888c96-e742-4b1c-bf2d-75bb97cc1b26","outcomeObservationID":"2c888c96-e742-4b1c-bf2d-75bb97cc1b26","provider":{"requests":[{"sequence":1,"key":"0c8cd1d6-de52-4895-b6a1-c757d1fc7dd7","value":"fixed","writerPID":79296,"reportedWriter":null,"observedProviderPID":79296}],"effects":[{"id":"963cf795-0ee0-4477-88a6-2ae602b16526","key":"0c8cd1d6-de52-4895-b6a1-c757d1fc7dd7","value":"fixed","createdAt":1793262209616,"reportedWriter":null,"observedProviderPID":79296}]}}
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (523.2092ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (737.7195ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (485.098ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (725.7956ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (630.534ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (451.848ms)
+✔ T10 trusted operator source identities cannot collide when principal and request key contain separators (53.4906ms)
+✔ T10 internal trusted operator observation comes from an authorized pending command and deduplicates (37.9791ms)
+✔ T10 negative control: replacing the trusted source identity on replay breaks the same-source uniqueness oracle (44.06ms)
+✔ T10 internal remote source requires persisted child and validation evidence: valid (42.2898ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-link (35.3653ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-mapping (38.6875ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-principal (37.9395ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-ref (37.9928ms)
+✔ T10 internal remote source requires persisted child and validation evidence: bad-validation (38.3545ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-proof (37.9428ms)
+✔ T10 internal remote source requires persisted child and validation evidence: illegal-core (39.4444ms)
+✔ T11 maxFrames prevents resume while retaining the winner and fact (392.5107ms)
+✔ T11 SDK two-Capacity batch suspends, consumes fixed results and completes with queryable checkpoint (654.9427ms)
+ℹ T11 evidence {"submitRequestKey":"t11-two-action","runID":"25e8488d-8e4f-46ee-95fb-532bb1d267eb","frameIDs":["2bcd1e07-e365-40a8-8581-9f7927ad12f7","97828453-2246-48a9-913b-2a5129979db7"],"waitID":"a888aabd-c893-4a5a-bb7e-a78e01c9bf99","winner":"results","actions":[{"actionID":"3790668c-a1a0-42c2-92a4-b08c0ce31cc5","attemptID":"657a16ae-a88a-4716-be54-92cbe0b472b1","outcome":"succeeded","observationID":"e0180299-d9ab-4e79-b5f5-7e76b918a72f","acceptedAsOutcome":true},{"actionID":"95193039-c430-4904-a70d-8215cb81c3b5","attemptID":"a71a98f1-e313-4c21-9e2b-ae3989c7819f","outcome":"succeeded","observationID":"e1d64712-e867-45c0-a238-12d4ede43fe6","acceptedAsOutcome":true}],"coreOperations":[{"type":"core.start","operation_id":"984ab338-857a-48d9-8bf0-e5b94679e322"},{"type":"core.suspend","operation_id":"8e4d0b48-3ae4-4b2a-b98a-a3823d389295"},{"type":"core.resume","operation_id":"c2e4ecb0-1427-4b53-ab43-e7f86028c841"},{"type":"core.complete","operation_id":"da7b50df-6129-4f9d-827f-494e7ef35a57"}],"providerRequests":2,"providerEffects":2,"providerReceiptIDs":["7483ab48-6e16-4adb-bc6b-83809f6d9a13","2646122a-d5ea-4e8a-8569-69e08d92b633"],"runOutcome":"succeeded"}
+✔ T11 service restart at waiting retains wait and creates the next frame once (821.1066ms)
+✔ T11 service restart at winner retains wait and creates the next frame once (796.9267ms)
+✔ T11 Core.resume unknown before preserves original evidence and isolates unresolved work (762.5612ms)
+✔ T11 Core.resume unknown after preserves original evidence and isolates unresolved work (486.2678ms)
+✔ T11 Core.resume unknown facts-mismatch preserves original evidence and isolates unresolved work (612.6279ms)
+✔ T11 Core.resume unknown grant-mismatch preserves original evidence and isolates unresolved work (610.6991ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (947.8909ms)
+✔ T11 timeout preserves fixed facts and reuses the original Action key (853.8214ms)
+✔ T11 timeout preserves fixed facts and retries a changed fact snapshot (831.8233ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (805.1753ms)
+✔ T11 lost wake claim and acknowledgement responses replay their original identities (573.2599ms)
+✔ T11 timeout wins the results/timeout race exactly once (550.8095ms)
+✔ T11 results wins the results/timeout race exactly once (479.8053ms)
+✔ T12 ancestor cancellation is visible in the same snapshot and fences a later child write (50.9019ms)
+✔ T12 first ancestor barrier retains its cause after a later child barrier (38.7436ms)
+✔ T12 a first direct child cancellation keeps its cause despite a later ancestor cancellation (41.144ms)
+✔ T14 V24 negative control detects a child business write that omits the cancellation guard (39.4233ms)
+✔ T13 child Run queries project the current root-wide Action count (39.6783ms)
+✔ T12 cancels blocked through Core without Driver or new frame (204.9948ms)
+✔ T12 cancels missing-start-version through Core without Driver or new frame (128.1284ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (439.3502ms)
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (416.6476ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (1980.8343ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"6ae10d8a-3876-4a13-a0aa-7e9b4e169f8b","actionID":"aef39215-71a3-4e73-9158-3d3489ed5852","attemptID":"56ec42fe-477e-463d-97e8-ff50930dff1e","frameIDs":["88d4d475-95f0-4571-8592-0619cd562edb"],"waitID":"50146fa6-57f3-4358-9513-e836a278958f","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"e341f070-3903-45db-98c5-31e1651e64b3","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["14393bb4-6a46-425b-ab23-8b48d4d900a6"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (355.2663ms)
+✔ T12 a committed complete wins over a later cancellation (145.1928ms)
+✔ T12 cancellation wins over a Driver completion held in flight (166.0249ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (1977.1157ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (248.9438ms)
+✔ T12 cancellation control intent unknown before commit preserves target identity and safe recovery (221.9391ms)
+✔ T12 cancellation control intent unknown after commit preserves target identity and safe recovery (168.4986ms)
+✔ T12 cancellation Core completion unknown before commit preserves the original operation (297.7202ms)
+✔ T12 cancellation Core completion unknown after commit preserves the original operation (224.1794ms)
+✔ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (148.4446ms)
+✔ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (139.9596ms)
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (53.5481ms)
+✔ T12 invalid-output observed before cancellation cleanup uses the same effect evidence (517.4061ms)
+✔ T12 conflict observed before cancellation cleanup uses the same effect evidence (392.448ms)
+✔ T12 conflict-at-commit observed before cancellation cleanup uses the same effect evidence (487.9968ms)
+✔ T12 valid-output observed before cancellation cleanup uses the same effect evidence (413.7405ms)
+✔ T12 conflict late report retains unresolved cancellation block (563.3826ms)
+✔ T12 invalid-output late report retains unresolved cancellation block (439.6534ms)
+✔ T12 business revocation after dispatch retains only authorized source evidence (495.4922ms)
+✔ T12 worker revocation after dispatch retains only authorized source evidence (362.264ms)
+✔ T12 coordinator restart scans cancelled unknown effects without automatic reconcile or execute (482.5423ms)
+✔ T13 concurrent children compete for the shared root Action budget (643.6783ms)
+✔ T13 child failed preserves remote outcome and root limits (529.1197ms)
+✔ T13 child blocked preserves remote outcome and root limits (323.9808ms)
+✔ T13 child cancelled preserves remote outcome and root limits (361.2279ms)
+✔ T13 child depth preserves remote outcome and root limits (349.717ms)
+✔ T13 child actions preserves remote outcome and root limits (288.0336ms)
+✔ T13 child frames preserves remote outcome and root limits (405.6907ms)
+✔ T13 normal child admission history shares the unique dispatch transaction (497.4274ms)
+✔ T13 rollback child admission history shares the unique dispatch transaction (410.74ms)
+✔ T13 unknown-after child admission history shares the unique dispatch transaction (389.4322ms)
+✔ T13 Agent dispatch creates one child atomically with suspension (313.9138ms)
+✔ T13 unknown dispatch before commit keeps the original child identity (314.7249ms)
+✔ T13 unknown dispatch after commit keeps the original child identity (433.2647ms)
+✔ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (472.6418ms)
+✔ T13 allowed reauthorizes the fixed Agent Action before child business execution (839.75ms)
+✔ T13 node-deny reauthorizes the fixed Agent Action before child business execution (404.0141ms)
+✔ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (434.8077ms)
+✔ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (361.8039ms)
+✔ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (346.5844ms)
+✔ T13 independent SDK processes execute a child Agent and its Capacity over HTTP (1677.971ms)
+ℹ T13 evidence {"parentPID":68580,"targetPID":55564,"requestKey":"t13-independent","parentID":"8ae2931e-a630-4b08-ae58-3ff259f8aad5","actionID":"6b48fdaa-4398-4cb8-9c7c-4008815bf1fb","childID":"ac13a3a8-b211-47ab-905c-e0ce0ca32831","childActionID":"e5dfcbb0-221d-4d76-a6ea-9a9e0651149d","parentFrames":["4b0e5c6a-9912-4639-89c7-4df32515c7c7","a4be6fc2-6b34-4bf8-8d57-c3db1ece52fc"],"childFrames":["13952342-68e2-4971-8e78-6f7d3ae81e2d","6b347a84-b657-4412-bed4-d1e0b8492675"],"operations":[{"subject_id":"8ae2931e-a630-4b08-ae58-3ff259f8aad5","type":"core.start","operation_id":"db9c5162-bc85-40a1-9eb5-6bb8707eb074"},{"subject_id":"8ae2931e-a630-4b08-ae58-3ff259f8aad5","type":"core.suspend","operation_id":"daad2a98-7881-4c29-a5d5-dfa77db22c9a"},{"subject_id":"ac13a3a8-b211-47ab-905c-e0ce0ca32831","type":"core.start","operation_id":"1c250956-0f58-4e65-9303-0d75c39ff1ec"},{"subject_id":"ac13a3a8-b211-47ab-905c-e0ce0ca32831","type":"core.suspend","operation_id":"f7f41f17-87b6-4a1a-8b87-ff086ad9ba55"},{"subject_id":"ac13a3a8-b211-47ab-905c-e0ce0ca32831","type":"core.resume","operation_id":"18defa63-438d-499c-b348-92c4887f148a"},{"subject_id":"ac13a3a8-b211-47ab-905c-e0ce0ca32831","type":"core.complete","operation_id":"02318bb0-b9ef-45ab-bc2d-9cb447d2cff9"},{"subject_id":"8ae2931e-a630-4b08-ae58-3ff259f8aad5","type":"core.resume","operation_id":"09a287a9-cd5a-4b17-a6ee-030e65fa1b0b"},{"subject_id":"8ae2931e-a630-4b08-ae58-3ff259f8aad5","type":"core.complete","operation_id":"3d2d518b-96d0-467f-ae4a-c24f35ca6f8d"}],"provider":{"requests":[{"sequence":1,"key":"e5dfcbb0-221d-4d76-a6ea-9a9e0651149d","value":{"message":"child input"},"writerPID":86996,"reportedWriter":null,"observedProviderPID":86996}],"effects":[{"id":"fb8f5608-a370-42df-8b26-798c4bc5d0fd","key":"e5dfcbb0-221d-4d76-a6ea-9a9e0651149d","value":{"message":"child input"},"createdAt":1793262231214,"reportedWriter":null,"observedProviderPID":86996}]}}
+✔ T13 a replacement node missing the fixed Agent Action policy blocks before Driver execution (390.0613ms)
+✔ T13 mixed batch survives target shutdown after child completion and before parent resume (540.9424ms)
+✔ T13 child authorization survives a successful lease renewal while verification is in flight (811.7046ms)
+✔ T13 child completion and parent result roll back together on final write failure (51.9008ms)
+✔ T13 child completion rejects a different fixed Agent Ref (34.8052ms)
+✔ T13 direct child cancellation reaches the parent, while ancestor cancellation wins a race (78.177ms)
+✔ T13 unknown completion proof is bound to the original operation and parent evidence (38.2861ms)
+✔ T13 completion atomically resolves a waiting parent and retains winner evidence (40.6486ms)
+✔ T13 completion rejects a child owned by a different principal (35.0139ms)
+✔ T13 timeout re-wait reuses the unique child and root budget (610.3101ms)
+✔ T14 ancestor barrier fences real grandchild lease, checkpoint and dispatch before propagation (85.2498ms)
+ℹ ancestor gate evidence: {"runIDs":["root","child","grand"],"actionID":"effect","attemptID":"adf94b75-f319-43de-aa7e-7a5c00c8a835","barrierID":"root-cancel","providerRequests":0}
+✔ T14 real process death resumes partially committed deep cleanup through a completed middle Run (1522.5068ms)
+ℹ {"oldPID":52896,"recoveryPID":64420,"rootID":"45b66a79-d4e6-4a22-a24a-34c3dc9b3f66","middleID":"efb4d569-8f78-40fd-8378-a8f91f242fe0","grandID":"99cf4368-1f91-4d79-afe5-3ae50348db2c","partialActionID":"ea44bad4-9b20-4b9b-bb31-2e415759a76c","recoveredActionID":"12481a74-f51a-4262-aed2-3dd75e1c095e","blockedBatches":3,"rootCancellation":{"reason":"later root cancellation","requestedAt":1000,"source":"client"},"grandCancellation":{"reason":null,"requestedAt":1000,"source":"parent"},"middleOutcome":{"kind":"succeeded","value":"middle-result"},"actionCount":4,"attemptIDs":["260d386c-88e6-4074-8266-6c8a9be902c5"],"provider":{"requests":[{"sequence":1,"key":"ea44bad4-9b20-4b9b-bb31-2e415759a76c","value":"first","writerPID":58776,"reportedWriter":{"attemptID":"260d386c-88e6-4074-8266-6c8a9be902c5","epoch":1,"pid":52896},"observedProviderPID":58776}],"effects":[{"id":"814e8b2e-83b3-44b2-a261-696c2ded426e","key":"ea44bad4-9b20-4b9b-bb31-2e415759a76c","value":"first","createdAt":1793262235043,"reportedWriter":{"attemptID":"260d386c-88e6-4074-8266-6c8a9be902c5","epoch":1,"pid":52896},"observedProviderPID":58776}]}}
+✔ T14 a target claiming after parent cancellation never starts the original child or a replacement (334.5264ms)
+ℹ {"rootID":"57e208f9-4c5a-4883-a71a-5b56e63f70f8","actionID":"32c98b2a-7cda-4a65-802c-263c9702c362","childRunID":"0d6cda27-9af8-48a5-baef-a765435b9f2b","heldClaims":1,"claimHighWater":53,"driverCalls":0,"providerRequests":0,"cancellation":{"source":"parent","reason":"first parent cause","requestedAt":1000}}
+✔ T14 cancellation propagates through three Runs and retries an interrupted cleanup batch (557.7075ms)
+✔ T14 a completed intermediate Run retains its result while its registered descendant cleanup resumes (500.9531ms)
+✔ T14 cleanup scans past the first page while earlier batches still have work (150.7605ms)
+✔ T14 cancellation cleanup preserves queued recheck work (414.4572ms)
+✔ T14 cancellation cleanup preserves running recheck work (361.3928ms)
+✔ T14 cancellation cleanup preserves report_pending recheck work (340.4083ms)
+✔ T15 Agent Action resolution has a durable INVALID_ARGUMENT receipt without Capacity work (318.4077ms)
+✔ T15 operator closes a known cancelled effect, preserving terminal identity and replay (343.1576ms)
+✔ T15 reconcile closes a known cancelled effect, preserving terminal identity and replay (345.3498ms)
+✔ T15 retryable then settled can close the same cancelled effect (396.9441ms)
+✔ T15 unresolved then settled can close the same cancelled effect (354.8153ms)
+✔ T15 operator preserves cancelled unknown effect: in-flight (284.5847ms)
+✔ T15 operator preserves cancelled unknown effect: invalid-output (305.0617ms)
+✔ T15 operator preserves cancelled unknown effect: conflict (328.5995ms)
+✔ T15 reconcile preserves cancelled unknown effect: in-flight (311.1203ms)
+✔ T15 reconcile preserves cancelled unknown effect: invalid-output (304.0671ms)
+✔ T15 reconcile preserves cancelled unknown effect: conflict (318.6049ms)
+✔ T15 effect proof is rechecked against a conflict introduced at the commit boundary (298.8457ms)
+✔ T15 an extra unprocessed execute report cannot close or prevent recording a cancelled observation (314.5783ms)
+✔ T15 lost admin.recheckAction response recovers original command receipt (400.3329ms)
+ℹ lost response: {"method":"admin.recheckAction","runID":"0666a9e8-e497-4391-be1f-dc8f0a30e4c5","actionID":"202fade4-75c1-45fb-8f3f-27c6944df3e8","requestKey":"lost-recheck","receiptID":"a65c4d4f-82b8-4049-92f0-957f88e57829","providerRequests":1}
+✔ T15 lost admin.resolveAction response recovers original command receipt (385.1196ms)
+ℹ lost response: {"method":"admin.resolveAction","runID":"3ad901ee-4361-48e0-b9a3-803d1b7d795b","actionID":"720ee7a7-f2a9-4f04-a467-b412137d2a62","requestKey":"lost-resolve","receiptID":"8b6c8653-c206-4b6e-b8a0-db1f32dfcf9d","providerRequests":1}
+✔ T15 recheck-only survives actual worker process termination without execute (779.8204ms)
+ℹ recheck process termination: {"oldPID":21072,"recoveryPID":64964,"runID":"fbfcd362-37c7-416d-b3bf-d55fbd53167f","actionID":"09211bcd-fbf3-4961-ab66-4cac8d6db08c","oldAttemptID":"4723bfab-ce8b-40b3-b5c5-1c2cd66d3561","recoveredAttemptID":"1dbd4d4b-9f1e-4969-9b61-968a76f0344a","requestKey":"recheck-process","providerReceipt":"391b1715-ac1b-4d93-bf4b-54081c496b65","providerRequests":1}
+✔ T15 conflicting fixed Capacity capability registrations compete under the write lock (48.6417ms)
+✔ T15 upgrade backfills known support and keeps older declarations unknown (42.8088ms)
+✔ T15 recheck admission and current authority: settle (426.5882ms)
+✔ T15 recheck admission and current authority: revoke (336.3603ms)
+✔ T15 recheck admission and current authority: unsupported (370.4532ms)
+✔ T15 recheck admission and current authority: business-revoke (333.5561ms)
+✔ T15 recheck admission and current authority: diagnostic (342.8478ms)
+✔ T15 authorized recheck after cancellation observes provider success without replacing terminal outcome (423.0451ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (578.9743ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (379.3376ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (387.2694ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (379.4203ms)
+✔ T15 operator validation report is fenced when management scope is revoked (360.3207ms)
+✔ operator report remains pending then atomically accepts valid output (62.7834ms)
+✔ operator report remains pending then atomically accepts invalid output (55.2882ms)
+✔ operator timeout is a durable rejection and a late validator cannot apply the command (48.5999ms)
+✔ operator command loses revision race to cancellation without adding an observation (62.3102ms)
+✔ operator loses authority while pending: caller receives uncertain and no output is accepted (61.8731ms)
+✔ cancelled operator settlement preserves the prior unknown reason and terminal time (62.1009ms)
+✔ pending operator work times out even after manager authority is revoked (49.0588ms)
+✔ operator admission rereads a lease that changes at the commit boundary: release (73.1554ms)
+✔ operator admission rereads a lease that changes at the commit boundary: expire (79.2647ms)
+✔ recheck admission rereads a lease changed at the commit boundary: release (54.2692ms)
+✔ recheck admission rereads a lease changed at the commit boundary: expire (46.2916ms)
+✔ operator state conflict committed before the deadline wins over a late scan (46.2605ms)
+✔ T15 resume reuses expired dispatch candidate and frame with durable receipt (472.8092ms)
+✔ T15 output preparation resumes original frame and fences late validation (269.5331ms)
+✔ T15 cancellation wins against resume and the terminal rejection is replayed (171.4149ms)
+✔ T15 v17 upgrade preserves candidate and only advances its expired preparation (65.745ms)
+✔ T15 resumes original dispatch candidate after business authorization is restored (247.8092ms)
+✔ T15 child resume receipt projects the root budget and retries a concurrent root update (40.3852ms)
+✔ T15 resumes the original child frame after its fixed execution policy allows it (337.7921ms)
+✔ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (295.9349ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"before","runID":"e473c491-bf1b-4b7e-8583-9be143607d54","frameID":"9b1750cf-b2a4-496e-8552-73562479c7b6","originalOperationID":"4f8ce3ab-7665-4b40-b7f9-ab87423f1adb","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (236.7193ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"after","runID":"ecd6aa62-a882-445f-81fd-90ec928eb637","frameID":"a08d467a-8253-482a-96a9-1f984515bb14","originalOperationID":"8024d4c8-06db-4c9f-a387-7d57e54e673e","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (246.3529ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"before","runID":"ca497966-07a7-40f2-9e8a-c56b81a625c7","frameID":"454849bf-7a78-461e-b7b9-e048497e041e","originalOperationID":"e6339738-9b4b-41f3-847d-61d3dd89457e","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (271.7811ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"after","runID":"8d845656-ce0d-4295-8a99-8e2b6e9c6949","frameID":"33502ebe-dfa4-4147-b782-267313297d97","originalOperationID":"73535bb1-5c33-4d74-8ad0-e10962e3677e","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 coordinator fixture exit before readiness fails promptly (123.9794ms)
+✔ T16 upgrades existing job identities and permits only forward current-epoch transfer (82.4018ms)
+✔ T16 cancellation can suspend a proven active frame after coordinator restart (218.7369ms)
+✔ T16 cancellation cold bridge after real coordinator process termination (548.7933ms)
+ℹ process termination: old PID 85372, recovery PID 78960, run 7b9ac540-482c-4269-8ae5-a8e1a926d734, frame d9905451-eb7a-43fb-923b-244233efb8af, source operation 6a2dfa28-171d-41a4-90b1-7015a4bcc771, bridge operation 90cd20bb-c9ba-43f4-9259-36a4af0b63b4
+✔ T16 recovers a Driver's original frame after coordinator process termination (648.702ms)
+ℹ Driver process termination: old PID 64608, recovery PID 78960, run 973afeb3-0cff-4ab7-8c14-b80f49e4828a, original frame 00d77de2-3101-4e42-9f3a-65d91d1e913e
+✔ T16 retains an accepted Driver report across coordinator recovery (221.9129ms)
+✔ T16 retains the prepared decision and finalization job across coordinator recovery (175.5886ms)
+✔ T16 missing authoritative active-transition evidence keeps the cold Run isolated (126.5848ms)
+✔ T16 cancellation cold bridge verifies a resumed frame's wait and facts (293.4994ms)
+✔ T16 cold cancellation resolves intent with the original evidence (213.409ms)
+✔ T16 cold cancellation resolves complete-before with the original evidence (147.7838ms)
+✔ T16 cold cancellation resolves complete-after with the original evidence (117.2711ms)
+✔ T16 cold cancellation resolves missing-intent with the original evidence (166.2491ms)
+✔ T16 live cancel.control_arm before COMMIT in initial Run (212.5875ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"before","runID":"96e34ebc-daa3-40dc-8dea-d722c357f726","operationID":"a3947570-e05b-4c28-b281-478056c2a681","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm after COMMIT in initial Run (145.5632ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"after","runID":"0ad8d379-47c2-4f96-8744-c8f7c23a3ddb","operationID":"a2385f15-1b2f-4250-8e77-00a24005247b","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in initial Run (144.2086ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"missing-proof","runID":"e03a2f1e-c7b1-4bc3-afb8-6158a0f76477","operationID":"1e47788c-4890-4e0d-90d8-48688d384288","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in initial Run (154.6003ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"wrong-proof","runID":"f2a1c3e3-81a2-4732-8c4f-ddcb44fe2b9e","operationID":"cf9cae69-fb81-44b8-8d38-cedcc9926f17","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm before-state-mismatch COMMIT in initial Run (154.5595ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"before-state-mismatch","runID":"5dda86c0-a0b0-475d-842a-ba5e02378beb","operationID":"fad40dda-564b-40f2-ba6a-c7c601b60198","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm before COMMIT in active Run (138.4542ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"before","runID":"1180b542-f830-409b-9453-b999e6e22832","operationID":"b9be1f8e-412b-4bec-9c65-9f6bcbe8e385","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["cd6bb472-060b-4f1d-a2e9-0d6d51f09cd8"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm after COMMIT in active Run (145.6922ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after","runID":"cee3dbe0-975b-4119-bc88-8b8a9142f45e","operationID":"66b25c5a-cdc9-40de-81a9-01df64acf5f1","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["8867e5c8-e0dc-4839-80ad-09500a875c66"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in active Run (180.074ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"missing-proof","runID":"122f8b87-8104-4c18-8363-645b22739ea5","operationID":"3216cd28-3ea8-4930-bb85-6d2bcdb37cf9","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["a54c6c92-e6f0-4eb7-aead-2f7c805f1b99"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in active Run (182.1335ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"wrong-proof","runID":"83a87477-64e8-4f55-8316-c99ff03a67f2","operationID":"64f1bf44-c2e4-4ec1-91b7-4a638342960d","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["023f534a-e068-4c57-8b32-bd0c6dd6fff2"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm before-state-mismatch COMMIT in active Run (185.259ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"before-state-mismatch","runID":"b30a6adb-6c87-49da-b100-29863700689f","operationID":"74210c2a-a989-4882-9cdd-c48290dc0a92","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["2f4c06b0-789c-44de-9e38-1f0a95119c65"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in initial Run (142.3007ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"before","runID":"d4cfd830-b052-4bd3-842c-3718b4cec107","operationID":"f4360354-8514-4e82-80a6-dd1786317711","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent after COMMIT in initial Run (153.6533ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"after","runID":"57ae1def-488d-47b3-95f2-18daffe9693b","operationID":"c8697494-bee8-4f16-811e-ff1fe1092415","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in initial Run (193.3367ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"missing-proof","runID":"b4311b87-b4a3-4afb-8b4c-d704d60e147a","operationID":"44ef040d-bd09-43d5-b195-c7c1b536be4e","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in initial Run (180.1783ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"wrong-proof","runID":"687fcb50-8689-42d0-9a8d-ff850ce23df2","operationID":"f349d55c-6b39-4ada-a173-0256c33d3896","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before-state-mismatch COMMIT in initial Run (154.8774ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"before-state-mismatch","runID":"5bdae787-9363-4985-8f10-409403338b46","operationID":"49703b42-f25d-4fb0-aeb4-63ae31b5df62","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in active Run (166.714ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"before","runID":"7ef011ef-8da2-46f6-9fa8-718742406989","operationID":"ffc51669-11cb-4e58-bca2-f806dab3fb4c","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["3b55ab0f-920d-46b4-92d1-d7d3cbdfaf43"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent after COMMIT in active Run (158.6883ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after","runID":"63c12557-dd04-4d0d-9d6e-cc6aa2e3aa50","operationID":"a4474fe8-3308-449f-b593-875bb0392b65","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["e248b783-9c8e-4ca3-9dfb-788d20ff9b09"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in active Run (182.2715ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"missing-proof","runID":"90190883-bf41-4559-ac8f-17c9718969f6","operationID":"16f313bf-4b6c-48cd-9ab0-9e902a984fce","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["c8eacb1c-8d9e-4716-8e7e-e9d9921750dd"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in active Run (171.8877ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"wrong-proof","runID":"e4247e34-330f-4c91-83aa-00e6512b2e9a","operationID":"1b9bc338-a419-40e9-8f17-8e54ad507cab","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["0b9e962d-e773-44ad-be65-b600b1d467bf"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before-state-mismatch COMMIT in active Run (182.4543ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"before-state-mismatch","runID":"bd15ceab-9067-4689-9ebd-b51b4f90a6b5","operationID":"9536c053-728b-4285-84f0-6ebcd8edfdfc","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["a7e633f4-7a24-49a2-a4c4-15df0dd0813e"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_arm recovery never releases another live Core unknown (196.9556ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after-with-other-live-unknown","runID":"f05b6dac-1571-4966-a9d6-8a9aef59a012","unresolvedRunID":"a6329971-9cee-4a10-8b03-bcf6b44c0b33","operationID":"a0ae6f58-9edc-4ef8-9e10-a4839d98707f","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["60a2caba-bbe6-4e66-b526-4a107da4a9ab"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_intent recovery never releases another live Core unknown (184.4458ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after-with-other-live-unknown","runID":"5cfa6dc1-1e87-4bdd-aebb-cbcc22da1df0","unresolvedRunID":"71b7d042-e8f2-43f1-87f8-daaecee17bc8","operationID":"14d4c5db-7a98-4071-890a-50b43340db13","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["875f24ba-24a5-4e10-83ae-50fc7ab89ac6"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 control recovery reset before COMMIT remains evidence bound (154.2719ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"before","runID":"8a7c5de6-79af-4884-929f-7f939f878f2a","operationID":"cancel.control_recover:87471dc5-9f4e-48fb-b953-4d4b3b2d6453","originalOperationID":"87471dc5-9f4e-48fb-b953-4d4b3b2d6453","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 control recovery reset after COMMIT remains evidence bound (166.974ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"after","runID":"4e46ce93-fb7b-45cd-8809-bf474952c741","operationID":"cancel.control_recover:b6ca5eda-f136-44e9-a47c-0f7b5301f702","originalOperationID":"b6ca5eda-f136-44e9-a47c-0f7b5301f702","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 real coordinator process termination with independent files evidence (1516.4989ms)
+ℹ {"mode":"files","oldPID":76448,"recoveryPID":85552,"runID":"a80997f9-a520-4fd4-a7e7-9adeeae73189","actionID":"f5bccc2b-2a9f-4f8f-ad7c-89ed425fbeb2","oldAttemptID":"9222527e-11b1-4a3d-8053-bbab425f20ca","recoveryCalls":[{"phase":"reconcile","attemptID":"539db334-2aaf-417e-a2d2-31894c6593e9","actionID":"f5bccc2b-2a9f-4f8f-ad7c-89ed425fbeb2"},{"phase":"execute","attemptID":"539db334-2aaf-417e-a2d2-31894c6593e9","actionID":"f5bccc2b-2a9f-4f8f-ad7c-89ed425fbeb2"}],"oldWriterStopped":true,"initialFrame":{"id":"e328124c-fab9-4945-b2f0-c121a3ffb97a","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"e328124c-fab9-4945-b2f0-c121a3ffb97a\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"a80997f9-a520-4fd4-a7e7-9adeeae73189\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"a80997f9-a520-4fd4-a7e7-9adeeae73189\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"three files"},"blocked":null,"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":76448,"writeID":"60c6fbc2-4201-4d2b-98db-0ad80629b6b6"},{"resourceID":"file/three","version":1,"content":"content-three","writerPID":85552,"writeID":"494009c3-c686-4947-b221-523559c21b1e"},{"resourceID":"file/two","version":1,"content":"content-two","writerPID":85552,"writeID":"a61fa72a-bb23-42a4-917d-d41c424fdd18"}]}
+✔ T16 real coordinator process termination with independent opaque evidence (1228.5897ms)
+ℹ {"mode":"opaque","oldPID":31460,"recoveryPID":85552,"runID":"215a587f-97d1-4cbf-b4fa-93e1b0f5ebcd","actionID":"c95d2496-1505-483c-8ff8-7500abf3399a","oldAttemptID":"10ae85ac-4af0-4ca3-98f5-ca274270a7e3","recoveryCalls":[{"phase":"reconcile","attemptID":"f6c9f74e-9d1d-4f21-a42c-0a0fea8d1368","actionID":"c95d2496-1505-483c-8ff8-7500abf3399a"}],"oldWriterStopped":true,"initialFrame":{"id":"38263e1e-1482-432a-8c25-60e46dfc6a90","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"38263e1e-1482-432a-8c25-60e46dfc6a90\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"215a587f-97d1-4cbf-b4fa-93e1b0f5ebcd\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"215a587f-97d1-4cbf-b4fa-93e1b0f5ebcd\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":null,"blocked":{"code":"OPAQUE_TOOL","details":null,"message":"tool cannot prove completed operations"},"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":31460,"writeID":"8fa576a2-7e30-4c36-85be-f40338dc9e05"}]}
+✔ T16 real coordinator process termination with independent idempotent evidence (1377.4834ms)
+ℹ {"mode":"idempotent","oldPID":58676,"recoveryPID":85552,"runID":"806a7603-1895-4dff-804d-7ca83c9f7b5d","actionID":"c47b67dd-dfce-445d-86b4-d1db07c547e0","oldAttemptID":"78be2a17-a9a0-4c26-8709-c2582673dc6c","recoveryCalls":[{"phase":"reconcile","attemptID":"28512658-9239-48ec-9f70-63358b733aa9","actionID":"c47b67dd-dfce-445d-86b4-d1db07c547e0"},{"phase":"execute","attemptID":"28512658-9239-48ec-9f70-63358b733aa9","actionID":"c47b67dd-dfce-445d-86b4-d1db07c547e0"}],"oldWriterStopped":true,"initialFrame":{"id":"181070f0-66db-472a-833f-10da94c31215","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"181070f0-66db-472a-833f-10da94c31215\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"806a7603-1895-4dff-804d-7ca83c9f7b5d\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"806a7603-1895-4dff-804d-7ca83c9f7b5d\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"provider recovered"},"blocked":null,"evidenceDirectory":null,"provider":{"requests":[{"sequence":1,"key":"c47b67dd-dfce-445d-86b4-d1db07c547e0","value":"once","writerPID":85552,"reportedWriter":null,"observedProviderPID":85552},{"sequence":2,"key":"c47b67dd-dfce-445d-86b4-d1db07c547e0","value":"once","writerPID":85552,"reportedWriter":null,"observedProviderPID":85552}],"effects":[{"id":"c53aa012-72bf-43c3-a8be-f240ce1af6d8","key":"c47b67dd-dfce-445d-86b4-d1db07c547e0","value":"once","createdAt":1793262251575,"reportedWriter":null,"observedProviderPID":85552}]}}
+✔ T16 real coordinator process termination with independent absent-query evidence (1344.5024ms)
+ℹ {"mode":"absent-query","oldPID":83216,"recoveryPID":85552,"runID":"d48588ca-a203-409d-953e-908771fcab8c","actionID":"d92bbf19-bee3-437b-9d62-eb0205d1084f","oldAttemptID":"b4910aa1-f658-4763-ae3e-78efe9ab2f9c","recoveryCalls":[{"phase":"reconcile","attemptID":"80e85dad-48f7-4a25-afcf-fed0a38bfef6","actionID":"d92bbf19-bee3-437b-9d62-eb0205d1084f"}],"oldWriterStopped":true,"initialFrame":{"id":"2316d7ce-b1ac-409f-9f5f-eda6bc3f1b9d","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"2316d7ce-b1ac-409f-9f5f-eda6bc3f1b9d\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"d48588ca-a203-409d-953e-908771fcab8c\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"d48588ca-a203-409d-953e-908771fcab8c\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":null,"blocked":{"code":"PROVIDER_NOT_FOUND","details":null,"message":"lookup absence cannot prove no effect"},"evidenceDirectory":null,"provider":{"requests":[{"sequence":1,"key":"d92bbf19-bee3-437b-9d62-eb0205d1084f","value":"once","writerPID":85552,"reportedWriter":null,"observedProviderPID":85552}],"effects":[{"id":"7d8a5410-1e22-4ccb-9f87-4baf9baf016d","key":"d92bbf19-bee3-437b-9d62-eb0205d1084f","value":"once","createdAt":1793262253034,"reportedWriter":null,"observedProviderPID":85552}]}}
+✔ T16 two complete recovery Engines fence the loser and retain old executor facts (625.2422ms)
+ℹ {"runID":"b1f5eb00-f58f-443a-90da-39ba7c4e2711","actionID":"1963f0c2-a592-4c3d-a4f3-a23955e5e0c4","epochs":[1,2,3],"observations":[{"result":{"kind":"succeeded","value":"winner-result"},"accepted":true},{"result":{"kind":"succeeded","value":"old-result"},"accepted":false},{"result":{"kind":"succeeded","value":"loser-result"},"accepted":false}],"provider":{"requests":[{"sequence":1,"key":"1963f0c2-a592-4c3d-a4f3-a23955e5e0c4","value":"real effect","writerPID":46648,"reportedWriter":{"attemptID":"78111ab0-a864-4988-bc33-d889e96749d9","epoch":1,"pid":46648},"observedProviderPID":46648}],"effects":[{"id":"12f4028c-3b16-4aab-bb58-25607a16b2c1","key":"1963f0c2-a592-4c3d-a4f3-a23955e5e0c4","value":"real effect","createdAt":1793262251202,"reportedWriter":{"attemptID":"78111ab0-a864-4988-bc33-d889e96749d9","epoch":1,"pid":46648},"observedProviderPID":46648}]}}
+✔ T16 AbortError after an external effect remains unresolved across restart (403.2582ms)
+ℹ {"runID":"5e4a3aee-5ebf-444c-a557-8607a626a164","actionID":"7215bd8e-dbc1-4280-8d27-037b6938fd0e","blocked":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"b263a3fd-dab3-4c57-95ae-b5fc0a1fee75"},"message":"Capacity outcome requires reconciliation"},"provider":{"requests":[{"sequence":1,"key":"7215bd8e-dbc1-4280-8d27-037b6938fd0e:1","value":"non-idempotent effect","writerPID":46648,"reportedWriter":{"attemptID":"4d73b63f-9c68-4300-ab6b-9445a4c4baa9","epoch":1,"pid":46648},"observedProviderPID":46648}],"effects":[{"id":"d35b42a8-9a95-4e36-9607-b2695ab1db51","key":"7215bd8e-dbc1-4280-8d27-037b6938fd0e:1","value":"non-idempotent effect","createdAt":1793262251753,"reportedWriter":{"attemptID":"4d73b63f-9c68-4300-ab6b-9445a4c4baa9","epoch":1,"pid":46648},"observedProviderPID":46648}]}}
+✔ T16 host inspection reports ready, superseded and closed authority without exposing requests (87.965ms)
+✔ T16 host can locate missing-witness while business RPC stays gated (318.9288ms)
+ℹ {"scope":"coordinator","nextStep":"inspect-evidence","storage":{"authority":"current","coordinatorEpoch":2,"frozen":true,"pendingOperation":{"operationID":"997e745a-eaf9-4fcd-8373-be2939f6743a","kind":"core.start","subjectID":"fe27a6dc-e495-4c23-9b2b-c4d8f5994945"}},"execution":{"inFlightRunIDs":[],"quarantinedRunIDs":["fe27a6dc-e495-4c23-9b2b-c4d8f5994945"],"unknownOperations":[{"runID":"fe27a6dc-e495-4c23-9b2b-c4d8f5994945","operationID":"997e745a-eaf9-4fcd-8373-be2939f6743a"}],"haltReason":"CORE_CONFIRMATION_UNKNOWN","pausedOperationID":null}}
+✔ T16 host can locate active-transaction while business RPC stays gated (241.4924ms)
+ℹ {"scope":"coordinator","nextStep":"inspect-evidence","storage":{"authority":"unavailable","coordinatorEpoch":1,"frozen":true,"pendingOperation":{"operationID":"b0128c11-ea87-4c3d-9fec-b5ba9bb809ea","kind":"core.start","subjectID":"24bbd930-6877-46e3-a6ae-8197eb846f50"}},"execution":{"inFlightRunIDs":[],"quarantinedRunIDs":["24bbd930-6877-46e3-a6ae-8197eb846f50"],"unknownOperations":[{"runID":"24bbd930-6877-46e3-a6ae-8197eb846f50","operationID":"b0128c11-ea87-4c3d-9fec-b5ba9bb809ea"}],"haltReason":"CORE_CONFIRMATION_UNKNOWN","pausedOperationID":null}}
+✔ T16 child completion unknown unchanged (685.5381ms)
+✔ T16 child completion unknown changed (473.4168ms)
+✔ T16 child completion unknown bypass (570.4586ms)
+✔ T16 live Core unknown resolves or freezes on before (548.0746ms)
+✔ T16 live Core unknown resolves or freezes on after (439.9312ms)
+✔ T16 live Core unknown resolves or freezes on active (443.2668ms)
+✔ T16 live Core unknown resolves or freezes on mismatch (260.319ms)
+✔ T16 live Core unknown resolves or freezes on before-mismatch (262.1601ms)
+✔ T16 live Core unknown resolves or freezes on no-witness (283.5107ms)
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (390.7742ms)
+✔ T16 resolves live core.suspend before COMMIT using original evidence (416.4696ms)
+✔ T16 resolves live core.suspend after COMMIT using original evidence (377.4188ms)
+✔ T16 resolves live core.resume before COMMIT using original evidence (406.7774ms)
+✔ T16 resolves live core.resume after COMMIT using original evidence (452.9715ms)
+✔ T16 resolves live core.complete before COMMIT using original evidence (417.8674ms)
+✔ T16 resolves live core.complete after COMMIT using original evidence (358.9918ms)
+✔ T16 action.execute_intent before COMMIT recovers original node identity and independent effect (779.9432ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"before","runID":"88f53512-8929-40d6-a70e-8fe1fee37dd8","actionID":"e361a3f3-7c56-4569-bc55-14e814a02724","attemptID":"63556332-61de-4d6e-b643-3ecc429236c3","originalOperationID":"action.dispatch:706a16fc26cfe8efdc2a9708f729767a59b64c21005a66d9b3e48edd1e97efa6","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.execute_intent after COMMIT recovers original node identity and independent effect (638.1418ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"after","runID":"1fb7b144-89d7-4e4d-a24a-d04865b05680","actionID":"3e14ded6-9021-4541-b28c-f0d68e9fb554","attemptID":"eeaef0df-9e8d-4933-be53-87176b7a178f","originalOperationID":"action.dispatch:d29c7830ef6645b6670144055b8d5315ab0924a12ebd8da39cb9bf5705cf4bff","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received before COMMIT recovers original node identity and independent effect (586.1589ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"before","runID":"87fb13f9-5df9-4bb9-a7ed-9945e6138b06","actionID":"72182440-112b-419f-aedb-949212909990","attemptID":"ce02a6a8-9619-40e8-916f-19b3f8f4b5c0","originalOperationID":"action.report:7131ee77a4aea573c4a60de2a1de0aecb2cd1f9c8b7ef8d0312b9c683453f23d","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received after COMMIT recovers original node identity and independent effect (544.8857ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"after","runID":"e02018f7-0746-42a1-b718-aa5e97eae35f","actionID":"ef54d18e-821c-4b01-a669-9e654eee5b50","attemptID":"99227bf5-4ea7-4bbd-b009-865ea042d6ca","originalOperationID":"action.report:067fc7e0de7e578455f0bce942924e98112aef1f45444e688de18d07f19ed464","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint before COMMIT recovers original node identity and independent effect (754.6495ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"before","runID":"688a90dd-4e04-4381-b301-4c0c7765a665","actionID":"82497595-cdd9-4069-832c-134b74afe5da","attemptID":"248484ee-5333-4019-8487-df1887198264","originalOperationID":"action.checkpoint:3847dfb1e6c75e156bc56448b36f147d8d935c7847380c7aa15fa743ea6675ad","nodeCalls":2,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint after COMMIT recovers original node identity and independent effect (650.1822ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"after","runID":"2aba9ef0-5065-47d5-aaa5-abd7c44a0066","actionID":"3f728a03-eee5-4b9a-953e-377f3e6d7fe1","attemptID":"c42db902-0bd7-4928-bdd9-543b1a28f37b","originalOperationID":"action.checkpoint:43e0c848c3082eeddd20d18bc04acd1c196a8fdf9a3bf9148e992ea929424f72","nodeCalls":1,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 missing checkpoint receipt cannot revive the original operation after expire (431.7807ms)
+ℹ stale checkpoint refused: {"invalidation":"expire","actionID":"100dc78b-46e2-41fb-952e-6219d064d832","attemptID":"4375b30e-eb43-4bf8-8a99-50fe8a61c697","operationID":"action.checkpoint:29d288112e3eab6d74250945d479fda8f679702ff9554f1b452a2a7a67dde97c","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+✔ T16 missing checkpoint receipt cannot revive the original operation after cancel (493.3558ms)
+ℹ stale checkpoint refused: {"invalidation":"cancel","actionID":"56d7354b-2a85-448e-b75e-b46496743a27","attemptID":"d873632e-0b02-459d-ac2f-38a89754a74e","operationID":"action.checkpoint:c6fc406c16834a9aff08361227c38fe218666df19b82e6687cca1f0aca083e12","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+✔ T16 non-Core active rollback is closed before original receipt lookup and unfreeze (237.4829ms)
+ℹ {"boundary":"active-rollback","runID":"ae31c3b7-60c1-404c-8d39-7359a61e1e97","operationID":"cancel:[\"alice\",\"fencing-active-rollback\"]","oldEpoch":1,"recoveredEpoch":2,"frameIDs":["afb27839-8c60-4ee8-b724-cf6f1e292aad"],"sawActive":true,"guardedOldRead":true,"recoveredLookup":true,"frozen":false}
+✔ T16 non-Core close acknowledgement loss never reads absence or unfreezes (182.6543ms)
+ℹ {"boundary":"close-unknown","runID":"f95b344a-7cba-410c-9fdd-3ac6c3f32f76","operationID":"cancel:[\"alice\",\"fencing-close-unknown\"]","oldEpoch":1,"recoveredEpoch":1,"physicallyClosed":true,"receiptLookups":0,"frozen":true}
+✔ T16 non-Core takeover between reopen and unfreeze fences the old coordinator (188.798ms)
+ℹ {"boundary":"takeover","runID":"64eb4ed8-5f06-446f-a7c8-9b44520df699","operationID":"cancel:[\"alice\",\"fencing-takeover\"]","oldEpoch":1,"recoveredEpoch":2,"winnerEpoch":3,"frozen":true}
+✔ T16 non-Core existing receipt kind never becomes absence (212.2037ms)
+ℹ {"boundary":"wrong-kind","runID":"247395af-eb7a-4040-a13f-2f118d73ca07","operationID":"cancel:[\"alice\",\"fencing-wrong-kind\"]","oldEpoch":1,"recoveredEpoch":2,"originalReceiptExists":true,"frozen":true}
+✔ T16 non-Core existing receipt request never becomes absence (183.8427ms)
+ℹ {"boundary":"wrong-request","runID":"8e1ae67b-86d1-4277-b410-19445fb9a7f1","operationID":"cancel:[\"alice\",\"fencing-wrong-request\"]","oldEpoch":1,"recoveredEpoch":2,"originalReceiptExists":true,"frozen":true}
+✔ T16 non-Core existing receipt read-error never becomes absence (202.6631ms)
+ℹ {"boundary":"wrong-read-error","runID":"2c06e9de-a351-4446-9458-57ccb1373aff","operationID":"cancel:[\"alice\",\"fencing-wrong-read-error\"]","oldEpoch":1,"recoveredEpoch":2,"originalReceiptExists":true,"frozen":true}
+✔ T16 non-Core absent receipt never releases another live Core unknown (211.2314ms)
+ℹ {"boundary":"other-live-Core-unknown","runID":"06582e14-7028-41f5-b329-76f2a645ad19","unresolvedRunID":"f8135981-f358-4349-854a-b31101595c76","operationID":"cancel:[\"alice\",\"fencing-unknown-cancel\"]","oldEpoch":1,"recoveredEpoch":1,"frozen":true}
+✔ T16 non-Core lease.renew before COMMIT keeps identity and confirmed lifetime (82.6682ms)
+ℹ {"boundary":"before","originalOperationID":"lease.renew:8cfb8ea346552a128b12ccef03f02d94cc671061a3b1cfb61ca18982ddecec4e","renewRequestID":"original-renew-before","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1750,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":false}
+✔ T16 non-Core lease.renew after COMMIT keeps identity and confirmed lifetime (60.1625ms)
+ℹ {"boundary":"after","originalOperationID":"lease.renew:39b7fa3cc802dc81f750adf98db1bcdbcb8bf4dbaa4fcf36703d3bb759d22c31","renewRequestID":"original-renew-after","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1700,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":false}
+✔ T16 non-Core lease.renew rollback COMMIT keeps identity and confirmed lifetime (63.0609ms)
+ℹ {"boundary":"rollback","originalOperationID":"lease.renew:e16eb37521ad980f9d862fdd3a84ccc263ef986d06ca6977919341c972c1a0f7","renewRequestID":"original-renew-rollback","oldCoordinatorEpoch":1,"recoveredCoordinatorEpoch":2,"originalDeadline":1500,"confirmedDeadline":1750,"originalOwnerEpoch":1,"replacementOwnerEpoch":2,"rollbackFailed":true}
+✔ T16 non-Core cancel before COMMIT keeps original operation identity (275.6783ms)
+ℹ non-Core unknown: {"boundary":"before","runID":"eca6dac0-f22a-45d3-99b4-53609457f519","requestKey":"noncore-cancel-before","originalOperationID":"cancel:[\"alice\",\"noncore-cancel-before\"]","oldEpoch":1,"recoveredEpoch":2,"historyRecords":1}
+✔ T16 non-Core cancel after COMMIT keeps original operation identity (143.0008ms)
+ℹ non-Core unknown: {"boundary":"after","runID":"326b0e42-4023-47d5-a861-f1d988fce2ef","requestKey":"noncore-cancel-after","originalOperationID":"cancel:[\"alice\",\"noncore-cancel-after\"]","oldEpoch":1,"recoveredEpoch":2,"historyRecords":1}
+✔ T16 non-Core recovery respects cold-evidence isolation (284.7953ms)
+ℹ isolated non-Core recovery: {"isolated":"cold-evidence","runA":"3992303b-9f15-4bb3-9cc8-139b63233439","runB":"0380a9f7-56cb-4891-9995-e11db7ad10ce","originalOperationID":"cancel:[\"alice\",\"noncore-B-cold-evidence\"]","oldEpoch":2,"finalEpoch":3}
+✔ T16 non-Core recovery respects live-core-unknown isolation (204.9212ms)
+ℹ isolated non-Core recovery: {"isolated":"live-core-unknown","runA":"40adec87-8f9c-4496-8ed0-6a93e0a91317","runB":"11814056-02c0-42a4-8b34-5df1c3d94609","originalOperationID":"cancel:[\"alice\",\"noncore-B-live-core-unknown\"]","oldEpoch":1,"finalEpoch":1}
+✔ T16 frozen store closes and reopens after before COMMIT uncertainty (81.9774ms)
+✔ T16 frozen store closes and reopens after after COMMIT uncertainty (81.9209ms)
+✔ T16 frozen store closes and reopens after active COMMIT uncertainty (77.6688ms)
+✔ T16 failed old close retains frozen state until old path is closed (46.4659ms)
+✔ T16 frozen store cannot steal a newer coordinator epoch (63.7471ms)
+✔ T16 acknowledgement loss after old close cannot be treated as a proof of closure (34.466ms)
+✔ T16 takeover during recovery prevents unfreezing old authority (58.5064ms)
+✔ T16 data-version witness detects unchanged committed state before the epoch fence (59.4248ms)
+✔ T16 data-version witness detects a concurrent commit before the epoch fence (63.3445ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (205.2171ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (137.9074ms)
+✔ T17 Run history authorizes original and rewritten Action refs per page and fragment, including restart (891.665ms)
+ℹ {"runID":"f4c44609-c9f0-4f62-a4cf-9c82f95b831d","eventID":"d732e383-4b5d-4d14-abf4-20d7160becf0","sequence":40,"actionID":"1c199f3f-8247-40a2-a748-a464881371de","originalRef":{"id":"test.original","version":"1"},"fixedRef":{"id":"test.echo","version":"1"},"decisionCursor":"eyJoaWdoIjo0MiwicG9zaXRpb24iOjE2fQ.V1ubExVUOTLf5YrLi8140GEuN7wGwpePwthwgWewUY4","fragmentBlocked":true,"revokedOriginal":"FORBIDDEN","revokedFixed":"FORBIDDEN","fragmentRevocation":"TRANSPORT_UNCERTAIN","afterRestart":"d732e383-4b5d-4d14-abf4-20d7160becf0"}
+✔ T17 version history checks each adopted Ref and rechecks permissions on later pages (113.4451ms)
+ℹ {"firstEventID":"b6844e43-9a98-4e96-91ef-11efeea69889","secondEventID":"347f7a9a-c006-45ea-a0f1-06dd5575d977","before":"only version 1","deniedWholePage":true,"deniedNextPage":true,"after":"only version 2","cursorReused":true}
+✔ T18 adoption during dispatch preparation retains the original deadline through coordinator restart (456.5971ms)
+ℹ {"runID":"9ca168fb-37ca-4285-9807-47f133b46636","frameID":"3367337f-5b05-475a-b908-c2e6d14e7531","roundID":"cc3fde04-1e03-4d88-99a5-bc71ac5ddbcf","deadlineAt":31000,"oldJobID":"8a130c04-6d46-4451-a359-0d6f2fdcf7c5","newJobID":"c414f1e1-79c9-4693-b847-5741fd166ec5","requestKeys":["restart-old","restart-new"]}
+✔ T18 request keys conflict across operations but remain scoped to each principal (263.6853ms)
+ℹ {"requestKey":"shared-key","principals":["alice","other"],"submitRunID":"19e48a29-099a-44f5-95b1-f3d7342078cc","revision":1}
+✔ T18 reusing an accepted Action after adoption preserves its fixed Ref, input, config and policies (699.1701ms)
+ℹ {"runID":"39cd6385-28a3-4b1f-869a-1451c70c3202","actionID":"1ef00d11-1f43-4038-a034-eb681d39e1fd","frameIDs":["404b9604-7caf-42e4-9292-89742e1aa6e1","1e153850-cd9d-4ab9-a7bd-edb425a5debb","821be169-e7c1-4d10-8b97-3d3d0156543d"],"requestKeys":["default-old","default-new"],"provider":{"requests":[{"sequence":1,"key":"1ef00d11-1f43-4038-a034-eb681d39e1fd","value":{"input":{"original":true},"version":"1"},"writerPID":14460,"reportedWriter":null,"observedProviderPID":14460}],"effects":[{"id":"c97f8c0c-2a64-4c9e-ab0d-fff550130b3c","key":"1ef00d11-1f43-4038-a034-eb681d39e1fd","value":{"input":{"original":true},"version":"1"},"createdAt":1793262264545,"reportedWriter":null,"observedProviderPID":14460}]}}
+✔ T18 durable adoption, CAS, offline rollback, lost response and authorization (217.5027ms)
+✔ T18 pointer, command and history roll back together on a history write failure (100.0922ms)
+✔ T18 accepted Run keeps its old Ref and reports unavailable when only the new version remains online (164.2279ms)
+✔ T18 preserves value limits and legacy rejection while v2 returns complete version receipts (132.4271ms)
+✔ T19 drain retains the active Action, refuses further claims, and interrupt revokes its Context (1374.9617ms)
+ℹ {"scenario":"drain-interrupt","requestKey":"t19-drain","runID":"bb0e16c9-6699-4ecf-a1fc-cdc9132f92a3","actionID":"8325baea-4f91-481b-b688-19a0ada9e2c0","attemptID":"781cf5b7-f9e5-4cb5-90db-7698d3a92cbe","checkpointRevision":1,"previousExpiry":4000,"renewedExpiry":4500,"acceptedAsOutcome":false}
+✔ T19 Session.close reports an uncooperative Action and retains its original report (240.1956ms)
+ℹ {"scenario":"close-uncooperative","requestKey":"t19-close","runID":"9e739fa2-c795-420f-b16d-765b5a4a16cf","actionID":"f7bb44ac-26cd-42b8-874c-4ece4aa32fcd","attemptID":"cd2c5abf-68d9-4736-814d-26d1a541214f","stopped":false}
+✔ T19 independent slots permit two Actions while a different Run's Driver is still in flight (327.8795ms)
+ℹ {"scenario":"independent-slots","runIDs":["7a58714a-9b14-41ae-b40c-2a9d28846824","b55a74c4-ce2d-4b1e-8b7c-2c487ff93e38"],"actionIDs":["cc272713-3822-421a-95cc-1bdb35e12800","ef9f313e-7374-440c-8dc5-26086e54ee31"],"remainingRunIDs":["b55a74c4-ce2d-4b1e-8b7c-2c487ff93e38"],"remainingActionIDs":["cc272713-3822-421a-95cc-1bdb35e12800","ef9f313e-7374-440c-8dc5-26086e54ee31"]}
+✔ T19 a late report is observation-only even while lease release is held in transit (319.2171ms)
+ℹ {"scenario":"late-release-race","requestKey":"t19-release-race","runID":"f31cdfad-d50f-40e8-a809-b2676cb51ecf","actionID":"178b03ad-684d-4e5f-a071-5e658ea16706","attemptID":"d9909b0b-3e08-46db-88a9-dda1006c6f50","releasedBeforeReport":0,"authority":null}
+✔ T19 a delayed claim arriving after quiesce cannot assign more work (346.1933ms)
+ℹ {"scenario":"delayed-claim","requestKey":"t19-delayed-claim","runID":"53021a64-a98c-4a3c-9fdb-f569d687dada","actionID":"b4d1442f-3d0f-478a-bb93-8eb7e6257d9a","attemptID":"503ee09c-aa4d-4dfc-8d49-8eed06ef67ac","error":"NODE_STATE_INVALID"}
+✔ T19 Session.close reports a noncooperative effect while its independent provider keeps receiving requests (362.6278ms)
+ℹ {"scenario":"external-after-close","requestKey":"t19-external-close","runID":"708b5ae5-c66a-4faa-b276-9f2ad2d2cdf5","actionID":"9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe","attemptID":"ebb3c96f-4bfa-42f5-8b3f-e09cd008aae7","providerPID":46412,"provider":{"requests":[{"sequence":1,"key":"9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe:before-close","value":"before-close","writerPID":46412,"reportedWriter":null,"observedProviderPID":46412},{"sequence":2,"key":"9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe:after-close","value":"after-close","writerPID":46412,"reportedWriter":null,"observedProviderPID":46412}],"effects":[{"id":"9c0e824a-26af-4898-8283-343c03ddad8e","key":"9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe:after-close","value":"after-close","createdAt":1793262268160,"reportedWriter":null,"observedProviderPID":46412},{"id":"3f7506c8-be63-4e6a-afa2-0f3bde4b713b","key":"9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe:before-close","value":"before-close","createdAt":1793262268115,"reportedWriter":null,"observedProviderPID":46412}]},"closeReport":{"stopped":false,"remainingRunIDs":[],"remainingActionIDs":["9a99ab76-5fdb-47ed-ac14-2ee28d3f5ffe"]}}
+✔ T19 temporary network partition requires authorized renewal before the same Action resumes (1048.6061ms)
+ℹ {"scenario":"reconnect","runID":"fb14491a-12c7-4b19-be05-c7a17b8539e1","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711","epoch":1,"checkpoint":{"revision":1,"value":{"resumed":true}},"provider":{"requests":[{"sequence":1,"key":"fb3fc705-7218-411e-8657-767edd5773cc","value":"once","writerPID":53636,"reportedWriter":{"attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711","epoch":1,"pid":53636},"observedProviderPID":53636}],"effects":[{"id":"7f61059c-4ff8-415a-810b-6d3fba4b8faf","key":"fb3fc705-7218-411e-8657-767edd5773cc","value":"once","createdAt":1793262265917,"reportedWriter":{"attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711","epoch":1,"pid":53636},"observedProviderPID":53636}]},"traffic":[{"method":"verifyLease","state":"forwarded","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711"},{"method":"verifyLease","state":"forwarded","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711"},{"method":"verifyLease","state":"forwarded","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711"},{"method":"claim","state":"dropped"},{"method":"renewLease","state":"forwarded","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711"},{"method":"verifyLease","state":"forwarded","actionID":"fb3fc705-7218-411e-8657-767edd5773cc","attemptID":"8d6c02bb-5b71-4065-8fb6-768afe91d711"}]}
+✔ T19 partitioned old executor cannot revive after lease expiry and replacement (803.0693ms)
+ℹ {"scenario":"replacement","runID":"2e6be667-6a55-4e06-9021-82ce4a2a8748","actionID":"6ac0131c-6196-4566-89f0-a593d200c203","oldAttemptID":"0bbfbcf6-9f5e-4740-8153-1abce22dbee6","newAttemptID":"ef5b78f9-0028-4b41-9881-17005417b17b","oldEpoch":1,"oldAuthority":null,"rejectedVerify":"EXECUTION_FENCED","rejectedRenew":"EXECUTION_FENCED","partitionedCalls":6,"provider":{"requests":[{"sequence":1,"key":"6ac0131c-6196-4566-89f0-a593d200c203","value":"once","writerPID":53636,"reportedWriter":{"attemptID":"0bbfbcf6-9f5e-4740-8153-1abce22dbee6","epoch":1,"pid":53636},"observedProviderPID":53636}],"effects":[{"id":"a1e94a1d-26af-442d-b3c0-961fe6ab249e","key":"6ac0131c-6196-4566-89f0-a593d200c203","value":"once","createdAt":1793262266877,"reportedWriter":{"attemptID":"0bbfbcf6-9f5e-4740-8153-1abce22dbee6","epoch":1,"pid":53636},"observedProviderPID":53636}]}}
+✔ T19 drain fences a committed Action claim whose response is lost, without releasing an active Action (754.4013ms)
+ℹ {"claimRequestID":"31d2df53-908f-4f79-b567-070cd610e98b","activeActionID":"bfbec4f5-2335-457d-8fc6-ee9f75a1af4a","activeAttemptID":"d4e51d06-d36b-414e-a582-0d077e3c6807","runID":"aecb71e6-96c5-45c5-9ec8-82e6e0409c5a","actionID":"187ec2e5-dee7-4ad7-9a90-32ff82588799","oldAttemptID":"f214bf4b-504d-4075-bd12-b2c1eff2062d","newAttemptID":"1a0b4881-38f8-4fa9-acdf-9ed8cbc2630c","activeReleased":0,"pendingReleased":1}
+✔ T19 interrupt expires an unreceived validation assignment without changing its round (144.3046ms)
+ℹ {"claimRequestID":"ba940752-c9fc-4f98-b024-1843d00990cc","roundID":"2127dbad-042a-40a4-befb-94dbaf4f1233","jobID":"382be8d9-8f91-4ba7-9905-3556abd0436e","oldAssignment":"d850d0ab-0b42-4078-9e86-4ab2a30c483b","newAssignment":"09eb570d-cf7a-4b9f-b797-c545dc6cc9b3","epoch":2}
+✔ T19 a lost Driver claim releases its lease and makes the same frame claimable (184.3959ms)
+ℹ {"claimRequestID":"8a6aaf32-228f-45da-aa12-1dd3e4e084f2","runID":"a08abc1a-8e57-434a-985c-1f28512227f3","frameID":"8d950499-7673-40c3-a332-44e59f7bf96a","oldAssignmentID":"13806363-ef02-43cf-aa05-21a0bc1e1298","newAssignmentID":"b2e9ba28-21d1-4cf9-a8a5-9fcb5852d590","oldEpoch":2}
+✔ T19 a failed quiesce does not claim that a lost assignment was released (166.8528ms)
+ℹ {"roundID":"064fe7b7-93ac-434d-8921-51cf3655a6a8","jobID":"3df1f545-1e1f-42db-b5ec-17b24d9d4999","assignmentID":"7e5534e4-4e84-4a2b-8156-748860473cd1","deadlineAt":21000,"quiesceAttempts":4}
+✔ T19 quiesce retries when a claim commits between receipt read and the write lock (93.9066ms)
+ℹ {"claimRequestID":"race-claim","roundID":"050d9888-acb2-484d-9059-2748e0dda2e7","jobID":"65e99ac3-8901-4c06-acc7-c1841f764a0f","assignmentID":"racing-assignment","gate":0,"expiredAt":1000}
+✔ T19 a lost start claim releases its original lease and reassigns the same job (159.1644ms)
+ℹ {"stage":"start","claimRequestID":"3cbcc1ea-1b00-4d10-88de-c738a49e6163","runID":"b16e210a-c70c-437a-8c20-21be068556f0","jobID":"b16e210a-c70c-437a-8c20-21be068556f0","oldAssignmentID":"1a64fec8-d337-4c75-add1-76415bf33123","newAssignmentID":"88df9c4a-8ba7-4990-8fd4-bc5c972d8486","oldEpoch":1}
+✔ T19 a lost finalize claim releases its original lease and reassigns the same job (245.8789ms)
+ℹ {"stage":"finalize","claimRequestID":"9e19b775-99c2-4175-91e2-1ecefd49301d","runID":"e9746fd2-c054-44d7-a8b8-f849a42f9332","jobID":"bde33206-f7c5-43f4-84c9-cf35808a81d3","oldAssignmentID":"c1b0c47e-18f3-4eee-bccb-bb671d3ee050","newAssignmentID":"6877c6b5-1236-490c-a4df-2df6e663745b","oldEpoch":3}
+✔ T19 a lost wake claim releases its original lease and reassigns the same job (401.3915ms)
+ℹ {"stage":"wake","claimRequestID":"c53bc900-48d2-41b1-82db-6b9a1e34fe10","runID":"13e025f0-f54d-4174-b37f-9ae1751783a6","jobID":"ae5e9e01-bd86-46ce-920b-6cc3040ea32d","oldAssignmentID":"24bc9293-4876-4299-82d9-c6d30885e84b","newAssignmentID":"210ca8ea-93ad-49a8-80eb-818fc9ee57b3","oldEpoch":4}
+✔ T19 repeats interrupt with the exact quiesce after rejected without unregistering early (191.2472ms)
+ℹ {"failure":"rejected","mode":"interrupt","claimRequestID":"10a7219f-b81d-4536-abf3-ef6d46d70361","roundID":"d197c59f-c83f-423c-9f0f-450e5b11c24c","jobID":"a274dfd6-a133-46aa-aab2-f2b9146d9331","oldAssignmentID":"a128f656-8d95-475c-8d20-be8cec558e93","newAssignmentID":"9ff8e293-c7e9-4b28-8e82-03c8071ba392","quiesceAttempts":2,"unregisters":1}
+✔ T19 repeats interrupt with the exact quiesce after lost-response without unregistering early (174.4285ms)
+ℹ {"failure":"lost-response","mode":"interrupt","claimRequestID":"ff686808-caf5-4bc8-b006-dbe192b6f4d2","roundID":"f80f4deb-6600-4e06-b2bb-4a9d87487eb4","jobID":"f9f15559-7c88-49a2-a657-82a97b30e6b1","oldAssignmentID":"0459530d-cfc8-412b-9d9e-79043ec6e5ec","newAssignmentID":"cbb73a0e-e918-4110-a1ac-c6d880525bac","quiesceAttempts":2,"unregisters":1}
+✔ T19 repeats drain with the exact quiesce after rejected without unregistering early (154.3715ms)
+ℹ {"failure":"rejected","mode":"drain","claimRequestID":"273cc308-5565-4cc7-a264-fbefeacd85dd","roundID":"5978822e-d7eb-4a41-91a0-3693698dd4aa","jobID":"cdfe3754-ae7e-4a66-9ab0-86ce6cc04e48","oldAssignmentID":"84a7263b-5114-40d9-95f8-dca3d127ffc8","newAssignmentID":"1eb4560e-1973-42ff-a12c-5e23f0f25ac0","quiesceAttempts":2,"unregisters":1}
+✔ T19 fatal claim replay failure keeps the original pending claim for quiesce (139.9213ms)
+ℹ {"claimRequestID":"0b610c17-a5c7-4dec-a555-edc563f0dded","roundID":"aef1b076-6f1f-45b8-9979-6458af7ead7d","jobID":"9f92f367-a9b3-4e81-bbcc-8be61e4c890e","assignmentID":"57a55c78-c882-43a4-9795-fd188151add2","attempts":2}
+✔ T19 Session.close retains an unconfirmed claim when quiesce cannot connect (106.0761ms)
+ℹ {"roundID":"462dd314-aa85-4557-a771-f2db7ad00528","jobID":"a99df475-0859-4ff3-a62e-91c4b32f8226","assignmentID":"f0f19b6d-33d1-4ad8-96c0-1c1a3b91cffa","deadlineAt":21000,"report":{"stopped":false,"remainingRunIDs":[],"remainingActionIDs":[]}}
+✔ T19 stop between registration response and start continuation cannot revive the node (2.4029ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1262.0877ms)
+ℹ {"requestKey":"t19-start-held","runID":"7ea8a773-1a13-445f-8d56-85c9feb00d84","assignmentID":"098dc10e-1e09-449d-8891-e80c6637202e","incarnation":"4bd95714-1a76-4892-ad03-3dbf10ecd1f4","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (101.2727ms)
+ℹ {"roundID":"20eef7b4-9b75-4d68-8acf-7d3892797852","jobID":"7231bf71-6604-44be-9f2e-96a7ae2dfbf9","assignmentID":"147e80cc-e86a-413e-ae69-4bf74febb9a6","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (343.8317ms)
+ℹ {"runID":"07fcb5de-3d55-4b17-b580-56e030626a82","actionID":"e8546e03-d02f-4a1d-92cd-5094219fa519","attemptID":"51e50268-b95f-4d25-8335-0942e6ea5a3d","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (2.9127ms)
+✔ T20 a fixed Action and checkpoint survive a lower-limit restart and a long recovery node identity (871.2314ms)
+ℹ {"runID":"4a54d3f7-510c-45dd-9bb5-95f9c9fb6c80","actionID":"41ef62e1-050d-498b-a9e7-c9bf6a040795","firstAttempt":"4c84719d-3ad2-4a91-b3f7-81c0fd814473","recoveryAttempt":"7fb6da31-ad7e-4c23-8612-02d982412505","publishedMaxResponseBytes":2105185,"inputBytes":4000,"configBytes":1000,"checkpointBytes":2000,"recoveryNodeIDBytes":10005,"effects":["1b35bada-b393-42aa-a40c-b80f8773e4f8"],"executeCalls":1}
+✔ T20 ancestor cancellation must not make descendant Actions unreadable (1320.394ms)
+ℹ {"requestKey":"ancestor-size-cancel","runID":"9dccfe18-6152-4b62-bbe4-3b64d469d897","childRunID":"8429c708-0f32-454d-972c-bfd3413bb60d","childActionID":"c5bbcf1c-8abf-411a-a102-cca2e93c7f52","grandRunID":"bc98cdb4-5694-4420-9be6-e49626daf3c0","publishedMaxResponseBytes":8000,"actionViewBytes":13382,"accepted":true,"descendantQuery":"success"}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: normal (540.1373ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"ffb81dbd-3f9b-4bfb-9919-ec74fb2740c7","actionID":"7fa54eca-b40b-4b83-b49c-bcbf5e861453","attemptID":"4cbd00d8-5988-452c-89a7-58cf504886cf","operationID":"2d4b029c-29dd-4db1-a194-f722f56ab9b7","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"saved","executeCalls":1}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: tampered (533.5542ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"a1b3c579-9bb3-469a-a015-40a512f28e2e","actionID":"c7daa88f-6883-45ff-9b0c-2d8d3ac09180","attemptID":"774a1444-7fa9-4573-ba9d-e7ddff5be513","operationID":"54d7e6da-1363-4460-975f-594e696966bb","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"readCheckpoint","executeCalls":1}
+✔ T20 legal checkpoint confirmation remains bound to its original receipt: lost (447.1076ms)
+ℹ {"requestKey":"checkpoint-1024-deadline","runID":"7aad803d-f736-4050-9c79-f60ce6995dde","actionID":"b38049b0-0ee4-4824-9c23-5e4360e5c1b8","attemptID":"adb16d94-14f6-4026-beea-dd3933776b1d","operationID":"d76eb541-2330-4a03-a27d-3649fa69cb58","maxResponseBytes":1024,"checkpointBytes":128002,"fragmentLatencyMs":50,"fragmentsBeforeOutcome":0,"first":"readCheckpoint","executeCalls":1}
+✔ T20 SDK handshake accepts a legal principal under a larger published response limit (301.6978ms)
+ℹ {"responseBytes":4400543,"publishedMaxResponseBytes":10691992,"sdkInitialLimit":4194304,"sdkFailure":null}
+✔ T20 a new authenticated principal after startup can negotiate and use its session (158.3833ms)
+ℹ {"previousMaxResponseBytes":8000,"maxPayloadBytes":1048576,"principalBytes":12004,"replacementAccepted":true,"handshake":"success"}
+✔ T20 Action fragments recheck current task and target authorization (752.2222ms)
+✔ T20 cached version snapshots recheck the originally returned Ref (41.2122ms)
+✔ T20 a fragmented adoption rechecks authorization without reapplying its command (99.6813ms)
+✔ T20 an oversized version rejection remains a deterministic error and receipt (87.0635ms)
+✔ T20 large single Action and history items remain complete through SDK pagination (2102.6288ms)
+ℹ {"maxResponseBytes":4194304,"recordBytes":4294305,"actionID":"alice-action","historyIDs":["fragment-event-1","fragment-event-2"],"revokedContinuation":403}
+✔ T20 handshake budget header is validated and agrees with DomainInfo (70.3641ms)
+T20_HTTP_ID_OBSERVED {"requestKey":"oversized-request-id","requestIDBytes":3000,"command":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_ENVELOPE_GUARD {"requestKey":"oversized-request-id","requestIDBytes":3000,"maxResponseBytes":2500,"commandStatus":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an impossible correlated HTTP envelope is rejected before submit writes (145.2369ms)
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_PRINCIPAL_GUARD {"principalBytes":3000,"maxResponseBytes":2500,"existingRunID":"long-root","commandCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (77.2199ms)
+T20_HTTP_CANCEL_WINDOW_OBSERVED {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"commands":[],"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null}}
+T20_HTTP_CANCEL_BUDGET {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"maxResponseBytes":2500,"initialError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null},"replayError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null},"commandStatusAfterShortRequest":"applied"}
+✔ T20 cancellation checks the actual response before writing but preserves existing receipts (103.7165ms)
+T20_HTTP_SUBMIT_WINDOW_OBSERVED {"requestKey":"submit-window","requestIDBytes":2150,"refVersionBytes":400,"commandStatus":null,"result":null,"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the response limit","retryAfterMs":null}}
+T20_HTTP_DEFAULT_SUBMIT_WINDOW {"requestKey":"default-submit-window","commandStatus":"rejected","requestIDBytes":2150,"refVersionBytes":400,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the original response budget","retryAfterMs":null}}
+✔ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (334.1506ms)
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (457.2033ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"cb441103-c952-4004-a69f-0fb012564fb3","actionID":"9c7209e1-1e59-4c89-b77b-de9a46e090e2","attemptID":"74c52437-276b-493c-bb41-e4293827142b","reportID":"5212d05d-310d-4f6d-bb95-05b1b5a8bb39","oldV":5000,"newV":128,"oldB":8000,"newB":10964,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["df5854a9-d5d0-498e-bd81-e2f40c539137"]}
+✔ T20 a report formed under the original value limit survives lower-limit coordinator restart (436.3005ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"470cd5b2-ea73-499a-bec1-2af3809d4721","actionID":"5060b4a0-81d2-41fb-b83b-99d03a85dc48","attemptID":"7a712ac2-0d39-49ed-9ea9-2b39c6211787","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"5060b4a0-81d2-41fb-b83b-99d03a85dc48 7a712ac2-0d39-49ed-9ea9-2b39c6211787"}
+✔ T20 legacy unknown-limit report is quarantined (359.6955ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"74d95828-8fc3-4ffd-9c0d-814992c960de","actionID":"ccfb09a7-8e07-4fb3-9839-a51a44866d56","attemptID":"e41c1ecb-93ba-46e9-8070-8ff901b63259","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"ccfb09a7-8e07-4fb3-9839-a51a44866d56 e41c1ecb-93ba-46e9-8070-8ff901b63259"}
+✔ T20 initial frame is checked before Run admission at the UTF-8 byte boundary (339.0011ms)
+ℹ {"requestKeys":["frame-exact","frame-over"],"runID":"2b92d13e-a01f-4bb2-ab19-8ecf7b65bd9c","frameID":"351bfef1-bc10-4e7b-b731-18a063f1082b","acceptedBytes":512,"rejectedBytes":513,"runCount":1,"rejectedStatus":"rejected","invoked":1}
+✔ T20 large checkpoint upload confirms the original receipt (667.0406ms)
+ℹ {"runID":"c7bd4b11-7dd7-455f-9985-5a545e5ae354","actionID":"855814a6-e1c4-4a1d-821d-67807ed437af","attemptID":"d3017dbf-3a30-49ad-9330-8315961f8d47","operationID":"6eec24f5-1cbb-48c1-a64e-9dafc290ace9","requestID":"3580cab2-1535-4548-add9-52ba83d11655","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":false,"lookupOperationID":null,"checkpointCount":1,"executed":1}
+✔ T20 large checkpoint upload confirms the original receipt after response loss (591.1965ms)
+ℹ {"runID":"de8aeb4f-660f-4623-b3d0-d6dae06893e6","actionID":"c3204b37-84d5-4f78-ad15-b57616cfeda8","attemptID":"ad1a8023-2409-4921-812b-935df074442f","operationID":"f472b858-eae9-4827-a101-00d65a6ee396","requestID":"73973cfc-55e1-4008-9d00-465861bf1c83","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":true,"lookupOperationID":"f472b858-eae9-4827-a101-00d65a6ee396","checkpointCount":1,"executed":1}
+✔ T20 cancellation plus legal late observation remains queryable (863.7125ms)
+ℹ {"requestKey":"late-size-cancel","runID":"89029810-5cbd-4d18-b16f-e45f38b5fd41","actionID":"e9cbd2b6-3c33-4273-976f-b3a1697d886b","attemptID":"0fcb611f-1364-4cdb-b866-820f34ed3096","reportBytes":1923,"actionViewBytes":11025,"maxValueBytes":4096,"maxResponseBytes":8000,"response":"success","resultRetained":true,"provider":{"requests":[{"sequence":1,"key":"e9cbd2b6-3c33-4273-976f-b3a1697d886b","value":"effect","writerPID":39968,"reportedWriter":{"attemptID":"0fcb611f-1364-4cdb-b866-820f34ed3096","epoch":1,"pid":39968},"observedProviderPID":39968}],"effects":[{"id":"4a8c4303-7e38-4d05-9a84-cb721772b35a","key":"e9cbd2b6-3c33-4273-976f-b3a1697d886b","value":"effect","createdAt":1793262279365,"reportedWriter":{"attemptID":"0fcb611f-1364-4cdb-b866-820f34ed3096","epoch":1,"pid":39968},"observedProviderPID":39968}]}}
+✔ T20 a pre-watermark upgrade preserves the old version pointer (135.7793ms)
+ℹ {"existingWatermark":false,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":4194304,"valueLimit":128}
+✔ T20 an existing low watermark preserves the old version pointer (85.2685ms)
+ℹ {"existingWatermark":true,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":6541,"valueLimit":128}
+✔ T20 existing low watermark preserves long command keys and their original rejected receipt (82.3294ms)
+ℹ {"keyBytes":6004,"status":"rejected","responseLimit":6638}
+✔ T20 compatibility scan yields and detects a record enlarged behind its cursor before fencing (97.2612ms)
+ℹ {"pointerCount":400,"changedID":"a0000","evidenceBytes":12002,"firstStartup":"STATE_CONFLICT","secondLimit":12531}
+✔ T20 coordinator keeps the endpoint gated while the post-fence compatibility scan yields (172.349ms)
+ℹ {"pointerCount":20000,"postClaimProbe":"EXECUTION_FENCED","handshakeAfterActivation":"alice"}
+✔ T20 a legal report retains its complete observation and metrics when the original response budget is small (631.9697ms)
+ℹ {"runID":"4567dece-4e3b-4151-908e-144166c6df15","actionID":"5ec534ad-3e23-431b-aa05-78b18b86cce1","attemptID":"83d8d75e-d979-4ab4-ae73-c134711aeff2","reportID":"952e71ff-a1b2-4ee6-8897-18f7397fb3b6","reportBytes":1112,"publishedMaxResponseBytes":2500,"storedKind":"report","providerCalls":1}
+✔ T20 a legal report larger than public P survives node transport with its original identity (414.0207ms)
+ℹ {"requestKey":"legal-report-over-p","runID":"ec0075ba-76ba-42b2-9ff6-2e254cad6833","actionID":"13280ecd-36c0-44a7-b6fb-f4be3c631d0f","attemptID":"e627a573-d7e5-4ddf-8a6c-6c0c7c3b8485","reportBytes":4490,"maxPayloadBytes":4096,"maxValueBytes":5000,"calls":1,"publicOversize":413,"nodeRegistrationOversize":413,"provider":"13280ecd-36c0-44a7-b6fb-f4be3c631d0f e627a573-d7e5-4ddf-8a6c-6c0c7c3b8485"}
+✔ T20 private node transport enforces its exact finite byte boundary (11.3732ms)
+ℹ {"privateLimitBytes":13312,"exactBytes":13312,"rejectedBytes":13313,"dispatched":1}
+✔ T20 SDK handshake accepts a legal principal within the published response limit (132.4643ms)
+ℹ {"requestBytes":115,"principalBytes":650000,"responseBytes":1300542,"publishedMaxResponseBytes":4194304,"sdkInitialLimit":4194304,"sdkFailure":null}
+✔ T20 private claim budgets require valid correlated responses and preserve legacy fallback (45.5744ms)
+✔ T20 checkpoint fragments preserve the original receipt: authorization (462.752ms)
+ℹ {"scenario":"authorization","actionID":"ec93f3f9-ac14-40cf-b90c-e3f810bec50e","attemptID":"e04491b2-8d89-4c01-8e29-e0986721ff94","operationID":"eb835724-a758-4c76-8909-8f10443ef113","requestID":"2ad27f31-ca0a-486d-b9ad-a3d09b1b6b39","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: expired (376.5321ms)
+ℹ {"scenario":"expired","actionID":"e2e7fcc7-d7a4-4bcf-954d-c7ff345537f0","attemptID":"42aa2cd8-6df5-4108-b2ab-50dddd3dabee","operationID":"af9bc1b1-51cc-4494-9079-ce6de5a8b8b8","requestID":"8248d5a9-126a-45e5-8750-ae10f0b58529","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: session-expired (379.8993ms)
+ℹ {"scenario":"session-expired","actionID":"c2e2efdf-25e9-4ef2-a53e-e2d1dd7846c2","attemptID":"0bccaea0-d6fa-4eea-a930-b50d7f05b1d8","operationID":"10a3fb09-4942-45d1-a26c-1199ba36b684","requestID":"ad395469-7da2-4eaf-908d-e07abfcf64c6","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: lost-response (354.9505ms)
+ℹ {"scenario":"lost-response","actionID":"85ebb1cd-5860-488c-a6f4-4c373a561b78","attemptID":"5b7cc1e2-13f2-4b1f-b866-b4fb41814b7e","operationID":"5d84a4ba-0089-4b35-b125-6fd9792709ff","requestID":"4f045aeb-d862-44da-aedb-07b6d0d76d18","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":1,"checkpointCommits":1}
+✔ T20 node claim continuation rechecks complete (195.2978ms)
+ℹ {"scenario":"complete","requestID":"e863830f-a3ae-4733-afba-e519f06f0d55","claimRequestID":"84c96db1-e2e3-421e-8aed-cbcfecab7379","roundID":"6a3050fe-1363-4c74-9331-edf4a61f79c1","jobID":"8ca0ef11-8714-4057-936c-fd9b09161e3b","assignmentID":"01953eef-9596-4494-b531-672e41f11891","assignmentEpoch":1,"fragments":9}
+✔ T20 node claim continuation rechecks worker-ref (113.7495ms)
+ℹ {"scenario":"worker-ref","requestID":"dbe25c63-d698-4e86-84ff-b32d64cf5141","claimRequestID":"d316a972-5c8f-4ed5-8317-5e722143839c","roundID":"b6c2bd6e-e42b-4642-aaa6-47e307cb15ee","jobID":"32943229-e0c8-4dea-a287-f46df87b3c3d","assignmentID":"8e77f764-1b0a-4964-8cb0-64abe61320b4","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks business-ref (93.0117ms)
+ℹ {"scenario":"business-ref","requestID":"63fcafa0-f269-46f7-ae3e-7aae507ea72b","claimRequestID":"a79d739a-1302-4de1-ac5f-cff5a759700e","roundID":"7799f3e4-680b-48d3-b86f-dbbe056c448c","jobID":"65e519dc-338c-414d-8a9c-53150d4e95ff","assignmentID":"c7dcc252-5cc2-4bee-9dbe-19480a1baf78","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks session-expired (91.2411ms)
+ℹ {"scenario":"session-expired","requestID":"2b7d5331-fbf4-49c9-9db9-cf47a71521b2","claimRequestID":"ec7c6a36-61f5-48cd-b2cd-42c3dc7c0c08","roundID":"2111fa5e-72fe-4b8d-a989-0c0d615d5d97","jobID":"4c9332a2-6772-45dd-98f4-d77f51470237","assignmentID":"09486fc7-1346-4b51-a287-7bfbf165a706","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks assignment-replaced (128.0558ms)
+ℹ {"scenario":"assignment-replaced","requestID":"7859e92e-1079-415e-b1e1-edacf63d562b","claimRequestID":"9efeed86-3adc-4143-8828-5678a409a867","roundID":"691f761d-b5a1-4fd1-8e6d-0fa4aed2513e","jobID":"b676b532-266c-4f20-82d8-6b394246ab76","assignmentID":"fcd4211d-f837-4168-ae4c-3504e96eb59c","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks quiesced (117.1339ms)
+ℹ {"scenario":"quiesced","requestID":"f200e1b4-66d2-43b1-a28a-30ec8993a4b6","claimRequestID":"95e06268-4c1e-45cd-8bcd-41736c6164e9","roundID":"383d4033-c488-4d4f-8b8e-ba6226fdf21c","jobID":"61966250-2ba9-46a5-aba6-8f3540066d37","assignmentID":"dfbf93d4-401c-47da-9e9c-c6bb30febe39","assignmentEpoch":1,"error":"NODE_STATE_INVALID"}
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (3699.4401ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"441e264e-2381-4341-88d3-0ba2dd1d97ca","frameID":"e77ed298-c3c8-4914-b328-98972a0e9178","assignmentID":"4f9aedb2-8aba-4cfd-882c-a518d65cb843","actionID":"b9e52711-ddb1-43e4-8b6d-336341a28039","keyBytes":600000,"transferID":"c76aa58b-2e9e-4363-a0e3-03900ce8e86f","digest":"198fe6f6f4134578650e43172bb5145786dbb50684e727dc171c8771fd7a6f80","originalRequestID":"ce11b1b1-4242-46fd-94c3-161d992e59ed","fragments":3,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"b9e52711-ddb1-43e4-8b6d-336341a28039","attempt_id":"caa7456f-0cba-4e61-b7af-246d5a64c856"}]}
+✔ T20 an existing worker Session uses the new Attempt value limit after an increase (450.5069ms)
+ℹ {"requestKey":"raised-v-old-session","runID":"aa5aebb2-6b39-4d12-be26-210bf18f6e43","actionID":"55de25a9-7890-4e97-bce1-a420e5246629","attemptID":"2f92b414-8604-41fa-ba33-1b1d52cb1a04","oldNodeLimit":24704,"oldResponseLimit":1024,"assignmentResponseBytes":2632,"newAttemptValueLimit":28800,"reportRequestBytes":26619,"calls":1}
+✔ T20 a small rewrite request receives a bounded exact report acknowledgement (794.9725ms)
+ℹ {"runID":"93ccf6a5-bb5f-4ee6-bbaf-58a09167d8d8","actionID":"143e569b-a095-4bb0-888c-1119a893171b","attemptID":"9ce6473d-3ada-450f-a437-5b9d24c44a68","rewriteBytes":17482,"receiptBytes":264,"echoVersion":"2","executeCalls":1}
+✔ T20 a legal operator settlement retains its receipt, observation and original effect (780.5196ms)
+ℹ {"runID":"411171dc-5bb8-4894-8991-e7e741626eba","actionID":"a0889b7e-2c9b-4e0c-9072-94f8488baff4","attemptID":"73c97100-0bf9-4b35-8c88-ce19aae02a96","requestKey":"oversize-operator","provider":{"requests":[{"sequence":1,"key":"a0889b7e-2c9b-4e0c-9072-94f8488baff4","value":"done","writerPID":8436,"reportedWriter":{"attemptID":"73c97100-0bf9-4b35-8c88-ce19aae02a96","epoch":1,"pid":8436},"observedProviderPID":8436}],"effects":[{"id":"18b7795b-8a8a-451a-b66e-653309525661","key":"a0889b7e-2c9b-4e0c-9072-94f8488baff4","value":"done","createdAt":1793262286333,"reportedWriter":{"attemptID":"73c97100-0bf9-4b35-8c88-ce19aae02a96","epoch":1,"pid":8436},"observedProviderPID":8436}]}}
+✔ T20 a legal remote outcome retains the original child, parent and observation (890.2649ms)
+ℹ {"runID":"5ae72204-0746-4179-b6c2-9c5a088b42ca","actionID":"4ab917bd-5e41-431a-ae7b-1ec8485bb0f1","childRunID":"756fc07a-21de-4e3a-b682-36e425019711","outcomeBytes":3031,"childCalls":1}
+✔ T20 operator receipt replays after restart with a lower value limit (721.9604ms)
+ℹ {"runID":"0359f7e3-2373-4a87-867a-a83d810b204d","actionID":"aac099f9-2cc9-41f2-8a37-e51a492dd1cf","attemptID":"0100c406-c128-4301-80a0-fa8eaeecc833","requestKey":"operator-replay","provider":{"requests":[{"sequence":1,"key":"aac099f9-2cc9-41f2-8a37-e51a492dd1cf","value":"done","writerPID":8436,"reportedWriter":{"attemptID":"0100c406-c128-4301-80a0-fa8eaeecc833","epoch":1,"pid":8436},"observedProviderPID":8436}],"effects":[{"id":"0ade08b4-8b09-4e37-9e71-15824fea0896","key":"aac099f9-2cc9-41f2-8a37-e51a492dd1cf","value":"done","createdAt":1793262287989,"reportedWriter":{"attemptID":"0100c406-c128-4301-80a0-fa8eaeecc833","epoch":1,"pid":8436},"observedProviderPID":8436}]}}
+✔ T20 legacy child cancellation keeps its size rejection and guards the original reason (801.5702ms)
+ℹ {"runID":"17c2e764-9dc3-4d95-a893-79c8f08e59f1","actionID":"f2bb5046-e5aa-4376-8c87-89f411dae192","childRunID":"57d1edf8-f332-4003-a6e7-14624e6fdedf","requestKey":"oversize-cancel"}
+✔ T20 negotiated child cancellation preserves the complete parent observation (797.0074ms)
+✔ T20 a pending original report survives lower limits after restart after cancellation cleanup (720.688ms)
+ℹ {"runID":"fab9bed5-ac60-4b57-a2e4-4f115cf0aefa","actionID":"b0da2f98-d1e5-4958-9f63-eddfaa88c932","attemptID":"c98bd299-adf3-44a5-8f8e-9373fed703db","reportID":"cfe06d22-cd4a-48e5-8901-827c02146867","observationID":"cfe06d22-cd4a-48e5-8901-827c02146867","originalReportBytes":2012,"publishedMaxResponseBytes":1060499,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"b0da2f98-d1e5-4958-9f63-eddfaa88c932","value":"performed","writerPID":59068,"reportedWriter":null,"observedProviderPID":59068}],"effects":[{"id":"2eb9f21f-f89b-463c-8feb-7de45d63df6f","key":"b0da2f98-d1e5-4958-9f63-eddfaa88c932","value":"performed","createdAt":1793262287675,"reportedWriter":null,"observedProviderPID":59068}]}}
+✔ T20 a pending original report survives lower limits after restart before cancellation cleanup (642.3759ms)
+ℹ {"runID":"253f9b39-8a68-4b78-8e63-3a9fa71729b7","actionID":"5d8c8857-e364-4ed7-9d09-0f317ca4d121","attemptID":"76cee1d7-e43f-486c-9b5a-055f1c885188","reportID":"364bfefe-2282-435a-98b3-c464345c1a13","observationID":"364bfefe-2282-435a-98b3-c464345c1a13","originalReportBytes":2012,"publishedMaxResponseBytes":1060502,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"5d8c8857-e364-4ed7-9d09-0f317ca4d121","value":"performed","writerPID":59068,"reportedWriter":null,"observedProviderPID":59068}],"effects":[{"id":"5cdef9c0-7673-489a-a418-49638b7f6573","key":"5d8c8857-e364-4ed7-9d09-0f317ca4d121","value":"performed","createdAt":1793262288331,"reportedWriter":null,"observedProviderPID":59068}]}}
+✔ T20 a persisted input validation remains claimable after a lower-limit restart (213.3082ms)
+ℹ {"requestKey":"pending-validation-restart","jobID":"a6028f96-04f7-4eeb-ad69-4493075c9575","originalValueBytes":4002,"validationPayloadBytes":8303,"maxResponseBytes":1057330,"commandResult":{"runID":"8fd3fba0-82d0-48e9-b7d0-e715910f370c","acceptedAt":1793262289015,"agent":{"id":"test.agent","version":"1"}},"validatedOriginalValue":true,"errorCount":0}
+✔ T20 response projection does not reject a small in-flight record on lower-limit restart (789.864ms)
+ℹ {"scenario":"response projection","runID":"17f8a609-b595-4a58-8c87-bbb55d0682e5","actionID":"e46a554e-2a70-4a7c-baa2-5f973ee5e87b","attemptID":"1f2c1e01-a152-49d0-82bc-dc030cdc9628","reportID":"d2b24ce0-1dcc-450b-92fa-5a477fb5f170","oldValue":200000000,"oldResponse":8000,"publishedResponse":9231,"actualActionBytes":868,"effects":["ae189119-30da-4aea-b3ea-5fe83c4d9c25"]}
+✔ T20 node transport projection does not reject a small in-flight record on lower-limit restart (700.95ms)
+ℹ {"scenario":"node transport projection","runID":"e600a0ed-65bd-47b3-aeaf-23b8b8df1f0e","actionID":"ceae1c61-04ad-455a-ba6f-4dd9ed26c6bc","attemptID":"32213735-d8fe-4184-b24f-3f921d6a333e","reportID":"abb4efb2-9874-4f93-95a2-9c6c18666784","oldValue":80000000,"oldResponse":20000000,"publishedResponse":20000000,"actualActionBytes":868,"effects":["a49b491e-07dc-4d95-980a-cddb23806cbb"]}
+✔ T20 a representable response budget does not fail startup on a larger node transport estimate (46.7736ms)
+✔ T20 explicitly raised payload limit supports long bindings without bypassing authentication or the body limit (325.2691ms)
+ℹ {"principalBytes":2200000,"maxPayloadBytes":4194304,"forgedStatus":200,"oversizedBytes":4300164,"oversizedStatus":413,"replacement":"SESSION_MISMATCH"}
+✔ T20 a newly added long principal negotiates a stable handshake without changing another Session (331.7186ms)
+ℹ {"principalBytes":2250000,"priorResponseBytes":4194304,"negotiatedResponseBytes":10791992,"handshakeBytes":4500533,"existingSession":"unchanged","longBinding":"LIMIT_EXCEEDED"}
+✔ T20 an added principal whose binding fits the request limit also completes its handshake (75.8203ms)
+✔ T20 retained report survives drain and a lost acknowledgement (3409.3706ms)
+ℹ {"mode":"drain","runID":"bc599901-f623-4cad-94fd-0c246f19706d","actionID":"6f296913-849c-43c9-80dd-48b8f80547a2","attemptID":"cf922374-e783-477b-941c-f7c0aebdb6d0","calls":1,"reports":4}
+✔ T20 retained report survives interrupt and a lost acknowledgement (3252.2983ms)
+ℹ {"mode":"interrupt","runID":"a01673c4-c59c-4c1d-af33-d69ed03c7377","actionID":"78237943-4bf7-438a-ac51-6f74042926db","attemptID":"4dcd1fe5-0aa6-4e07-b7c8-bf3d03e7305e","calls":1,"reports":4}
+✔ T20 retained report survives close and a lost acknowledgement (2916.4486ms)
+✔ T20 retained report survives cancel and a lost acknowledgement (3276.3851ms)
+ℹ {"mode":"cancel","runID":"e27bb5a8-ad54-4ced-9d5b-c6a4ce50adbe","actionID":"9cd5ebca-5952-4a5a-8374-49446e040cbe","attemptID":"cfd4cb02-11cc-412a-be39-114005786c83","calls":1,"reports":4}
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (326.4616ms)
+ℹ {"requestKey":"report-envelope","runID":"7c3284cf-a7a8-48d3-aa5f-0aefd13b5067","actionID":"bd503c3e-3dd3-4f2a-8c53-8d7f4e194e8d","attemptID":"2f0fd587-2d71-4a2f-996d-a2f142c7dc5a","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"bd503c3e-3dd3-4f2a-8c53-8d7f4e194e8d 2f0fd587-2d71-4a2f-996d-a2f142c7dc5a","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (320.9771ms)
+ℹ {"requestKey":"frame-bytes","runID":"cc0f5b29-e396-410e-a42a-2274a8e22fb3","frameID":"9ab2e7f5-5866-457d-ae1e-ebba3ada3195","actionIDs":["07454871-af69-4bc5-8996-c10c5b6f5bed","6e1b73cd-4a95-4d5a-9020-09bc303d76e9"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (202.362ms)
+ℹ {"requestKey":"compat","runID":"ff2b9671-06ee-494d-9627-0dab6d690014","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+T20_REPORT_VIEW_GUARD {"runID":"3ce371d7-45f7-4ee7-99e4-7018cc27590f","actionID":"2a5214f3-da0c-4fa2-9b19-5f1f79d13e7e","attemptID":"95793956-0058-4450-a251-dca7694fb847","reportID":"883bfe0d-9c3f-4273-aa66-a67360bcd206","observationID":"883bfe0d-9c3f-4273-aa66-a67360bcd206","viewBytes":4722,"reportBytes":1138,"maxResponseBytes":2500,"maxValueBytes":5000,"executeCalls":1,"outcome":"failed","reportDigest":"a3889d6b019dcaed69a0ac81fb54633f279df85d8c96498ed2d71ef711e9bfd4","provider":{"requests":[{"sequence":1,"key":"2a5214f3-da0c-4fa2-9b19-5f1f79d13e7e","value":"performed","writerPID":64292,"reportedWriter":null,"observedProviderPID":64292}],"effects":[{"id":"ee53294a-f975-4e0f-bab2-55c6963091f8","key":"2a5214f3-da0c-4fa2-9b19-5f1f79d13e7e","value":"performed","createdAt":1793262293571,"reportedWriter":null,"observedProviderPID":64292}]}}
+✔ T20 a legal large report retains its complete observation and replays the original source (799.6569ms)
+✔ T20 negotiated response fragments preserve complete UTF-8 results and recheck each source (133.6972ms)
+✔ T20 fragment snapshots expire and explicit release removes them (0.831ms)
+✔ T20 exhausted fragment staging cannot mark a committed mutation rejected (1786.6983ms)
+✔ T20 fragmented domain rejection preserves its original code, details and disposition (5.683ms)
+✔ T20 negotiated long bindings preserve successful and rejected RPC correlation (12.7415ms)
+✔ T20 aborting a fragmented response releases its snapshot without returning partial success (27.4779ms)
+T20_RESPONSE_GUARD {"requestKey":"response-admission-repro","runID":"1fe6e4c2-fff6-48d7-ad33-1a292e90746a","actionID":"dcab95d1-8637-424b-9d86-8c4b323bc399","publishedMaxResponseBytes":2500,"inputBytes":202,"checkpointBytes":1902,"viewBytes":3162,"durableCommandStatus":"applied","executeCalls":1,"committedCheckpoints":2}
+✔ T20 legal checkpoints remain readable and retain consecutive identities across response chunks (601.3382ms)
+✔ T20 refuses an unrepresentable response budget before claiming coordinator authority (48.225ms)
+✔ T20 a large Driver completion remains complete and queryable after cancellation (369.2431ms)
+ℹ {"requestKey":"large-driver-completion","runID":"74d3675f-40d6-4baf-a3f5-a12efd0a8562","outcome":"failed","runBytes":3648,"driverCalls":1}
+T20_SUBMIT_BUDGET_RESTART {"requestKey":"pending-budget","originalRequestIDBytes":2150,"roundID":"d64add78-aa82-484f-89cd-5a386a5de1b8","responseBudget":200,"createdAt":1000,"deadline":31000,"adoptedRevision":2,"versionBytes":400,"commandStatus":"rejected","runCount":0,"frameCount":0}
+✔ T20 original submit response budget survives pointer reprepare, competing caller, and coordinator restart (337.1619ms)
+T20_LEGACY_SUBMIT_UPGRADE {"requestKey":"legacy-pending","runID":"fd6f784f-f833-4fd6-8d9b-0936e8307e8f","roundID":"legacy-round","responseBudget":null,"createdAt":1000,"deadline":31000}
+✔ T20 schema 23 pending submit upgrades without inventing a response budget or extending its round (138.3731ms)
+T20_TIMEOUT_COLD {"runID":"8517e913-108a-48b4-8dcc-9581032a1e1a","waitID":"a92bb150-a2de-478e-9ffb-c8c1307b05ab","deadline":1500,"frameID":"87bf4f8f-ab2f-453a-8fcb-0c29e2a593e2","facts":[{"id":"0c36e92b-4000-4098-8bb8-3cf289f03dc8","action_id":"93b8f7ec-8bf6-4847-8a34-93cf287875c9"},{"id":"177be0bb-048e-4392-ba66-214f9a19f28b","action_id":"ad6582bf-b067-4b0d-9ecb-9bd319252918"},{"id":"1ea0736a-97b8-46d0-88ca-fbb56205947b","action_id":"fb789012-f210-4ce8-9e8e-ba1acd672287"},{"id":"4a1c5b19-b412-4149-9581-7d8b3d250aea","action_id":"ef134312-ae74-4ab1-acd1-6f2530834f46"},{"id":"57663d9a-80ab-458c-be49-8b053769b305","action_id":"a5dbacbe-95a1-40b6-8722-0bcebf83d9dc"},{"id":"ca1dcabc-1432-4fb7-b4fd-8e3d79b2a61e","action_id":"604269d5-a46c-4ec1-9c89-eeeecf8cb67a"},{"id":"ccac05c3-eddc-4774-9bf2-302dfb2baf11","action_id":"b90e1b57-26d5-4b3f-9a96-84629db78d47"}],"pending":["item-7"],"effects":[{"id":"c223b7a4-b3d1-4646-b78c-52e13d6c510a","key":"604269d5-a46c-4ec1-9c89-eeeecf8cb67a"},{"id":"39eaea3c-094d-4d5d-83e7-f1fe79c23ca6","key":"93b8f7ec-8bf6-4847-8a34-93cf287875c9"},{"id":"f00bd8a5-d311-40f4-ab2b-9c8e7e2a172c","key":"a5dbacbe-95a1-40b6-8722-0bcebf83d9dc"},{"id":"87bb9161-0f16-4d5b-b063-c66b8e58b33a","key":"ad6582bf-b067-4b0d-9ecb-9bd319252918"},{"id":"2f968bdd-e435-4ce7-9d12-8a072f6caa74","key":"b90e1b57-26d5-4b3f-9a96-84629db78d47"},{"id":"aeb9e16c-2ee0-4c2b-aa0c-3d61c2d4ce9f","key":"ef134312-ae74-4ab1-acd1-6f2530834f46"},{"id":"7dbd5be1-ce46-4a98-830c-4b976eb7ed28","key":"fb789012-f210-4ce8-9e8e-ba1acd672287"}],"executeCalls":8}
+✔ T20 split timeout history preserves original frame and deadline through active Core cold recovery (927.8618ms)
+T20_WAIT_HISTORY_GUARD {"runID":"4779ee9a-1f83-400a-a055-299a9d8f9aa3","waitID":"fcf1d3ae-fc0b-42ab-9619-b4b381e37018","eventID":"4889b859-dda4-46d0-b793-6f912c8887b7","sequence":154,"eventDataBytes":108,"maxResponseBytes":2500,"facts":[{"id":"28db02f3-178f-4ce2-815d-fb0b634c3d8d","action_id":"a0b3679d-c015-481b-a902-d36eaa416ae2"},{"id":"3d388e8c-0596-44c5-b53a-4c304906a92b","action_id":"60e8ccf0-8173-492e-924f-ae70e444a32e"},{"id":"660e468e-4154-4a54-b88a-84b2fb3cf016","action_id":"4f7cbd66-abf7-41c6-a886-1960bb42b462"},{"id":"6eb4f9b6-138a-4497-adea-3021f6d419e6","action_id":"90d2ec2d-a47f-4eaf-a3b6-1073ffc37f83"},{"id":"827d3a5d-33bc-4f6a-ada1-6f6d789ac44a","action_id":"525a1e3c-1273-4c7d-8eae-68c0c617c443"},{"id":"b2386ea1-867d-4cc0-bf08-695cffe0cef5","action_id":"31f76185-c533-4902-92a0-7cebb8e838ec"},{"id":"e18bb927-496f-4aa1-81bf-45de8b63957f","action_id":"914f1624-128c-44a3-8ae7-95f7da6ce9b9"},{"id":"fbc95ee0-3cba-409c-b8dd-1ee3efc1ef50","action_id":"e53b37a9-677a-4716-9c02-63945942d6d6"}],"effects":[{"id":"cf4885a0-1061-4629-bdae-0a1c1dddf4c5","key":"31f76185-c533-4902-92a0-7cebb8e838ec"},{"id":"4bada27b-5867-4c28-aa64-2140c6a68348","key":"4f7cbd66-abf7-41c6-a886-1960bb42b462"},{"id":"00731828-3f0d-4038-8eb9-f1d81b917815","key":"525a1e3c-1273-4c7d-8eae-68c0c617c443"},{"id":"c0cc8524-a0fb-4651-b5b1-4c28b578ea59","key":"60e8ccf0-8173-492e-924f-ae70e444a32e"},{"id":"25a7e8f6-eb13-44d8-89d0-a5ffbada6ac6","key":"90d2ec2d-a47f-4eaf-a3b6-1073ffc37f83"},{"id":"77eef891-3077-42ba-8066-f9158bc62fbb","key":"914f1624-128c-44a3-8ae7-95f7da6ce9b9"},{"id":"a887fbed-e43a-4f69-a310-743f695cbbfd","key":"a0b3679d-c015-481b-a902-d36eaa416ae2"},{"id":"9e35e74f-75ea-48b8-b95d-4699dcd51520","key":"e53b37a9-677a-4716-9c02-63945942d6d6"}],"calls":8}
+✔ T20 oversized wait history preserves every fact in ordered SDK pages (1008.7948ms)
+✔ T20 timeout history proof reconstructs ordered facts and pending keys after reopening (51.3531ms)
+✔ T20 wait history remains complete for a long administrator identity and request ID, including after restart (1250.0447ms)
+ℹ {"runID":"3101e60a-65c2-4425-96c4-f5ce40dc71a1","waitID":"6dc77e4d-249c-4978-a637-ef4a8a1f4349","eventBytes":6486,"maxResponseBytes":8000,"adminPrincipalBytes":2806,"facts":["5c19cb8b-7ead-46b7-9345-3e817a893042","4eb3cdc5-8ce4-4718-a643-e73c184fe4f9","cc2df723-cdeb-4036-bba9-e264523b784c","080fe207-7654-4fc2-a8a1-b6cb8c9878cd","5c321f36-fbb7-4c76-acbd-4b54204cbf38","c6f99d4d-3c14-42ea-a55a-c068f3a70e04","bdc21ff1-1613-47b4-ab36-c9816e89839b","48d157cb-be49-4860-ad92-3940b95d265f"]}
+ℹ {"adminQuery":"success","longRequestIDQuery":"success"}
+ℹ tests 685
+ℹ suites 0
+ℹ pass 685
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130693.7073
+
+> @dreamweaver/harness@0.1.0 test:core
+> node --import tsx --test core/test/*.test.ts core/test/realSimulation/*.test.ts
+
+✔ 确认未结束时只暴露旧快照，并拒绝所有并发写入与提前解决 (2.8013ms)
+✔ 确认回调重入同一句柄时立即拒绝，不会排队等待自身确认 (0.3106ms)
+✔ 完成参数的 getter 执行前已互斥，重入不能改变正在准备的迁移 (0.431ms)
+✔ 准备阶段的参数 getter 抛错归为非法参数，保留 cause 与原状态并释放互斥 (0.3052ms)
+✔ 参数 getter 抛出的结果不明错误不能伪装成真实待解决交接 (0.3128ms)
+✔ 撤销的 Proxy 在参数形状检查时抛错也归为非法参数，且句柄不会被锁住 (0.2353ms)
+✔ 迁移校验失败释放互斥且不调用确认，后续合法操作仍然成功 (0.2396ms)
+✔ 明确拒绝保留旧快照并释放互斥，可以发起新的交接 (0.3014ms)
+✔ 结果不明冻结所有写入，错误的操作 ID 或解决结果都不会解锁 (0.4662ms)
+✔ 接受结果不明的开始时安装原候选令牌，且同一操作只能解决一次 (0.2824ms)
+✔ 拒绝结果不明的开始后仍无快照，重试产生新的操作和执行令牌 (0.2103ms)
+✔ 回调抛错或返回非法值都保留原因并冻结，不能误当成已明确拒绝 (0.2943ms)
+✔ 旧操作的迟到解决不能替代当前结果不明的交接 (0.1614ms)
+✔ 已经请求挂起的活动状态仍优先检查互斥，不绕过正在确认的完成 (0.1199ms)
+✔ 不同 Run 的确认互不阻塞，一个挂起的确认不影响另一个 Run (0.1037ms)
+✔ 确认与返回对象的迟到修改不会污染已经解决的状态或后续迁移 (0.1563ms)
+✔ 明确接受交接时正常返回，并且只调用一次确认函数 (1.6912ms)
+✔ 明确拒绝保持 REJECTED，不会被包装成 UNKNOWN (0.5164ms)
+✔ 明确返回 unknown 时携带可供后续解决的操作 ID (0.1912ms)
+✔ 同步抛错按 UNKNOWN 处理并保留原始异常 (0.1942ms)
+✔ 异步拒绝按 UNKNOWN 处理并保留原始异常 (0.2142ms)
+✔ 回调抛出的 REJECTED 错误也不能证明交接未提交 (0.1646ms)
+✔ 非 Error 抛出值仍作为原始 cause 保留 (0.1392ms)
+✔ 违反返回值契约时统一报告 UNKNOWN，并原样保存返回值 (0.4286ms)
+✔ 非函数确认参数在调用前报告 INVALID_ARGUMENT (0.9816ms)
+✔ 回调拿到独立的提案以及 before 和 after 快照 (0.3576ms)
+✔ 允许回调修改复制对象，但不会污染原提案与快照 (0.2222ms)
+✔ 确认返回后保留并异步修改回调副本也不影响原快照 (0.2949ms)
+✔ 回调篡改副本操作 ID 后抛错，错误仍指向原操作 (0.1701ms)
+✔ 回调篡改副本操作 ID 后返回 unknown，错误仍指向原操作 (0.0921ms)
+✔ 首次开始允许 before 为 null，并保留独立的 after 快照 (0.1873ms)
+✔ 显式解决结果只接受 accepted 与 rejected (0.1763ms)
+✔ 非法解决结果报告 INVALID_ARGUMENT，而不是确认结果不明 (0.1736ms)
+✔ 新句柄没有快照，开始后沿用原始 RunID 并取得执行资格 (1.9038ms)
+✔ RunID 必须是非空非纯空白字符串 (0.4564ms)
+✔ 开始、请求挂起、挂起、恢复和完成构成完整四态生命周期 (0.5383ms)
+✔ 未开始时非法动作不会确认或污染句柄，之后仍可以开始 (0.494ms)
+✔ 活动态不能再次开始或直接恢复，校验失败后仍可正常完成 (0.2572ms)
+✔ 重复请求挂起保持幂等，不再次调用确认函数 (0.165ms)
+✔ 恢复轮换令牌，旧令牌和其他 Run 的令牌不能提交 (0.5509ms)
+✔ 活动执行可以以 succeeded 完成，完成后不可再迁移 (0.3993ms)
+✔ 活动执行可以以 failed 完成，完成后不可再迁移 (0.2159ms)
+✔ 活动执行可以以 cancelled 完成，完成后不可再迁移 (0.2665ms)
+✔ 挂起态只允许使用空令牌取消，其他失败不会阻塞后续取消 (0.4924ms)
+✔ 非法完成类别不会调用确认，修正参数后可以重试 (0.1625ms)
+✔ 方法返回值与 getSnapshot 的副本不能修改内部执行状态 (0.1052ms)
+✔ 回调修改及保留 before 和 after 副本，不会改变已安装状态 (0.1656ms)
+✔ 不同 Run 的生命周期和完成结果相互独立 (0.1371ms)
+✔ 提交前明确拒绝不产生半份数据，持有旧操作也不能迟到提交 (3.1299ms)
+✔ 挂起已提交但确认响应 throw，按回执安装原候选且不重复投递 (0.863ms)
+✔ 挂起已提交但确认响应 unknown，按回执安装原候选且不重复投递 (0.429ms)
+✔ pending 操作查不到确定回执时保持 unknown，迟到提交后才能接受原候选 (0.4368ms)
+✔ unknown 后明确终结原操作才能拒绝解决，迟到 commit 不得改变旧状态 (0.3497ms)
+✔ 消息在 before-registration 到达且重复投递，仍只唤醒并处理一次 (0.8576ms)
+✔ 消息在 before-confirm-response 到达且重复投递，仍只唤醒并处理一次 (0.4406ms)
+✔ 消息在 after-suspend 到达且重复投递，仍只唤醒并处理一次 (0.3436ms)
+✔ 实际终止第一进程后，新进程从磁盘挂起点恢复且不重复第一步骤 (376.0873ms)
+✔ 分步审批：保存进度后挂起，审批消息到达才恢复并执行下一步 (3.0413ms)
+✔ 共享 Harness：P 派生 A/B，序列化重建后 A 取回上下文得到 8，P 汇总为 15 (2.1494ms)
+✔ 取消后不合作工具仍可返回，但旧执行资格不能覆盖取消结果 (0.4782ms)
+✔ 工具失败以 failed 结束，错误详情保留在 Harness 且重建不会重跑工具 (0.4154ms)
+✔ 普通对象中的挂起快照可以重建，原始 RunID 保持不变 (1.607ms)
+✔ 完成快照可以保留 succeeded 结果重建 (0.1831ms)
+✔ 完成快照可以保留 failed 结果重建 (0.1083ms)
+✔ 完成快照可以保留 cancelled 结果重建 (0.0873ms)
+✔ 接受 null 原型及冻结的五字段数据对象 (0.7696ms)
+✔ 重建复制外部输入，之后修改源对象不会污染句柄 (0.216ms)
+✔ 重建只附加已交回执行权的快照，恢复须显式调用 (0.7943ms)
+✔ 重建不接受未开始数据、原始值、数组或自定义原型 (0.57ms)
+✔ 活动态快照不能通过重建取得新的执行权 (0.2246ms)
+✔ 拒绝与挂起或完成态不匹配的字段组合 (0.3224ms)
+✔ 重建快照必须恰好包含五个 own 字段 (0.1874ms)
+✔ 拒绝访问器字段且不执行 getter (0.1392ms)
+✔ 额外的访问器字段也不会执行 getter (0.0818ms)
+✔ 检查代理对象时发生异常，统一报告 INVALID_SNAPSHOT 并保留 cause (0.1498ms)
+✔ 已撤销的代理也转换为带原始 cause 的快照错误 (0.1221ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 646.7863

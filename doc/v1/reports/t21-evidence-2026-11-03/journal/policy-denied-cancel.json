@@ -1,0 +1,12 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-caller"
+  },
+  "request": {
+    "requestKey": "440ab907-e96f-4b77-b802-6c640a14ae5f",
+    "runID": "9f1df5fe-fc09-43e9-84d6-f30529cae910",
+    "reason": "Caller requests cancellation; external effects require separate verification"
+  }
+}

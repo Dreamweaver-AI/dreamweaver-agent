@@ -1,0 +1,25 @@
+✖ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (145.4301ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.4594
+
+✖ failing tests:
+
+test at harness\test\t17-pagination.test.ts:1:651
+✖ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (145.4301ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t17-cursor-mutation-b24d72da-3f62-4497-b7f2-8fbfccf32cf3\mutant\harness\test\t17-pagination.test.ts:42:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-caller"
+  },
+  "request": {
+    "requestKey": "ce31589a-235b-4feb-ad30-e17b34f93c11",
+    "agent": {
+      "id": "t21.text-agent",
+      "version": "1"
+    },
+    "input": "  late effect  ",
+    "config": {}
+  }
+}

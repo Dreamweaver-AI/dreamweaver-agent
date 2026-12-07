@@ -1,0 +1,335 @@
+{
+  "source": "coordinator.sqlite; read-only immutable snapshot",
+  "integrity_check": "ok",
+  "domain": {
+    "domain_id": "4b0243ec-6403-475b-b8eb-7047ddd3b8c0",
+    "protocol_version": "harness/1",
+    "coordinator_epoch": 2
+  },
+  "runs": [
+    {
+      "id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "principal_id": "alice",
+      "revision": 2,
+      "frame_count": 1,
+      "rootID": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "parentActionID": null,
+      "lifecycle": "suspended",
+      "frameCount": 1,
+      "rootActionCount": 1,
+      "outcome": null,
+      "blocked": null,
+      "cancelRequested": false,
+      "completedAt": null,
+      "coreState": "suspended"
+    }
+  ],
+  "actions": [
+    {
+      "id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "run_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "action_key": "effect",
+      "revision": 5,
+      "epoch": 2,
+      "status": "running",
+      "executionCount": 1,
+      "checkpoint": {
+        "revision": 1,
+        "value": {
+          "completed": [
+            "file/one"
+          ],
+          "writeID": "9356b6eb-bd63-4fe3-a22e-096abdad507e"
+        }
+      },
+      "outcome": null,
+      "blocked": {
+        "code": "OPAQUE_TOOL",
+        "details": null,
+        "message": "tool cannot prove completed operations"
+      },
+      "cancelRequested": false,
+      "settledAt": null,
+      "recheckRequested": false,
+      "target": {
+        "id": "test.echo",
+        "version": "1"
+      },
+      "kind": "capacity",
+      "latestAttempt": {
+        "executeDispatched": false,
+        "finishedAt": 1793199267630,
+        "id": "59125147-bc18-4853-9102-58166f41455a",
+        "mode": "automatic-recovery",
+        "nodeID": "node-b",
+        "number": 2,
+        "recovering": true,
+        "startedAt": 1793199267597
+      },
+      "latestObservation": {
+        "id": "b1d4c16b-b82e-49fc-b5e0-03de7abd1db0",
+        "attemptID": "59125147-bc18-4853-9102-58166f41455a",
+        "source": "reconcile",
+        "observedAt": 1793199267618,
+        "result": null,
+        "evidence": null,
+        "validationError": null,
+        "validated": true,
+        "acceptedAsOutcome": false
+      }
+    }
+  ],
+  "frames": [
+    {
+      "id": "46607e4c-4cee-486d-ae18-2997d7d252ee",
+      "run_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "number": 1,
+      "state": "committed",
+      "input_sha256": "6be380231841cf6fcdb5a2efe847958889572a8fee67eec799ae5f8fb4e9e0b3",
+      "wake_kind": "start"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "920e6c89-db56-454a-bf9f-ab68ed7e8d19",
+      "action_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "number": 1,
+      "epoch": 1,
+      "node_id": "node-a",
+      "incarnation": "f099e490-7868-4102-9a49-cf4e7888ac33",
+      "started_at": 1793199266990,
+      "mode": "automatic-recovery",
+      "recovering": 0,
+      "stage": "execute",
+      "execute_dispatched": 1,
+      "dispatch_request_id": "b3f0447c-fc4b-4502-923d-78ef7b9c0f0b"
+    },
+    {
+      "id": "59125147-bc18-4853-9102-58166f41455a",
+      "action_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "number": 2,
+      "epoch": 2,
+      "node_id": "node-b",
+      "incarnation": "45114e90-6c0f-4bca-a0fb-b080aca45730",
+      "started_at": 1793199267596,
+      "mode": "automatic-recovery",
+      "recovering": 1,
+      "stage": "reconcile",
+      "execute_dispatched": 0,
+      "dispatch_request_id": null
+    }
+  ],
+  "leases": [
+    {
+      "kind": "action",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "epoch": 2,
+      "node_id": "node-b",
+      "incarnation": "45114e90-6c0f-4bca-a0fb-b080aca45730",
+      "expires_at": 1793199268196,
+      "released": 1,
+      "attempt_id": "59125147-bc18-4853-9102-58166f41455a",
+      "attempt_number": 2
+    },
+    {
+      "kind": "run",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "epoch": 3,
+      "node_id": "node-a",
+      "incarnation": "f099e490-7868-4102-9a49-cf4e7888ac33",
+      "expires_at": 1793199267568,
+      "released": 1,
+      "attempt_id": null,
+      "attempt_number": null
+    }
+  ],
+  "facts": [],
+  "waits": [
+    {
+      "id": "eaa0f666-42c6-44c2-a760-c85b2df3e3fa",
+      "run_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "frame_id": "46607e4c-4cee-486d-ae18-2997d7d252ee",
+      "deadline_at": null,
+      "winner": null,
+      "resumed_frame_id": null
+    }
+  ],
+  "commands": [
+    {
+      "principal_id": "alice",
+      "request_key": "t16-opaque",
+      "operation": "submit",
+      "status": "applied",
+      "created_at": 1793199266826,
+      "updated_at": 1793199266859
+    }
+  ],
+  "history": [
+    {
+      "sequence": 7,
+      "operation_id": null,
+      "type": "run.accepted",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266860
+    },
+    {
+      "sequence": 8,
+      "operation_id": "6aaffe21-6db3-4d2b-af5a-e9a3723323cc",
+      "type": "run.start_ready",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266885
+    },
+    {
+      "sequence": 11,
+      "operation_id": "51aae855-2cfa-47db-8119-999da7aaf5b3",
+      "type": "core.start",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266905
+    },
+    {
+      "sequence": 12,
+      "operation_id": null,
+      "type": "run.frame_created",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266905
+    },
+    {
+      "sequence": 16,
+      "operation_id": "01553a84-2b04-4dcc-b901-ab64169da862",
+      "type": "run.candidate",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266930
+    },
+    {
+      "sequence": 17,
+      "operation_id": "c4a33544-caae-4fac-a494-ea4985d119d1",
+      "type": "run.dispatch_resolved",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266935
+    },
+    {
+      "sequence": 21,
+      "operation_id": "03c7d546-ceb6-4ff5-9612-d2268c57b3be",
+      "type": "run.dispatch_validated",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266959
+    },
+    {
+      "sequence": 22,
+      "operation_id": "77d08419-f09e-4b3d-be56-c575b3c02fc8",
+      "type": "run.dispatch_finalize_ready",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266962
+    },
+    {
+      "sequence": 26,
+      "operation_id": "e3927d87-85f5-4692-a8a9-fe78f2724eae",
+      "type": "core.suspend",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266984
+    },
+    {
+      "sequence": 27,
+      "operation_id": null,
+      "type": "run.decision_committed",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266984
+    },
+    {
+      "sequence": 28,
+      "operation_id": null,
+      "type": "run.wait_created",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266984
+    },
+    {
+      "sequence": 29,
+      "operation_id": null,
+      "type": "wait.created",
+      "subject_id": "4386af33-4389-4ff9-ba3f-fb89229456c4",
+      "at": 1793199266984
+    },
+    {
+      "sequence": 30,
+      "operation_id": null,
+      "type": "action.accepted",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199266984
+    },
+    {
+      "sequence": 32,
+      "operation_id": null,
+      "type": "attempt.started",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199266993
+    },
+    {
+      "sequence": 34,
+      "operation_id": "action.dispatch:45ca4cb0bc2a54aaa0ff65326e54e90349c07f88361727116e5135d77439cac1",
+      "type": "action.execute_intent",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267014
+    },
+    {
+      "sequence": 35,
+      "operation_id": null,
+      "type": "attempt.execute_dispatched",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267014
+    },
+    {
+      "sequence": 38,
+      "operation_id": "action.checkpoint:2eb9e7dc35a32272785af957629a2ae1c55f042932020021c0159486f52dc3f3",
+      "type": "action.checkpoint",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267057
+    },
+    {
+      "sequence": 39,
+      "operation_id": null,
+      "type": "checkpoint.committed",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267057
+    },
+    {
+      "sequence": 86,
+      "operation_id": null,
+      "type": "attempt.started",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267598
+    },
+    {
+      "sequence": 88,
+      "operation_id": "action.report:fbdafb500eb616e4c57880b4ad3c25901a6483ca42ff0652a87274f221731c48",
+      "type": "action.report_received",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267619
+    },
+    {
+      "sequence": 91,
+      "operation_id": null,
+      "type": "action.observed",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267632
+    },
+    {
+      "sequence": 92,
+      "operation_id": null,
+      "type": "action.blocked",
+      "subject_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "at": 1793199267632
+    }
+  ],
+  "reports": [
+    {
+      "id": "b1d4c16b-b82e-49fc-b5e0-03de7abd1db0",
+      "action_id": "1f87b4a8-3437-4dd0-bfa0-baff1b9d0c4f",
+      "attempt_id": "59125147-bc18-4853-9102-58166f41455a",
+      "phase": "reconcile",
+      "received_at": 1793199267618,
+      "processing_state": "done",
+      "report_sha256": "14df43a14aaf9e06a83b25bdea38ae61c8e0893d1d96e97e1912afac6501c9a4",
+      "authority_present": true
+    }
+  ]
+}

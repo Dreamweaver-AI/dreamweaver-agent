@@ -1,0 +1,30 @@
+✖ T16 non-Core absent receipt never releases another live Core unknown (277.9255ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1147.9526
+
+✖ failing tests:
+
+test at .artifacts\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\remove-live-core-unknown-gate\harness\test\t16-noncore-fencing.test.ts:1:9894
+✖ T16 non-Core absent receipt never releases another live Core unknown (277.9255ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  false !== true
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t16-noncore-fencing-mutations-04156acd36664558b91e676022883093\remove-live-core-unknown-gate\harness\test\t16-noncore-fencing.test.ts:194:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processTimers (node:internal/timers:538:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

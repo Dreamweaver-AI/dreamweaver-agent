@@ -1,0 +1,33 @@
+✔ node fragments reconstruct exact UTF-8 bytes and accept only identical contiguous replays (1.7407ms)
+✔ node fragments reject gaps, conflicting digests, cross-principal reuse and incomplete dispatch (0.836ms)
+✔ node fragments reject corrupt completed content and enforce both frame and staging quotas (0.2759ms)
+✔ node fragment metadata cannot grow without a separate fragment-count bound (0.1843ms)
+✔ node fragment staging expires, is owner-scoped and does not survive coordinator restart (0.2274ms)
+✔ T20 checkpoint fragments preserve the original receipt: authorization (569.7937ms)
+ℹ {"scenario":"authorization","actionID":"d1a56c1c-4a0d-43cf-9a94-0a2d41f8f1e3","attemptID":"48839368-6e2c-459c-8d95-a878479d06fa","operationID":"0cf6a663-b63d-4cac-be46-82c1c28ddb51","requestID":"dac42436-8568-43dd-9fa6-3940b14e1f08","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: expired (409.7187ms)
+ℹ {"scenario":"expired","actionID":"091d7b09-0e82-4767-9fc8-e5d433b38f02","attemptID":"5caffdcc-299b-448c-b20d-03e5d73bab21","operationID":"966edd84-cdf3-474e-b81a-88ddbc603c73","requestID":"b09d87d1-3ca1-4c6c-9d78-75d2ce4e1fc9","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: lost-response (456.7558ms)
+ℹ {"scenario":"lost-response","actionID":"9961f663-da03-4dfe-8c11-a3eae8924847","attemptID":"8d4c1210-0a79-490f-9207-c9ef20217963","operationID":"ce65b2e4-2539-4ddd-bdc9-612904158277","requestID":"07041f58-19d6-44e1-b640-6cc2158e5c90","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":1,"checkpointCommits":1}
+✔ T20 node claim continuation rechecks complete (201.7965ms)
+ℹ {"scenario":"complete","requestID":"7916c646-9c3d-4c9f-872d-259281f51e54","claimRequestID":"0880c0d9-58d7-4630-9e38-3c88640b299a","roundID":"89fcea36-8769-4695-a12b-4f1a1e2dc9de","jobID":"9bf02412-4943-41f5-8756-d5d1cdac6010","assignmentID":"8c32ef56-16e0-4805-9903-d3b21fbdd60c","assignmentEpoch":1,"fragments":9}
+✔ T20 node claim continuation rechecks worker-ref (102.9041ms)
+ℹ {"scenario":"worker-ref","requestID":"2ceb6f71-381b-4ca3-a1f6-6361c899214f","claimRequestID":"df55d208-4b56-4894-b530-ba2cc61de3ba","roundID":"552fe56d-a31e-408d-86ab-6e138a91ae0a","jobID":"955f011d-7593-4684-a479-9aabfab8e7cd","assignmentID":"213005da-ac36-4e33-82be-f455cc0908cf","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks business-ref (97.753ms)
+ℹ {"scenario":"business-ref","requestID":"8edb0aea-052f-46b9-94be-c6c3f4725035","claimRequestID":"47b46122-fdf7-45a0-81a9-abfe92a71465","roundID":"716ea7e5-e04b-44be-bb68-37dffe812883","jobID":"58884011-b7f6-4560-b416-057904dcf287","assignmentID":"69077c9b-76be-4e23-bf04-0a1db76740fa","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks session-expired (95.7559ms)
+ℹ {"scenario":"session-expired","requestID":"b4706c13-0b14-4db5-aef4-9c7b7888c98e","claimRequestID":"cb80bd0d-e575-404c-bc12-41f0468480cd","roundID":"8877265c-a2cd-4c18-acdf-120890adf0c4","jobID":"a7fb8d43-58af-4843-9c7b-f37ef3e7dc8c","assignmentID":"de8e8764-a01e-4a5b-9979-9a18eb102b41","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks assignment-replaced (100.5826ms)
+ℹ {"scenario":"assignment-replaced","requestID":"d234dc28-0611-41d4-9e9d-5b2fc6e38eeb","claimRequestID":"65046cad-29a5-4836-82e2-6ad95efacae6","roundID":"6c141fee-5913-4f77-a6d8-9a4322ab5036","jobID":"e6b7eaf8-f677-4d21-8c99-d6bd96b9d376","assignmentID":"975c7b9f-1d6d-4624-b0a1-be5d69021576","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks quiesced (90.8581ms)
+ℹ {"scenario":"quiesced","requestID":"894c4f31-afac-4673-8235-f745e720f92c","claimRequestID":"4ae830f1-64a2-4aab-8a9d-c713a2b04ce3","roundID":"70ec9bca-b59d-4f74-ad87-60af42dfc22e","jobID":"6c9d6dd7-91ab-41d3-a062-ddbb4da4ce0e","assignmentID":"6f42cf67-74db-4d22-9629-34aa5ca65b7e","assignmentEpoch":1,"error":"NODE_STATE_INVALID"}
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (3304.6626ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"659832a6-8f15-4d85-accd-85d7bd131c04","frameID":"ba93ed5a-ceca-4c2c-b6a4-2e9d1d20bfd9","assignmentID":"2a605116-d3b2-4667-89ca-320e0349c8e1","actionID":"3e3d47c1-2fd4-4afd-a365-767ac6cd6795","keyBytes":600000,"transferID":"c1860980-acf5-4837-af3e-879e0053e429","digest":"d21da23d249b1f743fb6e93e192928b33b4883911f3b046417e513fd51d27190","originalRequestID":"1cdd665d-e610-4163-8c2d-55634ee64a82","fragments":3,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"3e3d47c1-2fd4-4afd-a365-767ac6cd6795","attempt_id":"be7c5f7f-7235-4471-b699-30686ca22c88"}]}
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5036.1043

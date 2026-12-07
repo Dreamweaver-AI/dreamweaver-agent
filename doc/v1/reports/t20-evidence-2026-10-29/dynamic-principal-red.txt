@@ -1,0 +1,52 @@
+✖ T20 a new authenticated principal after startup can negotiate and use its session (89.9627ms)
+ℹ {"previousMaxResponseBytes":8000,"maxPayloadBytes":1048576,"principalBytes":12004,"replacementAccepted":true,"handshake":{"code":"TRANSPORT_UNCERTAIN","message":"A valid RPC response was not confirmed","details":null,"disposition":"uncertain","retryAfterMs":null}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 481.9039
+
+✖ failing tests:
+
+test at harness\test\t20-dynamic-principal.test.ts:1:496
+✖ T20 a new authenticated principal after startup can negotiate and use its session (89.9627ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + HarnessError: A valid RPC response was not confirmed
+  +     at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+  +     at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:172:44)
+  +     at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:292:33)
+  +     at IncomingMessage.emit (node:events:521:24)
+  +     at endReadableNT (node:internal/streams/readable:1735:12)
+  +     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  +   info: {
+  +     code: 'TRANSPORT_UNCERTAIN',
+  +     details: null,
+  +     disposition: 'uncertain',
+  +     message: 'A valid RPC response was not confirmed',
+  +     retryAfterMs: null
+  +   }
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-dynamic-principal.test.ts:31:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: A valid RPC response was not confirmed
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:172:44)
+        at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:292:33)
+        at IncomingMessage.emit (node:events:521:24)
+        at endReadableNT (node:internal/streams/readable:1735:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,4 @@
+ignore-control-before-state: baseline passed, mutant killed
+absence-means-retry: baseline passed, mutant killed
+abort-means-retry: baseline passed, mutant killed
+C:\Dev\dreamWeaver\package\.artifacts\t16-close-mutations-a2045471-0d63-4862-861e-91f2d760b1c1

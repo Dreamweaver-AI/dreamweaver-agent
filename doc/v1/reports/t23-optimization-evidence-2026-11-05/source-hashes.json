@@ -1,0 +1,6 @@
+﻿{
+    "harness/scripts/verify-t23.py":  "c2356bf37beec2c6db449471ccc2362d2d0f32e6e4bf884806757f6f3a1d1ebf",
+    "harness/test/fixtures/t23/network-proxy.mjs":  "eed38b8b5a2eb8118fdd8ba051ba55d6d741154ff9b66756bb6be087d604b3b5",
+    "harness/test/t23-network.test.mjs":  "1cdd57e0a2127952fd5d74d52b70167764cce3448ce9058617afdd98d925556c",
+    "harness/test/t23-deployment.test.py":  "3adf9dd52ab9cf74ef161443a4feaba9a75eabcdee23a6ba8e3b3b1b7c0b0d1c"
+}

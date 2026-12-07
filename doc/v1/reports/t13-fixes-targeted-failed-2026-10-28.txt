@@ -1,0 +1,131 @@
+✔ T13 normal child admission history shares the unique dispatch transaction (691.5281ms)
+✔ T13 rollback child admission history shares the unique dispatch transaction (544.5368ms)
+✔ T13 unknown-after child admission history shares the unique dispatch transaction (538.9792ms)
+✖ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (649.1859ms)
+✖ T13 allowed reauthorizes the fixed Agent Action before child business execution (1135.5507ms)
+✖ T13 node-deny reauthorizes the fixed Agent Action before child business execution (467.3993ms)
+✖ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (454.5902ms)
+✖ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (413.0218ms)
+✖ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (411.6482ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 3
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4091.7003
+
+✖ failing tests:
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (649.1859ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 allowed reauthorizes the fixed Agent Action before child business execution (1135.5507ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 node-deny reauthorizes the fixed Agent Action before child business execution (467.3993ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (454.5902ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (413.0218ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (411.6482ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(execution.some(check => JSON.stringify(check.context.config) === JSON.stringify(fixedConfig)))
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:120:7)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

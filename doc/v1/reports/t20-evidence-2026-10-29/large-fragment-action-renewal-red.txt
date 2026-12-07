@@ -1,0 +1,10 @@
+✔ a megabyte Action is reassembled within the existing deadline and rejects revoked continuations (4325.793ms)
+ℹ {"actionID":"656da874-0bfa-40f6-864f-771a4a4ae10a","reportBytes":1100179,"responseBudget":10000,"elapsedMs":3384.0626999999995}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4702.6087

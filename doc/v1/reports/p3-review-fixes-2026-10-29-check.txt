@@ -1,0 +1,963 @@
+
+> @dreamweaver/harness@0.1.0 check
+> npm run typecheck && npm test && npm run test:core
+
+
+> @dreamweaver/harness@0.1.0 typecheck
+> npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json
+
+
+> @dreamweaver/harness@0.1.0 build
+> tsc -p tsconfig.build.json && node -e "require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')"
+
+
+> @dreamweaver/harness@0.1.0 test
+> node --import tsx --test --test-concurrency=2 harness/test/*.test.ts
+
+✔ formal sources follow the D01 module dependency boundaries (202.6953ms)
+✔ negative controls reject cycles, facade bypasses, Core leaks and prototype dependencies (1.6122ms)
+✔ private entries allow assembly and the Execution-only Core seam (0.3551ms)
+✔ public facade selects named exports instead of exposing module barrels (0.878ms)
+✔ reused options changed to another signal: success removes the original abort listener (43.8531ms)
+✔ reused options changed to another signal: rejected removes the original abort listener (7.2411ms)
+[DEBUG-t16net] {"pid":87028,"time":"2026-10-28T15:57:33.838Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:62823","reusedSocket":true}
+✔ reused options changed to another signal: disconnect removes the original abort listener (5.031ms)
+✔ reused options changed to another signal: close removes the original abort listener (4.6495ms)
+[DEBUG-t16net] {"pid":87028,"time":"2026-10-28T15:57:33.847Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:62825","reusedSocket":true}
+✔ credential provider pending with another signal: original abort stays pre-send and cleans up (3.9626ms)
+✔ credential provider pending with another signal: close stays pre-send and cleans up (3.5515ms)
+✔ reused options changed to undefined: success removes the original abort listener (4.3324ms)
+✔ reused options changed to undefined: rejected removes the original abort listener (4.7762ms)
+[DEBUG-t16net] {"pid":87028,"time":"2026-10-28T15:57:33.865Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:62835","reusedSocket":true}
+✔ reused options changed to undefined: disconnect removes the original abort listener (4.6398ms)
+✔ reused options changed to undefined: close removes the original abort listener (3.6242ms)
+[DEBUG-t16net] {"pid":87028,"time":"2026-10-28T15:57:33.872Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:62837","reusedSocket":true}
+✔ credential provider pending with undefined: original abort stays pre-send and cleans up (3.6816ms)
+✔ credential provider pending with undefined: close stays pre-send and cleans up (3.1389ms)
+✔ pre-aborted signal and zero timeout retain rejected pre-send classification (3.098ms)
+✔ signal and timeout are read once before credential and network work (3.4895ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (1199.9215ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (143.6693ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (138.907ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (134.1562ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (133.7724ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (110.1807ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (121.9008ms)
+[DEBUG-t16net] {"pid":29464,"time":"2026-10-28T15:57:36.418Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:63026","reusedSocket":true}
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (143.3984ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (223.9732ms)
+[DEBUG-t16net] {"pid":29464,"time":"2026-10-28T15:57:36.752Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:63033","reusedSocket":true}
+[DEBUG-t16net] {"pid":29464,"time":"2026-10-28T15:57:36.756Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/rpc","host":"127.0.0.1:63035","reusedSocket":false}
+✔ T03 a restarted coordinator retains records and requires the original domain binding (114.7374ms)
+✔ invalid coordinator limits and port do not fence the running coordinator (121.4106ms)
+✔ an occupied listener port does not acquire coordinator authority (89.8586ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (131.4465ms)
+✔ takeover while the request body is arriving is fenced before dispatch (103.9428ms)
+✔ a read-only handler paused across takeover cannot return data from the old endpoint (109.8868ms)
+✔ a prepared listener rejects handshakes until the deferred store claims authority (109.3518ms)
+✔ the transport preserves a known mutation receipt instead of rejecting it after authority changes (6.3165ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (93.5341ms)
+✔ file evidence recovers real process kill at after-intent without inventing an effect (335.4841ms)
+ℹ {"boundary":"after-intent","killedPID":60516,"intendedWriteID":"e55af2e4-3354-434d-9385-5bdcf3416b04","actualEffectsBeforeNext":1,"recoveredVersions":[1]}
+✔ file evidence recovers real process kill at after-effect-before-evidence without inventing an effect (336.0841ms)
+ℹ {"boundary":"after-effect-before-evidence","killedPID":68364,"intendedWriteID":"b8b9424f-149d-48b4-842b-705abae9cea9","actualEffectsBeforeNext":2,"recoveredVersions":[1,2]}
+✔ recovered evidence is committed before a second writer can die with a new intent (532.0912ms)
+✔ independent concurrent file writers allocate distinct monotonic versions and complete evidence (315.5804ms)
+ℹ {"writerPIDs":[86028,43940],"versions":[1,2],"effectWriteIDs":["33179b08-46ba-4408-bf57-74f100e08ebb","a848f128-9399-402a-af49-a7f393ffbaf8"]}
+✔ unknown pre-existing resource cannot be overwritten or assigned a fabricated first version (33.8937ms)
+✔ HTTP attribution preserves reported attempt claims separately from observed provider process (171.628ms)
+✔ independent HTTP provider records repeated/conflicting requests without repeating effects (114.8581ms)
+ℹ {"providerRequests":3,"actualEffects":1,"receipt":{"id":"1e26338e-6a9a-45d6-a339-b4352143e11a","key":"original-action","value":{"a":[1,2],"z":2},"createdAt":1793203057078,"reportedWriter":null,"observedProviderPID":64140}}
+✔ resource identity/content/version and actual writer log survive reopening (86.9215ms)
+ℹ {"resource":{"resourceID":"opaque/resource","version":2,"content":"completed content","writerPID":64140,"writeID":"8ee5b58b-0b51-4ec4-ab49-9ec50ab14f43"},"writerRecords":2}
+✔ clock and barrier control competing work without sleeps (0.5692ms)
+✔ closing during a delayed registration fences its later arrival and leaves no online session (195.6509ms)
+✔ closing after a committed registration loses its response still unregisters the original incarnation (132.3948ms)
+✔ Session close bounds an already draining asynchronous contract violation and retains its first report (132.9552ms)
+✔ SDK createNode rejects a policy config one byte above maxValueBytes before any registration (147.9924ms)
+✔ raw node registration cannot bypass the per-value policy config limit or persist a rejected request (124.4474ms)
+✔ SDK and raw registration accept the exact UTF-8 JSON byte boundary for each policy config (160.9717ms)
+✔ maxValueBytes applies to each policy config rather than their aggregate or registration metadata (114.6938ms)
+✔ validated policy configs are copied before callers mutate their original input (108.2135ms)
+✔ lowering maxValueBytes preserves an accepted registration replay while rejecting a new oversized registration (117.1175ms)
+✔ T06 private Driver eligibility prevents pre-confirmation, blocked and prior-epoch work (126.475ms)
+✔ internal node protocol uses a separate authenticated endpoint and current explicit worker grants (142.146ms)
+✔ node registration cannot bypass policy definition authorization (63.1125ms)
+✔ node protocol strictly rejects invalid assignments, contradictory conclusions and unknown fields before dispatch (68.7195ms)
+✔ old coordinator endpoint cannot dispatch internal node requests after a real SQLite takeover (97.2625ms)
+✔ node mutation preserves a committed receipt and treats an invalid post-handler response as uncertain (139.2217ms)
+✔ original business authorization is current, complete and independent of the worker credential (0.8173ms)
+✔ SDK pure validation preserves class receivers and the registered callbacks for Agent and Capacity (268.31ms)
+✔ SDK node assembly checks policy config JSON bytes and accepts the exact published limit (150.9252ms)
+✔ revoked subjects at the head of a bounded claim scan do not starve a later eligible job (1087.9759ms)
+✔ a report cannot be accepted when its assignment expires between use-case preparation and the atomic commit (131.9304ms)
+✔ worker definition revocation while a claim scan yields prevents allocation and its receipt (816.5138ms)
+✔ node assembly checks fixed definitions, dependency factories and required selected policies (4.441ms)
+✔ pure node work selects the registered fixed callback and preserves the full assignment against callback mutations (0.9501ms)
+✔ uncertain claims retry the same request identity and reports reuse the real rejection (5.9311ms)
+✔ a returned asynchronous validator remains unfinished until its promise actually exits (17.5726ms)
+✔ operator report validation binds original command and uses fixed policy: success (1.7404ms)
+✔ operator report validation binds original command and uses fixed policy: invalid-output (0.5632ms)
+✔ operator report validation binds original command and uses fixed policy: failure (0.8356ms)
+✔ operator report validation binds original command and uses fixed policy: tampered (0.4696ms)
+✔ T04 v5 upgrade retains all published checksums and typed node configuration bindings (73.8013ms)
+✔ T04 deadline guards include SQLite lock waiting without invoking host clock under the lock (58.5662ms)
+✔ T04 a deadline cannot change semantic identity or erase an already determined receipt (59.4223ms)
+✔ T04 package SDK registers fixed definitions before start and runs real input/output validators only (300.3685ms)
+✔ T04 independent installed consumer creates and starts a node using only the package name (1087.9866ms)
+✔ T04 official node retries lost registration, claim and report responses with the original semantic identity (217.2258ms)
+✔ T04 active node identity conflicts, expiry replacement and incarnation fencing are durable (105.8823ms)
+✔ T04 worker node/definition grants and original business subject are checked independently (129.1834ms)
+[DEBUG-t16fetch] {"pid":58924,"time":"2026-10-28T15:57:42.691Z","origin":"http://127.0.0.1:59401","path":"/v1/node","code":"UND_ERR_SOCKET"}
+✔ T04 lost HTTP claim response replays the exact assignment and conflicting identities are rejected (179.5444ms)
+✔ T04 two workers reassign stable jobs and fence old assignments without extending round deadline (111.9185ms)
+✔ T04 worker ownership, offline reassignment and replacement incarnations isolate every former reporter (150.1939ms)
+✔ T04 catalog, original assignments and absolute preparation deadlines survive coordinator restart (140.7457ms)
+✔ T04 expired/superseded unassigned rounds close and stale reports cannot revive them (176.847ms)
+✔ T04 stale coordinator endpoints cannot register, allocate or adopt validation conclusions (119.8393ms)
+✔ T04 creation and registration failures do not leave partially persisted atomic records (68.5864ms)
+✔ T04 preparation identity and replacement persist exact contents without restarting the total budget (92.7917ms)
+✔ T04 injected SQLite failures roll back registration, assignment and report together with their receipts (122.2414ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (117.1425ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (53.6162ms)
+✔ T05 v7 upgrade preserves pending commands and uses a covering index for bounded submit scans (80.1615ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (59.9181ms)
+✔ submit preparation migration retains existing records and fixes its owner, round and limits (64.198ms)
+✔ absence conditions and mutations share the write lock, and receipt replay skips current conditions (48.4567ms)
+✔ domain history is atomic with its operation and is not duplicated by replay (56.2375ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (53.8342ms)
+✔ startup rejects a missing schema object even with matching migration metadata (51.7138ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (38.9704ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (55.2174ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (45.6762ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (60.2033ms)
+✔ busy timeout is finite and does not leave a partial commit (81.0185ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (50.3712ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (38.2259ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (39.1891ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (35.4443ms)
+✔ command identity/rejection constraints and required recovery facts are retained (43.1307ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (60.9369ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (62.8491ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (67.1548ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (76.1ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (54.8479ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (95.6198ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (54.2447ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (42.0856ms)
+✔ deferred coordinator preparation cannot claim or commit before explicit activation (57.1975ms)
+✔ explicit activation is monotonic and single-use; read-only observers remain readable (64.2711ms)
+✔ activation acknowledgement loss freezes the prepared store and never rolls the epoch back (73.0285ms)
+✔ T06 Driver queues use bounded route and deadline indexes without sorting (54.5308ms)
+✔ real process kill before COMMIT recovers a complete atomic set and original evidence (330.9605ms)
+ℹ {"killedPID":69760,"recoveryPID":29212,"operationID":"process-before","phase":"before","roundID":"round-1","deadlineAt":1100,"evidence":null}
+✔ real process kill after COMMIT recovers a complete atomic set and original evidence (308.2932ms)
+ℹ {"killedPID":48324,"recoveryPID":29212,"operationID":"process-after","phase":"after","roundID":"round-1","deadlineAt":1100,"evidence":{"operationID":"process-after","sequence":3,"kind":"test.committed","subjectID":"run-1","at":1793203064584,"evidence":{"boundary":"sqlite"},"result":{"operationID":"process-after"}}}
+✔ two independent processes sharing one coordinator race revision/epoch; only one CAS and proof win (340.0274ms)
+ℹ {"results":[{"phase":"result","pid":70356,"accepted":true,"proof":{"operationID":"cas-a","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793203064927,"evidence":{"boundary":"sqlite"},"result":{"operationID":"cas-a"}}},{"phase":"result","pid":4884,"accepted":false,"code":"REVISION_CONFLICT"}],"revision":1}
+✔ a real coordinator process takeover fences an old live connection before its write (298.1838ms)
+ℹ {"oldPID":29212,"takeoverPID":7084,"oldEpoch":1,"takeoverEpoch":2,"result":{"phase":"result","pid":7084,"accepted":true,"proof":{"operationID":"takeover-winner","sequence":2,"kind":"test.committed","subjectID":"run-1","at":1793203065235,"evidence":{"boundary":"sqlite"},"result":{"operationID":"takeover-winner"}}}}
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (2.773ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.4593ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.3738ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.3559ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.3911ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.5543ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.4323ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.2535ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.9194ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.6538ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.4823ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (1.0279ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.7708ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.4382ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.453ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.3068ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.802ms)
+✔ applied command receipts contain the original operation return shape (1.7675ms)
+✔ runtime SDK exports only the contracted connection and error class (0.1039ms)
+[DEBUG-t16net] {"pid":45244,"time":"2026-10-28T15:57:44.969Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52012","reusedSocket":false}
+✔ T05 replay survives changed limits, offline node and lost response (300.5355ms)
+✔ T05 old coordinator is fenced and late input validation cannot accept after deadline (121.9152ms)
+✔ T05 credential rotation leaves an in-flight pending submit uncertain and the refreshed caller recovers one Run (241.5266ms)
+✔ T05 takeover leaves an already pending old call uncertain and the replacement recovers one Run (191.4552ms)
+✔ T05 first unauthenticated requests and new requests to a fenced endpoint remain rejected without registering commands (94.4498ms)
+✔ T05 revoked access cannot reveal a pending command's rejection, but restored access replays its durable rejection (95.7529ms)
+[DEBUG-t16net] {"pid":85904,"time":"2026-10-28T15:57:45.839Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52051","reusedSocket":false}
+✔ T05 pending submit resolves current defaults at admission, preserves overrides and fixes applied limits (271.9261ms)
+[DEBUG-t16net] {"pid":85904,"time":"2026-10-28T15:57:46.052Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52102","reusedSocket":false}
+✔ T05 pending submit rechecks the current deployment maximum and durably rejects without a Run (151.6286ms)
+✔ T05 pending submit waiters share one scheduled scan instead of each rescanning the queue (96.5603ms)
+✔ T05 bounded keyset batches yield between pages and reach a ready tail behind pending commands (283.0054ms)
+[DEBUG-t16net] {"pid":34608,"time":"2026-10-28T15:57:46.901Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:52157","reusedSocket":false}
+✔ T05 before-COMMIT unknown cannot be guessed as rejected (197.3488ms)
+✔ T05 after-COMMIT unknown cannot be guessed as rejected (164.5898ms)
+✔ T05 real SDK submit executes fixed validator, atomically accepts and replays the durable receipt (316.3686ms)
+✔ T05 invalid input and unknown version reject without creating a Run (125.3945ms)
+[DEBUG-t16net] {"pid":27124,"time":"2026-10-28T15:57:47.894Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52265","reusedSocket":false}
+✔ T05 pending submission survives caller abort and coordinator restart using the original deadline (172.7789ms)
+[DEBUG-t16net] {"pid":27124,"time":"2026-10-28T15:57:48.056Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52303","reusedSocket":false}
+✔ T05 preparation deadline rejects durably and never creates a Run after the node returns (113.9057ms)
+✔ T05 default pointer changes require real revalidation within the original preparation round (157.4478ms)
+✔ T05 authorization is checked before replay and denied calls do not reserve another principal's key (137.4892ms)
+✔ T05 a key already occupied by a different command cannot be reused for submit (96.4389ms)
+✔ T05 acceptance write failures roll back command, Run, work item and history as one transaction (382.7396ms)
+✔ T05 an invalid conclusion for the old default cannot reject a newly selected version (151.413ms)
+[DEBUG-t16net] {"pid":27124,"time":"2026-10-28T15:57:49.099Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52473","reusedSocket":false}
+✔ T05 querying pending or rejected default-version commands requires access to their fixed candidate (111.1087ms)
+✔ T05 an oversized request for an unauthorized default version cannot reserve a command key (99.7796ms)
+[DEBUG-t16net] {"pid":27124,"time":"2026-10-28T15:57:49.293Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:52492","reusedSocket":false}
+✔ T05 uncertain authority reads cannot claim a pending submit was rejected, while takeover fences the old endpoint (100.587ms)
+✔ T06 core.start atomic batch rolls back at its last write and can then complete (304.6912ms)
+✔ T06 core.complete atomic batch rolls back at its last write and can then complete (234.5547ms)
+✔ T06 core.start before COMMIT unknown preserves original evidence and stops the use case (156.7596ms)
+✔ T06 core.start after COMMIT unknown preserves original evidence and stops the use case (165.9109ms)
+✔ T06 core.complete before COMMIT unknown preserves original evidence and stops the use case (197.7974ms)
+✔ T06 core.complete after COMMIT unknown preserves original evidence and stops the use case (210.0496ms)
+✔ T06 throw retains its frame and blocks without fabricating a terminal outcome (234.0949ms)
+✔ T06 illegal retains its frame and blocks without fabricating a terminal outcome (168.0392ms)
+✔ T06 output retains its frame and blocks without fabricating a terminal outcome (185.9421ms)
+✔ T06 dispatch retains its frame and blocks without fabricating a terminal outcome (195.1242ms)
+✔ T06 missing fixed Agent version blocks and retains the accepted receipt and initial frame (235.781ms)
+✔ T07 missing fixed Agent before start blocks without creating a frame (131.918ms)
+✔ T06 independent consumer registers an echo Agent and completes through SDK, HTTP and SQLite; receipt survives restart (1397.7167ms)
+✔ T06 internal maxFrames gate preserves the original Run without start or frame (72.2958ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: before (66.9831ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: after (67.1567ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: mismatch (66.2525ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: work-mismatch (66.4074ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: grant-mismatch (68.6155ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: before (88.3717ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: after (86.1567ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: mismatch (92.6895ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: business-mismatch (95.8543ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: grant-mismatch (85.6618ms)
+✔ T06 successful unknown completion checks durable output validation: valid (87.694ms)
+✔ T06 successful unknown completion checks durable output validation: validation-mismatch (96.8468ms)
+✔ T06 expired Driver assignment re-evaluates the same immutable frame and late report cannot overwrite completion (313.0493ms)
+✔ T06 duplicate and altered Driver reports cannot overwrite the completed Run (371.8351ms)
+✔ T07 real node replays a Driver claim whose HTTP response was lost (268.0064ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (547.497ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (251.2939ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (281.0077ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (253.3911ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (279.804ms)
+✔ disconnect fences new operations while the in-flight context survives until its conservative deadline (1.6904ms)
+✔ only a confirmed renewal extends the deadline, from its send time (0.1915ms)
+✔ reconnection needs verification and cannot revive a context expired while awaiting it (0.1847ms)
+✔ a later disconnect invalidates an in-flight verification (0.1772ms)
+✔ a rejected revalidation permanently aborts the original context (0.1644ms)
+✔ T07 lost claim response replays the original Action attempt and expiry without extending it (60.7246ms)
+✔ T07 an empty claim receipt remains empty after the owner releases (51.8658ms)
+✔ T07 Run and Action leases are independent and stale transaction guard rolls back business writes (52.9174ms)
+✔ T07 revoked incarnation cannot assert, renew, release, or commit under its old grant (47.4481ms)
+✔ T07 renewal requires the exact owner and extends only the confirmed grant (55.7907ms)
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (54.7107ms)
+✔ T07 v10 upgrade derives terminal state from an already completed Run (58.7067ms)
+✔ T07 formal completion atomically marks the Run terminal for business claims (274.1342ms)
+✔ T07 concurrent identical claim requests return the persisted receipt to both callers (341.5437ms)
+✔ T07 concurrent identical renew requests return the persisted receipt to both callers (327.3103ms)
+✔ T07 expired initial start owner is replaced before Core.start and its late acknowledgement is rejected (382.014ms)
+✔ T07 lost start acknowledgement response revalidates and replays the same acknowledgement (250.7725ms)
+✔ T07 start confirmation unknown before commit keeps the original operation isolated (237.3507ms)
+✔ T07 start confirmation unknown after commit keeps the original operation isolated (234.4328ms)
+✔ T08 duplicate rejects the whole batch without external dispatch (309.5684ms)
+✔ T08 budget rejects the whole batch without external dispatch (235.1612ms)
+✔ T08 mixed-agent rejects the whole batch without external dispatch (213.9437ms)
+✔ T08 rewrite-key rejects the whole batch without external dispatch (239.8143ms)
+✔ T08 rewrite-kind rejects the whole batch without external dispatch (237.5065ms)
+✔ T08 rewrite-forbidden rejects the whole batch without external dispatch (239.0929ms)
+✔ T08 missing-fixed rejects the whole batch without external dispatch (220.964ms)
+✔ T08 missing-pointer rejects the whole batch without external dispatch (216.1698ms)
+✔ T08 two rewritten Capacity actions commit together with suspension after atomic rollback (561.8013ms)
+✔ T08 continuation state exact enforces canonical JSON byte limit before dispatch (1053.3637ms)
+✔ T08 continuation state ascii-over enforces canonical JSON byte limit before dispatch (190.3877ms)
+✔ T08 continuation state utf8-over enforces canonical JSON byte limit before dispatch (182.1497ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: valid (128.1575ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-wait-event (97.3776ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-action-event (96.7702ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: preparation-mismatch (100.6763ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: validation-mismatch (101.4253ms)
+✔ T08 offline validation retains its original deadline until timeout (304.3353ms)
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.840Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.840Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.847Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.848Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.852Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.852Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.855Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.856Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.858Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.858Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.861Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.861Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.863Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.863Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.866Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.866Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+[DEBUG-t16net] {"pid":69952,"time":"2026-10-28T15:57:58.871Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:61277","reusedSocket":false}
+✔ T08 offline validation retains its original deadline across coordinator restart (268.2536ms)
+✔ T08 remote preparation reassignment keeps the round deadline and fences the old report (380.9495ms)
+✔ T08 suspend unknown before commit retains original identity (597.462ms)
+✔ T08 suspend unknown after commit retains original identity (490.7529ms)
+✔ T08 suspend atomicity negative control (488.9527ms)
+✔ T08 changing a default pointer during remote admission revalidates inside the original deadline (447.0367ms)
+✔ T08 subject authorization revoked after finalize ack blocks batch commit (693.2021ms)
+✔ T08 worker-node authorization revoked after finalize ack blocks batch commit (594.9334ms)
+✔ T08 worker-definition authorization revoked after finalize ack blocks batch commit (670.2791ms)
+✔ T08 asynchronous admission releases the Driver slot and serializes preparations (815.4178ms)
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (99.3901ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (60.6103ms)
+✔ T09 exact-limit full report is preserved (55.4244ms)
+✔ T09 oversized full report is diagnosed without settlement (53.1807ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (57.5243ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (57.8531ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (50.4628ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (50.4757ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (50.054ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (54.9035ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (48.6458ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (47.4754ms)
+✔ T09 concurrent checkpoint is busy and lost response resolves the original operation (646.0233ms)
+✔ T09 concurrent checkpoint is busy and missing receipt blocks until recovery (509.9177ms)
+✔ T09 rejected cycle checkpoint releases the Context for a valid save (299.2325ms)
+✔ T09 rejected bigint checkpoint releases the Context for a valid save (265.6075ms)
+✔ T09 before execute intent uncertainty revalidates and replays its identity (585.3791ms)
+✔ T09 before execute intent uncertainty cannot dispatch after expiry (641.9486ms)
+✔ T09 after execute intent uncertainty revalidates and replays its identity (426.5059ms)
+✔ T09 after execute intent uncertainty cannot dispatch after expiry (657.0011ms)
+✔ T09 a dispatched external request may take effect after its original lease expires (536.6545ms)
+✔ T09 create-failed preserves the managed dispatch boundary (761.858ms)
+✔ T09 create-expired preserves the managed dispatch boundary (626.7583ms)
+✔ T09 create-cancel preserves the managed dispatch boundary (628.0486ms)
+✔ T09 authorize-expired preserves the managed dispatch boundary (613.0555ms)
+✔ T09 authorize-revoke-capacity preserves the managed dispatch boundary (590.2523ms)
+✔ T09 authorize-revoke-policy preserves the managed dispatch boundary (571.8819ms)
+✔ T09 execution-input-invalid preserves the managed dispatch boundary (348.7811ms)
+✔ T09 execution-policy-reject preserves the managed dispatch boundary (361.2315ms)
+✔ T09 execution-policy-failed preserves the managed dispatch boundary (357.815ms)
+✔ T09 dispose-failed preserves the managed dispatch boundary (617.0114ms)
+✔ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (628.3146ms)
+✔ T09 start queue yields after filtered page and reaches eligible tail (90.479ms)
+✔ T09 start queue yields after filtered page and rechecks worker access (66.3987ms)
+✔ T09 finalize queue yields after filtered page and reaches eligible tail (93.1095ms)
+✔ T09 finalize queue yields after filtered page and rechecks worker access (93.278ms)
+✔ T09 action queue yields after filtered page and reaches eligible tail (105.7435ms)
+✔ T09 action queue yields after filtered page and rechecks worker access (100.3983ms)
+✔ T15 explicit recheck of a cancelled Action: unresolved (159.4155ms)
+✔ T15 explicit recheck of a cancelled Action: expired (142.7963ms)
+✔ T15 explicit recheck of a cancelled Action: settled (142.9304ms)
+✔ T15 explicit recheck of a cancelled Action: invalid (144.5621ms)
+✔ T09 a new Attempt reconciles an uncertain prior execution with fresh dependencies (647.1165ms)
+✔ T09 suspend unknown complete evidence permits Action execution (481.492ms)
+✔ T09 suspend unknown missing evidence isolates Action execution (633.9597ms)
+✔ T10 observation, measurement, result, fact and results winner roll back and commit together (571.1315ms)
+✔ T10 negative control: bypassing execute source receipt and uniqueness duplicates the same report's observation and metrics (692.9818ms)
+✔ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (841.5766ms)
+✔ T10 revoked worker authorization during output policy await cannot run the validator (780.3202ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (631.2413ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (470.6187ms)
+✔ T10 valid report losing its lease during validation preserves authority and effects (695.6234ms)
+✔ T10 invalid report losing its lease during validation preserves authority and effects (582.2096ms)
+✔ T10 rollback report losing its lease during validation preserves authority and effects (598.9687ms)
+✔ T10 cancel-race report losing its lease during validation preserves authority and effects (542.8549ms)
+✔ T10 epoch-race report losing its lease during validation preserves authority and effects (522.5406ms)
+✔ T10 success report preserves observation, deduplicates and settles through SDK (833.3138ms)
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (605.1108ms)
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (645.4858ms)
+✔ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (991.2693ms)
+✔ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (559.5463ms)
+✔ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (868.3023ms)
+✔ T10 retryable reconciliation handoff honors the safe evidence and dispatch gates (732.7512ms)
+✔ T10 retryable reconciliation missing-evidence honors the safe evidence and dispatch gates (531.3515ms)
+✔ T10 trusted operator source identities cannot collide when principal and request key contain separators (60.2026ms)
+✔ T10 internal trusted operator observation comes from an authorized pending command and deduplicates (50.7379ms)
+✔ T10 negative control: replacing the trusted source identity on replay breaks the same-source uniqueness oracle (57.3025ms)
+✔ T10 internal remote source requires persisted child and validation evidence: valid (57.0072ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-link (55.7473ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-mapping (50.2645ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-principal (46.0183ms)
+✔ T10 internal remote source requires persisted child and validation evidence: wrong-ref (49.6448ms)
+✔ T10 internal remote source requires persisted child and validation evidence: bad-validation (43.652ms)
+✔ T10 internal remote source requires persisted child and validation evidence: missing-proof (43.8756ms)
+✔ T10 internal remote source requires persisted child and validation evidence: illegal-core (44.3476ms)
+✔ T11 maxFrames prevents resume while retaining the winner and fact (542.1503ms)
+✔ T11 SDK two-Capacity batch suspends, consumes fixed results and completes with queryable checkpoint (961.1405ms)
+ℹ T11 evidence {"submitRequestKey":"t11-two-action","runID":"1278d6cd-c3ff-40f1-b68b-c2c5f4288332","frameIDs":["67d8ad3b-538d-41d2-9162-ea6af32a3aa6","7db37116-b717-4dbe-a60d-47d17cdb457f"],"waitID":"ac4eebd6-a327-4d0d-8a8c-711275b81342","winner":"results","actions":[{"actionID":"0de50798-1807-4748-9a64-6aa963c92982","attemptID":"493048e2-8e52-4169-96d4-a438857d4c84","outcome":"succeeded","observationID":"da98010c-b2e5-4045-bcfc-3c9f959a26d1","acceptedAsOutcome":true},{"actionID":"5b51e5b3-fdd8-4e4f-90f7-e1ef16522190","attemptID":"2fac0974-af14-466f-9f2f-395a6a458ccc","outcome":"succeeded","observationID":"7ffd24ed-ae74-4de2-9740-81f295123356","acceptedAsOutcome":true}],"coreOperations":[{"type":"core.start","operation_id":"3a0df16e-a7db-4cbc-b630-36cbbe912463"},{"type":"core.suspend","operation_id":"2629cb19-b1b1-4f7f-89fe-a0593c736f8a"},{"type":"core.resume","operation_id":"5ab93efc-224b-4ee6-af7d-a874cacb7891"},{"type":"core.complete","operation_id":"38581c95-00b4-4232-b550-edd7bcdaa708"}],"providerRequests":2,"providerEffects":2,"providerReceiptIDs":["ef9b229c-a592-42b7-a33a-5a28ff33bddd","f409ce20-f26e-47aa-b7ff-9c7d3bdb2195"],"runOutcome":"succeeded"}
+✔ T11 service restart at waiting retains wait and creates the next frame once (1146.7364ms)
+✔ T11 service restart at winner retains wait and creates the next frame once (934.7709ms)
+✔ T11 Core.resume unknown before preserves original evidence and isolates unresolved work (866.902ms)
+✔ T11 Core.resume unknown after preserves original evidence and isolates unresolved work (617.0739ms)
+✔ T11 Core.resume unknown facts-mismatch preserves original evidence and isolates unresolved work (804.9285ms)
+✔ T11 Core.resume unknown grant-mismatch preserves original evidence and isolates unresolved work (791.534ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1356.3386ms)
+✔ T11 timeout preserves fixed facts and reuses the original Action key (1194.3171ms)
+✔ T11 timeout preserves fixed facts and retries a changed fact snapshot (1211.3162ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1107.3021ms)
+✔ T11 lost wake claim and acknowledgement responses replay their original identities (793.3287ms)
+✔ T11 timeout wins the results/timeout race exactly once (813.7078ms)
+✔ T11 results wins the results/timeout race exactly once (647.6405ms)
+✔ T12 ancestor cancellation is visible in the same snapshot and fences a later child write (59.1651ms)
+✔ T12 first ancestor barrier retains its cause after a later child barrier (43.5807ms)
+✔ T12 a first direct child cancellation keeps its cause despite a later ancestor cancellation (46.1022ms)
+✔ T14 V24 negative control detects a child business write that omits the cancellation guard (52.6016ms)
+✔ T13 child Run queries project the current root-wide Action count (40.6247ms)
+✔ T12 cancels blocked through Core without Driver or new frame (302.1571ms)
+✔ T12 cancels missing-start-version through Core without Driver or new frame (171.7164ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (673.5553ms)
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (585.4748ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (2092.3017ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"a98f1bad-fd38-4e24-b978-c87b31c94f74","actionID":"ad46a40f-09a9-47e2-a80d-1b2f319443ea","attemptID":"3ee19113-592b-4fa4-848d-f8c4b0e90cb9","frameIDs":["c015e90b-f54d-4f46-a1db-fe8abd97bcd3"],"waitID":"a8989530-f5d9-4244-beb5-697c6ac7d8d3","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"d7878c06-857d-4e49-acab-3bbd1dc47460","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["90f7e8c3-2dfd-495c-9a86-0b6a259c9b02"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (548.2307ms)
+✔ T12 a committed complete wins over a later cancellation (207.1235ms)
+✔ T12 cancellation wins over a Driver completion held in flight (202.4789ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (2219.4614ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (377.4148ms)
+✔ T12 cancellation control intent unknown before commit preserves target identity and safe recovery (260.6163ms)
+✔ T12 cancellation control intent unknown after commit preserves target identity and safe recovery (188.3131ms)
+✔ T12 cancellation Core completion unknown before commit preserves the original operation (357.983ms)
+✔ T12 cancellation Core completion unknown after commit preserves the original operation (278.1957ms)
+✔ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (174.3216ms)
+✔ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (167.2639ms)
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (70.3055ms)
+✔ T12 invalid-output observed before cancellation cleanup uses the same effect evidence (774.6676ms)
+✔ T12 conflict observed before cancellation cleanup uses the same effect evidence (641.1241ms)
+✔ T12 conflict-at-commit observed before cancellation cleanup uses the same effect evidence (555.9342ms)
+✔ T12 valid-output observed before cancellation cleanup uses the same effect evidence (612.676ms)
+✔ T12 conflict late report retains unresolved cancellation block (907.8654ms)
+✔ T12 invalid-output late report retains unresolved cancellation block (735.8463ms)
+✔ T12 business revocation after dispatch retains only authorized source evidence (743.5412ms)
+✔ T12 worker revocation after dispatch retains only authorized source evidence (550.6543ms)
+[DEBUG-t16net] {"pid":56220,"time":"2026-10-28T15:58:38.278Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:64819","reusedSocket":false}
+✔ T12 coordinator restart scans cancelled unknown effects without automatic reconcile or execute (627.4738ms)
+✔ T13 concurrent children compete for the shared root Action budget (826.1702ms)
+✔ T13 child failed preserves remote outcome and root limits (644.4809ms)
+✔ T13 child blocked preserves remote outcome and root limits (379.4717ms)
+✔ T13 child cancelled preserves remote outcome and root limits (499.3301ms)
+✔ T13 child depth preserves remote outcome and root limits (469.6539ms)
+✔ T13 child actions preserves remote outcome and root limits (375.6365ms)
+✔ T13 child frames preserves remote outcome and root limits (600.1901ms)
+✔ T13 normal child admission history shares the unique dispatch transaction (645.6616ms)
+✔ T13 rollback child admission history shares the unique dispatch transaction (618.3133ms)
+✔ T13 unknown-after child admission history shares the unique dispatch transaction (557.7445ms)
+✔ T13 Agent dispatch creates one child atomically with suspension (442.2769ms)
+✔ T13 unknown dispatch before commit keeps the original child identity (396.1306ms)
+✔ T13 unknown dispatch after commit keeps the original child identity (576.2237ms)
+✔ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (634.9344ms)
+✔ T13 allowed reauthorizes the fixed Agent Action before child business execution (1284.1875ms)
+✔ T13 node-deny reauthorizes the fixed Agent Action before child business execution (536.4265ms)
+✔ T13 cancel-await reauthorizes the fixed Agent Action before child business execution (526.4564ms)
+✔ T13 expiry-await reauthorizes the fixed Agent Action before child business execution (490.7073ms)
+✔ T13 revoke-await reauthorizes the fixed Agent Action before child business execution (486.1164ms)
+✔ T13 independent SDK processes execute a child Agent and its Capacity over HTTP (2198.3747ms)
+ℹ T13 evidence {"parentPID":51028,"targetPID":76664,"requestKey":"t13-independent","parentID":"2078f12f-7ec8-478a-94a6-358a2360bb80","actionID":"3e5a6d44-2942-4f59-84ec-aeb421d766ec","childID":"adfa4e0b-bac8-4691-b7ae-daae2350324e","childActionID":"c34f6293-91c7-4d33-9d1b-8b618154b9bd","parentFrames":["dd3a9c2c-6800-4d67-8210-a992f4330932","c400afbb-67fc-47ab-ae2f-19979e1691de"],"childFrames":["a01aaaae-af16-4b6c-b059-b0aef8e9b72c","251451f1-4408-46ff-9ee3-c43151453f70"],"operations":[{"subject_id":"2078f12f-7ec8-478a-94a6-358a2360bb80","type":"core.start","operation_id":"590d71ed-35ea-43b3-bd9d-d362b64d338e"},{"subject_id":"2078f12f-7ec8-478a-94a6-358a2360bb80","type":"core.suspend","operation_id":"f5cb2c11-20e1-4038-bad5-1ed4ebc58a67"},{"subject_id":"adfa4e0b-bac8-4691-b7ae-daae2350324e","type":"core.start","operation_id":"c7059ca1-d4c2-4a5a-9ed4-6fe59f09deb1"},{"subject_id":"adfa4e0b-bac8-4691-b7ae-daae2350324e","type":"core.suspend","operation_id":"74366040-71c1-4d97-bf87-4f82cc32e5e2"},{"subject_id":"adfa4e0b-bac8-4691-b7ae-daae2350324e","type":"core.resume","operation_id":"805dde70-8680-4055-8178-53c9355942cb"},{"subject_id":"adfa4e0b-bac8-4691-b7ae-daae2350324e","type":"core.complete","operation_id":"b2d45bfb-2a48-405b-b11b-cd13d2dc4d56"},{"subject_id":"2078f12f-7ec8-478a-94a6-358a2360bb80","type":"core.resume","operation_id":"006ab1c6-62a7-4eb5-a9d2-6eeb71eb94fb"},{"subject_id":"2078f12f-7ec8-478a-94a6-358a2360bb80","type":"core.complete","operation_id":"59439459-f4b6-4d80-97d7-ee8e309e0aca"}],"provider":{"requests":[{"sequence":1,"key":"c34f6293-91c7-4d33-9d1b-8b618154b9bd","value":{"message":"child input"},"writerPID":45436,"reportedWriter":null,"observedProviderPID":45436}],"effects":[{"id":"d4a01c49-15db-489e-ab29-be2486db85dd","key":"c34f6293-91c7-4d33-9d1b-8b618154b9bd","value":{"message":"child input"},"createdAt":1793203125377,"reportedWriter":null,"observedProviderPID":45436}]}}
+✔ T13 a replacement node missing the fixed Agent Action policy blocks before Driver execution (574.6034ms)
+✔ T13 mixed batch survives target shutdown after child completion and before parent resume (964.4658ms)
+✔ T13 child authorization survives a successful lease renewal while verification is in flight (1178.2216ms)
+✔ T13 child completion and parent result roll back together on final write failure (60.2226ms)
+✔ T13 child completion rejects a different fixed Agent Ref (45.3417ms)
+✔ T13 direct child cancellation reaches the parent, while ancestor cancellation wins a race (111.7095ms)
+✔ T13 unknown completion proof is bound to the original operation and parent evidence (50.1505ms)
+✔ T13 completion atomically resolves a waiting parent and retains winner evidence (50.6014ms)
+✔ T13 completion rejects a child owned by a different principal (43.1116ms)
+✔ T13 timeout re-wait reuses the unique child and root budget (841.7895ms)
+✔ T14 ancestor barrier fences real grandchild lease, checkpoint and dispatch before propagation (108.3897ms)
+ℹ ancestor gate evidence: {"runIDs":["root","child","grand"],"actionID":"effect","attemptID":"0aa71ede-7747-48ea-87b9-fae538aa7ec7","barrierID":"root-cancel","providerRequests":0}
+✔ T14 real process death resumes partially committed deep cleanup through a completed middle Run (2068.1987ms)
+ℹ {"oldPID":73384,"recoveryPID":58676,"rootID":"c3c424f9-cbb4-4ae0-89f1-039ffb51af28","middleID":"cfab887c-04a7-4afe-ae4f-d028b608833f","grandID":"29ed55d4-e5ce-494d-a85d-ea6755cd76e0","partialActionID":"83eefc7f-d545-40b4-a612-11d03dd43c3a","recoveredActionID":"fbf8ab73-64c5-47ba-9cac-54068432125d","blockedBatches":4,"rootCancellation":{"reason":"later root cancellation","requestedAt":1000,"source":"client"},"grandCancellation":{"reason":null,"requestedAt":1000,"source":"parent"},"middleOutcome":{"kind":"succeeded","value":"middle-result"},"actionCount":4,"attemptIDs":["a478daf2-daef-41f4-afc3-f7b2ce7673c4"],"provider":{"requests":[{"sequence":1,"key":"83eefc7f-d545-40b4-a612-11d03dd43c3a","value":"first","writerPID":34084,"reportedWriter":{"attemptID":"a478daf2-daef-41f4-afc3-f7b2ce7673c4","epoch":1,"pid":73384},"observedProviderPID":34084}],"effects":[{"id":"39fa8f61-1ba4-43ac-8cd1-20939854e6d3","key":"83eefc7f-d545-40b4-a612-11d03dd43c3a","value":"first","createdAt":1793203130681,"reportedWriter":{"attemptID":"a478daf2-daef-41f4-afc3-f7b2ce7673c4","epoch":1,"pid":73384},"observedProviderPID":34084}]}}
+✔ T14 a target claiming after parent cancellation never starts the original child or a replacement (502.7917ms)
+ℹ {"rootID":"0cdc29e2-b558-43e4-a3f7-d0d91a773ad2","actionID":"b50c13aa-08b1-40b5-b41b-d4c7c6e59d99","childRunID":"0e9ae4c9-881c-46aa-a0d6-7c1603bf30f3","heldClaims":1,"claimHighWater":47,"driverCalls":0,"providerRequests":0,"cancellation":{"source":"parent","reason":"first parent cause","requestedAt":1000}}
+✔ T14 cancellation propagates through three Runs and retries an interrupted cleanup batch (827.4927ms)
+✔ T14 a completed intermediate Run retains its result while its registered descendant cleanup resumes (560.0885ms)
+✔ T14 cleanup scans past the first page while earlier batches still have work (192.5154ms)
+✔ T14 cancellation cleanup preserves queued recheck work (620.6346ms)
+✔ T14 cancellation cleanup preserves running recheck work (526.4419ms)
+✔ T14 cancellation cleanup preserves report_pending recheck work (482.2094ms)
+✔ T15 Agent Action resolution has a durable INVALID_ARGUMENT receipt without Capacity work (418.8668ms)
+✔ T15 operator closes a known cancelled effect, preserving terminal identity and replay (474.9138ms)
+✔ T15 reconcile closes a known cancelled effect, preserving terminal identity and replay (456.1855ms)
+✔ T15 retryable then settled can close the same cancelled effect (544.6198ms)
+✔ T15 unresolved then settled can close the same cancelled effect (471.5322ms)
+✔ T15 operator preserves cancelled unknown effect: in-flight (353.8828ms)
+✔ T15 operator preserves cancelled unknown effect: invalid-output (344.1532ms)
+✔ T15 operator preserves cancelled unknown effect: conflict (360.1161ms)
+✔ T15 reconcile preserves cancelled unknown effect: in-flight (396.1185ms)
+✔ T15 reconcile preserves cancelled unknown effect: invalid-output (412.8824ms)
+✔ T15 reconcile preserves cancelled unknown effect: conflict (431.5401ms)
+✔ T15 effect proof is rechecked against a conflict introduced at the commit boundary (370.6047ms)
+✔ T15 an extra unprocessed execute report cannot close or prevent recording a cancelled observation (405.1528ms)
+[DEBUG-t16net] {"pid":9588,"time":"2026-10-28T15:58:54.775Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:65470","reusedSocket":true}
+✔ T15 lost admin.recheckAction response recovers original command receipt (526.5158ms)
+ℹ lost response: {"method":"admin.recheckAction","runID":"cc29726f-72ac-4ce0-851f-789908418ca6","actionID":"e9445e7a-6793-4ea3-8065-1b1fbd617466","requestKey":"lost-recheck","receiptID":"18f00b1c-8199-4b92-a63b-0494bfa5d659","providerRequests":1}
+[DEBUG-t16net] {"pid":9588,"time":"2026-10-28T15:58:55.222Z","code":"ECONNRESET","path":"/v1/rpc","host":"127.0.0.1:49225","reusedSocket":true}
+✔ T15 lost admin.resolveAction response recovers original command receipt (451.9691ms)
+ℹ lost response: {"method":"admin.resolveAction","runID":"5167e3fd-d9b2-44fe-8724-aa6372ed2241","actionID":"a8f39b13-b76c-471b-b5c4-83c4d0e41276","requestKey":"lost-resolve","receiptID":"8bba53fb-7e79-4e32-86ff-fb1704cfd06d","providerRequests":1}
+✔ T15 recheck-only survives actual worker process termination without execute (989.7553ms)
+ℹ recheck process termination: {"oldPID":34096,"recoveryPID":63624,"runID":"4ec10713-b531-4f22-92e3-0b662854c6f5","actionID":"c03ce47a-faff-463d-9ae8-8ce01cbb8991","oldAttemptID":"a6c252fa-d894-44d6-8f2e-0289130bbc22","recoveredAttemptID":"e9edca3f-e7bc-4e1d-8f25-bc83fff54ad6","requestKey":"recheck-process","providerReceipt":"4f28d952-5203-471f-948c-53444b580b88","providerRequests":1}
+✔ T15 conflicting fixed Capacity capability registrations compete under the write lock (50.8376ms)
+✔ T15 upgrade backfills known support and keeps older declarations unknown (38.2605ms)
+✔ T15 recheck admission and current authority: settle (546.2599ms)
+✔ T15 recheck admission and current authority: revoke (419.4759ms)
+✔ T15 recheck admission and current authority: unsupported (343.2931ms)
+✔ T15 recheck admission and current authority: business-revoke (475.2025ms)
+✔ T15 recheck admission and current authority: diagnostic (498.6988ms)
+✔ T15 authorized recheck after cancellation observes provider success without replacing terminal outcome (575.6991ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (512.2357ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (426.5273ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (444.3612ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (533.068ms)
+✔ T15 operator validation report is fenced when management scope is revoked (430.9818ms)
+✔ operator report remains pending then atomically accepts valid output (65.4877ms)
+✔ operator report remains pending then atomically accepts invalid output (52.9052ms)
+✔ operator timeout is a durable rejection and a late validator cannot apply the command (65.0811ms)
+✔ operator command loses revision race to cancellation without adding an observation (74.4356ms)
+✔ operator loses authority while pending: caller receives uncertain and no output is accepted (59.5151ms)
+✔ cancelled operator settlement preserves the prior unknown reason and terminal time (61.2369ms)
+✔ pending operator work times out even after manager authority is revoked (44.8064ms)
+✔ operator admission rereads a lease that changes at the commit boundary: release (62.208ms)
+✔ operator admission rereads a lease that changes at the commit boundary: expire (60.7622ms)
+✔ recheck admission rereads a lease changed at the commit boundary: release (44.2095ms)
+✔ recheck admission rereads a lease changed at the commit boundary: expire (46.2443ms)
+✔ operator state conflict committed before the deadline wins over a late scan (46.8427ms)
+✔ T15 resume reuses expired dispatch candidate and frame with durable receipt (567.4785ms)
+✔ T15 output preparation resumes original frame and fences late validation (362.4425ms)
+✔ T15 cancellation wins against resume and the terminal rejection is replayed (222.2706ms)
+✔ T15 v17 upgrade preserves candidate and only advances its expired preparation (69.8989ms)
+✔ T15 resumes original dispatch candidate after business authorization is restored (309.3872ms)
+✔ T15 child resume receipt projects the root budget and retries a concurrent root update (47.5597ms)
+✔ T15 resumes the original child frame after its fixed execution policy allows it (371.1503ms)
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.142Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.168Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.174Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.176Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.181Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.184Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.185Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.195Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.197Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.203Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.209Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.212Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.217Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.220Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.221Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.229Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.231Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.238Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.241Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.247Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.257Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.260Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.261Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.264Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.264Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.266Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:65163","reusedSocket":false}
+✔ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (353.7855ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"before","runID":"afe4857b-789c-4e4d-99ca-72199416263d","frameID":"40950533-43d2-4be8-808b-ccaeb51fa74d","originalOperationID":"8e33d25d-1987-4b48-acc7-54236c7f3b79","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.445Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.451Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.456Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.460Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.464Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.466Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.478Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.480Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.486Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.494Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.497Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.504Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.510Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.514Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.519Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.527Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.529Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.536Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.542Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.544Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.549Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.556Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.559Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.559Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.563Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.566Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49550","reusedSocket":false}
+✔ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (299.4023ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"after","runID":"7c35c7e5-9120-4567-9443-ea999164144e","frameID":"6f700ada-024c-4991-a3b9-5fdcee3b3dda","originalOperationID":"05d27329-4660-41da-b7e4-74b18bc5c5af","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.744Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.749Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.751Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.753Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.757Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.759Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.760Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.768Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.770Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.778Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.783Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.789Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.792Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.794Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.798Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.803Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.805Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.812Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.816Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.817Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.822Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.831Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.834Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.834Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.838Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.838Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:02.840Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49540","reusedSocket":false}
+✔ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (274.2827ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"before","runID":"f37da821-44bc-4cad-95dc-f913e35bca03","frameID":"6fadbb51-2278-49fc-a913-f08d6f04eb17","originalOperationID":"96808d84-7b0c-412a-b209-643ec1a6f422","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.025Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.030Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.033Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.038Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.041Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.050Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.052Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.057Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.063Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.069Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.071Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.076Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.081Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.088Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.091Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.093Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.100Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.109Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.113Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.114Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.118Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.118Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+[DEBUG-t16net] {"pid":80584,"time":"2026-10-28T15:59:03.123Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49709","reusedSocket":false}
+✔ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (282.6603ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"after","runID":"e4084179-44c7-45f3-a882-0e2871c01a2c","frameID":"c4f47405-e77f-4416-8045-560f7ac8b6cc","originalOperationID":"26f900d9-0db8-4833-bda3-e2d84b7a51f4","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 coordinator fixture exit before readiness fails promptly (123.9876ms)
+✔ T16 upgrades existing job identities and permits only forward current-epoch transfer (72.8722ms)
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:03.829Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49774","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:03.847Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49774","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:03.852Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49774","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:03.859Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49774","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:03.875Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49774","reusedSocket":false}
+✔ T16 cancellation can suspend a proven active frame after coordinator restart (258.4103ms)
+✔ T16 cancellation cold bridge after real coordinator process termination (667.5392ms)
+ℹ process termination: old PID 78196, recovery PID 8364, run 167c2a38-4a01-4ed9-8cae-2f20dee8f2ba, frame 9b05b7b6-cfd0-4c26-86db-3f3e22341668, source operation 07e4466b-9989-4ecf-bf7a-c1e112fa43b2, bridge operation 8e96370e-dfe5-4694-90e8-370769ae18af
+✔ T16 recovers a Driver's original frame after coordinator process termination (781.8314ms)
+ℹ Driver process termination: old PID 63356, recovery PID 8364, run 5accd0b2-3bda-4c30-a22f-abf631009552, original frame 9cede0e9-7b90-4560-b6be-f25cca2fcf4e
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.506Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.506Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.516Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.516Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.522Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.522Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.528Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.528Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.531Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.531Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.534Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.534Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.542Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.542Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.546Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.546Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.549Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.549Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.555Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.555Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.562Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.562Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.564Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.570Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.570Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.573Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.574Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.578Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.579Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.585Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.585Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.592Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.592Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.595Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.595Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.604Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.604Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.610Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.611Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.615Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.615Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.623Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.624Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.633Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.633Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.640Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.640Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.646Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.646Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.650Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49981","reusedSocket":false}
+✔ T16 retains an accepted Driver report across coordinator recovery (324.7359ms)
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:05.877Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50157","reusedSocket":false}
+✔ T16 retains the prepared decision and finalization job across coordinator recovery (226.6325ms)
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:06.036Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50201","reusedSocket":false}
+✔ T16 missing authoritative active-transition evidence keeps the cold Run isolated (160.1049ms)
+[DEBUG-t16net] {"pid":8364,"time":"2026-10-28T15:59:06.421Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50233","reusedSocket":false}
+✔ T16 cancellation cold bridge verifies a resumed frame's wait and facts (385.0059ms)
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.800Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49772","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.800Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49772","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.809Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49772","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.809Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49772","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.812Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49772","reusedSocket":false}
+✔ T16 cold cancellation resolves intent with the original evidence (241.9378ms)
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.956Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49805","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.976Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49805","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.985Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49805","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.985Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49805","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:03.988Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49805","reusedSocket":false}
+✔ T16 cold cancellation resolves complete-before with the original evidence (175.6676ms)
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.148Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49827","reusedSocket":false}
+✔ T16 cold cancellation resolves complete-after with the original evidence (163.7275ms)
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.292Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.293Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.295Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.296Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.298Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.300Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.302Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.304Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.305Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.307Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.308Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.309Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.312Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.313Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.316Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.318Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.320Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.323Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.323Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.325Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.325Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.327Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.327Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.329Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.330Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.332Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.333Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.335Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.335Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.338Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.338Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+[DEBUG-t16net] {"pid":54432,"time":"2026-10-28T15:59:04.342Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:49843","reusedSocket":false}
+✔ T16 cold cancellation resolves missing-intent with the original evidence (194.8802ms)
+✔ T16 live cancel.control_arm before COMMIT in initial Run (249.7612ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"before","runID":"2039c755-35cb-4d30-b34d-8b4479ae09eb","operationID":"bd1acf3d-3f31-468e-9fa3-7a85e3e17b03","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm after COMMIT in initial Run (173.9832ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"after","runID":"c1551be4-f7d6-45fe-a190-e42639b8a0b0","operationID":"00e6928a-2ef0-4aae-8f6d-da5a01fde328","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in initial Run (182.8816ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"missing-proof","runID":"fdc08209-7940-496a-a7dc-f74cf32fb4fc","operationID":"6cf0316b-0430-47ee-8ab7-9c2852ef2a5a","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in initial Run (197.1401ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"wrong-proof","runID":"f5ca4adf-b962-4445-9b31-dc1e400dd6c8","operationID":"fa8feec4-36a5-42ef-b857-c2126d45bb0a","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm before COMMIT in active Run (219.7226ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"before","runID":"d8a85407-61ea-4baa-afdf-02a7dcc5977c","operationID":"22438500-bcff-4c7b-95d3-2b88fbb84847","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["a617ca85-6e2d-4bba-baa7-6fab8c3c2854"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm after COMMIT in active Run (195.2155ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after","runID":"e58a2d20-3c35-4ae7-902b-a07ac830ed66","operationID":"d68c1d2c-01eb-45fa-83ef-57566df83aca","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["508df97a-7700-4e6f-a71f-6893f1df183f"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in active Run (215.0263ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"missing-proof","runID":"ef3b6d16-2179-4c6e-8da6-8ac7e499e33b","operationID":"2e15f3bf-8273-4508-bfb9-6ba89ff3f24a","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["a5fd1c67-56b2-4b46-9eb0-7daa60c4003b"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in active Run (196.3917ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"wrong-proof","runID":"80373c51-4ca5-4e1f-9775-6685c5284a28","operationID":"3c31f880-9b89-48a2-a5c6-ece1a339fc7e","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["067ecd1d-ec9c-4f85-953e-4d0dc4dcada8"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in initial Run (173.8238ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"before","runID":"8456163d-d92d-47be-a960-b0ea6af1f591","operationID":"e29528ef-653b-40fa-a835-df1a7d53b051","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent after COMMIT in initial Run (158.1515ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"after","runID":"7e6dedbb-e7e8-45f2-9dc1-a766151425ee","operationID":"06001742-f076-439e-9656-afb37c0fc32a","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in initial Run (183.5135ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"missing-proof","runID":"47a080f5-826c-4ad6-b2d7-772842c7539a","operationID":"08d7019a-470b-4a25-87d9-93b8253aa872","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in initial Run (171.7134ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"wrong-proof","runID":"4899df22-28ff-4220-a75c-fa065822315d","operationID":"2e60134c-a59b-48e6-8d5e-4ca751d17794","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in active Run (199.7819ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"before","runID":"e8921491-647a-491c-b35d-23e5b7e1bafb","operationID":"7c3e132f-dcb8-4729-8f39-b5ce7817c288","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["d08a04ea-c86b-45ae-b8a1-143e7be4ef71"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent after COMMIT in active Run (160.0303ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after","runID":"b2c34ce7-169c-486c-8720-a72da5470796","operationID":"b358f8b9-e1c7-4b6c-82a2-ac7a11f4a921","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["802ce2e8-e222-4dc5-9531-5aff27965985"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in active Run (196.9268ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"missing-proof","runID":"3cfe78e1-2ea3-4207-9968-876e6d59bbc4","operationID":"6e03407a-fa00-4cdd-9784-cedceae816b1","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["3668b870-b8ce-452b-b2b8-8eb4c950e9ef"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in active Run (189.3875ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"wrong-proof","runID":"428f4df4-1499-47e7-a041-e3f6a7befaa6","operationID":"e4291352-27ca-44f1-b5ba-89ea7bb87b48","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["31ab1a29-fbfb-43aa-91be-1abd26150911"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_arm recovery never releases another live Core unknown (230.0899ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after-with-other-live-unknown","runID":"aaa75ba3-d9a5-4914-8810-06418ecb383a","unresolvedRunID":"b1b5ef62-8109-4866-a70e-f6b6ac1043e7","operationID":"cc70a3b3-a743-42df-8661-0bdf2d3f0ee1","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["6ba14dba-65d5-4934-8415-3c1fc073aa64"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_intent recovery never releases another live Core unknown (233.2733ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after-with-other-live-unknown","runID":"b47469a9-bc47-48c4-be2a-44e7539ca128","unresolvedRunID":"203d6d60-dd30-4ba2-967b-084f5bac5045","operationID":"84f3170b-c3c1-4a24-83e8-24d930a02a69","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["08b1279d-a329-4f83-95cb-d4052e51a3eb"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 control recovery reset before COMMIT remains evidence bound (188.5617ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"before","runID":"7df26c13-c9e1-47b4-ac3d-e50d1f9448b7","operationID":"cancel.control_recover:bcd8b203-941f-4e5b-84d2-1985840aaeed","originalOperationID":"bcd8b203-941f-4e5b-84d2-1985840aaeed","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 control recovery reset after COMMIT remains evidence bound (182.6154ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"after","runID":"cfb8bb75-4bef-45b5-970e-1dd8c1fefc0e","operationID":"cancel.control_recover:4532c1b0-6d4b-43f2-b2c4-5e017e3468a5","originalOperationID":"4532c1b0-6d4b-43f2-b2c4-5e017e3468a5","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 real coordinator process termination with independent files evidence (1648.7659ms)
+ℹ {"mode":"files","oldPID":67900,"recoveryPID":65236,"runID":"b5b35a49-5e35-4cc7-bd2a-31611116e7ff","actionID":"6679149c-4d32-4452-9c7e-b7426579f625","oldAttemptID":"aac87507-5bd6-4f50-84d3-ebb49a937d5b","recoveryCalls":[{"phase":"reconcile","attemptID":"b8bada82-4ab6-4f38-ad13-9303428c1da5","actionID":"6679149c-4d32-4452-9c7e-b7426579f625"},{"phase":"execute","attemptID":"b8bada82-4ab6-4f38-ad13-9303428c1da5","actionID":"6679149c-4d32-4452-9c7e-b7426579f625"}],"oldWriterStopped":true,"initialFrame":{"id":"b75181d7-027a-4cea-9bef-b8e5ae6ae3b2","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"b75181d7-027a-4cea-9bef-b8e5ae6ae3b2\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"b5b35a49-5e35-4cc7-bd2a-31611116e7ff\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"b5b35a49-5e35-4cc7-bd2a-31611116e7ff\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"three files"},"blocked":null,"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":67900,"writeID":"67e698b3-50a8-4d29-9adb-d5857356574b"},{"resourceID":"file/three","version":1,"content":"content-three","writerPID":65236,"writeID":"0c34ce2d-9c66-41da-995c-f6f73c019452"},{"resourceID":"file/two","version":1,"content":"content-two","writerPID":65236,"writeID":"382777e1-0625-44bf-8569-ba2ef96109c2"}]}
+✔ T16 real coordinator process termination with independent opaque evidence (1407.8092ms)
+ℹ {"mode":"opaque","oldPID":37372,"recoveryPID":65236,"runID":"d2519bd5-62c7-4a1a-9f58-12d0f903e9a7","actionID":"d8831f2c-8c47-4baf-bca2-3ae7c6b9de0e","oldAttemptID":"d1c099d0-ce2c-499a-8780-cdddc85fe2a6","recoveryCalls":[{"phase":"reconcile","attemptID":"0deab095-572e-406a-8ef7-cc80b0781188","actionID":"d8831f2c-8c47-4baf-bca2-3ae7c6b9de0e"}],"oldWriterStopped":true,"initialFrame":{"id":"1267154e-1540-4419-995e-676af480172e","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"1267154e-1540-4419-995e-676af480172e\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"d2519bd5-62c7-4a1a-9f58-12d0f903e9a7\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"d2519bd5-62c7-4a1a-9f58-12d0f903e9a7\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":null,"blocked":{"code":"OPAQUE_TOOL","details":null,"message":"tool cannot prove completed operations"},"evidenceDirectory":null,"resources":[{"resourceID":"file/one","version":1,"content":"content-one","writerPID":37372,"writeID":"ab398dac-752b-40c2-af98-f815c39804ae"}]}
+✔ T16 real coordinator process termination with independent idempotent evidence (1600.165ms)
+ℹ {"mode":"idempotent","oldPID":57316,"recoveryPID":65236,"runID":"91267408-819e-4b33-aad4-8e464eaa2fd2","actionID":"2041d0ac-24d0-4f18-b076-55070d2ebd91","oldAttemptID":"3d06643b-094d-4337-bccd-b5ea7fe5d933","recoveryCalls":[{"phase":"reconcile","attemptID":"82e882b1-f559-4028-9bfa-abba30ea9800","actionID":"2041d0ac-24d0-4f18-b076-55070d2ebd91"},{"phase":"execute","attemptID":"82e882b1-f559-4028-9bfa-abba30ea9800","actionID":"2041d0ac-24d0-4f18-b076-55070d2ebd91"}],"oldWriterStopped":true,"initialFrame":{"id":"b72ac60a-8eed-4215-a23f-6bd86cef53e6","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"b72ac60a-8eed-4215-a23f-6bd86cef53e6\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"91267408-819e-4b33-aad4-8e464eaa2fd2\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"91267408-819e-4b33-aad4-8e464eaa2fd2\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":{"kind":"succeeded","value":"provider recovered"},"blocked":null,"evidenceDirectory":null,"provider":{"requests":[{"sequence":1,"key":"2041d0ac-24d0-4f18-b076-55070d2ebd91","value":"once","writerPID":65236,"reportedWriter":null,"observedProviderPID":65236},{"sequence":2,"key":"2041d0ac-24d0-4f18-b076-55070d2ebd91","value":"once","writerPID":65236,"reportedWriter":null,"observedProviderPID":65236}],"effects":[{"id":"6d601691-a590-4bcc-96ea-2f87bc8618c4","key":"2041d0ac-24d0-4f18-b076-55070d2ebd91","value":"once","createdAt":1793203150745,"reportedWriter":null,"observedProviderPID":65236}]}}
+✔ T16 child completion unknown unchanged (745.389ms)
+✔ T16 child completion unknown changed (554.7522ms)
+✔ T16 child completion unknown bypass (679.8041ms)
+✔ T16 live Core unknown resolves or freezes on before (590.4728ms)
+✔ T16 live Core unknown resolves or freezes on after (466.7506ms)
+✔ T16 live Core unknown resolves or freezes on active (546.8043ms)
+✔ T16 live Core unknown resolves or freezes on mismatch (274.7046ms)
+✔ T16 live Core unknown resolves or freezes on before-mismatch (258.5829ms)
+✔ T16 live Core unknown resolves or freezes on no-witness (265.613ms)
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (409.3304ms)
+✔ T16 resolves live core.suspend before COMMIT using original evidence (428.791ms)
+✔ T16 resolves live core.suspend after COMMIT using original evidence (392.9855ms)
+✔ T16 resolves live core.resume before COMMIT using original evidence (402.2108ms)
+✔ T16 resolves live core.resume after COMMIT using original evidence (400.2325ms)
+✔ T16 resolves live core.complete before COMMIT using original evidence (430.6477ms)
+✔ T16 resolves live core.complete after COMMIT using original evidence (371.5097ms)
+✔ T16 non-Core cancel before COMMIT keeps original operation identity (291.019ms)
+ℹ non-Core unknown: {"boundary":"before","runID":"c6f99f37-d5f1-48cc-b050-b1ea674cc601","requestKey":"noncore-cancel-before","originalOperationID":"cancel:[\"alice\",\"noncore-cancel-before\"]","oldEpoch":1,"recoveredEpoch":2,"historyRecords":0}
+✔ T16 non-Core cancel after COMMIT keeps original operation identity (193.7183ms)
+ℹ non-Core unknown: {"boundary":"after","runID":"7ee6b619-c917-4589-99e0-cff1916d2a29","requestKey":"noncore-cancel-after","originalOperationID":"cancel:[\"alice\",\"noncore-cancel-after\"]","oldEpoch":1,"recoveredEpoch":2,"historyRecords":1}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.669Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.672Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.674Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.676Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.678Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.680Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.682Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.687Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.690Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.692Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.702Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.706Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.712Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.716Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.721Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.731Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.738Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.741Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.743Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.748Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.821Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.825Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.835Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.839Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.845Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.870Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.872Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.877Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.881Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.885Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.885Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.889Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.889Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+[DEBUG-t16net] {"pid":54400,"time":"2026-10-28T15:59:12.893Z","code":"ECONNREFUSED","syscall":"connect","path":"/v1/node","host":"127.0.0.1:50957","reusedSocket":false}
+✔ T16 non-Core recovery respects cold-evidence isolation (408.9153ms)
+ℹ isolated non-Core recovery: {"isolated":"cold-evidence","runA":"1e745374-fc56-48fa-b5b2-f7a6f815d9d0","runB":"d399adc3-087e-420b-9f9c-e02458123f2e","originalOperationID":"cancel:[\"alice\",\"noncore-B-cold-evidence\"]","oldEpoch":2,"finalEpoch":3}
+✔ T16 non-Core recovery respects live-core-unknown isolation (252.4214ms)
+ℹ isolated non-Core recovery: {"isolated":"live-core-unknown","runA":"da8f29d1-c789-401d-935e-1057016831de","runB":"ef20c649-92aa-4dfd-a98a-af7c8f978b67","originalOperationID":"cancel:[\"alice\",\"noncore-B-live-core-unknown\"]","oldEpoch":1,"finalEpoch":1}
+✔ T16 frozen store closes and reopens after before COMMIT uncertainty (86.7298ms)
+✔ T16 frozen store closes and reopens after after COMMIT uncertainty (74.7875ms)
+✔ T16 frozen store closes and reopens after active COMMIT uncertainty (72.6042ms)
+✔ T16 failed old close retains frozen state until old path is closed (47.1244ms)
+✔ T16 frozen store cannot steal a newer coordinator epoch (77.522ms)
+✔ T16 acknowledgement loss after old close cannot be treated as a proof of closure (44.8179ms)
+✔ T16 takeover during recovery prevents unfreezing old authority (89.2011ms)
+✔ T16 data-version witness detects unchanged committed state before the epoch fence (74.4833ms)
+✔ T16 data-version witness detects a concurrent commit before the epoch fence (85.674ms)
+ℹ tests 527
+ℹ suites 0
+ℹ pass 527
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103470.1192
+
+> @dreamweaver/harness@0.1.0 test:core
+> node --import tsx --test core/test/*.test.ts core/test/realSimulation/*.test.ts
+
+✔ 确认未结束时只暴露旧快照，并拒绝所有并发写入与提前解决 (3.2466ms)
+✔ 确认回调重入同一句柄时立即拒绝，不会排队等待自身确认 (0.4977ms)
+✔ 完成参数的 getter 执行前已互斥，重入不能改变正在准备的迁移 (0.7597ms)
+✔ 准备阶段的参数 getter 抛错归为非法参数，保留 cause 与原状态并释放互斥 (0.5163ms)
+✔ 参数 getter 抛出的结果不明错误不能伪装成真实待解决交接 (0.5141ms)
+✔ 撤销的 Proxy 在参数形状检查时抛错也归为非法参数，且句柄不会被锁住 (0.29ms)
+✔ 迁移校验失败释放互斥且不调用确认，后续合法操作仍然成功 (0.4445ms)
+✔ 明确拒绝保留旧快照并释放互斥，可以发起新的交接 (0.3954ms)
+✔ 结果不明冻结所有写入，错误的操作 ID 或解决结果都不会解锁 (0.6039ms)
+✔ 接受结果不明的开始时安装原候选令牌，且同一操作只能解决一次 (0.494ms)
+✔ 拒绝结果不明的开始后仍无快照，重试产生新的操作和执行令牌 (0.2989ms)
+✔ 回调抛错或返回非法值都保留原因并冻结，不能误当成已明确拒绝 (0.4851ms)
+✔ 旧操作的迟到解决不能替代当前结果不明的交接 (0.2137ms)
+✔ 已经请求挂起的活动状态仍优先检查互斥，不绕过正在确认的完成 (0.1559ms)
+✔ 不同 Run 的确认互不阻塞，一个挂起的确认不影响另一个 Run (0.1183ms)
+✔ 确认与返回对象的迟到修改不会污染已经解决的状态或后续迁移 (0.1873ms)
+✔ 明确接受交接时正常返回，并且只调用一次确认函数 (2.6288ms)
+✔ 明确拒绝保持 REJECTED，不会被包装成 UNKNOWN (0.6616ms)
+✔ 明确返回 unknown 时携带可供后续解决的操作 ID (0.1791ms)
+✔ 同步抛错按 UNKNOWN 处理并保留原始异常 (0.2108ms)
+✔ 异步拒绝按 UNKNOWN 处理并保留原始异常 (0.2182ms)
+✔ 回调抛出的 REJECTED 错误也不能证明交接未提交 (0.2277ms)
+✔ 非 Error 抛出值仍作为原始 cause 保留 (0.23ms)
+✔ 违反返回值契约时统一报告 UNKNOWN，并原样保存返回值 (0.5451ms)
+✔ 非函数确认参数在调用前报告 INVALID_ARGUMENT (0.3263ms)
+✔ 回调拿到独立的提案以及 before 和 after 快照 (0.4122ms)
+✔ 允许回调修改复制对象，但不会污染原提案与快照 (0.2596ms)
+✔ 确认返回后保留并异步修改回调副本也不影响原快照 (0.1679ms)
+✔ 回调篡改副本操作 ID 后抛错，错误仍指向原操作 (0.321ms)
+✔ 回调篡改副本操作 ID 后返回 unknown，错误仍指向原操作 (0.1868ms)
+✔ 首次开始允许 before 为 null，并保留独立的 after 快照 (0.1584ms)
+✔ 显式解决结果只接受 accepted 与 rejected (0.2846ms)
+✔ 非法解决结果报告 INVALID_ARGUMENT，而不是确认结果不明 (0.3135ms)
+✔ 新句柄没有快照，开始后沿用原始 RunID 并取得执行资格 (2.0546ms)
+✔ RunID 必须是非空非纯空白字符串 (0.4703ms)
+✔ 开始、请求挂起、挂起、恢复和完成构成完整四态生命周期 (0.5601ms)
+✔ 未开始时非法动作不会确认或污染句柄，之后仍可以开始 (0.5522ms)
+✔ 活动态不能再次开始或直接恢复，校验失败后仍可正常完成 (0.2828ms)
+✔ 重复请求挂起保持幂等，不再次调用确认函数 (0.1934ms)
+✔ 恢复轮换令牌，旧令牌和其他 Run 的令牌不能提交 (0.6575ms)
+✔ 活动执行可以以 succeeded 完成，完成后不可再迁移 (0.7455ms)
+✔ 活动执行可以以 failed 完成，完成后不可再迁移 (0.2822ms)
+✔ 活动执行可以以 cancelled 完成，完成后不可再迁移 (0.2801ms)
+✔ 挂起态只允许使用空令牌取消，其他失败不会阻塞后续取消 (0.6146ms)
+✔ 非法完成类别不会调用确认，修正参数后可以重试 (0.2142ms)
+✔ 方法返回值与 getSnapshot 的副本不能修改内部执行状态 (0.136ms)
+✔ 回调修改及保留 before 和 after 副本，不会改变已安装状态 (0.2051ms)
+✔ 不同 Run 的生命周期和完成结果相互独立 (0.192ms)
+✔ 提交前明确拒绝不产生半份数据，持有旧操作也不能迟到提交 (3.5985ms)
+✔ 挂起已提交但确认响应 throw，按回执安装原候选且不重复投递 (1.0045ms)
+✔ 挂起已提交但确认响应 unknown，按回执安装原候选且不重复投递 (0.6151ms)
+✔ pending 操作查不到确定回执时保持 unknown，迟到提交后才能接受原候选 (0.8387ms)
+✔ unknown 后明确终结原操作才能拒绝解决，迟到 commit 不得改变旧状态 (0.7122ms)
+✔ 消息在 before-registration 到达且重复投递，仍只唤醒并处理一次 (2.1091ms)
+✔ 消息在 before-confirm-response 到达且重复投递，仍只唤醒并处理一次 (0.9768ms)
+✔ 消息在 after-suspend 到达且重复投递，仍只唤醒并处理一次 (0.5701ms)
+✔ 实际终止第一进程后，新进程从磁盘挂起点恢复且不重复第一步骤 (478.1558ms)
+✔ 分步审批：保存进度后挂起，审批消息到达才恢复并执行下一步 (3.7132ms)
+✔ 共享 Harness：P 派生 A/B，序列化重建后 A 取回上下文得到 8，P 汇总为 15 (2.6447ms)
+✔ 取消后不合作工具仍可返回，但旧执行资格不能覆盖取消结果 (0.552ms)
+✔ 工具失败以 failed 结束，错误详情保留在 Harness 且重建不会重跑工具 (0.4954ms)
+✔ 普通对象中的挂起快照可以重建，原始 RunID 保持不变 (1.5703ms)
+✔ 完成快照可以保留 succeeded 结果重建 (0.1669ms)
+✔ 完成快照可以保留 failed 结果重建 (0.0933ms)
+✔ 完成快照可以保留 cancelled 结果重建 (0.0794ms)
+✔ 接受 null 原型及冻结的五字段数据对象 (0.1552ms)
+✔ 重建复制外部输入，之后修改源对象不会污染句柄 (0.1171ms)
+✔ 重建只附加已交回执行权的快照，恢复须显式调用 (0.6746ms)
+✔ 重建不接受未开始数据、原始值、数组或自定义原型 (0.5588ms)
+✔ 活动态快照不能通过重建取得新的执行权 (0.1855ms)
+✔ 拒绝与挂起或完成态不匹配的字段组合 (0.3336ms)
+✔ 重建快照必须恰好包含五个 own 字段 (0.2103ms)
+✔ 拒绝访问器字段且不执行 getter (0.1473ms)
+✔ 额外的访问器字段也不会执行 getter (0.0969ms)
+✔ 检查代理对象时发生异常，统一报告 INVALID_SNAPSHOT 并保留 cause (0.1752ms)
+✔ 已撤销的代理也转换为带原始 cause 的快照错误 (0.1211ms)
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 852.2381

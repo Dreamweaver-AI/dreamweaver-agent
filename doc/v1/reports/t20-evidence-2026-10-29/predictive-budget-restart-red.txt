@@ -1,0 +1,38 @@
+✖ T20 response projection does not reject a small in-flight record on lower-limit restart (651.5171ms)
+ℹ {"scenario":"response projection","runID":"a45afdd4-eb2b-47f1-8d21-919881ba92d9","actionID":"ceee161e-56f9-43eb-b238-1c18412fcce6","attemptID":"22eb62c3-fe60-430a-a8d2-da29d416664b","oldValue":200000000,"oldResponse":8000,"actualActionBytes":868,"nodeStringCeiling":536870888,"failure":{"code":"INVALID_ARGUMENT","message":"Response limit exceeds the runtime JSON string ceiling","details":null,"disposition":"rejected","retryAfterMs":null}}
+✖ T20 node transport projection does not reject a small in-flight record on lower-limit restart (554.7439ms)
+ℹ {"scenario":"node transport projection","runID":"e5fd46ec-8287-4d29-bad4-f8baf4f01d24","actionID":"2bf78287-89c7-4388-bd87-f7a8a7079ad7","attemptID":"22291bd7-28d8-4611-aab7-9f7f5675a8a1","oldValue":80000000,"oldResponse":20000000,"actualActionBytes":868,"nodeStringCeiling":536870888,"failure":{"code":"INVALID_ARGUMENT","message":"Node data transport budget exceeds supported range","details":null,"disposition":"rejected","retryAfterMs":null}}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1630.1486
+
+✖ failing tests:
+
+test at harness\test\t20-predictive-budget-restart.test.ts:1:878
+✖ T20 response projection does not reject a small in-flight record on lower-limit restart (651.5171ms)
+  Error [HarnessError]: Response limit exceeds the runtime JSON string ceiling
+      at harnessError (C:\Dev\dreamWeaver\package\harness\src\contract\errors.ts:23:10)
+      at startCoordinator (C:\Dev\dreamWeaver\package\harness\src\bootstrap.ts:273:13)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-predictive-budget-restart.test.ts:55:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    info: { code: 'INVALID_ARGUMENT', message: 'Response limit exceeds the runtime JSON string ceiling', details: null, disposition: 'rejected', retryAfterMs: null }
+  }
+
+test at harness\test\t20-predictive-budget-restart.test.ts:1:878
+✖ T20 node transport projection does not reject a small in-flight record on lower-limit restart (554.7439ms)
+  Error [HarnessError]: Node data transport budget exceeds supported range
+      at harnessError (C:\Dev\dreamWeaver\package\harness\src\contract\errors.ts:23:10)
+      at nodeDataLimit (C:\Dev\dreamWeaver\package\harness\src\message\limits.ts:11:11)
+      at startRPCServer (C:\Dev\dreamWeaver\package\harness\src\message\server.ts:49:30)
+      at startCoordinator (C:\Dev\dreamWeaver\package\harness\src\bootstrap.ts:347:20)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-predictive-budget-restart.test.ts:55:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    info: { code: 'INVALID_ARGUMENT', message: 'Node data transport budget exceeds supported range', details: null, disposition: 'rejected', retryAfterMs: null }
+  }

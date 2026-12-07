@@ -1,0 +1,15 @@
+✔ review: resolveAction on Agent Action must reject INVALID_ARGUMENT rather than INTERNAL_ERROR (266.0644ms)
+ℹ {"code":"INVALID_ARGUMENT","message":"Agent Action must be managed through its child Run","disposition":"rejected","details":null,"retryAfterMs":null}
+ℹ action work rows=0
+✔ review: known cancelled effect clears blocked via operator (317.0611ms)
+ℹ {"source":"operator","effect":1,"before":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"67bac818-c512-49a8-8ace-7634a8a28b7f"},"message":"Capacity outcome requires reconciliation"},"after":null,"observation":{"id":"89402633-ed26-40d1-b1d6-a93375574104","attemptID":null,"source":"operator","observedAt":1000,"result":{"kind":"succeeded","value":"known"},"evidence":{"actionID":"36643538-a78b-4e46-b76c-ceac0184c229","complete":true,"providerReceipt":1},"validationError":null,"measurements":[],"reported":{"evidence":{"actionID":"36643538-a78b-4e46-b76c-ceac0184c229","complete":true,"providerReceipt":1},"measurements":[],"payload":{"kind":"succeeded","value":"known"}},"validated":true,"acceptedAsOutcome":false}}
+✔ review: known cancelled effect clears blocked via reconcile (364.3539ms)
+ℹ {"source":"reconcile","effect":1,"before":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"2e87c7eb-f4b2-4866-90b6-37c796e1d96a"},"message":"Capacity outcome requires reconciliation"},"after":null,"observation":{"acceptedAsOutcome":false,"attemptID":"ac9281b1-99ff-47f2-bb9f-22a9d7dde9fd","evidence":{"actionID":"69f4b96d-3a50-4a3e-ba42-7aea095c764f","complete":true,"providerReceipt":1},"id":"6cdb7b42-d103-40f3-90fc-abc611bcffc2","measurements":[],"observedAt":1000,"reported":{"evidence":{"actionID":"69f4b96d-3a50-4a3e-ba42-7aea095c764f","complete":true,"providerReceipt":1},"measurements":[],"payload":{"kind":"settled","result":{"kind":"succeeded","value":"known"}}},"result":{"kind":"succeeded","value":"known"},"source":"reconcile","validated":true,"validationError":null}}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1299.2665

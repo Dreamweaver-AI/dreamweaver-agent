@@ -1,0 +1,761 @@
+{
+  "testedAt": "2026-11-06T13:14:41.043Z",
+  "credentialSource": "DeepSeek_API_KEY (environment; value not recorded)",
+  "requestLimit": 4,
+  "protocols": [
+    {
+      "protocol": "openai-responses",
+      "provider": "DeepSeek",
+      "model": "deepseek-flash",
+      "runID": "822e19d3-8a72-4411-8cad-78cb86890ab9",
+      "requestKey": "real-openai-responses-1",
+      "result": {
+        "kind": "completed",
+        "run": {
+          "id": "822e19d3-8a72-4411-8cad-78cb86890ab9",
+          "rootID": "822e19d3-8a72-4411-8cad-78cb86890ab9",
+          "parentActionID": null,
+          "revision": 14,
+          "agent": {
+            "id": "acceptance.openai-responses",
+            "version": "1"
+          },
+          "input": "Call echo with pong once, then report the result.",
+          "config": null,
+          "lifecycle": "completed",
+          "continuation": {
+            "entry": "dw.agent/1",
+            "state": {
+              "continuation": {
+                "entry": "dw.agent.loop/1",
+                "state": {
+                  "context": 0,
+                  "current": [
+                    {
+                      "content": [
+                        {
+                          "text": "Call echo with pong once, then report the result.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "arguments": {
+                            "text": "pong"
+                          },
+                          "id": "call_00_WBP6qPp0SxJW7T3OairP2916",
+                          "name": "echo",
+                          "type": "tool-call"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "callID": "call_00_WBP6qPp0SxJW7T3OairP2916",
+                          "isError": false,
+                          "type": "tool-result",
+                          "value": "pong"
+                        }
+                      ],
+                      "role": "tool"
+                    }
+                  ],
+                  "missing": 0,
+                  "pending": [
+                    {
+                      "callID": null,
+                      "key": "model:1"
+                    }
+                  ],
+                  "phase": "model",
+                  "providerState": null,
+                  "round": 1,
+                  "task": "Call echo with pong once, then report the result.",
+                  "transcript": [
+                    {
+                      "content": [
+                        {
+                          "text": "Call echo with pong once, then report the result.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "arguments": {
+                            "text": "pong"
+                          },
+                          "id": "call_00_WBP6qPp0SxJW7T3OairP2916",
+                          "name": "echo",
+                          "type": "tool-call"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "callID": "call_00_WBP6qPp0SxJW7T3OairP2916",
+                          "isError": false,
+                          "type": "tool-result",
+                          "value": "pong"
+                        }
+                      ],
+                      "role": "tool"
+                    }
+                  ],
+                  "usage": {
+                    "cachedInputTokens": 0,
+                    "inputTokens": 318,
+                    "outputTokens": 37,
+                    "totalTokens": 355
+                  }
+                }
+              },
+              "initializing": false,
+              "manifest": {
+                "bindings": {
+                  "model": {
+                    "accountIdentity": "user-authorized-deepseek",
+                    "adapter": {
+                      "id": "dw.model.openai-responses",
+                      "version": "1"
+                    },
+                    "baseURL": "https://api.deepseek.com",
+                    "bindingDigest": "fe8851e3cd44ebb62e34d1a9a37e611d7706aa55af3b9e3544a07538f0438cc9",
+                    "executionRef": {
+                      "id": "dw.generated.model",
+                      "version": "fe8851e3cd44ebb62e34d1a9a37e611d7706aa55af3b9e3544a07538f0438cc9"
+                    },
+                    "features": {
+                      "image": "unsupported",
+                      "jsonSchema": "unsupported",
+                      "streaming": "unsupported",
+                      "text": "supported",
+                      "tools": "supported"
+                    },
+                    "name": "deepseek-flash",
+                    "parameters": {
+                      "maxOutputTokens": 256
+                    },
+                    "protocol": "openai-responses",
+                    "provider": "openai-responses",
+                    "providerOptions": {
+                      "reasoning": {
+                        "effort": "none"
+                      }
+                    },
+                    "revision": "deepseek-2026-11-06"
+                  },
+                  "tool:echo": {
+                    "description": "Echo a short supplied string. Use once for this validation.",
+                    "effect": {
+                      "kind": "read"
+                    },
+                    "executionRef": {
+                      "id": "dw.generated.tool",
+                      "version": "1c25e1c584ee2780f2fd72182d7cabd7e3ce985918175a01de13a8329d371433"
+                    },
+                    "inputSchema": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "text": {
+                          "maxLength": 16,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "echo",
+                    "outputSchema": {
+                      "type": "string"
+                    },
+                    "ref": {
+                      "id": "acceptance.echo",
+                      "version": "1"
+                    }
+                  }
+                },
+                "definition": {
+                  "capabilities": {},
+                  "context": [],
+                  "delegates": {},
+                  "instructions": "For this validation call echo exactly once with text pong, then return only its returned text. Do not call it again.",
+                  "limits": {
+                    "maxModelCalls": 2,
+                    "maxToolCallsPerRound": 1,
+                    "maxTranscriptBytes": 65536
+                  },
+                  "model": {
+                    "name": "deepseek-flash",
+                    "provider": "openai-responses"
+                  },
+                  "ref": {
+                    "id": "acceptance.openai-responses",
+                    "version": "1"
+                  },
+                  "strategy": {
+                    "id": "dw.agent.tool-loop",
+                    "version": "1"
+                  },
+                  "tools": [
+                    {
+                      "description": "Echo a short supplied string. Use once for this validation.",
+                      "effect": {
+                        "kind": "read"
+                      },
+                      "inputSchema": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "text": {
+                            "maxLength": 16,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "type": "object"
+                      },
+                      "name": "echo",
+                      "outputSchema": {
+                        "type": "string"
+                      },
+                      "ref": {
+                        "id": "acceptance.echo",
+                        "version": "1"
+                      }
+                    }
+                  ]
+                },
+                "policies": [
+                  {
+                    "config": null,
+                    "ref": {
+                      "id": "dw.generated.policy",
+                      "version": "6a25cffe6827a4c9793498dcbe3d86761aa8a89ffc88ec1d6da6e98f15998fc4"
+                    }
+                  }
+                ],
+                "sdk": "dw.agent/1"
+              },
+              "manifestDigest": "9d35dbc2305cc87640c7749b5adaa8cbe4577223613dfe431dbd4a37ecc9bde8"
+            }
+          },
+          "wait": null,
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "text": "The echo call returned: **pong**",
+                  "type": "text"
+                }
+              ],
+              "text": "The echo call returned: **pong**",
+              "usage": {
+                "known": {
+                  "cachedInputTokens": 128,
+                  "inputTokens": 696,
+                  "outputTokens": 46,
+                  "totalTokens": 742
+                },
+                "missingUsageActions": 0,
+                "modelActions": 2
+              }
+            }
+          },
+          "cancelRequested": false,
+          "cancellation": null,
+          "blocked": null,
+          "limits": {
+            "maxDepth": 16,
+            "maxActions": 4,
+            "maxFrames": 6,
+            "maxExecutionsPerAction": 1,
+            "defaultWaitTimeoutMs": null
+          },
+          "rootActionCount": 4,
+          "frameCount": 5,
+          "createdAt": 1793970866882,
+          "updatedAt": 1793970872959,
+          "completedAt": 1793970872959
+        },
+        "outcome": {
+          "kind": "succeeded",
+          "value": {
+            "content": [
+              {
+                "text": "The echo call returned: **pong**",
+                "type": "text"
+              }
+            ],
+            "text": "The echo call returned: **pong**",
+            "usage": {
+              "known": {
+                "cachedInputTokens": 128,
+                "inputTokens": 696,
+                "outputTokens": 46,
+                "totalTokens": 742
+              },
+              "missingUsageActions": 0,
+              "modelActions": 2
+            }
+          }
+        }
+      },
+      "toolCalls": 1,
+      "modelActions": [
+        {
+          "id": "41777fa1-acc6-475d-9727-bc435c5ffeb6",
+          "executionCount": 1,
+          "target": {
+            "id": "dw.generated.model",
+            "version": "fe8851e3cd44ebb62e34d1a9a37e611d7706aa55af3b9e3544a07538f0438cc9"
+          },
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "arguments": {
+                    "text": "pong"
+                  },
+                  "id": "call_00_WBP6qPp0SxJW7T3OairP2916",
+                  "name": "echo",
+                  "type": "tool-call"
+                }
+              ],
+              "finish": "tool-calls",
+              "providerState": null,
+              "responseID": "c5ba29ee-047f-4450-aa9f-01acdd19e862",
+              "usage": {
+                "cachedInputTokens": 0,
+                "inputTokens": 318,
+                "outputTokens": 37,
+                "totalTokens": 355
+              }
+            }
+          },
+          "blocked": null
+        },
+        {
+          "id": "5900ad79-00b4-4bad-a8a8-bc0e3769e136",
+          "executionCount": 1,
+          "target": {
+            "id": "dw.generated.model",
+            "version": "fe8851e3cd44ebb62e34d1a9a37e611d7706aa55af3b9e3544a07538f0438cc9"
+          },
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "text": "The echo call returned: **pong**",
+                  "type": "text"
+                }
+              ],
+              "finish": "stop",
+              "providerState": null,
+              "responseID": "a1550215-5d22-48d2-a005-45cc989da20b",
+              "usage": {
+                "cachedInputTokens": 128,
+                "inputTokens": 378,
+                "outputTokens": 9,
+                "totalTokens": 387
+              }
+            }
+          },
+          "blocked": null
+        }
+      ]
+    },
+    {
+      "protocol": "anthropic-messages",
+      "provider": "DeepSeek",
+      "model": "deepseek-flash",
+      "runID": "62dfa854-7ec3-4086-aafc-3eb4a66af496",
+      "requestKey": "real-anthropic-messages-1",
+      "result": {
+        "kind": "completed",
+        "run": {
+          "id": "62dfa854-7ec3-4086-aafc-3eb4a66af496",
+          "rootID": "62dfa854-7ec3-4086-aafc-3eb4a66af496",
+          "parentActionID": null,
+          "revision": 14,
+          "agent": {
+            "id": "acceptance.anthropic-messages",
+            "version": "1"
+          },
+          "input": "Call echo with pong once, then report the result.",
+          "config": null,
+          "lifecycle": "completed",
+          "continuation": {
+            "entry": "dw.agent/1",
+            "state": {
+              "continuation": {
+                "entry": "dw.agent.loop/1",
+                "state": {
+                  "context": 0,
+                  "current": [
+                    {
+                      "content": [
+                        {
+                          "text": "Call echo with pong once, then report the result.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "arguments": {
+                            "text": "pong"
+                          },
+                          "id": "call_00_LCIsHyTvdneWspD2o3o10184",
+                          "name": "echo",
+                          "type": "tool-call"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "callID": "call_00_LCIsHyTvdneWspD2o3o10184",
+                          "isError": false,
+                          "type": "tool-result",
+                          "value": "pong"
+                        }
+                      ],
+                      "role": "tool"
+                    }
+                  ],
+                  "missing": 0,
+                  "pending": [
+                    {
+                      "callID": null,
+                      "key": "model:1"
+                    }
+                  ],
+                  "phase": "model",
+                  "providerState": null,
+                  "round": 1,
+                  "task": "Call echo with pong once, then report the result.",
+                  "transcript": [
+                    {
+                      "content": [
+                        {
+                          "text": "Call echo with pong once, then report the result.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "arguments": {
+                            "text": "pong"
+                          },
+                          "id": "call_00_LCIsHyTvdneWspD2o3o10184",
+                          "name": "echo",
+                          "type": "tool-call"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "callID": "call_00_LCIsHyTvdneWspD2o3o10184",
+                          "isError": false,
+                          "type": "tool-result",
+                          "value": "pong"
+                        }
+                      ],
+                      "role": "tool"
+                    }
+                  ],
+                  "usage": {
+                    "cachedInputTokens": 128,
+                    "inputTokens": 318,
+                    "outputTokens": 37,
+                    "totalTokens": 355
+                  }
+                }
+              },
+              "initializing": false,
+              "manifest": {
+                "bindings": {
+                  "model": {
+                    "accountIdentity": "user-authorized-deepseek",
+                    "adapter": {
+                      "id": "dw.model.anthropic-messages",
+                      "version": "1"
+                    },
+                    "baseURL": "https://api.deepseek.com/anthropic",
+                    "bindingDigest": "d89e7d7aaee0d251201a368fdc58c6c64737259c6f4d4a0027eb505348c61439",
+                    "executionRef": {
+                      "id": "dw.generated.model",
+                      "version": "d89e7d7aaee0d251201a368fdc58c6c64737259c6f4d4a0027eb505348c61439"
+                    },
+                    "features": {
+                      "image": "unsupported",
+                      "jsonSchema": "unsupported",
+                      "streaming": "unsupported",
+                      "text": "supported",
+                      "tools": "supported"
+                    },
+                    "name": "deepseek-flash",
+                    "parameters": {
+                      "maxOutputTokens": 256
+                    },
+                    "protocol": "anthropic-messages",
+                    "provider": "anthropic-messages",
+                    "providerOptions": {
+                      "thinking": {
+                        "type": "disabled"
+                      }
+                    },
+                    "revision": "deepseek-2026-11-06"
+                  },
+                  "tool:echo": {
+                    "description": "Echo a short supplied string. Use once for this validation.",
+                    "effect": {
+                      "kind": "read"
+                    },
+                    "executionRef": {
+                      "id": "dw.generated.tool",
+                      "version": "1c25e1c584ee2780f2fd72182d7cabd7e3ce985918175a01de13a8329d371433"
+                    },
+                    "inputSchema": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "text": {
+                          "maxLength": 16,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "text"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "echo",
+                    "outputSchema": {
+                      "type": "string"
+                    },
+                    "ref": {
+                      "id": "acceptance.echo",
+                      "version": "1"
+                    }
+                  }
+                },
+                "definition": {
+                  "capabilities": {},
+                  "context": [],
+                  "delegates": {},
+                  "instructions": "For this validation call echo exactly once with text pong, then return only its returned text. Do not call it again.",
+                  "limits": {
+                    "maxModelCalls": 2,
+                    "maxToolCallsPerRound": 1,
+                    "maxTranscriptBytes": 65536
+                  },
+                  "model": {
+                    "name": "deepseek-flash",
+                    "provider": "anthropic-messages"
+                  },
+                  "ref": {
+                    "id": "acceptance.anthropic-messages",
+                    "version": "1"
+                  },
+                  "strategy": {
+                    "id": "dw.agent.tool-loop",
+                    "version": "1"
+                  },
+                  "tools": [
+                    {
+                      "description": "Echo a short supplied string. Use once for this validation.",
+                      "effect": {
+                        "kind": "read"
+                      },
+                      "inputSchema": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "text": {
+                            "maxLength": 16,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "type": "object"
+                      },
+                      "name": "echo",
+                      "outputSchema": {
+                        "type": "string"
+                      },
+                      "ref": {
+                        "id": "acceptance.echo",
+                        "version": "1"
+                      }
+                    }
+                  ]
+                },
+                "policies": [
+                  {
+                    "config": null,
+                    "ref": {
+                      "id": "dw.generated.policy",
+                      "version": "6a25cffe6827a4c9793498dcbe3d86761aa8a89ffc88ec1d6da6e98f15998fc4"
+                    }
+                  }
+                ],
+                "sdk": "dw.agent/1"
+              },
+              "manifestDigest": "15e72291aea535d11a4e1dd01c008243d817a12586d41f29d8846781ec6e2a1e"
+            }
+          },
+          "wait": null,
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "text": "The echo tool returned: `pong`",
+                  "type": "text"
+                }
+              ],
+              "text": "The echo tool returned: `pong`",
+              "usage": {
+                "known": {
+                  "cachedInputTokens": 256,
+                  "inputTokens": 688,
+                  "outputTokens": 46,
+                  "totalTokens": 734
+                },
+                "missingUsageActions": 0,
+                "modelActions": 2
+              }
+            }
+          },
+          "cancelRequested": false,
+          "cancellation": null,
+          "blocked": null,
+          "limits": {
+            "maxDepth": 16,
+            "maxActions": 4,
+            "maxFrames": 6,
+            "maxExecutionsPerAction": 1,
+            "defaultWaitTimeoutMs": null
+          },
+          "rootActionCount": 4,
+          "frameCount": 5,
+          "createdAt": 1793970873374,
+          "updatedAt": 1793970880715,
+          "completedAt": 1793970880715
+        },
+        "outcome": {
+          "kind": "succeeded",
+          "value": {
+            "content": [
+              {
+                "text": "The echo tool returned: `pong`",
+                "type": "text"
+              }
+            ],
+            "text": "The echo tool returned: `pong`",
+            "usage": {
+              "known": {
+                "cachedInputTokens": 256,
+                "inputTokens": 688,
+                "outputTokens": 46,
+                "totalTokens": 734
+              },
+              "missingUsageActions": 0,
+              "modelActions": 2
+            }
+          }
+        }
+      },
+      "toolCalls": 1,
+      "modelActions": [
+        {
+          "id": "9f8b9539-795f-46e4-a3e0-f8d14c3c5cea",
+          "executionCount": 1,
+          "target": {
+            "id": "dw.generated.model",
+            "version": "d89e7d7aaee0d251201a368fdc58c6c64737259c6f4d4a0027eb505348c61439"
+          },
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "arguments": {
+                    "text": "pong"
+                  },
+                  "id": "call_00_LCIsHyTvdneWspD2o3o10184",
+                  "name": "echo",
+                  "type": "tool-call"
+                }
+              ],
+              "finish": "tool-calls",
+              "providerState": null,
+              "responseID": "b7f53707-c6b8-426e-b565-96662d6b0802",
+              "usage": {
+                "cachedInputTokens": 128,
+                "inputTokens": 318,
+                "outputTokens": 37,
+                "totalTokens": 355
+              }
+            }
+          },
+          "blocked": null
+        },
+        {
+          "id": "3786dcab-e049-473a-9e6e-40bc1596349f",
+          "executionCount": 1,
+          "target": {
+            "id": "dw.generated.model",
+            "version": "d89e7d7aaee0d251201a368fdc58c6c64737259c6f4d4a0027eb505348c61439"
+          },
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "content": [
+                {
+                  "text": "The echo tool returned: `pong`",
+                  "type": "text"
+                }
+              ],
+              "finish": "stop",
+              "providerState": null,
+              "responseID": "c31fd6a9-8c62-479d-885c-ed344260e391",
+              "usage": {
+                "cachedInputTokens": 128,
+                "inputTokens": 370,
+                "outputTokens": 9,
+                "totalTokens": 379
+              }
+            }
+          },
+          "blocked": null
+        }
+      ]
+    }
+  ]
+}

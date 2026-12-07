@@ -1,0 +1,22 @@
+✔ T10 revoked worker authorization during output policy await cannot run the validator (650.8339ms)
+✔ T10 unavailable output validation preserves the original side-effect report past its deadline (430.4788ms)
+✔ T10 revoked output validation preserves the original side-effect report past its deadline (357.6113ms)
+✔ T10 valid report losing its lease during validation preserves authority and effects (459.1698ms)
+✔ T10 invalid report losing its lease during validation preserves authority and effects (413.4053ms)
+✔ T10 rollback report losing its lease during validation preserves authority and effects (426.9382ms)
+✔ T10 cancel-race report losing its lease during validation preserves authority and effects (395.3629ms)
+✔ T10 epoch-race report losing its lease during validation preserves authority and effects (386.7415ms)
+T17_REPORT_EVIDENCE {"scenario":"success","requestKey":"report-success","runID":"a5a0cab2-52e4-45dc-a1c3-3d0fad88aa17","frameID":"dc6f53cd-82c7-4aa2-9bbf-df95ad0986bc","actionID":"7e589f11-4248-4a1f-b4fe-621667f7708b","attemptID":"10b42e71-5239-439b-9507-30773e547a79","observationID":"9ffd2a8f-e4e7-4744-8148-271783ccb53c","outcomeObservationID":"9ffd2a8f-e4e7-4744-8148-271783ccb53c","provider":{"requests":[{"sequence":1,"key":"7e589f11-4248-4a1f-b4fe-621667f7708b","value":"fixed","writerPID":62432,"reportedWriter":null,"observedProviderPID":62432}],"effects":[{"id":"1432db0b-6815-48ae-b896-c05deb6de4be","key":"7e589f11-4248-4a1f-b4fe-621667f7708b","value":"fixed","createdAt":1793267487098,"reportedWriter":null,"observedProviderPID":62432}]}}
+✔ T10 success report preserves observation, deduplicates and settles through SDK (677.4378ms)
+T17_REPORT_EVIDENCE {"scenario":"failure","requestKey":"report-failure","runID":"08990329-c93f-419d-ab4f-c1e9487b5b66","frameID":"08464dd1-7388-44ad-9930-cb07d5ba932d","actionID":"d6d34524-5215-4537-952a-90bdd1b84a93","attemptID":"cca3f59f-24e0-423b-97b0-137e6ec84b8c","observationID":"a2d6c6e0-84cd-4175-8fd1-fb707e553e17","outcomeObservationID":"a2d6c6e0-84cd-4175-8fd1-fb707e553e17","provider":{"requests":[{"sequence":1,"key":"d6d34524-5215-4537-952a-90bdd1b84a93","value":"fixed","writerPID":62432,"reportedWriter":null,"observedProviderPID":62432}],"effects":[{"id":"0fd2fe84-1208-404d-bedf-9fb7666a98c2","key":"d6d34524-5215-4537-952a-90bdd1b84a93","value":"fixed","createdAt":1793267487668,"reportedWriter":null,"observedProviderPID":62432}]}}
+✔ T10 failure report preserves observation, deduplicates and settles through SDK (477.4068ms)
+T17_REPORT_EVIDENCE {"scenario":"invalid-success","requestKey":"report-invalid-success","runID":"6de18363-3315-4bc1-8f10-e94bc6698cc9","frameID":"469550c8-68a8-413f-a03c-95826f07eb9e","actionID":"a66ba280-8f9d-47b1-bf50-9d03f1320a14","attemptID":"d551abf1-455f-4ac4-a54d-0d77fb40fa36","observationID":"168ed279-e787-4d07-bed6-de8cf4ce4aa8","outcomeObservationID":"168ed279-e787-4d07-bed6-de8cf4ce4aa8","provider":{"requests":[{"sequence":1,"key":"a66ba280-8f9d-47b1-bf50-9d03f1320a14","value":"fixed","writerPID":62432,"reportedWriter":null,"observedProviderPID":62432}],"effects":[{"id":"4cc84082-6b2f-44a6-9fd3-9ba087a1bc99","key":"a66ba280-8f9d-47b1-bf50-9d03f1320a14","value":"fixed","createdAt":1793267488189,"reportedWriter":null,"observedProviderPID":62432}]}}
+✔ T10 invalid-success report preserves observation, deduplicates and settles through SDK (562.3699ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6768.0292

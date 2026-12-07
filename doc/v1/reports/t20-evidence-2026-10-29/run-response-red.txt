@@ -1,0 +1,22 @@
+✖ T20 oversized Driver completion blocks without making the Run unqueryable and remains cancellable (206.9197ms)
+ℹ {"requestKey":"large-driver-completion","runID":"083698c4-d6a9-4103-aa39-b0e32c1a17dd","state":{"agent":{"id":"test.agent","version":"1"},"blocked":null,"cancelRequested":false,"cancellation":null,"completedAt":1793255615302,"config":null,"continuation":{"entry":"start","state":null},"createdAt":1793255615218,"frameCount":1,"id":"083698c4-d6a9-4103-aa39-b0e32c1a17dd","input":null,"lifecycle":"completed","limits":{"defaultWaitTimeoutMs":null,"maxActions":1000,"maxDepth":16,"maxExecutionsPerAction":3,"maxFrames":1000},"outcome":{"error":{"code":"FAIL","details":null,"message":"界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"},"kind":"failed"},"parentActionID":null,"revision":2,"rootActionCount":0,"rootID":"083698c4-d6a9-4103-aa39-b0e32c1a17dd","updatedAt":1793255615302,"wait":null},"runBytes":3648,"driverCalls":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 610.465
+
+✖ failing tests:
+
+test at harness\test\t20-run-response.test.ts:1:556
+✖ T20 oversized Driver completion blocks without making the Run unqueryable and remains cancellable (206.9197ms)
+  Error [HarnessError]: RPC response exceeds the published response limit
+      at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:264:44)
+      at IncomingMessage.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'LIMIT_EXCEEDED', message: 'RPC response exceeds the published response limit', disposition: 'rejected', details: null, retryAfterMs: null }
+  }

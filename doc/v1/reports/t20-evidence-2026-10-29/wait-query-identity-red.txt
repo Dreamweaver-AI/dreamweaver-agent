@@ -1,0 +1,33 @@
+✖ T20 wait history remains complete for a long administrator identity and request ID, including after restart (1056.4916ms)
+ℹ {"runID":"31158185-41ad-4de9-a180-a6ce3ff9a9fd","waitID":"9aa797bf-1ac9-4f5c-8ea9-16ee83e26224","eventBytes":6486,"maxResponseBytes":8000,"adminPrincipalBytes":2806,"facts":["f18e151a-648d-4580-89d1-931c9666bce1","fa001404-e7fa-44e7-93f1-5d757c927bc6","a8d29c2b-df12-40ac-b9e1-0460f6539cd0","9edb83c9-c9bc-4434-96a9-2422adf0511c","3009ec34-884d-4bb1-ae78-6aadfbd15da6","0669c93a-2abb-4510-bc73-32566b1ad4eb","8fd57a58-0e9f-4ceb-a53a-15ad7bdec91e","c13a5998-1957-4bd3-8057-703d91b73d01"]}
+ℹ {"adminQuery":"HarnessError: A single query record exceeds maxResponseBytes","longRequestIDQuery":"AssertionError [ERR_ASSERTION]: {\"code\":\"LIMIT_EXCEEDED\",\"details\":null,\"disposition\":\"rejected\",\"message\":\"A single query record exceeds maxResponseBytes\",\"retryAfterMs\":null}\n\nfalse !== true\n"}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1434.5883
+
+✖ failing tests:
+
+test at harness\test\t20-wait-query-identity.test.ts:1:668
+✖ T20 wait history remains complete for a long administrator identity and request ID, including after restart (1056.4916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'rejected'
+  - 'fulfilled'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-wait-query-identity.test.ts:72:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'rejected',
+    expected: 'fulfilled',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

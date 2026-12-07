@@ -1,0 +1,823 @@
+{
+  "scenario": "cancel-before-claim",
+  "topology": "Windows caller/origin; Linux coordinator, target, effect provider",
+  "request": {
+    "requestKey": "t23-cancel-before-claim",
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "value-cancel-before-claim",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "limits": {
+      "maxActions": 2,
+      "maxDepth": 1,
+      "maxFrames": 2
+    }
+  },
+  "receipt": {
+    "runID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "acceptedAt": 1793860992791,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    }
+  },
+  "remoteActionBefore": {
+    "id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+    "runID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "revision": 0,
+    "original": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-cancel-before-claim",
+      "config": {
+        "child": "fixed-1"
+      }
+    },
+    "request": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-cancel-before-claim",
+      "config": {
+        "child": "fixed-1"
+      },
+      "policies": []
+    },
+    "status": "accepted",
+    "latestAttempt": null,
+    "executionCount": 0,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": null,
+    "outcomeObservationID": null,
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+    "latestObservation": null,
+    "createdAt": 1793860993252,
+    "updatedAt": 1793860993252,
+    "settledAt": null
+  },
+  "heldDelivery": {
+    "event": "response.held",
+    "at": 1793860993375,
+    "sequence": 2,
+    "path": "/v1/node",
+    "method": "claim",
+    "requestID": "c16c6c14-139a-4662-aa13-0ec0179af2a3",
+    "nodeID": "t23-target",
+    "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+    "requestSHA256": "549d4aa1961578c1fbd473e7389c748c54bcca264c563611a9874c7018a42302",
+    "status": 200,
+    "responseSHA256": "4854d874ef79f840ddc54fab55a57ef1644cb3bb68950d3c59b96dcbd3cb5b38",
+    "returned": {
+      "binding": {
+        "domainID": "6c067237-338c-41b6-bb33-75198924a020",
+        "principalID": "t23-target-worker"
+      },
+      "ok": true,
+      "protocolVersion": "harness/1",
+      "requestID": "c16c6c14-139a-4662-aa13-0ec0179af2a3",
+      "result": {
+        "assignment": {
+          "agent": {
+            "id": "t23.child",
+            "version": "1"
+          },
+          "assignmentEpoch": 1,
+          "assignmentID": "940b5dba-e47c-4769-b497-18a549313fd2",
+          "deadlineAt": 1793861003364,
+          "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+          "jobID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+          "lease": {
+            "attemptID": null,
+            "attemptNumber": null,
+            "epoch": 1,
+            "expiresAt": 1793861003364,
+            "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+            "kind": "run",
+            "nodeID": "t23-target",
+            "subjectID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+            "workerPrincipalID": "t23-target-worker"
+          },
+          "leaseTTLms": 10000,
+          "nodeID": "t23-target",
+          "principalID": "t23-caller",
+          "runID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+          "start": true
+        }
+      }
+    }
+  },
+  "beforeCancel": {
+    "domain": [
+      {
+        "singleton": 1,
+        "domain_id": "6c067237-338c-41b6-bb33-75198924a020",
+        "protocol_version": "harness/1",
+        "coordinator_epoch": 1
+      }
+    ],
+    "commands": [
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-cancel-before-claim",
+        "operation": "submit",
+        "request_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-cancel-before-claim\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-cancel-before-claim\"}",
+        "fingerprint": "c13e51f559e6bec72acf254bd518fdbf1ba3e9187ab733fe99170a6f37f00618",
+        "status": "applied",
+        "result_json": "{\"acceptedAt\":1793860992791,\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"}",
+        "error_json": null,
+        "created_at": 1793860992694,
+        "updated_at": 1793860992791
+      }
+    ],
+    "runs": [
+      {
+        "id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "principal_id": "t23-caller",
+        "revision": 2,
+        "epoch": 3,
+        "frame_count": 1,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":null,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793860992791,\"frameCount\":1,\"id\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"input\":\"value-cancel-before-claim\",\"lifecycle\":\"suspended\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":null,\"revision\":2,\"rootActionCount\":1,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"updatedAt\":1793860993252,\"wait\":{\"actionKeys\":[\"child\"],\"deadlineAt\":null,\"id\":\"116c9ec7-00de-409d-9a50-c1c52fe68d38\",\"winner\":null}}",
+        "core_json": "{\"executionToken\":null,\"outcome\":null,\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"state\":\"suspended\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "parent_action_id": null,
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      },
+      {
+        "id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "principal_id": "t23-caller",
+        "revision": 0,
+        "epoch": 1,
+        "frame_count": 0,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":null,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"start\",\"state\":null},\"createdAt\":1793860993252,\"frameCount\":0,\"id\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"input\":\"value-cancel-before-claim\",\"lifecycle\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":\"4874a08f-7bc4-422c-944b-09d856fa294a\",\"revision\":0,\"rootActionCount\":1,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"updatedAt\":1793860993252,\"wait\":null}",
+        "core_json": null,
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "parent_action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      }
+    ],
+    "actions": [
+      {
+        "creation_sequence": 1,
+        "id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "run_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "action_key": "child",
+        "revision": 0,
+        "epoch": 0,
+        "request_json": "{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}",
+        "outcome_json": null,
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793860993252,\"executionCount\":0,\"id\":\"4874a08f-7bc4-422c-944b-09d856fa294a\",\"latestAttempt\":null,\"latestObservation\":null,\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"outcome\":null,\"outcomeObservationID\":null,\"recheckRequested\":false,\"remoteRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"request\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"revision\":0,\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"settledAt\":null,\"status\":\"accepted\",\"updatedAt\":1793860993252}",
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      }
+    ],
+    "frames": [
+      {
+        "id": "b9ccf695-d4a4-47a4-b505-693f62971be8",
+        "run_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"b9ccf695-d4a4-47a4-b505-693f62971be8\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"input\":\"value-cancel-before-claim\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      }
+    ],
+    "facts": [],
+    "frame_facts": [],
+    "remote_run_links": [
+      {
+        "action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "child_run_id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6"
+      }
+    ],
+    "business_attempts": [],
+    "business_leases": [
+      {
+        "kind": "run",
+        "subject_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "epoch": 3,
+        "node_id": "t23-origin",
+        "worker_principal_id": "t23-origin-worker",
+        "incarnation": "9aad8965-38e2-49aa-bcb3-85fee79ece7f",
+        "expires_at": 1793861003199,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "run",
+        "subject_id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "epoch": 1,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+        "expires_at": 1793861003364,
+        "released": 0,
+        "attempt_id": null,
+        "attempt_number": null
+      }
+    ],
+    "action_reports": [],
+    "action_observations": [],
+    "prepare_rounds": [
+      {
+        "id": "59b838cb-ec40-46dc-96ff-912477bcc974",
+        "owner_kind": "command",
+        "owner_id": "submit:[\"t23-caller\",\"t23-cancel-before-claim\"]",
+        "principal_id": "t23-caller",
+        "phase": "input",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793860992694,
+        "deadline_at": 1793861004694,
+        "state": "accepted"
+      },
+      {
+        "id": "e566c25d-4ddb-4cd9-980e-6a0140656dd1",
+        "owner_kind": "frame",
+        "owner_id": "b9ccf695-d4a4-47a4-b505-693f62971be8",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793860993049,
+        "deadline_at": 1793861005049,
+        "state": "accepted"
+      }
+    ],
+    "validation_jobs": [
+      {
+        "id": "0e53b8ff-f73d-44d1-97e7-19932ce7a81c",
+        "round_id": "59b838cb-ec40-46dc-96ff-912477bcc974",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"pointerRevision\":null,\"request\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-cancel-before-claim\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-cancel-before-claim\"}},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"input\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"value-cancel-before-claim\"}",
+        "state": "accepted",
+        "assignment_id": "831ac9c9-794d-4eb7-8917-2578e04906a3",
+        "assignment_epoch": 1,
+        "node_incarnation": "9aad8965-38e2-49aa-bcb3-85fee79ece7f",
+        "assignment_deadline_at": 1793861002747,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "80e29c9e-fbfa-43b7-841f-9f15107dd2f2",
+        "round_id": "e566c25d-4ddb-4cd9-980e-6a0140656dd1",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"child\"]}},\"domainID\":\"6c067237-338c-41b6-bb33-75198924a020\",\"frameID\":\"b9ccf695-d4a4-47a4-b505-693f62971be8\",\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[],\"prepared\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"value-cancel-before-claim\"}",
+        "state": "accepted",
+        "assignment_id": "ba9427d3-2c8b-421a-8718-59a8389e3708",
+        "assignment_epoch": 1,
+        "node_incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+        "assignment_deadline_at": 1793861003085,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      }
+    ]
+  },
+  "cancel": {
+    "id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "rootID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "parentActionID": null,
+    "revision": 3,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "value-cancel-before-claim",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "lifecycle": "suspended",
+    "continuation": {
+      "entry": "child",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": {
+      "id": "116c9ec7-00de-409d-9a50-c1c52fe68d38",
+      "actionKeys": [
+        "child"
+      ],
+      "deadlineAt": null,
+      "winner": null
+    },
+    "outcome": null,
+    "cancelRequested": true,
+    "cancellation": {
+      "source": "client",
+      "reason": "parent cancellation committed first",
+      "requestedAt": 1793860993429
+    },
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 1,
+    "createdAt": 1793860992791,
+    "updatedAt": 1793860993429,
+    "completedAt": null
+  },
+  "completedClaimBarrier": {
+    "event": "claim-completed",
+    "at": 1793860993681,
+    "token": "c94f457be78e4079a2eca291ea89689a",
+    "params": {
+      "nodeID": "t23-target",
+      "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+      "claimRequestID": "17b68efb-5006-4d65-b362-2c9a1163e965",
+      "validationAvailable": true,
+      "runAvailable": true,
+      "actionAvailable": true
+    },
+    "value": {
+      "assignment": null
+    }
+  },
+  "root": {
+    "id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "rootID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "parentActionID": null,
+    "revision": 4,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "value-cancel-before-claim",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "child",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": {
+      "id": "116c9ec7-00de-409d-9a50-c1c52fe68d38",
+      "actionKeys": [
+        "child"
+      ],
+      "deadlineAt": null,
+      "winner": null
+    },
+    "outcome": {
+      "kind": "cancelled",
+      "reason": "parent cancellation committed first"
+    },
+    "cancelRequested": true,
+    "cancellation": {
+      "source": "client",
+      "reason": "parent cancellation committed first",
+      "requestedAt": 1793860993429
+    },
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 1,
+    "createdAt": 1793860992791,
+    "updatedAt": 1793860993462,
+    "completedAt": 1793860993462
+  },
+  "remoteAction": {
+    "id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+    "runID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "revision": 2,
+    "original": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-cancel-before-claim",
+      "config": {
+        "child": "fixed-1"
+      }
+    },
+    "request": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-cancel-before-claim",
+      "config": {
+        "child": "fixed-1"
+      },
+      "policies": []
+    },
+    "status": "settled",
+    "latestAttempt": null,
+    "executionCount": 0,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": {
+      "kind": "cancelled",
+      "reason": "parent cancellation committed first"
+    },
+    "outcomeObservationID": null,
+    "cancelRequested": true,
+    "cancellation": {
+      "source": "parent",
+      "reason": "parent cancellation committed first",
+      "requestedAt": 1793860993429
+    },
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+    "latestObservation": {
+      "id": "trusted:c7f4b3bfcf8da8045a3dc28fe3019aef4efdd001e9e6008bbafc3084705504ae",
+      "attemptID": null,
+      "source": "remote",
+      "observedAt": 1793860993566,
+      "result": {
+        "kind": "cancelled",
+        "reason": "parent cancellation committed first"
+      },
+      "evidence": {
+        "childRunID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "operationID": "ac1ede64-6816-423d-99de-5b7c07faa5a4"
+      },
+      "validationError": null,
+      "measurements": [],
+      "reported": {
+        "evidence": {
+          "childRunID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+          "operationID": "ac1ede64-6816-423d-99de-5b7c07faa5a4"
+        },
+        "measurements": [],
+        "payload": {
+          "kind": "cancelled",
+          "reason": "parent cancellation committed first"
+        }
+      },
+      "validated": true,
+      "acceptedAsOutcome": false
+    },
+    "createdAt": 1793860993252,
+    "updatedAt": 1793860993566,
+    "settledAt": 1793860993481
+  },
+  "child": {
+    "id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+    "rootID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+    "parentActionID": "4874a08f-7bc4-422c-944b-09d856fa294a",
+    "revision": 2,
+    "agent": {
+      "id": "t23.child",
+      "version": "1"
+    },
+    "input": "value-cancel-before-claim",
+    "config": {
+      "child": "fixed-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "start",
+      "state": null
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "cancelled",
+      "reason": "parent cancellation committed first"
+    },
+    "cancelRequested": true,
+    "cancellation": {
+      "source": "parent",
+      "reason": "parent cancellation committed first",
+      "requestedAt": 1793860993429
+    },
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 0,
+    "createdAt": 1793860993252,
+    "updatedAt": 1793860993566,
+    "completedAt": 1793860993566
+  },
+  "state": {
+    "domain": [
+      {
+        "singleton": 1,
+        "domain_id": "6c067237-338c-41b6-bb33-75198924a020",
+        "protocol_version": "harness/1",
+        "coordinator_epoch": 1
+      }
+    ],
+    "commands": [
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-cancel-before-claim",
+        "operation": "submit",
+        "request_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-cancel-before-claim\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-cancel-before-claim\"}",
+        "fingerprint": "c13e51f559e6bec72acf254bd518fdbf1ba3e9187ab733fe99170a6f37f00618",
+        "status": "applied",
+        "result_json": "{\"acceptedAt\":1793860992791,\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"}",
+        "error_json": null,
+        "created_at": 1793860992694,
+        "updated_at": 1793860992791
+      },
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-cancel-cancel-before-claim",
+        "operation": "cancel",
+        "request_json": "{\"reason\":\"parent cancellation committed first\",\"requestKey\":\"t23-cancel-cancel-before-claim\",\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"}",
+        "fingerprint": "7a58fe97530d4a1c7f184e8c626099dd35485f617bfaabe6a545ac23efc68f33",
+        "status": "applied",
+        "result_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":true,\"cancellation\":{\"reason\":\"parent cancellation committed first\",\"requestedAt\":1793860993429,\"source\":\"client\"},\"completedAt\":null,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793860992791,\"frameCount\":1,\"id\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"input\":\"value-cancel-before-claim\",\"lifecycle\":\"suspended\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":null,\"revision\":3,\"rootActionCount\":1,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"updatedAt\":1793860993429,\"wait\":{\"actionKeys\":[\"child\"],\"deadlineAt\":null,\"id\":\"116c9ec7-00de-409d-9a50-c1c52fe68d38\",\"winner\":null}}",
+        "error_json": null,
+        "created_at": 1793860993429,
+        "updated_at": 1793860993429
+      }
+    ],
+    "runs": [
+      {
+        "id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "principal_id": "t23-caller",
+        "revision": 4,
+        "epoch": 3,
+        "frame_count": 1,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":true,\"cancellation\":{\"reason\":\"parent cancellation committed first\",\"requestedAt\":1793860993429,\"source\":\"client\"},\"completedAt\":1793860993462,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793860992791,\"frameCount\":1,\"id\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"input\":\"value-cancel-before-claim\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"},\"parentActionID\":null,\"revision\":4,\"rootActionCount\":1,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"updatedAt\":1793860993462,\"wait\":{\"actionKeys\":[\"child\"],\"deadlineAt\":null,\"id\":\"116c9ec7-00de-409d-9a50-c1c52fe68d38\",\"winner\":null}}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"cancelled\",\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 1,
+        "business_terminal": 1,
+        "parent_action_id": null,
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      },
+      {
+        "id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "principal_id": "t23-caller",
+        "revision": 2,
+        "epoch": 1,
+        "frame_count": 0,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":true,\"cancellation\":{\"reason\":\"parent cancellation committed first\",\"requestedAt\":1793860993429,\"source\":\"parent\"},\"completedAt\":1793860993566,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"start\",\"state\":null},\"createdAt\":1793860993252,\"frameCount\":0,\"id\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"input\":\"value-cancel-before-claim\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"},\"parentActionID\":\"4874a08f-7bc4-422c-944b-09d856fa294a\",\"revision\":2,\"rootActionCount\":1,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"updatedAt\":1793860993566,\"wait\":null}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"cancelled\",\"runID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 1,
+        "business_terminal": 1,
+        "parent_action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      }
+    ],
+    "actions": [
+      {
+        "creation_sequence": 1,
+        "id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "run_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "action_key": "child",
+        "revision": 2,
+        "epoch": 0,
+        "request_json": "{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}",
+        "outcome_json": "{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"}",
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":true,\"cancellation\":{\"reason\":\"parent cancellation committed first\",\"requestedAt\":1793860993429,\"source\":\"parent\"},\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793860993252,\"executionCount\":0,\"id\":\"4874a08f-7bc4-422c-944b-09d856fa294a\",\"latestAttempt\":null,\"latestObservation\":{\"acceptedAsOutcome\":false,\"attemptID\":null,\"evidence\":{\"childRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"operationID\":\"ac1ede64-6816-423d-99de-5b7c07faa5a4\"},\"id\":\"trusted:c7f4b3bfcf8da8045a3dc28fe3019aef4efdd001e9e6008bbafc3084705504ae\",\"measurements\":[],\"observedAt\":1793860993566,\"reported\":{\"evidence\":{\"childRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"operationID\":\"ac1ede64-6816-423d-99de-5b7c07faa5a4\"},\"measurements\":[],\"payload\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"}},\"result\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null},\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"outcome\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"},\"outcomeObservationID\":null,\"recheckRequested\":false,\"remoteRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"request\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"revision\":2,\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"settledAt\":1793860993481,\"status\":\"settled\",\"updatedAt\":1793860993566}",
+        "business_cancelled": 1,
+        "business_terminal": 1,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      }
+    ],
+    "frames": [
+      {
+        "id": "b9ccf695-d4a4-47a4-b505-693f62971be8",
+        "run_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"b9ccf695-d4a4-47a4-b505-693f62971be8\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"input\":\"value-cancel-before-claim\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      }
+    ],
+    "facts": [
+      {
+        "id": "0365c30a-b1b2-44e4-8115-61cddaeceb6e",
+        "run_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "outcome_json": "{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"}",
+        "outcome_projection_id": null
+      }
+    ],
+    "frame_facts": [],
+    "remote_run_links": [
+      {
+        "action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "child_run_id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6"
+      }
+    ],
+    "business_attempts": [],
+    "business_leases": [
+      {
+        "kind": "run",
+        "subject_id": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+        "epoch": 3,
+        "node_id": "t23-origin",
+        "worker_principal_id": "t23-origin-worker",
+        "incarnation": "9aad8965-38e2-49aa-bcb3-85fee79ece7f",
+        "expires_at": 1793861003199,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "run",
+        "subject_id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "epoch": 1,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+        "expires_at": 1793861003364,
+        "released": 0,
+        "attempt_id": null,
+        "attempt_number": null
+      }
+    ],
+    "action_reports": [],
+    "action_observations": [
+      {
+        "sequence": 1,
+        "id": "trusted:c7f4b3bfcf8da8045a3dc28fe3019aef4efdd001e9e6008bbafc3084705504ae",
+        "action_id": "4874a08f-7bc4-422c-944b-09d856fa294a",
+        "attempt_id": null,
+        "source": "remote",
+        "source_id": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+        "snapshot_json": "{\"acceptedAsOutcome\":false,\"attemptID\":null,\"evidence\":{\"childRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"operationID\":\"ac1ede64-6816-423d-99de-5b7c07faa5a4\"},\"id\":\"trusted:c7f4b3bfcf8da8045a3dc28fe3019aef4efdd001e9e6008bbafc3084705504ae\",\"measurements\":[],\"observedAt\":1793860993566,\"reported\":{\"evidence\":{\"childRunID\":\"d8573fa0-9f18-4e9b-90c0-f716bbcae5b6\",\"operationID\":\"ac1ede64-6816-423d-99de-5b7c07faa5a4\"},\"measurements\":[],\"payload\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"}},\"result\":{\"kind\":\"cancelled\",\"reason\":\"parent cancellation committed first\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null}",
+        "snapshot_projection_id": null
+      }
+    ],
+    "prepare_rounds": [
+      {
+        "id": "59b838cb-ec40-46dc-96ff-912477bcc974",
+        "owner_kind": "command",
+        "owner_id": "submit:[\"t23-caller\",\"t23-cancel-before-claim\"]",
+        "principal_id": "t23-caller",
+        "phase": "input",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793860992694,
+        "deadline_at": 1793861004694,
+        "state": "accepted"
+      },
+      {
+        "id": "e566c25d-4ddb-4cd9-980e-6a0140656dd1",
+        "owner_kind": "frame",
+        "owner_id": "b9ccf695-d4a4-47a4-b505-693f62971be8",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793860993049,
+        "deadline_at": 1793861005049,
+        "state": "accepted"
+      }
+    ],
+    "validation_jobs": [
+      {
+        "id": "0e53b8ff-f73d-44d1-97e7-19932ce7a81c",
+        "round_id": "59b838cb-ec40-46dc-96ff-912477bcc974",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"pointerRevision\":null,\"request\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-cancel-before-claim\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-cancel-before-claim\"}},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"input\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"value-cancel-before-claim\"}",
+        "state": "accepted",
+        "assignment_id": "831ac9c9-794d-4eb7-8917-2578e04906a3",
+        "assignment_epoch": 1,
+        "node_incarnation": "9aad8965-38e2-49aa-bcb3-85fee79ece7f",
+        "assignment_deadline_at": 1793861002747,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "80e29c9e-fbfa-43b7-841f-9f15107dd2f2",
+        "round_id": "e566c25d-4ddb-4cd9-980e-6a0140656dd1",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"child\"]}},\"domainID\":\"6c067237-338c-41b6-bb33-75198924a020\",\"frameID\":\"b9ccf695-d4a4-47a4-b505-693f62971be8\",\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[],\"prepared\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-cancel-before-claim\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"rootID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\",\"runID\":\"a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"value-cancel-before-claim\"}",
+        "state": "accepted",
+        "assignment_id": "ba9427d3-2c8b-421a-8718-59a8389e3708",
+        "assignment_epoch": 1,
+        "node_incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+        "assignment_deadline_at": 1793861003085,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      }
+    ]
+  },
+  "provider": {
+    "requests": [],
+    "effects": []
+  },
+  "targetTraffic": [
+    {
+      "sequence": 1,
+      "at": 1793860992666,
+      "event": "fault.armed",
+      "mode": "hold-response",
+      "method": "claim",
+      "assignment": "run",
+      "targetID": "t23.child",
+      "hits": 1,
+      "delayMs": 18000
+    },
+    {
+      "sequence": 2,
+      "at": 1793860993375,
+      "event": "response.held",
+      "path": "/v1/node",
+      "method": "claim",
+      "requestID": "c16c6c14-139a-4662-aa13-0ec0179af2a3",
+      "nodeID": "t23-target",
+      "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+      "requestSHA256": "549d4aa1961578c1fbd473e7389c748c54bcca264c563611a9874c7018a42302",
+      "status": 200,
+      "responseSHA256": "4854d874ef79f840ddc54fab55a57ef1644cb3bb68950d3c59b96dcbd3cb5b38",
+      "returned": {
+        "binding": {
+          "domainID": "6c067237-338c-41b6-bb33-75198924a020",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "c16c6c14-139a-4662-aa13-0ec0179af2a3",
+        "result": {
+          "assignment": {
+            "agent": {
+              "id": "t23.child",
+              "version": "1"
+            },
+            "assignmentEpoch": 1,
+            "assignmentID": "940b5dba-e47c-4769-b497-18a549313fd2",
+            "deadlineAt": 1793861003364,
+            "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+            "jobID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+            "lease": {
+              "attemptID": null,
+              "attemptNumber": null,
+              "epoch": 1,
+              "expiresAt": 1793861003364,
+              "incarnation": "b066a026-ebea-42e2-b112-b0fc3f643b96",
+              "kind": "run",
+              "nodeID": "t23-target",
+              "subjectID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+              "workerPrincipalID": "t23-target-worker"
+            },
+            "leaseTTLms": 10000,
+            "nodeID": "t23-target",
+            "principalID": "t23-caller",
+            "runID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+            "start": true
+          }
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "at": 1793860993628,
+      "event": "gate.released",
+      "stage": "response"
+    }
+  ],
+  "effectTraffic": [],
+  "passed": true
+}

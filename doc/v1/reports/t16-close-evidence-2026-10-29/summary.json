@@ -1,0 +1,23 @@
+{
+  "hashes": {
+    "harness/src/execution/run.ts": "87a993fb4f3607e3de1c84f8abeef83586e2651e060d17f5435cd09fc08c0236",
+    "harness/src/capacity/node.ts": "26a4f574c79daf0fc6362e52bc04d7501969770cd87daa69b94c873acf7daef3"
+  },
+  "results": [
+    {
+      "name": "ignore-control-before-state",
+      "baselineExit": 0,
+      "mutantExit": 1
+    },
+    {
+      "name": "absence-means-retry",
+      "baselineExit": 0,
+      "mutantExit": 1
+    },
+    {
+      "name": "abort-means-retry",
+      "baselineExit": 0,
+      "mutantExit": 1
+    }
+  ]
+}

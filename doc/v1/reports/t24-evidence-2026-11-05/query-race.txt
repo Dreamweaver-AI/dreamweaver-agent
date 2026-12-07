@@ -1,0 +1,10 @@
+✔ T24 run revision changes during asynchronous query remain retryable (111.4177ms)
+✔ T24 action revision changes during asynchronous query remain retryable (119.1015ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 663.8006

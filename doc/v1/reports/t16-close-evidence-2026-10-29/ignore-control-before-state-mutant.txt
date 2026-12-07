@@ -1,0 +1,25 @@
+✖ T16 live cancel.control_arm before-state-mismatch COMMIT in initial Run (254.2134ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 842.7885
+
+✖ failing tests:
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:654
+✖ T16 live cancel.control_arm before-state-mismatch COMMIT in initial Run (254.2134ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t16-close-mutations-a2045471-0d63-4862-861e-91f2d760b1c1\ignore-control-before-state\harness\test\t16-control-storage-unknown.test.ts:71:13)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

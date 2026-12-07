@@ -1,0 +1,18 @@
+{"command": ["C:\\nvm4w\\nodejs\\node.EXE", "--import", "tsx", "--test", "--test-concurrency=1", "--test-name-pattern=missing the fixed Agent Action policy|target claiming after parent cancellation|T19 temporary network partition|T19 partitioned old executor", "harness/test/t13-missing-policy.test.ts", "harness/test/t14-cleanup-process.test.ts", "harness/test/t19-network-reconnect.test.ts"], "cwd": "C:\\Dev\\dreamWeaver\\package"}
+✔ T13 a replacement node missing the fixed Agent Action policy blocks before Driver execution (947.7493ms)
+✔ T14 a target claiming after parent cancellation never starts the original child or a replacement (889.0619ms)
+ℹ {"rootID":"f5e1cceb-5d7d-4f58-a63f-fbb2b588813d","actionID":"fc087dca-4a1d-491e-9594-c9d8aca37926","childRunID":"71341200-eca2-4351-a532-36ccb11d57d0","heldClaims":1,"claimHighWater":62,"driverCalls":0,"providerRequests":0,"cancellation":{"source":"parent","reason":"first parent cause","requestedAt":1000}}
+✔ T19 temporary network partition requires authorized renewal before the same Action resumes (1431.5564ms)
+ℹ {"scenario":"reconnect","runID":"8ff2a8b6-0e69-4c59-89a3-2c40403ca587","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96","epoch":1,"checkpoint":{"revision":1,"value":{"resumed":true}},"provider":{"requests":[{"sequence":1,"key":"3676de54-81f3-4151-bdc4-094e6c9d9268","value":"once","writerPID":2668,"reportedWriter":{"attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96","epoch":1,"pid":2668},"observedProviderPID":2668}],"effects":[{"id":"05fa59e5-6a26-4ee6-b911-52b4cc4e2323","key":"3676de54-81f3-4151-bdc4-094e6c9d9268","value":"once","createdAt":1793860061745,"reportedWriter":{"attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96","epoch":1,"pid":2668},"observedProviderPID":2668}]},"traffic":[{"method":"verifyLease","state":"forwarded","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96"},{"method":"verifyLease","state":"forwarded","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96"},{"method":"verifyLease","state":"forwarded","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96"},{"method":"claim","state":"dropped"},{"method":"renewLease","state":"forwarded","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96"},{"method":"verifyLease","state":"forwarded","actionID":"3676de54-81f3-4151-bdc4-094e6c9d9268","attemptID":"156eb9f8-9b68-49f9-bc33-60fee4c22a96"}]}
+✔ T19 partitioned old executor cannot revive after lease expiry and replacement (1032.1952ms)
+ℹ {"scenario":"replacement","runID":"5172d13b-b17c-4311-950f-2c15fae16398","actionID":"51c2c03c-3a76-433e-91cb-2fd533410027","oldAttemptID":"924309a8-4b1c-4def-8a72-a0b3015d8703","newAttemptID":"f899ec6e-0c4d-4a6c-8bb2-55239ff596b7","oldEpoch":1,"oldAuthority":null,"rejectedVerify":"EXECUTION_FENCED","rejectedRenew":"EXECUTION_FENCED","partitionedCalls":10,"provider":{"requests":[{"sequence":1,"key":"51c2c03c-3a76-433e-91cb-2fd533410027","value":"once","writerPID":2668,"reportedWriter":{"attemptID":"924309a8-4b1c-4def-8a72-a0b3015d8703","epoch":1,"pid":2668},"observedProviderPID":2668}],"effects":[{"id":"af67f19c-bed4-43a8-8332-267bdbe68f9b","key":"51c2c03c-3a76-433e-91cb-2fd533410027","value":"once","createdAt":1793860063032,"reportedWriter":{"attemptID":"924309a8-4b1c-4def-8a72-a0b3015d8703","epoch":1,"pid":2668},"observedProviderPID":2668}]}}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6507.5127
+
+{"exit": 0, "elapsed": 6.6059675216674805}

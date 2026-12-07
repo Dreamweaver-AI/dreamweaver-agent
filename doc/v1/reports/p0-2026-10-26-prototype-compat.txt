@@ -1,0 +1,21 @@
+﻿✔ SIGKILL after the first file rename recovers resource evidence without repeating that edit (1049.1044ms)
+✔ SIGKILL after external effect: query reuses real provider receipt (930.2884ms)
+✔ SIGKILL after external effect: opaque provider requires reconciliation (805.8336ms)
+✔ SIGKILL of the coordinator preserves accepted requests and durable continuation (678.7284ms)
+✔ admission is durable and repeated root requests cannot change their input (26.5876ms)
+✔ accepted Action survives before dispatch and a completed Action is never dispatched again (39.1733ms)
+✔ timeout wins once; later results are recorded without overwriting the terminal Run (37.5626ms)
+✔ a committed result wins the wait even when timeout processing runs afterward (33.3945ms)
+✔ an early fact remains available for a later continuation waiting for that Action (37.5079ms)
+✔ Cancel delivered before Invoke leaves a durable tombstone and no receiving Run (29.1062ms)
+✔ parent cancellation outbox survives the parent and cancels an already accepted child (34.0284ms)
+✔ recursive Agent IDs use independent Runs and terminate at the shared finite budget (43.4908ms)
+✔ version adoption changes defaults and rollback without mutating admitted Action versions (24.5186ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3781.652

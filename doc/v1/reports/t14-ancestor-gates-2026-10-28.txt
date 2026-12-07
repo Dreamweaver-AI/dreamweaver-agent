@@ -1,0 +1,10 @@
+✔ T14 ancestor barrier fences real grandchild lease, checkpoint and dispatch before propagation (96.1048ms)
+ℹ ancestor gate evidence: {"runIDs":["root","child","grand"],"actionID":"effect","attemptID":"075cde6b-73dc-4a2a-869c-be21558ca86a","barrierID":"root-cancel","providerRequests":0}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 405.4161

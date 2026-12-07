@@ -1,0 +1,63 @@
+{
+  "name": "@dreamweaver_ai/agent",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent SDK for defining, running and calling durable agents with a built-in Harness runtime",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/agent/src/index.d.ts",
+      "import": "./dist/agent/src/index.js"
+    },
+    "./harness": {
+      "types": "./dist/harness/src/index.d.ts",
+      "import": "./dist/harness/src/index.js"
+    },
+    "./model": {
+      "types": "./dist/capacities/model/index.d.ts",
+      "import": "./dist/capacities/model/index.js"
+    },
+    "./app": {
+      "types": "./dist/agent/src/app/index.d.ts",
+      "import": "./dist/agent/src/app/index.js"
+    },
+    "./runtime": {
+      "types": "./dist/harness/src/runtime.d.ts",
+      "import": "./dist/harness/src/runtime.js"
+    }
+  },
+  "files": [
+    "dist",
+    "THIRD_PARTY_NOTICES.md",
+    "examples/agent/minimal.mjs",
+    "examples/agent/echo-agent.mjs",
+    "examples/agent/manual-runtime.mjs",
+    "templates/agent-app"
+  ],
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('core/package.json', 'dist/core/package.json')\"",
+    "prepack": "npm run build",
+    "example:agent": "npm run build && node examples/agent/minimal.mjs",
+    "typecheck": "npm run build && tsc -p tsconfig.json && tsc -p harness/test/consumer/tsconfig.json",
+    "test": "node --import tsx --test --test-concurrency=2 --test-timeout=120000 harness/test/*.test.ts",
+    "test:core": "node --import tsx --test --test-timeout=120000 core/test/*.test.ts core/test/realSimulation/*.test.ts",
+    "check": "node ./harness/scripts/check.mjs",
+    "test:agent": "node --import tsx --test --test-concurrency=1 --test-timeout=120000 agent/test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "6.0.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.6.0",
+    "ajv": "8.20.0",
+    "openai": "7.53.0"
+  }
+}

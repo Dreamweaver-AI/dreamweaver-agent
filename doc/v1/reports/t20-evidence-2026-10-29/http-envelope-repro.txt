@@ -1,0 +1,10 @@
+T20_HTTP_ENVELOPE_REPRO {"requestKey":"oversized-request-id","requestIDBytes":3000,"maxResponseBytes":2500,"runID":"6df035ba-ad26-4d4e-82e4-90afe0ba47b2","commandStatus":"applied","responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 reproduction: an oversized HTTP requestID can hide a committed submit receipt (258.5525ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 606.7754

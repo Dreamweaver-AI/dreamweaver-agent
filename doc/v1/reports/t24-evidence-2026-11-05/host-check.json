@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "at": "2026-11-05T07:31:35.376Z",
+  "pid": 32880,
+  "ready": {
+    "state": "ready",
+    "endpoint": "http://127.0.0.1:61199"
+  },
+  "inspection": {
+    "scope": "none",
+    "nextStep": "none",
+    "storage": {
+      "authority": "current",
+      "coordinatorEpoch": 1,
+      "frozen": false,
+      "pendingOperation": null
+    },
+    "execution": {
+      "inFlightRunIDs": [],
+      "quarantinedRunIDs": [],
+      "unknownOperations": [],
+      "haltReason": null,
+      "pausedOperationID": null
+    }
+  },
+  "code": 0,
+  "signal": null,
+  "markerHits": []
+}

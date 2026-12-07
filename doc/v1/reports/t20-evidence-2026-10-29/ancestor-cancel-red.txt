@@ -1,0 +1,30 @@
+✖ T20 ancestor cancellation must not make descendant Actions unreadable (1346.5944ms)
+ℹ {"requestKey":"ancestor-size-cancel","runID":"66a2f22c-df5c-4116-a084-c8b73ecd9487","childRunID":"d22a28cb-1a09-4a17-8e2c-38d3690f5ee3","childActionID":"547b51c6-d3b6-4a7b-a7ed-3407dc24fa9b","grandRunID":"ce169203-7a3f-41d3-bdf3-9a62122413a1","accepted":true,"descendantQuery":{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"rejected","details":null,"retryAfterMs":null}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1716.8932
+
+✖ failing tests:
+
+test at harness\test\t20-ancestor-cancel-size.test.ts:1:569
+✖ T20 ancestor cancellation must not make descendant Actions unreadable (1346.5944ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(error instanceof HarnessError && error.info.code === "LIMIT_EXCEEDED" && error.info.disposition === "rejected")
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-ancestor-cancel-size.test.ts:44:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

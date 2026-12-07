@@ -1,0 +1,1268 @@
+{
+  "baseline": "8b1352888e010b58ce57ee983cf6b0d38fb32b6f",
+  "sdkSHA256": "ed6968ad8baf4156bbccaf2b989c0f5ea89a9d6d66f52b415208d094942caa2c",
+  "timezone": "Asia/Shanghai",
+  "cases": {
+    "cancel-before-claim": {
+      "source": ".artifacts/t23-real-matrix-2026-11-05/cancel-before-claim",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144304-20746563/cancel-before-claim",
+      "requestKey": "t23-cancel-before-claim",
+      "rootRunID": "a279b9dd-13b6-41cf-a9ac-dc0924ba7e0d",
+      "parentActionID": "4874a08f-7bc4-422c-944b-09d856fa294a",
+      "childRunID": "d8573fa0-9f18-4e9b-90c0-f716bbcae5b6",
+      "capacityActionIDs": [],
+      "attempts": [],
+      "providerRequests": 0,
+      "actualEffects": 0,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4567,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:34735",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4575,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:44073",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144304-20746563/cancel-before-claim/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 53124,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:63569",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4583,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:41933",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4591,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:39205",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4599,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 25700,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 20808,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "6c067237-338c-41b6-bb33-75198924a020",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 51956,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "6c067237-338c-41b6-bb33-75198924a020",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "cancel-late": {
+      "source": ".artifacts/t23-real-matrix-2026-11-05/cancel-late",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144304-20746563/cancel-late",
+      "requestKey": "t23-cancel-late",
+      "rootRunID": "4511a49f-5cc2-4a73-a7dd-633dbeed27f3",
+      "parentActionID": "5e5fe4e4-5a9b-496b-a440-aeadc89d70bf",
+      "childRunID": "c99c10f7-502a-4594-a5cb-28de1f948968",
+      "capacityActionIDs": [
+        "1402b2ea-7f90-4ee6-a17c-27fb35524f29"
+      ],
+      "attempts": [
+        {
+          "id": "36224839-1ee3-4191-a2b2-1b221632e922",
+          "action_id": "1402b2ea-7f90-4ee6-a17c-27fb35524f29",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-target",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "3151e432-7760-449e-b9fe-97f47f67966f",
+          "started_at": 1793860997930
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4608,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:33295",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4616,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:34683",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144304-20746563/cancel-late/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 55752,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:51319",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4624,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:33387",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4632,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:39597",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4640,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 51148,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 48220,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "fc19282c-5d28-4974-b656-f31b15ed8095",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 56024,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "fc19282c-5d28-4974-b656-f31b15ed8095",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "partition-valid": {
+      "source": ".artifacts/t23-real-matrix-2026-11-05/partition-valid",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144304-20746563/partition-valid",
+      "requestKey": "t23-partition-valid",
+      "rootRunID": "5e12ce01-4105-4833-8beb-3dbc90ed3e05",
+      "parentActionID": "ded0c8eb-54d5-40e6-97d3-adf8ec6db0b1",
+      "childRunID": "9c77f290-b813-4a2a-9cb3-4fb5be5f7fec",
+      "capacityActionIDs": [
+        "7c87d947-0cf3-4424-aa88-72e6cfa4ee0c"
+      ],
+      "attempts": [
+        {
+          "id": "87ee32cd-f24b-49bb-a831-c5866a6476c9",
+          "action_id": "7c87d947-0cf3-4424-aa88-72e6cfa4ee0c",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-target",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "2e86c1f1-aa8d-4567-8b30-b6ddb0b720af",
+          "started_at": 1793861002762
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4649,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:43837",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4657,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:39583",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144304-20746563/partition-valid/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 20000,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:59273",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4665,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:37239",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4673,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:42457",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4681,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 54256,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 57912,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "a312059e-1da7-40c6-aaa5-b1fdc69d770f",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 51868,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "a312059e-1da7-40c6-aaa5-b1fdc69d770f",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "policy": {
+      "source": ".artifacts/t23-real-matrix-2026-11-05/policy",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144304-20746563/policy",
+      "requestKey": "t23-policy",
+      "rootRunID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+      "parentActionID": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+      "childRunID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+      "capacityActionIDs": [
+        "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5"
+      ],
+      "attempts": [
+        {
+          "id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+          "action_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-replacement",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+          "started_at": 1793861050067
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4789,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:40929",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4797,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:39703",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144304-20746563/policy/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 52144,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:50768",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4805,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:34609",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4813,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/host",
+          "endpoint": "http://127.0.0.1:43123",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4821,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 47420,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 43312,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 45936,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        },
+        "target-missing-policy": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4830,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1"
+          ]
+        },
+        "target-policy-restored": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4838,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144304-20746563/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin",
+          "target-missing-policy",
+          "target-policy-restored"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "transport": {
+      "source": ".artifacts/t23-cross-host-report-2026-11-05-fixed",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-145032-3be00fbf",
+      "requestKey": "t23-transport-original",
+      "rootRunID": "abd27eeb-4400-4751-9d22-5156c7976686",
+      "parentActionID": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+      "childRunID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+      "capacityActionIDs": [
+        "ef647aa5-4dbc-4154-909f-d24a1a502094"
+      ],
+      "attempts": [
+        {
+          "id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+          "action_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-target",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+          "started_at": 1793861437158
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 5026,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-145032-3be00fbf/bundle/host",
+          "endpoint": "http://127.0.0.1:37209",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 5034,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-145032-3be00fbf/bundle/host",
+          "endpoint": "http://127.0.0.1:38317",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-145032-3be00fbf/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 49692,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-final-transport-build-2026-11-05\\bundle\\host",
+          "endpoint": "http://127.0.0.1:53173",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 5042,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-145032-3be00fbf/bundle/host",
+          "endpoint": "http://127.0.0.1:35405",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 5050,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-145032-3be00fbf/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "proxy-origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 9076,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-final-transport-build-2026-11-05\\bundle\\host",
+          "endpoint": "http://127.0.0.1:53174",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 49664,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-final-transport-build-2026-11-05\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 53208,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-final-transport-build-2026-11-05\\bundle\\caller",
+          "binding": {
+            "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "target",
+          "proxy-origin",
+          "origin",
+          "caller"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "restart": {
+      "source": ".artifacts/t23-restart-checks-2026-11-05/restart",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/restart",
+      "requestKey": "t23-restart",
+      "rootRunID": "70e0483e-aa52-454a-bf57-bf164825f14b",
+      "parentActionID": "d1cf98e7-b1be-4e59-b45b-72e4207f2be4",
+      "childRunID": "26a94c22-d206-4501-a679-fb975bc4571d",
+      "capacityActionIDs": [
+        "b37cf1db-fc2a-4f74-883a-9a6de4122863"
+      ],
+      "attempts": [
+        {
+          "id": "a5b69267-afaa-43ee-b273-0c704ac11e66",
+          "action_id": "b37cf1db-fc2a-4f74-883a-9a6de4122863",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-target",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "881ab1ba-b22b-4513-baa4-38a70ba294d8",
+          "started_at": 1793861126889
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4855,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:35707",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4863,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:39715",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/restart/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 53312,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:65260",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4871,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:35945",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4879,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:39677",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4887,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 3008,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 7792,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "a7edd1b5-0f44-42fd-8a78-37a4d9ffdbbf",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 14692,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "a7edd1b5-0f44-42fd-8a78-37a4d9ffdbbf",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        },
+        "coordinator-restarted": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4896,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:39715",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/restart/coordinator.sqlite"
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin",
+          "coordinator-restarted"
+        ],
+        "tunnelsClosed": 1
+      }
+    },
+    "partition-expired": {
+      "source": ".artifacts/t23-restart-checks-2026-11-05/partition-expired",
+      "remoteDirectory": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/partition-expired",
+      "requestKey": "t23-partition-expired",
+      "rootRunID": "c7d0ceaf-42fe-4f2f-a559-2334fc265567",
+      "parentActionID": "636db87f-614b-49d2-9d80-7481b926d0de",
+      "childRunID": "5e6819ec-771e-46b7-ab13-4c1c3e7703ee",
+      "capacityActionIDs": [
+        "b6f9ab28-f47f-4741-a5d1-e62d129f2c3e"
+      ],
+      "attempts": [
+        {
+          "id": "dd963d93-7401-4223-80b8-b1f88605ddc3",
+          "action_id": "b6f9ab28-f47f-4741-a5d1-e62d129f2c3e",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "t23-target",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "193fcc6e-71b9-4a64-b49f-856b0a8527e7",
+          "started_at": 1793861138171
+        },
+        {
+          "id": "790659d9-82f4-4280-917e-95f6d3221135",
+          "action_id": "b6f9ab28-f47f-4741-a5d1-e62d129f2c3e",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "t23-replacement",
+          "worker_principal_id": "t23-target-worker",
+          "incarnation": "5a470e42-9211-4262-83c3-be8903460e6e",
+          "started_at": 1793861148825
+        }
+      ],
+      "providerRequests": 1,
+      "actualEffects": 1,
+      "processes": {
+        "provider": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4905,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:45085",
+          "assembly": [
+            "independent-effect-provider"
+          ]
+        },
+        "coordinator": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4913,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:36465",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/partition-expired/coordinator.sqlite"
+        },
+        "proxy": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 46456,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\host",
+          "endpoint": "http://127.0.0.1:59435",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4921,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:44421",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "proxy-effect": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4929,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:41461",
+          "assembly": [
+            "fault-proxy"
+          ]
+        },
+        "target": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4937,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        },
+        "origin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 7800,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\origin",
+          "assembly": [
+            "agent:t23.parent@1"
+          ]
+        },
+        "caller": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 49520,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "c07262f7-bdc0-4c9f-ba0d-8aa5449f1bf2",
+            "principalID": "t23-caller"
+          },
+          "assembly": []
+        },
+        "admin": {
+          "hostname": "hz",
+          "platform": "win32",
+          "pid": 46592,
+          "node": "v24.17.0",
+          "cwd": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t23-matrix-build-2026-11-05-projection\\bundle\\caller",
+          "binding": {
+            "domainID": "c07262f7-bdc0-4c9f-ba0d-8aa5449f1bf2",
+            "principalID": "t23-admin"
+          },
+          "assembly": []
+        },
+        "coordinator-expired-restarted": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4946,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host",
+          "endpoint": "http://127.0.0.1:36465",
+          "assembly": [
+            "single-coordinator",
+            "SQLite"
+          ],
+          "databasePath": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/partition-expired/coordinator.sqlite"
+        },
+        "target-replacement": {
+          "hostname": "862d258a8213",
+          "platform": "linux",
+          "pid": 4954,
+          "node": "v24.17.0",
+          "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/target",
+          "assembly": [
+            "agent:t23.child@1",
+            "capacity:t23.effect@1",
+            "policy:t23.target-policy@1"
+          ]
+        }
+      },
+      "cleanup": {
+        "errors": [],
+        "ownedProcesses": [
+          "provider",
+          "coordinator",
+          "proxy",
+          "proxy-target",
+          "proxy-effect",
+          "target",
+          "origin",
+          "caller",
+          "admin",
+          "coordinator-expired-restarted",
+          "target-replacement"
+        ],
+        "tunnelsClosed": 1
+      }
+    }
+  },
+  "commands": [
+    [
+      "C:\\Users\\10766\\software\\Anaconda\\python.exe",
+      "harness/scripts/verify-t23.py",
+      "--group",
+      "dual",
+      "--bundle",
+      ".artifacts/t23-final-transport-build-2026-11-05/bundle",
+      "--output",
+      ".artifacts/t23-cross-host-report-2026-11-05-fixed",
+      "--ssh-host",
+      "xn-a.suanjiayun.com",
+      "--ssh-port",
+      "50470"
+    ]
+  ],
+  "environment": {
+    "python": "3.9.12 (main, Apr  4 2022, 05:22:27) [MSC v.1916 64 bit (AMD64)]",
+    "localOS": "Windows-10-10.0.26200-SP0"
+  },
+  "counts": "seven distinct scenarios; reruns are retained separately",
+  "databaseExports": [
+    ".artifacts/t23-database-evidence-2026-11-05",
+    ".artifacts/t23-restart-database-evidence-2026-11-05",
+    ".artifacts/t23-transport-database-evidence-2026-11-05"
+  ],
+  "verificationMap": {
+    "V10": [
+      "transport",
+      "policy"
+    ],
+    "V26": [
+      "transport",
+      "cancel-before-claim",
+      "cancel-late"
+    ],
+    "V33": [
+      "transport",
+      "partition-expired",
+      "../t22-evidence-2026-11-05/negative.txt"
+    ],
+    "V38": [
+      "cancel-before-claim",
+      "cancel-late",
+      "partition-valid",
+      "policy",
+      "transport",
+      "restart",
+      "partition-expired"
+    ]
+  },
+  "files": {
+    "build.txt": "133b255ecd8fff63b1812148b88ad1cc88e9c4fe7d6da96d7515a4081fd6b683",
+    "connection-attempts.json": "94c3eedc4e8b53c30f720395acc43b0fb56e9a4a1fc088f7acf03447c85de7df",
+    "cross-host-report-summary.json": "f3231018aa3ffd345cc96ca8ba6b408f1759f8f5fb996384c1aeb8dad834b451",
+    "deployment.json": "80dc5671cf129eaf7ba577f57e3a0f5e218406facc9f7a3d695190bf3c580d0d",
+    "linux-runtime.json": "940989337f79d981c6d1f55bf422fdd5df7329145e4a3fdd09b92fdd791c0c26",
+    "matrix-summary.json": "54675019b11ed28fdeee5cdd53c68e90d88a9cccd1cedeed4fb7f443427195a1",
+    "network.txt": "642a003355b10c464545dccdbe201dbf1c980664cdb0b9020b3177f12a184d6b",
+    "restart-checks-summary.json": "05f825966f2849cd49bb35c9efc7e24b37575cc739ceebd5ba323649564c434e",
+    "source-hashes.json": "46bf8921df6f5127b9cae71fbcf451ca21f875189044e9f792d9ce02651e202e",
+    "support.txt": "c9426b18bdfee566d5dafb7ebf6e71d81aa4375b243f83c5a4cbb0273c3d05ad",
+    "types-consumer.txt": "a073c5173a1e0e7295cd603d84de2a0b295850296b468885bb4bc9cd2410c61a",
+    "types-source.txt": "cd3de2dc2d2c43ae71b02315f3e6bf13fa6f9f5e62e863b6442c1258661e1baf",
+    "cancel-before-claim/cleanup.json": "b96210ae9ab2d5caf5767273293bdd4c0f0f4c83027164e2b179d65f11eb6e94",
+    "cancel-before-claim/coordinator.jsonl.exit.json": "7953183c49dda0f97120dc2794d9777be5caca7b36a16941c36f55f70f293bb2",
+    "cancel-before-claim/evidence.json": "10f5162b2949380abe7ac387538cb2e03fcd02c12afd2b97baeb89c67fc44993",
+    "cancel-before-claim/processes.json": "94367c512f83af48f8a1c67ede160bf825555c110bad67736f6dcfedc4f717f9",
+    "cancel-before-claim/summary.json": "b3a0e7639e486e15c537dda37ac808128d4763a72fea5510fa7755dd8c179baa",
+    "cancel-late/cleanup.json": "b96210ae9ab2d5caf5767273293bdd4c0f0f4c83027164e2b179d65f11eb6e94",
+    "cancel-late/coordinator.jsonl.exit.json": "8a1c4f0e5c72120d1b89ad26679c5664292d4ae810d9311da441a65e2dce4c16",
+    "cancel-late/evidence.json": "ea13e18636294f6dbaecea827db404c20525b695a746de013524f07328f80bf2",
+    "cancel-late/processes.json": "28111abe3dc68fb2540ef7e71092f510f57b926a9a676dac56651bc4ea176735",
+    "cancel-late/summary.json": "bce12974bb1f9af3de589be2ccb8aa7cc9feb0ad3779d50cbb8c3eac3321b6c3",
+    "partition-expired/cleanup.json": "0e1da7ec5ecd125697131db92cbcb868c5288fda3833c19a8ab1a922d4b12db3",
+    "partition-expired/coordinator-expired-restarted.jsonl.exit.json": "1a7070e4f0213bfa7621c3b3d72a5d6859e7959a84bed4a408da04497d3a2f55",
+    "partition-expired/coordinator.jsonl.exit.json": "4f135fc0216f2bbd66586388479332e20bd077d69b10ecb81ac722e416629d18",
+    "partition-expired/evidence.json": "3209a1c31f66c3bcadcfcbd21fdca98595e249c941695c8973e1dc731bceba34",
+    "partition-expired/processes.json": "0b60c1e9fc1e407edd7c75ae977326410ab0dbcb4bb90868f34b6c170a89096e",
+    "partition-expired/summary.json": "8bb8c641414ffd6dfd4541ebecbe3a6fa1ca58757f9f634dac8782ae39afd12d",
+    "partition-expired/tunnel.jsonl": "92e3b1773f8ecd8fb3b133232336a8272948a3eab88c86089a86e5b75184cffc",
+    "partition-valid/cleanup.json": "b96210ae9ab2d5caf5767273293bdd4c0f0f4c83027164e2b179d65f11eb6e94",
+    "partition-valid/coordinator.jsonl.exit.json": "ffbfddc17c6cfc302f738095ca47ea362e0374706ead6e35e196725734277b40",
+    "partition-valid/evidence.json": "0e8e4ba31123113d7d5a6e516a6c2d5333e87538c4a7404e290c1da4a6876eb9",
+    "partition-valid/processes.json": "3df4657c8a1aa2bcc7ada71fc3430c9830a0d654e45c0876c77ee234224c2f55",
+    "partition-valid/summary.json": "a3b30d198c898e33792ff5876c64e96a5bc3faf2d974824be7c3dc62e3723aa8",
+    "policy/cleanup.json": "4fdf21ba05f2d0762ddcca06a4fc8004b675e5051b2259c3e43c5cd6f67f83b4",
+    "policy/coordinator.jsonl.exit.json": "1ba913a963121fd15ba4deb8a8c7445800860b751f8879965407caf136d1cd6b",
+    "policy/evidence.json": "d0b21eaf76cf9ec2316b1e551ba8044cfb273acd0e6c68f62f66cd53c2a485e4",
+    "policy/processes.json": "ec1673585696d430e48e1b4990f1575be10e11d9261c086112231b35b5143ce9",
+    "policy/summary.json": "6350e28927f81481e9a1f33184826de06dc25c9c9e87f1c881c2fa00bd61079a",
+    "restart/cleanup.json": "ba90bf718b23f951842889803d9c911f17b5bd725721d504d671aa0a82fc75e2",
+    "restart/coordinator-restarted.jsonl.exit.json": "2ada28fb7d6787ca7e899da2df713722a18abc6e058b5b1ee6091a24a45583e0",
+    "restart/coordinator.jsonl.exit.json": "823c50c99540448b282a6f7f58fb94ba52e0d69f03829fd4a2fe348484d16454",
+    "restart/evidence.json": "a7639ea67b928f82688a3aa815e534cab6d3f51d642ba26f2ea1833e6afb419b",
+    "restart/processes.json": "f961c6e7216adc923ad1c8285a71d08cfdb102f05250eb657291371ca38d8201",
+    "restart/summary.json": "218b8184c3125b3da26d00639e81efbad4d1618b17a43bd34eeed8a54dfeb8ff",
+    "restart/tunnel.jsonl": "6f0fb8d5a3e10cf8b366f31d80b3a44e74924d756bdc3384c9c6dbce8a2fdbe2",
+    "transport/cleanup.json": "3f5e039cfc5e225566f74f14248d375d2a6bb4b9e9e45ba6bfe1687391d139d9",
+    "transport/coordinator.jsonl.exit.json": "75e932eeb7d6527ed1bb31d557f3e2b7bb611372f7e302b87cbd93e69435cf67",
+    "transport/evidence.json": "01f6c577d89dd7d7d22994e0f59ce5260f0ef20599c218c6d10183e6562c4a8a",
+    "transport/processes.json": "ea5cc6e26817cb91b820c9e1ae346e46bf0468aef3d1af90ce5ffcd5332047cd",
+    "transport/summary.json": "f3231018aa3ffd345cc96ca8ba6b408f1759f8f5fb996384c1aeb8dad834b451",
+    "transport/tunnel.jsonl": "64cc3bbb36ad2344c72e50c7c5021783e71c3ea62fded3af5264059398d6724b"
+  },
+  "executions": [
+    {
+      "command": "python harness/scripts/verify-t23.py --group dual --scenario all --bundle .artifacts/t23-matrix-build-2026-11-05-projection/bundle --output .artifacts/t23-real-matrix-2026-11-05 --ssh-host xn-a.suanjiayun.com --ssh-port 50470",
+      "exit": 0
+    },
+    {
+      "command": "python harness/scripts/verify-t23.py --group dual --scenario restart-checks --bundle .artifacts/t23-matrix-build-2026-11-05-projection/bundle --output .artifacts/t23-restart-checks-2026-11-05 --ssh-host xn-a.suanjiayun.com --ssh-port 50470",
+      "exit": 0
+    },
+    {
+      "command": "python harness/scripts/verify-t23.py --group dual --bundle .artifacts/t23-final-transport-build-2026-11-05/bundle --output .artifacts/t23-cross-host-report-2026-11-05-fixed --ssh-host xn-a.suanjiayun.com --ssh-port 50470",
+      "exit": 0
+    }
+  ],
+  "audit": {
+    "allPublishedFileHashesMatch": true,
+    "productionSourceUnchangedFromInitialWorkspace": true,
+    "allRoleSDKFilesMatch": true,
+    "offlineDatabasesVerified": [
+      {
+        "case": "cancel-before-claim",
+        "providerCounts": [
+          0,
+          0
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "cancel-late",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "partition-valid",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "policy",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "transport",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "restart",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      },
+      {
+        "case": "partition-expired",
+        "providerCounts": [
+          1,
+          1
+        ],
+        "uniqueRuns": 2,
+        "remoteLinks": 1,
+        "cursorMaterialRedacted": true
+      }
+    ]
+  }
+}

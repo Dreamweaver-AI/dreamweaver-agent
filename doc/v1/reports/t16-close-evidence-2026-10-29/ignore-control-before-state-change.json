@@ -1,0 +1,5 @@
+{
+  "file": "harness/src/execution/run.ts",
+  "from": "canonicalJson(work) !== (proof ? sealed.work : sealed.beforeWork)",
+  "to": "false"
+}

@@ -1,0 +1,30 @@
+✖ T20 oversized child cancellation reason is rejected before the original cancellation is accepted (762.4845ms)
+ℹ {"runID":"e1c624c8-41a9-42c9-9ef8-6f11e47572cc","actionID":"fbef355f-2dd9-44c6-980d-517c9153a8cf","childRunID":"dcd3abdb-a42a-4436-9a6a-16bbaf6402e7","requestKey":"oversize-cancel","accepted":true,"parentQuery":{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"rejected","details":null,"retryAfterMs":null}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1194.6864
+
+✖ failing tests:
+
+test at harness\test\t20-operator-remote-size.test.ts:1:10301
+✖ T20 oversized child cancellation reason is rejected before the original cancellation is accepted (762.4845ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(failure instanceof HarnessError && failure.info.code === "LIMIT_EXCEEDED" && failure.info.disposition === "rejected")
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:123:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

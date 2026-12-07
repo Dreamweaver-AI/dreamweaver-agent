@@ -1,0 +1,49 @@
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on before (506.0309ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on after (385.7315ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on active (380.5608ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on mismatch (244.1959ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on before-mismatch (262.1732ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 live Core unknown resolves or freezes on no-witness (253.1318ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (404.0965ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.suspend before COMMIT using original evidence (421.0971ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✖ T16 resolves live core.suspend after COMMIT using original evidence (3118.4906ms)
+ℹ [DEBUG-t16state] {"kind":"core.suspend","boundary":"after","injected":true,"operationID":"47547ace-8493-4075-8dff-451181b65f5d","endpoint":"http://127.0.0.1:62464","epoch":[{"coordinator_epoch":2}],"runID":"06a1f818-866f-49b5-a85d-e0f7a271352e","lifecycle":"suspended","blocked":null,"frameCount":1,"wait":{"actionKeys":["effect"],"deadlineAt":null,"id":"886753b5-c6a9-4446-a903-1f0f34bf1d81","winner":null},"work":[{"kind":"run","stage":"waiting"}],"history":[{"type":"run.accepted"},{"type":"run.start_ready"},{"type":"start.reported"},{"type":"core.start"},{"type":"run.frame_created"},{"type":"run.candidate"},{"type":"run.dispatch_resolved"},{"type":"run.dispatch_validated"},{"type":"run.dispatch_finalize_ready"},{"type":"core.suspend"},{"type":"run.decision_committed"},{"type":"run.wait_created"},{"type":"wait.created"}],"actions":[{"id":"b8f89f0f-424a-4794-a9d9-c9eead109129","status":"accepted","blocked":null,"outcome":null,"attempt":null}],"providerRequests":0}
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.resume before COMMIT using original evidence (349.091ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.resume after COMMIT using original evidence (335.0871ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.complete before COMMIT using original evidence (387.8586ms)
+[DEBUG-t16net] {"code":"ECONNRESET","path":"/v1/node","host":"127.0.0.1","reusedSocket":false}
+✔ T16 resolves live core.complete after COMMIT using original evidence (356.977ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7834.5332
+
+✖ failing tests:
+
+test at .artifacts\t16-live-diagnose-forced.test.ts:1:10454
+✖ T16 resolves live core.suspend after COMMIT using original evidence (3118.4906ms)
+  Error: Timed out waiting for core.suspend resolved and Run completed
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t16-live-diagnose-forced.test.ts:175:11)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

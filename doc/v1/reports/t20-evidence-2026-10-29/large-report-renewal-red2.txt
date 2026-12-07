@@ -1,0 +1,22 @@
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (8853.7968ms)
+ℹ {"runID":"620fbb98-4f87-4cb8-8b38-205193190df8","largeActionID":"4e39451e-4523-4b11-ac9c-c3beee4cbd77","largeAttemptID":"ecbe37a2-a539-4531-9fc8-8eabcea9ec58","smallActionID":"0e5eb966-332e-41b1-b2a5-8adf2795fb26","smallAttemptID":"8ac1f43d-e336-4e33-93a7-88a32d441f4c","originalLargeEpoch":1,"originalSmallEpoch":1,"spoolSaveMs":206.6815999999999,"eventLoopMaxMs":2644.508671,"eventLoopP99Ms":1543.503871,"smallAborted":true,"smallRenewals":[{"actionID":"0e5eb966-332e-41b1-b2a5-8adf2795fb26","attemptID":"8ac1f43d-e336-4e33-93a7-88a32d441f4c","epoch":1,"at":1628.4198}],"smallLease":{"epoch":1,"released":0,"attempt_id":"8ac1f43d-e336-4e33-93a7-88a32d441f4c","expires_at":1793267042397},"now":1793267045894,"providerEffects":2,"providerRequests":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9240.1129
+
+✖ failing tests:
+
+test at harness\test\t20-large-report-renewal.test.ts:1:992
+✖ T20 16 MiB Report and another in-flight Action preserve their original leases (8853.7968ms)
+  Error: Timed out waiting for second Action renewed after spool save
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-large-report-renewal.test.ts:63:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

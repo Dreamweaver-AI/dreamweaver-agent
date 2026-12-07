@@ -1,0 +1,2104 @@
+{
+  "request": {
+    "requestKey": "t23-transport-original",
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "cross-host",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "limits": {
+      "maxActions": 2,
+      "maxDepth": 1,
+      "maxFrames": 2
+    }
+  },
+  "receipt": {
+    "runID": "abd27eeb-4400-4751-9d22-5156c7976686",
+    "acceptedAt": 1793861435548,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    }
+  },
+  "run": {
+    "id": "abd27eeb-4400-4751-9d22-5156c7976686",
+    "rootID": "abd27eeb-4400-4751-9d22-5156c7976686",
+    "parentActionID": null,
+    "revision": 6,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "cross-host",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "child",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "cross-host"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 2,
+    "frameCount": 2,
+    "createdAt": 1793861435548,
+    "updatedAt": 1793861438513,
+    "completedAt": 1793861438513
+  },
+  "remoteAction": {
+    "id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+    "runID": "abd27eeb-4400-4751-9d22-5156c7976686",
+    "revision": 1,
+    "original": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "cross-host",
+      "config": {
+        "child": "fixed-1"
+      }
+    },
+    "request": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "cross-host",
+      "config": {
+        "child": "fixed-1"
+      },
+      "policies": []
+    },
+    "status": "settled",
+    "latestAttempt": null,
+    "executionCount": 0,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": {
+      "kind": "succeeded",
+      "value": "cross-host"
+    },
+    "outcomeObservationID": "trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f",
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+    "latestObservation": {
+      "id": "trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f",
+      "attemptID": null,
+      "source": "remote",
+      "observedAt": 1793861437948,
+      "result": {
+        "kind": "succeeded",
+        "value": "cross-host"
+      },
+      "evidence": {
+        "childRunID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "operationID": "5b9e3393-0a72-462b-a402-06168a1d4178"
+      },
+      "validationError": null,
+      "measurements": [],
+      "reported": {
+        "evidence": {
+          "childRunID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+          "operationID": "5b9e3393-0a72-462b-a402-06168a1d4178"
+        },
+        "measurements": [],
+        "payload": {
+          "kind": "succeeded",
+          "value": "cross-host"
+        }
+      },
+      "validated": true,
+      "acceptedAsOutcome": true
+    },
+    "createdAt": 1793861436381,
+    "updatedAt": 1793861437948,
+    "settledAt": 1793861437948
+  },
+  "child": {
+    "id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+    "rootID": "abd27eeb-4400-4751-9d22-5156c7976686",
+    "parentActionID": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+    "revision": 5,
+    "agent": {
+      "id": "t23.child",
+      "version": "1"
+    },
+    "input": "cross-host",
+    "config": {
+      "child": "fixed-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "effect",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "cross-host"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 2,
+    "frameCount": 2,
+    "createdAt": 1793861436381,
+    "updatedAt": 1793861437948,
+    "completedAt": 1793861437948
+  },
+  "effectAction": {
+    "id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+    "runID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+    "revision": 3,
+    "original": {
+      "key": "effect",
+      "kind": "capacity",
+      "target": {
+        "id": "t23.effect",
+        "version": "1"
+      },
+      "input": "cross-host",
+      "config": {
+        "fixed": "capacity-1"
+      }
+    },
+    "request": {
+      "key": "effect",
+      "kind": "capacity",
+      "target": {
+        "id": "t23.effect",
+        "version": "1"
+      },
+      "input": "cross-host",
+      "config": {
+        "fixed": "capacity-1"
+      },
+      "policies": [
+        {
+          "ref": {
+            "id": "t23.target-policy",
+            "version": "1"
+          },
+          "config": {
+            "fixed": "policy-1"
+          }
+        }
+      ]
+    },
+    "status": "settled",
+    "latestAttempt": {
+      "id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "number": 1,
+      "nodeID": "t23-target",
+      "recovering": false,
+      "mode": "automatic-recovery",
+      "executeDispatched": true,
+      "startedAt": 1793861437162,
+      "finishedAt": 1793861437420
+    },
+    "executionCount": 1,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": {
+      "kind": "succeeded",
+      "value": "cross-host"
+    },
+    "outcomeObservationID": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": null,
+    "latestObservation": {
+      "id": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+      "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "source": "execute",
+      "observedAt": 1793861437291,
+      "result": {
+        "kind": "succeeded",
+        "value": "cross-host"
+      },
+      "evidence": {
+        "receipt": {
+          "createdAt": 1793861437266,
+          "id": "a850a9a7-bc77-4793-b26d-897e4cfcf072",
+          "key": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+          "observedProviderPID": 5026,
+          "reportedWriter": {
+            "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+            "epoch": 1,
+            "pid": 5050
+          },
+          "value": "cross-host"
+        }
+      },
+      "validationError": null,
+      "measurements": [],
+      "reported": {
+        "evidence": {
+          "receipt": {
+            "createdAt": 1793861437266,
+            "id": "a850a9a7-bc77-4793-b26d-897e4cfcf072",
+            "key": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+            "observedProviderPID": 5026,
+            "reportedWriter": {
+              "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+              "epoch": 1,
+              "pid": 5050
+            },
+            "value": "cross-host"
+          }
+        },
+        "measurements": [],
+        "payload": {
+          "kind": "succeeded",
+          "value": "cross-host"
+        }
+      },
+      "validated": true,
+      "acceptedAsOutcome": true
+    },
+    "createdAt": 1793861437080,
+    "updatedAt": 1793861437420,
+    "settledAt": 1793861437420
+  },
+  "provider": {
+    "requests": [
+      {
+        "sequence": 1,
+        "key": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "value": "cross-host",
+        "writerPID": 5026,
+        "reportedWriter": {
+          "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+          "epoch": 1,
+          "pid": 5050
+        },
+        "observedProviderPID": 5026
+      }
+    ],
+    "effects": [
+      {
+        "id": "a850a9a7-bc77-4793-b26d-897e4cfcf072",
+        "key": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "value": "cross-host",
+        "createdAt": 1793861437266,
+        "reportedWriter": {
+          "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+          "epoch": 1,
+          "pid": 5050
+        },
+        "observedProviderPID": 5026
+      }
+    ]
+  },
+  "state": {
+    "domain": [
+      {
+        "singleton": 1,
+        "domain_id": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+        "protocol_version": "harness/1",
+        "coordinator_epoch": 1
+      }
+    ],
+    "commands": [
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-transport-original",
+        "operation": "submit",
+        "request_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"cross-host\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-transport-original\"}",
+        "fingerprint": "d383f7757c263d4fd25fd475fc1ebe7393654bbc0fbbe55ac28f062b68de7ec1",
+        "status": "applied",
+        "result_json": "{\"acceptedAt\":1793861435548,\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"runID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"}",
+        "error_json": null,
+        "created_at": 1793861435426,
+        "updated_at": 1793861435548
+      }
+    ],
+    "runs": [
+      {
+        "id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "principal_id": "t23-caller",
+        "revision": 6,
+        "epoch": 6,
+        "frame_count": 2,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":1793861438513,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793861435548,\"frameCount\":2,\"id\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"input\":\"cross-host\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"parentActionID\":null,\"revision\":6,\"rootActionCount\":2,\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"updatedAt\":1793861438513,\"wait\":null}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"succeeded\",\"runID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "parent_action_id": null,
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      },
+      {
+        "id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "principal_id": "t23-caller",
+        "revision": 5,
+        "epoch": 6,
+        "frame_count": 2,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":1793861437948,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793861436381,\"frameCount\":2,\"id\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"input\":\"cross-host\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"parentActionID\":\"febd7768-f0ed-40e2-9dde-5e7a83c177a9\",\"revision\":5,\"rootActionCount\":2,\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"updatedAt\":1793861437948,\"wait\":null}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"succeeded\",\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "parent_action_id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      }
+    ],
+    "actions": [
+      {
+        "creation_sequence": 1,
+        "id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+        "run_id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "action_key": "child",
+        "revision": 1,
+        "epoch": 0,
+        "request_json": "{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"cross-host\"}",
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793861436381,\"executionCount\":0,\"id\":\"febd7768-f0ed-40e2-9dde-5e7a83c177a9\",\"latestAttempt\":null,\"latestObservation\":{\"acceptedAsOutcome\":true,\"attemptID\":null,\"evidence\":{\"childRunID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"operationID\":\"5b9e3393-0a72-462b-a402-06168a1d4178\"},\"id\":\"trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f\",\"measurements\":[],\"observedAt\":1793861437948,\"reported\":{\"evidence\":{\"childRunID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"operationID\":\"5b9e3393-0a72-462b-a402-06168a1d4178\"},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null},\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"outcomeObservationID\":\"trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f\",\"recheckRequested\":false,\"remoteRunID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"request\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"revision\":1,\"runID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"settledAt\":1793861437948,\"status\":\"settled\",\"updatedAt\":1793861437948}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      },
+      {
+        "creation_sequence": 2,
+        "id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "action_key": "effect",
+        "revision": 3,
+        "epoch": 1,
+        "request_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"cross-host\"}",
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793861437080,\"executionCount\":1,\"id\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"latestAttempt\":{\"executeDispatched\":true,\"finishedAt\":1793861437420,\"id\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"mode\":\"automatic-recovery\",\"nodeID\":\"t23-target\",\"number\":1,\"recovering\":false,\"startedAt\":1793861437162},\"latestObservation\":{\"acceptedAsOutcome\":true,\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"id\":\"5472ba18-7d11-4f28-8b50-d65f12352e13\",\"measurements\":[],\"observedAt\":1793861437291,\"reported\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"source\":\"execute\",\"validated\":true,\"validationError\":null},\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"outcomeObservationID\":\"5472ba18-7d11-4f28-8b50-d65f12352e13\",\"recheckRequested\":false,\"remoteRunID\":null,\"request\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"revision\":3,\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"settledAt\":1793861437420,\"status\":\"settled\",\"updatedAt\":1793861437420}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      }
+    ],
+    "frames": [
+      {
+        "id": "a6467075-60ca-45f5-a294-b49984198ae5",
+        "run_id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"a6467075-60ca-45f5-a294-b49984198ae5\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"input\":\"cross-host\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2",
+        "run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2\",\"run\":{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"config\":{\"child\":\"fixed-1\"},\"id\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"input\":\"cross-host\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":\"febd7768-f0ed-40e2-9dde-5e7a83c177a9\",\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "1a8a5f2f-8abf-4119-866c-e8452551fa86",
+        "run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "number": 2,
+        "input_json": "{\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"frameID\":\"1a8a5f2f-8abf-4119-866c-e8452551fa86\",\"run\":{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"config\":{\"child\":\"fixed-1\"},\"id\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"input\":\"cross-host\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":\"febd7768-f0ed-40e2-9dde-5e7a83c177a9\",\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"wake\":{\"facts\":[{\"actionID\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"actionKey\":\"effect\",\"id\":\"040b497d-f78d-49af-aa0c-05c53281d7c3\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}}],\"kind\":\"results\",\"waitID\":\"2212dba0-b333-42e3-8a9e-6c275fede76b\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "6bb9cc0f-00c3-4afb-90c4-93406970335a",
+        "run_id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "number": 2,
+        "input_json": "{\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"frameID\":\"6bb9cc0f-00c3-4afb-90c4-93406970335a\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"input\":\"cross-host\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"wake\":{\"facts\":[{\"actionID\":\"febd7768-f0ed-40e2-9dde-5e7a83c177a9\",\"actionKey\":\"child\",\"id\":\"a30fd828-05e3-4803-a4f0-997a7c3483de\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}}],\"kind\":\"results\",\"waitID\":\"3a773894-34ae-4e46-bf0c-012f2f876252\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      }
+    ],
+    "facts": [
+      {
+        "id": "040b497d-f78d-49af-aa0c-05c53281d7c3",
+        "run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "action_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"cross-host\"}",
+        "outcome_projection_id": null
+      },
+      {
+        "id": "a30fd828-05e3-4803-a4f0-997a7c3483de",
+        "run_id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "action_id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"cross-host\"}",
+        "outcome_projection_id": null
+      }
+    ],
+    "frame_facts": [
+      {
+        "frame_id": "1a8a5f2f-8abf-4119-866c-e8452551fa86",
+        "fact_id": "040b497d-f78d-49af-aa0c-05c53281d7c3",
+        "run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1"
+      },
+      {
+        "frame_id": "6bb9cc0f-00c3-4afb-90c4-93406970335a",
+        "fact_id": "a30fd828-05e3-4803-a4f0-997a7c3483de",
+        "run_id": "abd27eeb-4400-4751-9d22-5156c7976686"
+      }
+    ],
+    "remote_run_links": [
+      {
+        "action_id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+        "child_run_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1"
+      }
+    ],
+    "business_attempts": [
+      {
+        "id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "action_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "number": 1,
+        "epoch": 1,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "started_at": 1793861437158
+      }
+    ],
+    "business_leases": [
+      {
+        "kind": "run",
+        "subject_id": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "epoch": 6,
+        "node_id": "t23-origin",
+        "worker_principal_id": "t23-origin-worker",
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "expires_at": 1793861448452,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "run",
+        "subject_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "epoch": 6,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "expires_at": 1793861447886,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "action",
+        "subject_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "epoch": 1,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "expires_at": 1793861447158,
+        "released": 1,
+        "attempt_id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attempt_number": 1
+      }
+    ],
+    "action_reports": [
+      {
+        "id": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+        "action_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "attempt_id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "phase": "execute",
+        "assignment_id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "report_json": "{\"kind\":\"report\",\"value\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}}}",
+        "authority_json": "{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"attemptNumber\":1,\"epoch\":1,\"expiresAt\":1793861447158,\"incarnation\":\"987a068e-9dd4-43ff-893f-ab31f8f6a125\",\"kind\":\"action\",\"nodeID\":\"t23-target\",\"subjectID\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"workerPrincipalID\":\"t23-target-worker\"}",
+        "received_at": 1793861437291,
+        "report_value_id": null
+      }
+    ],
+    "action_observations": [
+      {
+        "sequence": 1,
+        "id": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+        "action_id": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "attempt_id": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "source": "execute",
+        "source_id": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+        "snapshot_json": "{\"acceptedAsOutcome\":true,\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"id\":\"5472ba18-7d11-4f28-8b50-d65f12352e13\",\"measurements\":[],\"observedAt\":1793861437291,\"reported\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"source\":\"execute\",\"validated\":true,\"validationError\":null}",
+        "snapshot_projection_id": null
+      },
+      {
+        "sequence": 2,
+        "id": "trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f",
+        "action_id": "febd7768-f0ed-40e2-9dde-5e7a83c177a9",
+        "attempt_id": null,
+        "source": "remote",
+        "source_id": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "snapshot_json": "{\"acceptedAsOutcome\":true,\"attemptID\":null,\"evidence\":{\"childRunID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"operationID\":\"5b9e3393-0a72-462b-a402-06168a1d4178\"},\"id\":\"trusted:263a6b299ee569afb0fcfb3dec0328b7426c77a30e1ba45ea73f2b987ce6781f\",\"measurements\":[],\"observedAt\":1793861437948,\"reported\":{\"evidence\":{\"childRunID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\",\"operationID\":\"5b9e3393-0a72-462b-a402-06168a1d4178\"},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null}",
+        "snapshot_projection_id": null
+      }
+    ],
+    "prepare_rounds": [
+      {
+        "id": "8cf6b600-b874-4f01-bdef-88ad208811d1",
+        "owner_kind": "command",
+        "owner_id": "submit:[\"t23-caller\",\"t23-transport-original\"]",
+        "principal_id": "t23-caller",
+        "phase": "input",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861435426,
+        "deadline_at": 1793861447426,
+        "state": "accepted"
+      },
+      {
+        "id": "006ea459-bcda-4c9a-9466-7f865691f29e",
+        "owner_kind": "frame",
+        "owner_id": "a6467075-60ca-45f5-a294-b49984198ae5",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861436004,
+        "deadline_at": 1793861448004,
+        "state": "accepted"
+      },
+      {
+        "id": "e039068b-4118-4dd5-b379-2d169ec0d531",
+        "owner_kind": "frame",
+        "owner_id": "13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861436795,
+        "deadline_at": 1793861448795,
+        "state": "accepted"
+      },
+      {
+        "id": "ba160bb8-1887-419a-a92b-a1fa1d039220",
+        "owner_kind": "report",
+        "owner_id": "5472ba18-7d11-4f28-8b50-d65f12352e13",
+        "principal_id": "t23-caller",
+        "phase": "report-output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861437321,
+        "deadline_at": 1793861449321,
+        "state": "accepted"
+      },
+      {
+        "id": "aa1be201-ecf5-431a-9245-6a4c2fbd2443",
+        "owner_kind": "frame",
+        "owner_id": "1a8a5f2f-8abf-4119-866c-e8452551fa86",
+        "principal_id": "t23-caller",
+        "phase": "output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861437774,
+        "deadline_at": 1793861449774,
+        "state": "accepted"
+      },
+      {
+        "id": "5a57d49f-043d-4ba9-bb7d-629e06691921",
+        "owner_kind": "frame",
+        "owner_id": "6bb9cc0f-00c3-4afb-90c4-93406970335a",
+        "principal_id": "t23-caller",
+        "phase": "output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861438298,
+        "deadline_at": 1793861450298,
+        "state": "accepted"
+      }
+    ],
+    "validation_jobs": [
+      {
+        "id": "18201d6e-a6cf-4238-9e22-b0d5c1154f4d",
+        "round_id": "8cf6b600-b874-4f01-bdef-88ad208811d1",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"pointerRevision\":null,\"request\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"cross-host\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-transport-original\"}},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"input\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "8a98b864-27a2-46ab-8c76-9852af0e11cc",
+        "assignment_epoch": 1,
+        "node_incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "assignment_deadline_at": 1793861445478,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "bcd34f7d-6ae4-4934-98c6-4d2b2101f896",
+        "round_id": "006ea459-bcda-4c9a-9466-7f865691f29e",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"child\"]}},\"domainID\":\"a2e03dd0-0b89-4502-8203-04973a523cc7\",\"frameID\":\"a6467075-60ca-45f5-a294-b49984198ae5\",\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[],\"prepared\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"cross-host\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"runID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "ddfcaef0-cdbf-4314-a242-9a6f56ed7dae",
+        "assignment_epoch": 1,
+        "node_incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "assignment_deadline_at": 1793861446088,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "acd9a362-b9a2-4b97-b8c5-5b36ab6be28b",
+        "round_id": "e039068b-4118-4dd5-b379-2d169ec0d531",
+        "payload_json": "{\"config\":null,\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"a2e03dd0-0b89-4502-8203-04973a523cc7\",\"frameID\":\"13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"rewrite\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}]}",
+        "state": "accepted",
+        "assignment_id": "7d7d1afa-53ec-4554-8290-a1dd2e92886b",
+        "assignment_epoch": 1,
+        "node_incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "assignment_deadline_at": 1793861446832,
+        "report_json": "{\"issue\":null,\"rewritten\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"valid\":true}"
+      },
+      {
+        "id": "0cd168a7-d4b3-4947-8aaa-48b6ed1d06d3",
+        "round_id": "e039068b-4118-4dd5-b379-2d169ec0d531",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"a2e03dd0-0b89-4502-8203-04973a523cc7\",\"frameID\":\"13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2\",\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "015e1ffe-21f1-48ec-95ba-d9ac1a07427a",
+        "assignment_epoch": 1,
+        "node_incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "assignment_deadline_at": 1793861446935,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "259e62c5-4d91-40ba-9f40-0d223d7a04eb",
+        "round_id": "ba160bb8-1887-419a-a92b-a1fa1d039220",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"actionID\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"domainID\":\"a2e03dd0-0b89-4502-8203-04973a523cc7\",\"frameID\":\"13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2\",\"originalReport\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861437266,\"id\":\"a850a9a7-bc77-4793-b26d-897e4cfcf072\",\"key\":\"ef647aa5-4dbc-4154-909f-d24a1a502094\",\"observedProviderPID\":5026,\"reportedWriter\":{\"attemptID\":\"c9d82252-813c-4c85-8d06-c9de8c2772f1\",\"epoch\":1,\"pid\":5050},\"value\":\"cross-host\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"}},\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"cross-host\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"reportID\":\"5472ba18-7d11-4f28-8b50-d65f12352e13\",\"reportPhase\":\"execute\",\"rootID\":\"abd27eeb-4400-4751-9d22-5156c7976686\",\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"report-output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "fc0cd259-b6d0-4e79-ace8-f212f69601d0",
+        "assignment_epoch": 1,
+        "node_incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "assignment_deadline_at": 1793861447353,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "859df63f-dc54-4e85-b461-f17ec570bc38",
+        "round_id": "aa1be201-ecf5-431a-9245-6a4c2fbd2443",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"kind\":\"complete\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"remainingActions\":\"cancel\"},\"frameID\":\"1a8a5f2f-8abf-4119-866c-e8452551fa86\",\"runID\":\"8999bea3-9242-45d4-a6b7-0b94b1e8a6e1\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "11951775-3df9-4a6d-adcc-c969e25e0b70",
+        "assignment_epoch": 1,
+        "node_incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "assignment_deadline_at": 1793861447809,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "1dfe2dad-bcc8-45ef-a248-b7a523ed3415",
+        "round_id": "5a57d49f-043d-4ba9-bb7d-629e06691921",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"decision\":{\"kind\":\"complete\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"cross-host\"},\"remainingActions\":\"cancel\"},\"frameID\":\"6bb9cc0f-00c3-4afb-90c4-93406970335a\",\"runID\":\"abd27eeb-4400-4751-9d22-5156c7976686\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"cross-host\"}",
+        "state": "accepted",
+        "assignment_id": "09e59769-343a-4be2-929c-7bc58783cfa7",
+        "assignment_epoch": 1,
+        "node_incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "assignment_deadline_at": 1793861448335,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      }
+    ]
+  },
+  "submitResponseLoss": [
+    {
+      "sequence": 2,
+      "at": 1793861435916,
+      "event": "response.dropped",
+      "path": "/v1/rpc",
+      "method": "client.submit",
+      "requestID": "5a8b5bbe-cba3-48b6-a910-25ff98e794a8",
+      "requestKey": "t23-transport-original",
+      "requestSHA256": "6d5eedbdfd0699a7258cb943e14b2953093019d694b9e4507c155aecf040c723",
+      "status": 200,
+      "responseSHA256": "8dff906271a7a66972c5b5fa4e0c2955244b98f25696412bd197a50e8024d536",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-caller"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "5a8b5bbe-cba3-48b6-a910-25ff98e794a8",
+        "result": {
+          "acceptedAt": 1793861435548,
+          "agent": {
+            "id": "t23.parent",
+            "version": "1"
+          },
+          "runID": "abd27eeb-4400-4751-9d22-5156c7976686"
+        }
+      }
+    }
+  ],
+  "reportDuplicate": [
+    {
+      "sequence": 15,
+      "at": 1793861437310,
+      "event": "request.duplicated",
+      "path": "/v1/node",
+      "method": "reportAction",
+      "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+      "nodeID": "t23-target",
+      "actionID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+      "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "phase": "execute",
+      "requestSHA256": "4870ac9627f354c680e28df8dc5eba6c9be61d27324d9ea0f75a03738f36b2d8",
+      "status": 200,
+      "responseSHA256": "26c98d280fce67caaf54363587e0ca52616b771b3255b2fb5495d0a8a4327dfe",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+        "result": {
+          "stored": true
+        }
+      },
+      "repeatedSHA256": "26c98d280fce67caaf54363587e0ca52616b771b3255b2fb5495d0a8a4327dfe",
+      "repeated": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+        "result": {
+          "stored": true
+        }
+      }
+    }
+  ],
+  "reportTraffic": [
+    {
+      "sequence": 1,
+      "at": 1793861435395,
+      "event": "fault.armed",
+      "method": "reportAction",
+      "mode": "duplicate-drop-response",
+      "hits": 1
+    },
+    {
+      "sequence": 2,
+      "at": 1793861436165,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "9ec5695f-3b14-4001-a4f2-62963b128d54",
+      "nodeID": "t23-target",
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "ddfcaef0-cdbf-4314-a242-9a6f56ed7dae",
+      "jobID": "bcd34f7d-6ae4-4934-98c6-4d2b2101f896",
+      "roundID": "006ea459-bcda-4c9a-9466-7f865691f29e",
+      "requestSHA256": "e5c92d483331cd8a9cbcd99fede111d36f364d8df8cd2b34f42c2b47fe791261",
+      "status": 200,
+      "responseSHA256": "96396e33e5aff766571e0ca90721403b50dbff865d267257789f15aadeec75ab",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "9ec5695f-3b14-4001-a4f2-62963b128d54",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "at": 1793861436568,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "21af216d-4be2-44bb-bbda-c2ff7e4d8cb8",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 1,
+        "expiresAt": 1793861446522,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "e692a0cc-b097-4d7a-9cab-44fb2a79d344",
+      "jobID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+      "requestSHA256": "2141fb85eb362620b2b05b6b5c97927e39879b2ddd09c31994044580950a9d8b",
+      "status": 200,
+      "responseSHA256": "e6950194207cee6ad292b074ebbca960181e0f25b7a5efecd415e619efe69a96",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "21af216d-4be2-44bb-bbda-c2ff7e4d8cb8",
+        "result": {
+          "digest": "b64e969f8867f947dfe2dc6d0be1e54c788cc6b4bc98e44e71cbcbc944685e4d"
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "at": 1793861436726,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "527f29fd-1664-469d-a178-61a957bd4896",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861446656,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "22b26667189dd57723a22e98d76af9b60666aa5f0b09c868a0407aed99749f33",
+      "status": 200,
+      "responseSHA256": "aad4ae97f01e1f4a8c524f56f5cf9f60933c6628f137c322b041285c4768fa42",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "527f29fd-1664-469d-a178-61a957bd4896",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "at": 1793861436734,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "4b74f725-064e-49a8-bdd6-2a147300f029",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861446656,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "b8526a7c2c3ac1986dd8cca6e796bb63b1a07499ae5fab69f8ffc0cec0b874c0",
+      "status": 200,
+      "responseSHA256": "9c81ddbd90c11da4fc844edb3056dbe809c3776db0044a378e1aea3808a58f67",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "4b74f725-064e-49a8-bdd6-2a147300f029",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "at": 1793861436738,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "8a36d721-46b2-46bf-bc13-d086f74ec6de",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861446656,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "110036d200d5e94086b37bf4da6ed789cfb0ecb2d30a30670d164d63bbdf63f0",
+      "status": 200,
+      "responseSHA256": "5424077e7f29c81fd1e3b72b9b7693c5801302fa9aab11f6dbc53432cc3cd7ca",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "8a36d721-46b2-46bf-bc13-d086f74ec6de",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "at": 1793861436765,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "320b5cc4-d6f1-428b-bb3f-abcdacc13368",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861446656,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "6fdcc1be-feaf-45ce-b86e-7c949c5c6391",
+      "jobID": "13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2",
+      "requestSHA256": "91f280461d733988c794f90c21da2590930d2e31f4df69c903f0e6b6df55ba7e",
+      "status": 200,
+      "responseSHA256": "3dd5cf05b78d8718c6055c563f82b3cd432d3a725d35c79a834a0d412d177aa0",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "320b5cc4-d6f1-428b-bb3f-abcdacc13368",
+        "result": {
+          "digest": "ec08777d9a1f4e3b4f2169594fc282b276b16e4d9250f3ab04d8614fe3105a3e"
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "at": 1793861436876,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "993af41a-eeac-480b-9d9e-b13586074f50",
+      "nodeID": "t23-target",
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "7d7d1afa-53ec-4554-8290-a1dd2e92886b",
+      "jobID": "acd9a362-b9a2-4b97-b8c5-5b36ab6be28b",
+      "roundID": "e039068b-4118-4dd5-b379-2d169ec0d531",
+      "requestSHA256": "0f86583c681b6a873fbc2bd4730578995c268810d1692d7a9cf7f8bbb5ee0838",
+      "status": 200,
+      "responseSHA256": "35d0436cd7d0caacac2cdc4a1b24dc4b207462cf219efc84d2a8e74b3b42d26d",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "993af41a-eeac-480b-9d9e-b13586074f50",
+        "result": {
+          "digest": "50c2bc4c543ecfe49b7b7a3f5697c703ebb51a972b49809f8392fbc7f91b72e6"
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "at": 1793861436986,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "8dcc32e3-5816-45fa-a9f9-027df96b5b9c",
+      "nodeID": "t23-target",
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "015e1ffe-21f1-48ec-95ba-d9ac1a07427a",
+      "jobID": "0cd168a7-d4b3-4947-8aaa-48b6ed1d06d3",
+      "roundID": "e039068b-4118-4dd5-b379-2d169ec0d531",
+      "requestSHA256": "087dc04589c01dc1fe4cae8b2c8249a82fb784e75089cece7126cef9e0e7b249",
+      "status": 200,
+      "responseSHA256": "921d4754a9952d5a35920fc2e2a0967b1369517284bb8f449a2bef49cef9a271",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "8dcc32e3-5816-45fa-a9f9-027df96b5b9c",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 10,
+      "at": 1793861437078,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "e0f06022-ed08-449f-b2bc-4419f432ee65",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 3,
+        "expiresAt": 1793861447043,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "07da9e77-ee81-4236-b6ff-8c09c573bfa8",
+      "jobID": "13fe9b9a-42fe-4eb2-b520-6ba4fa66ddd2",
+      "requestSHA256": "b6587cbcf17925257277521ad42706378c97cb98d5e4e50bdd2c42802a782a2b",
+      "status": 200,
+      "responseSHA256": "37ffba6b8b5285c625d29524974040cd31ae52e236ca66462bdafcb74f859afe",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "e0f06022-ed08-449f-b2bc-4419f432ee65",
+        "result": {
+          "digest": "875e6d346d0c469f47e0a329baf1c37f819ad0fabb3eb32a4dd121a7dc4d18ad"
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "at": 1793861437188,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "94ca5e2f-ef6c-40cb-9e33-c00ab90311c9",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "e68831cccdea91cb61b7f26f0a6dc0fc99fb3a2a382c2699611314a2db44acee",
+      "status": 200,
+      "responseSHA256": "b7c08642d2444af7196cb8286a0fc417c6d85d1954214d06ae64a3df5203b243",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "94ca5e2f-ef6c-40cb-9e33-c00ab90311c9",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 12,
+      "at": 1793861437199,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "7d0d9531-ef09-4029-979a-0b6e112bca3a",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "3212894bf0d86c0ce18809e378c006ec3d07e176ab00ded3475af8f918e2c91f",
+      "status": 200,
+      "responseSHA256": "31cb78d6b6646db011eba388ebb0f208c2db4b2af0b9973231df53c34ce68201",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "7d0d9531-ef09-4029-979a-0b6e112bca3a",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "at": 1793861437202,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "6af81cb3-77d3-4ec7-b25c-10377c07d802",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "22e49cf7f0fb4774625a615b22ae892059e7b78f0ab1a977963784f6cf5738c1",
+      "status": 200,
+      "responseSHA256": "4845f62bdf1907f40c1cd5a1f734f2981dc83bcd51520141696e5407c4c92d93",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "6af81cb3-77d3-4ec7-b25c-10377c07d802",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "at": 1793861437230,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "4ba3307a-0d7c-4949-a34d-7d8bfcb85e70",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "5366209c6cb8db482d1763f2667f4a80b6e293a1e680a33b7766331d8da68c95",
+      "status": 200,
+      "responseSHA256": "018597d5ed89208533f6d85d240246ba79462e1e5ca884d427a06ea4f07c7424",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "4ba3307a-0d7c-4949-a34d-7d8bfcb85e70",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "at": 1793861437310,
+      "event": "request.duplicated",
+      "path": "/v1/node",
+      "method": "reportAction",
+      "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+      "nodeID": "t23-target",
+      "actionID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+      "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "phase": "execute",
+      "requestSHA256": "4870ac9627f354c680e28df8dc5eba6c9be61d27324d9ea0f75a03738f36b2d8",
+      "status": 200,
+      "responseSHA256": "26c98d280fce67caaf54363587e0ca52616b771b3255b2fb5495d0a8a4327dfe",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+        "result": {
+          "stored": true
+        }
+      },
+      "repeatedSHA256": "26c98d280fce67caaf54363587e0ca52616b771b3255b2fb5495d0a8a4327dfe",
+      "repeated": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+        "result": {
+          "stored": true
+        }
+      }
+    },
+    {
+      "sequence": 16,
+      "at": 1793861437310,
+      "event": "response.dropped",
+      "path": "/v1/node",
+      "method": "reportAction",
+      "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+      "nodeID": "t23-target",
+      "actionID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+      "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "phase": "execute",
+      "requestSHA256": "4870ac9627f354c680e28df8dc5eba6c9be61d27324d9ea0f75a03738f36b2d8",
+      "status": 200,
+      "responseSHA256": "26c98d280fce67caaf54363587e0ca52616b771b3255b2fb5495d0a8a4327dfe",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "12a1ca80-66a7-43fa-a8cf-46c059b4362c",
+        "result": {
+          "stored": true
+        }
+      }
+    },
+    {
+      "sequence": 17,
+      "at": 1793861437343,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "reportAction",
+      "requestID": "37a18dc4-efe6-451a-8c65-487e6916c1a0",
+      "nodeID": "t23-target",
+      "actionID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+      "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "grant": {
+        "attemptID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+        "attemptNumber": 1,
+        "epoch": 1,
+        "expiresAt": 1793861447158,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "action",
+        "nodeID": "t23-target",
+        "subjectID": "ef647aa5-4dbc-4154-909f-d24a1a502094",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "c9d82252-813c-4c85-8d06-c9de8c2772f1",
+      "phase": "execute",
+      "requestSHA256": "72a06cd9bdc16a0aac9ca6ccbe9f54bee689a2e67e8340f9c19b732baeb00aa8",
+      "status": 200,
+      "responseSHA256": "d26b7eca759b3904ec697da29a74c904ca3cb24a4e33404c4bd5499af79c3574",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "37a18dc4-efe6-451a-8c65-487e6916c1a0",
+        "result": {
+          "stored": true
+        }
+      }
+    },
+    {
+      "sequence": 18,
+      "at": 1793861437414,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "ca045791-6eef-492d-bfbb-9eba0d2f2a02",
+      "nodeID": "t23-target",
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "fc0cd259-b6d0-4e79-ace8-f212f69601d0",
+      "jobID": "259e62c5-4d91-40ba-9f40-0d223d7a04eb",
+      "roundID": "ba160bb8-1887-419a-a92b-a1fa1d039220",
+      "requestSHA256": "11304529b16afc873d3174403249ccc623beddaacfcbf8ba947e3e066ed144f5",
+      "status": 200,
+      "responseSHA256": "290e9fa57f7b32627db10e4a399f5e69e51da66a4f8cee535f5f3e5b1a07156e",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "ca045791-6eef-492d-bfbb-9eba0d2f2a02",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 19,
+      "at": 1793861437555,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "ef1cc4db-21f7-4589-9c09-cafd1b3d7b59",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 4,
+        "expiresAt": 1793861447499,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "de257bdc-cbc2-4ab4-8173-637fc213c68c",
+      "jobID": "2212dba0-b333-42e3-8a9e-6c275fede76b",
+      "requestSHA256": "c83d37a828f7460d277fac0c49c2f8061beabdfd3b7c887b596550e8dffb32ab",
+      "status": 200,
+      "responseSHA256": "f3527251b0ee2aae6a96bd7697a2f9b4ad9cbec14ddd42e6342fd0740392da08",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "ef1cc4db-21f7-4589-9c09-cafd1b3d7b59",
+        "result": {
+          "digest": "57f24de63f6e6e03d09202991e5f04127675c276a2b8bc51d80c39b5a2b2ecbf"
+        }
+      }
+    },
+    {
+      "sequence": 20,
+      "at": 1793861437697,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "9442fca1-7fdb-430f-bd43-78b4757c3819",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 5,
+        "expiresAt": 1793861447651,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "446429408996ac12ddd825b07e698ba1f29369de0283555eff1ac7f9c341d566",
+      "status": 200,
+      "responseSHA256": "d7a15b83948ef66b58cb4888053502ef494a3b0fcb2c589ff6bb579db9175d0c",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "9442fca1-7fdb-430f-bd43-78b4757c3819",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 21,
+      "at": 1793861437713,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "6cdabf73-5328-4c87-bd29-a5ad670f6553",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 5,
+        "expiresAt": 1793861447651,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "2ed0ef9e74a0a8b81d2d046ba50c36485d90d4391c0ea3f40a626663da11936b",
+      "status": 200,
+      "responseSHA256": "2420ae106a5e3bc58a281c7ab3ce0a7614ab81293614f8fc2557b325a061599b",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "6cdabf73-5328-4c87-bd29-a5ad670f6553",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 22,
+      "at": 1793861437717,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "4821c412-1edc-4d1e-8ab9-fa0fff694006",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 5,
+        "expiresAt": 1793861447651,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "requestSHA256": "ab1034d050ab5d0e72aedc1ab398cbe9dd5edba59891fd0579413d598cb69cab",
+      "status": 200,
+      "responseSHA256": "4f0d515edd583d2f434f43b9ab6a832446ec545898f1138cba276845b8e2c961",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "4821c412-1edc-4d1e-8ab9-fa0fff694006",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 23,
+      "at": 1793861437773,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "8fbea74f-38ea-4917-833f-d4f2f0fba23f",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 5,
+        "expiresAt": 1793861447651,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "f354f358-3b68-4e01-81bc-8f677a7e5dce",
+      "jobID": "1a8a5f2f-8abf-4119-866c-e8452551fa86",
+      "requestSHA256": "89793fdeb3137a85d8a6136f7fc53f8c293aff5fae3cc4375484fa59a6588e66",
+      "status": 200,
+      "responseSHA256": "73e6abf69473c7fbbe24e3efd79d36985e8757b3955aeaaa3f4379537e366804",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "8fbea74f-38ea-4917-833f-d4f2f0fba23f",
+        "result": {
+          "digest": "63d907cc376f40ac993165ff97281b03948da0329706fe8910de387a3f0cf302"
+        }
+      }
+    },
+    {
+      "sequence": 24,
+      "at": 1793861437866,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "c5d51b61-66ef-4c4f-889f-e386181847ed",
+      "nodeID": "t23-target",
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "11951775-3df9-4a6d-adcc-c969e25e0b70",
+      "jobID": "859df63f-dc54-4e85-b461-f17ec570bc38",
+      "roundID": "aa1be201-ecf5-431a-9245-6a4c2fbd2443",
+      "requestSHA256": "629f35e60f67bfb5b970a833dc7454bac234be8d892818adae8fd841770d0f1a",
+      "status": 200,
+      "responseSHA256": "102a7ed8cc70a71a1245de406ce1b9a30d94994e72715c9fffed096477c0038b",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "c5d51b61-66ef-4c4f-889f-e386181847ed",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 25,
+      "at": 1793861437946,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "158a6eb7-c3af-4d83-ab00-1072d6a807c7",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 6,
+        "expiresAt": 1793861447886,
+        "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "8999bea3-9242-45d4-a6b7-0b94b1e8a6e1",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "987a068e-9dd4-43ff-893f-ab31f8f6a125",
+      "assignmentID": "a0aaaac6-d2c1-4fe4-91b5-4b167927d264",
+      "jobID": "1a8a5f2f-8abf-4119-866c-e8452551fa86",
+      "requestSHA256": "14661b47d956d16b2d997416213cc338ca54e24b8fdad4e51a671f529525692a",
+      "status": 200,
+      "responseSHA256": "1fd1ff25143457735064acd26ff1f34ed2df303dfbdff029d2ae9fd5de9ecf47",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "158a6eb7-c3af-4d83-ab00-1072d6a807c7",
+        "result": {
+          "digest": "875e6d346d0c469f47e0a329baf1c37f819ad0fabb3eb32a4dd121a7dc4d18ad"
+        }
+      }
+    }
+  ],
+  "crossHostReportTraffic": [
+    {
+      "sequence": 1,
+      "at": 1793861435721,
+      "event": "fault.armed",
+      "method": "report",
+      "mode": "duplicate-drop-response",
+      "hits": 1
+    },
+    {
+      "sequence": 2,
+      "at": 1793861435940,
+      "event": "request.duplicated",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "07a38c4d-7317-4324-a580-72b4393f426e",
+      "nodeID": "t23-origin",
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "8a98b864-27a2-46ab-8c76-9852af0e11cc",
+      "jobID": "18201d6e-a6cf-4238-9e22-b0d5c1154f4d",
+      "roundID": "8cf6b600-b874-4f01-bdef-88ad208811d1",
+      "requestSHA256": "e74efa638bdcf261806dbaf6575ccc2d13cf30903cb12789be69c4c48dd4199e",
+      "status": 200,
+      "responseSHA256": "935a31f59f6e8b02e25e53082304612274eb941a6f7fd6216cfbbeb396499e85",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "07a38c4d-7317-4324-a580-72b4393f426e",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      },
+      "repeatedSHA256": "d8c746e722ba67daa428b7fb02ef4a8ed6a9280afe4b3a8ffeb5f8eee67336e2",
+      "repeated": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "error": {
+          "code": "EXECUTION_FENCED",
+          "details": null,
+          "disposition": "rejected",
+          "message": "Preparation round is no longer applicable",
+          "retryAfterMs": null
+        },
+        "ok": false,
+        "protocolVersion": "harness/1",
+        "requestID": "07a38c4d-7317-4324-a580-72b4393f426e"
+      }
+    },
+    {
+      "sequence": 3,
+      "at": 1793861435940,
+      "event": "response.dropped",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "07a38c4d-7317-4324-a580-72b4393f426e",
+      "nodeID": "t23-origin",
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "8a98b864-27a2-46ab-8c76-9852af0e11cc",
+      "jobID": "18201d6e-a6cf-4238-9e22-b0d5c1154f4d",
+      "roundID": "8cf6b600-b874-4f01-bdef-88ad208811d1",
+      "requestSHA256": "e74efa638bdcf261806dbaf6575ccc2d13cf30903cb12789be69c4c48dd4199e",
+      "status": 200,
+      "responseSHA256": "935a31f59f6e8b02e25e53082304612274eb941a6f7fd6216cfbbeb396499e85",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "07a38c4d-7317-4324-a580-72b4393f426e",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "at": 1793861436016,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "d1d5ca70-e252-4e1e-a2ca-c5d649e123b2",
+      "nodeID": "t23-origin",
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "8a98b864-27a2-46ab-8c76-9852af0e11cc",
+      "jobID": "18201d6e-a6cf-4238-9e22-b0d5c1154f4d",
+      "roundID": "8cf6b600-b874-4f01-bdef-88ad208811d1",
+      "requestSHA256": "44334ea109f0bf18cbdf790b8c1be609906b56bd81b0c97a42f61f4f8e26c6fe",
+      "status": 200,
+      "responseSHA256": "f6fdc179dad7243d965b10d09565f4e1036a610eb50ad576c88cc0fdae3b9799",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "error": {
+          "code": "EXECUTION_FENCED",
+          "details": null,
+          "disposition": "rejected",
+          "message": "Preparation round is no longer applicable",
+          "retryAfterMs": null
+        },
+        "ok": false,
+        "protocolVersion": "harness/1",
+        "requestID": "d1d5ca70-e252-4e1e-a2ca-c5d649e123b2"
+      }
+    },
+    {
+      "sequence": 5,
+      "at": 1793861436171,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "e8d9faaf-1623-409b-ba74-2554b7c7c237",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 1,
+        "expiresAt": 1793861445761,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "60f28bb9-719d-46ef-a6fc-a0bbcb38d21c",
+      "jobID": "abd27eeb-4400-4751-9d22-5156c7976686",
+      "requestSHA256": "c348978251a6533296d9ccdbbd5280ce3aa48588f2eef740dc48da29d3d5d278",
+      "status": 200,
+      "responseSHA256": "06ffca3303938e3c3d2364d24f354dccfe6dbaeef03c422bce2a104ee8fea77b",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "e8d9faaf-1623-409b-ba74-2554b7c7c237",
+        "result": {
+          "digest": "b64e969f8867f947dfe2dc6d0be1e54c788cc6b4bc98e44e71cbcbc944685e4d"
+        }
+      }
+    },
+    {
+      "sequence": 6,
+      "at": 1793861436353,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "d7751204-23e9-4ea3-86a9-cebd00a5fd2f",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861445882,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "ad8258bb-c402-45b4-b95e-e1bdf5bc986d",
+      "jobID": "a6467075-60ca-45f5-a294-b49984198ae5",
+      "requestSHA256": "0a233a3d963fa3870ecbba941019834f3a92273c4586e37cf12fcc02bb337c4f",
+      "status": 200,
+      "responseSHA256": "5a174b7bbcc991bb5bdff49fff45009da00f5797f60b9993dfd44ea3b0a63268",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "d7751204-23e9-4ea3-86a9-cebd00a5fd2f",
+        "result": {
+          "digest": "890aa77441e7353bcd0e20a9ea49851b425c3972ee3898d275b253a29fb9eec0"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "at": 1793861436705,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "45fc7149-d6d3-453c-abb0-c22999aca535",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 3,
+        "expiresAt": 1793861446279,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "be432b53-6731-45ff-8638-0d20f598b288",
+      "jobID": "a6467075-60ca-45f5-a294-b49984198ae5",
+      "requestSHA256": "9dcc1f392303962406355658239ad4435e4ff4aa178d004ae148961958db6bfe",
+      "status": 200,
+      "responseSHA256": "4fb338c3658d4716f8648424bece1bb09c9a25c98ed1bf965754a405ccecd0e0",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "45fc7149-d6d3-453c-abb0-c22999aca535",
+        "result": {
+          "digest": "875e6d346d0c469f47e0a329baf1c37f819ad0fabb3eb32a4dd121a7dc4d18ad"
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "at": 1793861438489,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "a9cce644-404c-4058-b248-a72c6d750f5f",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 4,
+        "expiresAt": 1793861448096,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "f146eb41-6f5e-4042-82ab-522211b90174",
+      "jobID": "3a773894-34ae-4e46-bf0c-012f2f876252",
+      "requestSHA256": "f4c5f50147852af69e1ec70d2aa845e9fbb9b4b193db451989269ae7c85a85ea",
+      "status": 200,
+      "responseSHA256": "8f23d48ed559dbf9bb60dce2eb4e332c47e406724ce8a228f73f3002b9215268",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "a9cce644-404c-4058-b248-a72c6d750f5f",
+        "result": {
+          "digest": "57f24de63f6e6e03d09202991e5f04127675c276a2b8bc51d80c39b5a2b2ecbf"
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "at": 1793861438662,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "0134a16f-592c-4b06-9609-d9edd996d234",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 5,
+        "expiresAt": 1793861448222,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "1ea2348c-ae5e-4041-a078-9cb777b80512",
+      "jobID": "6bb9cc0f-00c3-4afb-90c4-93406970335a",
+      "requestSHA256": "21e441355e4f69d7bde3de6544148a4534e11d71d69763aacd1b16b7d760ea90",
+      "status": 200,
+      "responseSHA256": "8b4192861e43f6095b6ccdd20ecb1c30f526ecaf17079af11ffec70869ec9fee",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "0134a16f-592c-4b06-9609-d9edd996d234",
+        "result": {
+          "digest": "63d907cc376f40ac993165ff97281b03948da0329706fe8910de387a3f0cf302"
+        }
+      }
+    },
+    {
+      "sequence": 10,
+      "at": 1793861438768,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "9143d67e-5758-4324-8ba9-61f61dbd7299",
+      "nodeID": "t23-origin",
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "09e59769-343a-4be2-929c-7bc58783cfa7",
+      "jobID": "1dfe2dad-bcc8-45ef-a248-b7a523ed3415",
+      "roundID": "5a57d49f-043d-4ba9-bb7d-629e06691921",
+      "requestSHA256": "29ac5b519c0d7ed59f6a8b0f638bb78c291d6d60c2896c8e9ff2264dfa581027",
+      "status": 200,
+      "responseSHA256": "5ab6010343d436a80abda986ab3a7f6f87cdf9c6527ccc21d732e6052357551e",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "9143d67e-5758-4324-8ba9-61f61dbd7299",
+        "result": {
+          "digest": "d27e191922bfa2b9a1ed225ea934e8aada9cdad1b271dee30cbefb3e8249b943"
+        }
+      }
+    },
+    {
+      "sequence": 11,
+      "at": 1793861438842,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "report",
+      "requestID": "d02dff4f-aa75-4515-9154-6affd2b6d9b1",
+      "nodeID": "t23-origin",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 6,
+        "expiresAt": 1793861448452,
+        "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+        "kind": "run",
+        "nodeID": "t23-origin",
+        "subjectID": "abd27eeb-4400-4751-9d22-5156c7976686",
+        "workerPrincipalID": "t23-origin-worker"
+      },
+      "incarnation": "03293358-cd57-4c5b-8737-200d2087b9ef",
+      "assignmentID": "f478ddfc-b433-4881-97c1-ae91cc5b11e3",
+      "jobID": "6bb9cc0f-00c3-4afb-90c4-93406970335a",
+      "requestSHA256": "3153385bc6c55e4f65f4b836ef33897b61132a44a63f9e9ff0a50de3ec8733d1",
+      "status": 200,
+      "responseSHA256": "1e21d694ab11e2b47f4ad30d9b23b12201a0246247284d471b23c1a7abcbdc82",
+      "returned": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-origin-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "d02dff4f-aa75-4515-9154-6affd2b6d9b1",
+        "result": {
+          "digest": "875e6d346d0c469f47e0a329baf1c37f819ad0fabb3eb32a4dd121a7dc4d18ad"
+        }
+      }
+    }
+  ],
+  "forgedInternalResult": [
+    {
+      "path": "/v1/rpc",
+      "status": 400,
+      "body": {
+        "binding": null,
+        "error": {
+          "code": "INVALID_ARGUMENT",
+          "details": null,
+          "disposition": "rejected",
+          "message": "request.method: unknown public method",
+          "retryAfterMs": null
+        },
+        "ok": false,
+        "protocolVersion": "harness/1",
+        "requestID": "t23-forged-result"
+      }
+    },
+    {
+      "path": "/v1/node",
+      "status": 403,
+      "body": {
+        "binding": {
+          "domainID": "a2e03dd0-0b89-4502-8203-04973a523cc7",
+          "principalID": "t23-caller"
+        },
+        "error": {
+          "code": "FORBIDDEN",
+          "details": null,
+          "disposition": "rejected",
+          "message": "The worker operation or node is not authorized",
+          "retryAfterMs": null
+        },
+        "ok": false,
+        "protocolVersion": "harness/1",
+        "requestID": "t23-forged-result"
+      }
+    }
+  ]
+}

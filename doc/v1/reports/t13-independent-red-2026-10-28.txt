@@ -1,0 +1,50 @@
+✖ T13 independent SDK processes execute a child Agent and its Capacity over HTTP (11212.4915ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11672.2154
+
+✖ failing tests:
+
+test at harness\test\t13-independent-process.test.ts:1:632
+✖ T13 independent SDK processes execute a child Agent and its Capacity over HTTP (11212.4915ms)
+  Error: Command failed: C:\nvm4w\nodejs\node.exe C:\Users\10766\AppData\Local\Temp\harness-t13-process-ADFt2m\t13-origin.mjs http://127.0.0.1:60329
+  node:internal/modules/run_main:107
+      triggerUncaughtException(
+      ^
+
+  AssertionError [ERR_ASSERTION]: null
+  + actual - expected
+
+  + 'suspended'
+  - 'completed'
+
+      at file:///C:/Users/10766/AppData/Local/Temp/harness-t13-process-ADFt2m/t13-origin.mjs:32:8
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'suspended',
+    expected: 'completed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+  Node.js v24.17.0
+
+      at genericNodeError (node:internal/errors:985:15)
+      at wrappedFn (node:internal/errors:539:14)
+      at ChildProcess.exithandler (node:child_process:417:12)
+      at ChildProcess.emit (node:events:509:28)
+      at maybeClose (node:internal/child_process:1124:16)
+      at ChildProcess._handle.onexit (node:internal/child_process:306:5) {
+    code: 1,
+    killed: false,
+    signal: null,
+    cmd: 'C:\\nvm4w\\nodejs\\node.exe C:\\Users\\10766\\AppData\\Local\\Temp\\harness-t13-process-ADFt2m\\t13-origin.mjs http://127.0.0.1:60329',
+    stdout: '',
+    stderr: "node:internal/modules/run_main:107\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: null\r\n+ actual - expected\r\n\r\n+ 'suspended'\r\n- 'completed'\r\n\r\n    at file:///C:/Users/10766/AppData/Local/Temp/harness-t13-process-ADFt2m/t13-origin.mjs:32:8\r\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'suspended',\r\n  expected: 'completed',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v24.17.0\r\n"
+  }

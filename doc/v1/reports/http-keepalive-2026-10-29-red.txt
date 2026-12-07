@@ -1,0 +1,29 @@
+✖ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (148.4583ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 511.3325
+
+✖ failing tests:
+
+test at harness\test\connection.test.ts:1:2147
+✖ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (148.4583ms)
+  AssertionError [ERR_ASSERTION]: the real coordinator must allow the SDK to retain its connection
+
+  31 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\connection.test.ts:65:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 31,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

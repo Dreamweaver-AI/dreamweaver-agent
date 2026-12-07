@@ -1,0 +1,31 @@
+✖ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (574.0133ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 994.831
+
+✖ failing tests:
+
+test at harness\test\t13-execution-policy.test.ts:1:760
+✖ T13 fixed-deny reauthorizes the fixed Agent Action before child business execution (574.0133ms)
+  AssertionError [ERR_ASSERTION]: all policy phases retain the Action-owning Run identity
+  + actual - expected
+
+  + '4e6d8534-4afc-4a03-adc3-1e758ee8255c'
+  - '3d47fe16-4ab9-4d0c-820e-e51a24416e64'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-execution-policy.test.ts:119:16)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '4e6d8534-4afc-4a03-adc3-1e758ee8255c',
+    expected: '3d47fe16-4ab9-4d0c-820e-e51a24416e64',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,38 @@
+✔ T16 upgrades existing job identities and permits only forward current-epoch transfer (80.581ms)
+✔ T16 cancellation can suspend a proven active frame after coordinator restart (268.4021ms)
+✔ T16 cancellation cold bridge after real coordinator process termination (638.754ms)
+ℹ process termination: old PID 5704, recovery PID 76484, run 2422cd8c-2b88-4880-a90b-f460fd6a5ba2, frame 1b12076c-fa75-40ac-889b-00d4bf0d40ee, source operation 7638edd7-4008-4933-ae6b-af0d66cdcc6a, bridge operation 2769c270-e4a4-46d8-8995-c1092c165151
+✔ T16 recovers a Driver's original frame after coordinator process termination (830.2944ms)
+ℹ Driver process termination: old PID 32804, recovery PID 76484, run a371dd2c-4a8f-40fc-b4c3-587713132daa, original frame eb3b0544-7f50-41f9-b381-3f23c48d72ad
+✔ T16 retains an accepted Driver report across coordinator recovery (312.1358ms)
+✔ T16 retains the prepared decision and finalization job across coordinator recovery (238.0824ms)
+✔ T16 missing authoritative active-transition evidence keeps the cold Run isolated (154.96ms)
+✔ T16 cancellation cold bridge verifies a resumed frame's wait and facts (546.6296ms)
+✔ T16 cold cancellation resolves intent with the original evidence (264.7697ms)
+✔ T16 cold cancellation resolves complete-before with the original evidence (170.9582ms)
+✔ T16 cold cancellation resolves complete-after with the original evidence (152.7188ms)
+✔ T16 cold cancellation resolves missing-intent with the original evidence (206.0091ms)
+✔ T16 live Core unknown resolves or freezes on before (644.1149ms)
+✔ T16 live Core unknown resolves or freezes on after (460.4992ms)
+✔ T16 live Core unknown resolves or freezes on active (472.6247ms)
+✔ T16 live Core unknown resolves or freezes on mismatch (265.1964ms)
+✔ T16 live Core unknown resolves or freezes on before-mismatch (253.7744ms)
+✔ T16 reopening preserves another live Core without a new migration and fences its old grant (367.8365ms)
+✔ T16 recovers committed live core.suspend using its original operation (455.0201ms)
+✔ T16 recovers committed live core.resume using its original operation (424.4835ms)
+✔ T16 recovers committed live core.complete using its original operation (410.1024ms)
+✔ T16 frozen store closes and reopens after before COMMIT uncertainty (78.6087ms)
+✔ T16 frozen store closes and reopens after after COMMIT uncertainty (72.6846ms)
+✔ T16 frozen store closes and reopens after active COMMIT uncertainty (68.2143ms)
+✔ T16 failed old close retains frozen state until old path is closed (48.6483ms)
+✔ T16 frozen store cannot steal a newer coordinator epoch (80.5185ms)
+✔ T16 acknowledgement loss after old close cannot be treated as a proof of closure (39.1595ms)
+✔ T16 takeover during recovery prevents unfreezing old authority (74.0341ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5480.3087

@@ -1,0 +1,5 @@
+Console transcript captured from exec_command (exit 0), cwd C:\Dev\dreamWeaver\package:
+node --import tsx --test --test-name-pattern="missing checkpoint receipt.*cancel" harness/test/t16-noncore-effects.test.ts
+✔ T16 missing checkpoint receipt cannot revive the original operation after cancel (939.376ms)
+stale checkpoint refused: {"invalidation":"cancel","actionID":"35bf435e-8f8d-4244-b569-fe24928dfb8c","attemptID":"9b1110e6-6089-452a-a318-d643160f6349","operationID":"action.checkpoint:dbeec7eaee9811989a915aa3614a2c2ca4ffc17939de967c4fc698318a7cdf3c","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+tests 1; pass 1; fail 0; cancelled 0; skipped 0; duration_ms 1585.6348

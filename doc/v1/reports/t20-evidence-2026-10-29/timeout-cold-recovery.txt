@@ -1,0 +1,24 @@
+✔ T16 coordinator fixture exit before readiness fails promptly (85.5729ms)
+✔ T16 upgrades existing job identities and permits only forward current-epoch transfer (65.0083ms)
+✔ T16 cancellation can suspend a proven active frame after coordinator restart (209.8066ms)
+✔ T16 cancellation cold bridge after real coordinator process termination (591.4949ms)
+ℹ process termination: old PID 30900, recovery PID 85148, run 48c12f72-7023-4b7e-9b92-8a3255a06b2d, frame 84307dc2-d548-4df6-895c-14a6e0e951aa, source operation 2c0b1a5c-4195-4edf-86bf-6f3c750b7de3, bridge operation 8c352419-781a-4a35-8173-aefb86cc357b
+✔ T16 recovers a Driver's original frame after coordinator process termination (641.1251ms)
+ℹ Driver process termination: old PID 74516, recovery PID 85148, run 1cd37085-ae3f-4380-8f65-9ed4fd30f8d5, original frame 4e8c8974-fe32-4cc0-89f9-4cc2280de18d
+✔ T16 retains an accepted Driver report across coordinator recovery (234.6009ms)
+✔ T16 retains the prepared decision and finalization job across coordinator recovery (217.9783ms)
+✔ T16 missing authoritative active-transition evidence keeps the cold Run isolated (154.2227ms)
+✔ T16 cancellation cold bridge verifies a resumed frame's wait and facts (327.2914ms)
+T20_TIMEOUT_COLD {"runID":"5ab00da6-1024-4e3f-b815-aed7bf951d94","waitID":"ac2ddfc4-c447-4272-bfcb-6a43529d09c6","deadline":1500,"frameID":"6496d363-2d00-4a91-871f-3dbb902a8a9a","facts":[{"id":"028e2993-962c-4a0c-a851-0aabf3f57be8","action_id":"cc721a03-7763-41e1-b8da-f91f6566fdc0"},{"id":"53f44f4e-555a-4d5b-b0b0-8aa4340e096f","action_id":"d82124fe-3d0c-4924-a67e-2e7dc9e630c0"},{"id":"a7c1c0fd-777c-44d2-b17c-33ac5a9d5c1d","action_id":"e00cc775-e12a-4043-9ba9-ae43b89dad17"},{"id":"b0ead103-ce61-4249-92a2-117e596bf4ae","action_id":"36576bb4-209d-4163-a76b-5e7ee781451b"},{"id":"da62a66a-7629-4042-8bba-5dde7f63be67","action_id":"fabf20e7-d77a-4b31-a3c3-42f82abf1f2f"},{"id":"dd579f71-8f8b-496d-8e89-fd4e2dbf5f74","action_id":"2e802395-b1ee-4436-86c8-4e10e1e37c6c"},{"id":"fd338992-9ff0-4e8d-ae08-d26da8dffcb0","action_id":"86f04d8a-7b79-4eac-9b86-64d042592fb8"}],"pending":["item-7"],"effects":[{"id":"4cc30503-b92b-4276-a775-3319091b71ff","key":"2e802395-b1ee-4436-86c8-4e10e1e37c6c"},{"id":"d0e40f11-880e-4263-ac66-aad036280a7e","key":"36576bb4-209d-4163-a76b-5e7ee781451b"},{"id":"8891e3ca-a74b-486e-bc78-9a9b57692b51","key":"86f04d8a-7b79-4eac-9b86-64d042592fb8"},{"id":"76d532ed-e5e7-4d0b-b91a-6bcbc1230c59","key":"cc721a03-7763-41e1-b8da-f91f6566fdc0"},{"id":"12375635-1a50-46ec-b034-ebbc78c7460d","key":"d82124fe-3d0c-4924-a67e-2e7dc9e630c0"},{"id":"4c5ca58c-ed14-4963-bb02-b51b5c840eaa","key":"e00cc775-e12a-4043-9ba9-ae43b89dad17"},{"id":"7b2ae290-52e1-4f03-b523-0866d15f9d29","key":"fabf20e7-d77a-4b31-a3c3-42f82abf1f2f"}],"executeCalls":8}
+✔ T20 split timeout history preserves original frame and deadline through active Core cold recovery (941.074ms)
+T20_WAIT_HISTORY_GUARD {"runID":"198608ce-9604-47cc-bade-dcf8a7ccf119","waitID":"cc7abe21-a5ef-4873-827e-adc4f41e8dff","eventID":"939a88d0-abe7-4de3-a3f8-97e202376f50","sequence":155,"eventDataBytes":108,"maxResponseBytes":2500,"facts":[{"id":"05d9529c-c1cf-44ce-a650-7882c31a3646","action_id":"fb5307d5-7532-4bf1-b655-cb345c9658f2"},{"id":"1bc5c97e-ceeb-4fff-a635-62caafbde95c","action_id":"9d6ed0b0-4791-4d55-b612-33aa4bd27677"},{"id":"334a6b61-894a-48fa-8c0b-63ba8a9cf420","action_id":"dd4e8758-aa8b-4fda-a131-cfae74f693ef"},{"id":"46d5e692-683c-4f8f-a927-990f4289d074","action_id":"a70f6d57-65a3-4362-9522-35e126de91a2"},{"id":"506c8b57-af2d-449b-8ac1-7f06b964b351","action_id":"0907dcdf-4eac-43e6-b9fa-fe6cbf92a474"},{"id":"7d8b2b9f-748d-422b-af13-6f0d61e1747c","action_id":"826398d6-452d-4279-bb52-38d43695bdf9"},{"id":"ec3b6b74-437b-4b5c-85d6-c31409edfc38","action_id":"9356fdd0-5978-4976-8679-0f2860390c6d"},{"id":"f3ce83db-7838-4406-9c2c-759c115871ab","action_id":"6ab2b075-13f5-488a-8ca3-eea98e1c3a5b"}],"effects":[{"id":"7c91bfe0-a096-4ae4-966f-aa3831bd8bf1","key":"0907dcdf-4eac-43e6-b9fa-fe6cbf92a474"},{"id":"f863486a-4ac2-45a5-a56c-ec0bb6a8bb18","key":"6ab2b075-13f5-488a-8ca3-eea98e1c3a5b"},{"id":"a2b9c1b3-30ad-4ffc-8ed5-d442f4411bd2","key":"826398d6-452d-4279-bb52-38d43695bdf9"},{"id":"95b603d0-c840-4b01-98ea-4f2c30c2c5a8","key":"9356fdd0-5978-4976-8679-0f2860390c6d"},{"id":"4b4c079f-3ad2-42c3-a1f8-445984ed4d5c","key":"9d6ed0b0-4791-4d55-b612-33aa4bd27677"},{"id":"172fcc5b-488c-4fcb-bda0-35d5feb751fd","key":"a70f6d57-65a3-4362-9522-35e126de91a2"},{"id":"7deb1fdf-41ed-4b91-8176-5eabb5403316","key":"dd4e8758-aa8b-4fda-a131-cfae74f693ef"},{"id":"6e074d06-4bb4-466f-b2d5-b0bb522548d4","key":"fb5307d5-7532-4bf1-b655-cb345c9658f2"}],"calls":8}
+✔ T20 oversized wait history preserves every fact in ordered SDK pages (1050.2072ms)
+✔ T20 timeout history proof reconstructs ordered facts and pending keys after reopening (56.5246ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2930.1084

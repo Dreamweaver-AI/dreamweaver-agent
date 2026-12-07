@@ -1,0 +1,20 @@
+✔ T12 ancestor cancellation is visible in the same snapshot and fences a later child write (65.189ms)
+✔ T12 first ancestor barrier retains its cause after a later child barrier (49.4736ms)
+✔ T12 a first direct child cancellation keeps its cause despite a later ancestor cancellation (46.7446ms)
+✔ T14 V24 negative control detects a child business write that omits the cancellation guard (45.9747ms)
+✔ T13 child Run queries project the current root-wide Action count (46.6552ms)
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (67.4583ms)
+✔ T14 cancellation propagates through three Runs and retries an interrupted cleanup batch (774.1295ms)
+✔ T14 a completed intermediate Run retains its result while its registered descendant cleanup resumes (729.5145ms)
+✔ T14 cleanup scans past the first page while earlier batches still have work (201.7281ms)
+✔ T14 cancellation cleanup preserves queued recheck work (563.7605ms)
+✔ T14 cancellation cleanup preserves running recheck work (543.0501ms)
+✔ T14 cancellation cleanup preserves report_pending recheck work (483.2401ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2543.5905

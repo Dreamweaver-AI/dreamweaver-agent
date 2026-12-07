@@ -1,0 +1,54 @@
+✖ T20 oversized operator settlement is rejected before command registration (1610.9755ms)
+✖ T20 oversized remote outcome leaves original child and parent queryable without partial settlement (868.591ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2939.2768
+
+✖ failing tests:
+
+test at harness\test\t20-operator-remote-size.test.ts:1:2172
+✖ T20 oversized operator settlement is rejected before command registration (1610.9755ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  HarnessError: RPC wait ended after the request may have been sent
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:43:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: RPC wait ended after the request may have been sent
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at abort (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:172:19)
+        at Timeout.wait (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:186:25)
+        at listOnTimeout (node:internal/timers:605:17)
+        at process.processTimers (node:internal/timers:541:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-operator-remote-size.test.ts:1:4425
+✖ T20 oversized remote outcome leaves original child and parent queryable without partial settlement (868.591ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'LIMIT_EXCEEDED'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:60:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'LIMIT_EXCEEDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

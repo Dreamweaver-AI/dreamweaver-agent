@@ -1,0 +1,64 @@
+✔ node fragments reconstruct exact UTF-8 bytes and accept only identical contiguous replays (1.8621ms)
+✔ node fragments reject gaps, conflicting digests, cross-principal reuse and incomplete dispatch (0.7581ms)
+✔ node fragments reject corrupt completed content and enforce both frame and staging quotas (0.3558ms)
+✔ node fragment metadata cannot grow without a separate fragment-count bound (0.2093ms)
+✔ node fragment staging expires, is owner-scoped and does not survive coordinator restart (0.244ms)
+✔ T20 a new authenticated principal after startup can negotiate and use its session (97.7812ms)
+ℹ {"previousMaxResponseBytes":8000,"maxPayloadBytes":1048576,"principalBytes":12004,"replacementAccepted":true,"handshake":"success"}
+✔ T20 Action fragments recheck current task and target authorization (619.0825ms)
+✔ T20 cached version snapshots recheck the originally returned Ref (37.7457ms)
+✔ T20 a fragmented adoption rechecks authorization without reapplying its command (87.6402ms)
+✔ T20 an oversized version rejection remains a deterministic error and receipt (87.9553ms)
+✔ T20 large single Action and history items remain complete through SDK pagination (1976.1677ms)
+ℹ {"maxResponseBytes":4194304,"recordBytes":4294305,"actionID":"alice-action","historyIDs":["fragment-event-1","fragment-event-2"],"revokedContinuation":403}
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (421.4807ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"b9cd7a00-bc58-41b6-ba54-89fbb48224e0","actionID":"497ac064-92de-46d5-94db-a868dd1571fd","attemptID":"06475f9e-0916-4e1a-b837-2be4e1d5edf7","reportID":"82311e2f-5a7e-4053-b9f3-2c0ffb8ab48b","oldV":5000,"newV":128,"oldB":8000,"newB":49625,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["e267196f-d852-4af5-8940-aaeec68e451a"]}
+✔ T20 a report formed under the original value limit survives lower-limit coordinator restart (417.5586ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"fc5ef141-eba0-44ef-97df-8fcdc831b942","actionID":"d6ea8a21-3703-4004-ae6c-e9ae9c3c6df3","attemptID":"0e9b1edb-8673-4949-ab2c-b78ad8d021e8","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"d6ea8a21-3703-4004-ae6c-e9ae9c3c6df3 0e9b1edb-8673-4949-ab2c-b78ad8d021e8"}
+✔ T20 legacy unknown-limit report is quarantined (293.1796ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"88493ef4-6f62-4fb7-bc72-5085fcf69618","actionID":"3adf1625-410b-453b-bc0c-940e24139882","attemptID":"905fb530-3f2c-4d82-9eba-b20008b65237","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"3adf1625-410b-453b-bc0c-940e24139882 905fb530-3f2c-4d82-9eba-b20008b65237"}
+✔ T20 checkpoint fragments preserve the original receipt: authorization (476.5395ms)
+ℹ {"scenario":"authorization","actionID":"cb904270-ce4a-4176-bdd2-cbe12b37413f","attemptID":"4ce551c9-9f47-4aec-82ad-1f05d0693c9e","operationID":"d4e2f534-a5f5-4f10-a103-00394f5768de","requestID":"b1232505-fca1-48e9-a3b3-a9c915c6cc1f","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: expired (416.7872ms)
+ℹ {"scenario":"expired","actionID":"8317ff65-d266-4d70-bf0b-a3e28b3d727c","attemptID":"fd4fe909-d399-4f43-8898-9c2613082309","operationID":"4709392f-91ce-4d3e-885a-a1c4813c8df8","requestID":"3143273e-03cb-4517-a252-2f80d5222dbe","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: lost-response (390.722ms)
+ℹ {"scenario":"lost-response","actionID":"fcd68c84-54ee-4b86-981b-f6992e28eca6","attemptID":"6ad4f2f2-0a1d-487d-9366-7673a7015326","operationID":"48d3e1a8-1c08-4acb-ab35-471c516e8c73","requestID":"48afa1cf-10f2-4b1e-afd1-288fa772066b","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":1,"checkpointCommits":1}
+✔ T20 node claim continuation rechecks complete (167.4961ms)
+ℹ {"scenario":"complete","requestID":"51cfb698-52e3-4e65-9d8b-b837538ead96","claimRequestID":"d9a5a24a-d6d4-41ae-bd37-239a752b3e77","roundID":"442d3d12-638c-4216-812c-4e8a28b8d295","jobID":"9de140d9-04f4-4453-8e3d-ad1126245627","assignmentID":"5cc82312-2ec5-434d-b8e8-b899ca6ee927","assignmentEpoch":1,"fragments":9}
+✔ T20 node claim continuation rechecks worker-ref (85.5096ms)
+ℹ {"scenario":"worker-ref","requestID":"d99676b1-ba25-4b54-93fa-3e74688f1da9","claimRequestID":"41418115-a097-45df-a547-241185099c5a","roundID":"513771d6-4a22-4dc7-81df-9cf58c834d2d","jobID":"3a07c33c-04d0-4766-a214-c7a70cc3980c","assignmentID":"5bbda651-f41a-4c65-af06-c263c2327dc7","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks business-ref (98.4392ms)
+ℹ {"scenario":"business-ref","requestID":"36389be6-e68e-464e-8f4b-27ac77a32906","claimRequestID":"20a04aed-a3c5-478b-851b-21f6bbf09221","roundID":"49ce9b06-a501-498b-892a-e5a384f8cafa","jobID":"238e0c49-b3f6-47d3-85a7-ae28ce42058d","assignmentID":"1dde3e96-959f-43d5-acb5-07dcb5447cb4","assignmentEpoch":1,"error":"FORBIDDEN"}
+✔ T20 node claim continuation rechecks session-expired (86.1584ms)
+ℹ {"scenario":"session-expired","requestID":"4ef55191-8cd4-42d4-8b1b-9ad64e3533ca","claimRequestID":"ca468986-a8cf-42b6-816b-a9e4e75696b1","roundID":"2486e01a-9111-4358-a2d1-ae76b41bc5c1","jobID":"dfa592b4-be74-4a9f-83b3-fd55b10a9c66","assignmentID":"0134940d-7fbf-4587-b3a4-725d92b56f79","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks assignment-replaced (113.2269ms)
+ℹ {"scenario":"assignment-replaced","requestID":"929c9715-25ec-480c-951c-bed9b62cce45","claimRequestID":"cc78a61a-3044-4acd-b841-a77a6d55ce0a","roundID":"f361b116-3e6b-4354-a0b4-43b817305e87","jobID":"59493ad8-657c-49af-895d-6ee64d386454","assignmentID":"4a49c6f7-1bed-479e-9181-e0f136b54571","assignmentEpoch":1,"error":"EXECUTION_FENCED"}
+✔ T20 node claim continuation rechecks quiesced (107.3945ms)
+ℹ {"scenario":"quiesced","requestID":"6f135cbf-9cec-4593-8915-30abc0336ff2","claimRequestID":"b10a1e36-0ce7-4dff-b628-241f71ad89c8","roundID":"77f5a643-bb9a-491f-918c-e218b7756cf5","jobID":"79352d4d-3833-4916-80d4-a44f51bd86ff","assignmentID":"98509027-4e56-416c-9eae-4191bb07ae1c","assignmentEpoch":1,"error":"NODE_STATE_INVALID"}
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (3329.9519ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"5e831660-6fc9-412f-99eb-15846a89623f","frameID":"3bb5a762-e7f3-419a-bbb2-b8d4b405ef2e","assignmentID":"3144fc40-f1eb-4187-9dbd-4e71165d0d8e","actionID":"6f0a3399-be0e-4646-94c4-5f81f4dbb2e2","keyBytes":600000,"transferID":"3bf99c76-6a05-4cc2-8529-dcc50ae90d1c","digest":"f3132cdc9adfe81b54939cb01c8f056261b7943f0b2f678faec7ddda89fc586c","originalRequestID":"172b7854-fcec-4b5e-92f7-55b60e0852ca","fragments":3,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"6f0a3399-be0e-4646-94c4-5f81f4dbb2e2","attempt_id":"bee535b8-0189-439e-b9a1-1bd44aec95d7"}]}
+✔ T20 an existing worker Session uses the new Attempt value limit after an increase (413.1392ms)
+ℹ {"requestKey":"raised-v-old-session","runID":"341d366c-5b7a-484c-b1e6-b62936b122a9","actionID":"7ef5d94c-e778-4660-950b-19d5bb2478d8","attemptID":"cac60e55-aa96-4eff-9eec-23fe1eeb5567","oldNodeLimit":24704,"oldResponseLimit":1024,"assignmentResponseBytes":2632,"newAttemptValueLimit":28800,"reportRequestBytes":26619,"calls":1}
+✔ T20 a legal operator settlement retains its receipt, observation and original effect (825.8377ms)
+ℹ {"runID":"97f0e555-2f92-493b-bd31-d3927058950a","actionID":"aef55430-23b2-4b85-8e57-7783f89a6973","attemptID":"77e489c1-b1e0-4e97-921d-58e45169e10b","requestKey":"oversize-operator","provider":{"requests":[{"sequence":1,"key":"aef55430-23b2-4b85-8e57-7783f89a6973","value":"done","writerPID":75928,"reportedWriter":{"attemptID":"77e489c1-b1e0-4e97-921d-58e45169e10b","epoch":1,"pid":75928},"observedProviderPID":75928}],"effects":[{"id":"90398612-fc23-4599-93ea-3eb74329678f","key":"aef55430-23b2-4b85-8e57-7783f89a6973","value":"done","createdAt":1793260507632,"reportedWriter":{"attemptID":"77e489c1-b1e0-4e97-921d-58e45169e10b","epoch":1,"pid":75928},"observedProviderPID":75928}]}}
+✔ T20 a legal remote outcome retains the original child, parent and observation (870.5961ms)
+ℹ {"runID":"4d27bafa-0ebc-4f73-8c85-506be0a0f012","actionID":"3e3a5be8-b696-4e64-b04b-2685e9200bd0","childRunID":"843489f3-1c8c-4834-b6be-be304003bd6f","outcomeBytes":3031,"childCalls":1}
+✔ T20 operator receipt replays after restart with a lower value limit (695.8592ms)
+ℹ {"runID":"5673c648-fa47-4409-8786-c68d624ef854","actionID":"48134c49-32ae-419a-8673-3df2d2e72ea8","attemptID":"d762c875-d01a-41e9-8d7d-a3e43b693cc3","requestKey":"operator-replay","provider":{"requests":[{"sequence":1,"key":"48134c49-32ae-419a-8673-3df2d2e72ea8","value":"done","writerPID":75928,"reportedWriter":{"attemptID":"d762c875-d01a-41e9-8d7d-a3e43b693cc3","epoch":1,"pid":75928},"observedProviderPID":75928}],"effects":[{"id":"a689f7d3-6620-4c49-b497-79f7e7074b1a","key":"48134c49-32ae-419a-8673-3df2d2e72ea8","value":"done","createdAt":1793260509257,"reportedWriter":{"attemptID":"d762c875-d01a-41e9-8d7d-a3e43b693cc3","epoch":1,"pid":75928},"observedProviderPID":75928}]}}
+✔ T20 legacy child cancellation keeps its size rejection and guards the original reason (799.1865ms)
+ℹ {"runID":"b7aaf257-f6fb-4e3e-a82e-deea5bc0808a","actionID":"155bde14-10e4-4d43-910b-43513c0c5c3f","childRunID":"c54d0db0-bc50-49cd-aa19-aa939657084b","requestKey":"oversize-cancel"}
+✔ T20 negotiated child cancellation preserves the complete parent observation (616.2653ms)
+✔ T20 negotiated response fragments preserve complete UTF-8 results and recheck each source (98.5496ms)
+✔ T20 fragment snapshots expire and explicit release removes them (0.6246ms)
+✔ T20 exhausted fragment staging cannot mark a committed mutation rejected (1842.5534ms)
+✔ T20 fragmented domain rejection preserves its original code, details and disposition (5.6357ms)
+✔ T20 negotiated long bindings preserve successful and rejected RPC correlation (11.3074ms)
+✔ T20 aborting a fragmented response releases its snapshot without returning partial success (30.2668ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10197.7204

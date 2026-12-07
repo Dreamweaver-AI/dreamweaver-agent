@@ -1,0 +1,8 @@
+{
+  "source": "harness/src/execution/queries.ts",
+  "originalHash": "65e7b44ef93ec5a3a235c6e4ba2b9577ddbfec41f138e2e6d6963bf09b6b31fe",
+  "before": "!timingSafeEqual(signature, expected)",
+  "after": "false",
+  "baselineExit": 0,
+  "mutantExit": 1
+}

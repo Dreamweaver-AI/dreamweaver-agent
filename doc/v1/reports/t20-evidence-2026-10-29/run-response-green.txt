@@ -1,0 +1,32 @@
+✔ T05 pending submit waiters share one scheduled scan instead of each rescanning the queue (74.8061ms)
+✔ T05 bounded keyset batches yield between pages and reach a ready tail behind pending commands (182.5109ms)
+✔ T06 internal maxFrames gate preserves the original Run without start or frame (60.3728ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: before (60.514ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: after (49.7176ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: mismatch (58.1397ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: work-mismatch (62.3041ms)
+✔ T06 live Core resolves original unknown start only with matching evidence: grant-mismatch (61.1246ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: before (72.0858ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: after (73.4337ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: mismatch (75.145ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: business-mismatch (82.2771ms)
+✔ T06 live Core resolves original unknown complete only with matching evidence: grant-mismatch (81.0089ms)
+✔ T06 successful unknown completion checks durable output validation: valid (79.9891ms)
+✔ T06 successful unknown completion checks durable output validation: validation-mismatch (83.6148ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: valid (109.6544ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-wait-event (87.2862ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: missing-action-event (85.6622ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: preparation-mismatch (79.9496ms)
+✔ T08 suspend unknown resolves only against complete preparation and event evidence: validation-mismatch (83.6213ms)
+✔ T20 initial frame is checked before Run admission at the UTF-8 byte boundary (269.5592ms)
+ℹ {"requestKeys":["frame-exact","frame-over"],"runID":"60d49787-209d-4e80-93f8-e72fe668d688","frameID":"b485bb04-d099-4e79-a7a7-a9653c3aaacf","acceptedBytes":512,"rejectedBytes":513,"runCount":1,"rejectedStatus":"rejected","invoked":1}
+✔ T20 oversized Driver completion blocks without making the Run unqueryable and remains cancellable (299.0286ms)
+ℹ {"requestKey":"large-driver-completion","runID":"8242bf56-c6f5-403f-b390-638233cc74c3","state":{"agent":{"id":"test.agent","version":"1"},"blocked":{"code":"LIMIT_EXCEEDED","details":{"frameID":"afe737f2-89c2-4ea5-ab26-f5a1c23e531e"},"message":"Driver completion exceeds response limit"},"cancelRequested":false,"cancellation":null,"completedAt":null,"config":null,"continuation":{"entry":"start","state":null},"createdAt":1793255802088,"frameCount":1,"id":"8242bf56-c6f5-403f-b390-638233cc74c3","input":null,"lifecycle":"started","limits":{"defaultWaitTimeoutMs":null,"maxActions":1000,"maxDepth":16,"maxExecutionsPerAction":3,"maxFrames":1000},"outcome":null,"parentActionID":null,"revision":2,"rootActionCount":0,"rootID":"8242bf56-c6f5-403f-b390-638233cc74c3","updatedAt":1793255802144,"wait":null},"runBytes":707,"driverCalls":1}
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2198.7343

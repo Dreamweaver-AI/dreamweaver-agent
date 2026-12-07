@@ -1,0 +1,10 @@
+✔ T16 AbortError after an external effect remains unresolved across restart (436.685ms)
+ℹ {"runID":"6f404311-fd07-42e7-831c-260ad87f6ad3","actionID":"67ecd9e3-318e-486e-b7e2-f5100d5c3750","blocked":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"96f752c6-adee-4376-82dd-978d5ad51cb7"},"message":"Capacity outcome requires reconciliation"},"provider":{"requests":[{"sequence":1,"key":"67ecd9e3-318e-486e-b7e2-f5100d5c3750:1","value":"non-idempotent effect","writerPID":47512,"reportedWriter":{"attemptID":"98393819-2ea6-424b-8677-1bfdb4ac2fad","epoch":1,"pid":47512},"observedProviderPID":47512}],"effects":[{"id":"4058066b-a587-42cf-b697-4ec7c0c8f38f","key":"67ecd9e3-318e-486e-b7e2-f5100d5c3750:1","value":"non-idempotent effect","createdAt":1793252654532,"reportedWriter":{"attemptID":"98393819-2ea6-424b-8677-1bfdb4ac2fad","epoch":1,"pid":47512},"observedProviderPID":47512}]}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 810.932

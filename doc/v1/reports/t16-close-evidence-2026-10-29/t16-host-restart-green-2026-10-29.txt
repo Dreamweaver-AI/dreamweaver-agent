@@ -1,0 +1,13 @@
+✔ T16 host inspection reports ready, superseded and closed authority without exposing requests (82.9343ms)
+✔ T16 host can locate missing-witness while business RPC stays gated (266.8786ms)
+ℹ {"scope":"coordinator","nextStep":"inspect-evidence","storage":{"authority":"current","coordinatorEpoch":2,"frozen":true,"pendingOperation":{"operationID":"42e1a1f1-c5db-4f45-bef8-5cdb54c5ee59","kind":"core.start","subjectID":"6d71125d-c708-45af-ab60-e1804d8941ca"}},"execution":{"inFlightRunIDs":[],"quarantinedRunIDs":["6d71125d-c708-45af-ab60-e1804d8941ca"],"unknownOperations":[{"runID":"6d71125d-c708-45af-ab60-e1804d8941ca","operationID":"42e1a1f1-c5db-4f45-bef8-5cdb54c5ee59"}],"haltReason":"CORE_CONFIRMATION_UNKNOWN","pausedOperationID":null}}
+✔ T16 host can locate active-transaction while business RPC stays gated (198.675ms)
+ℹ {"scope":"coordinator","nextStep":"inspect-evidence","storage":{"authority":"unavailable","coordinatorEpoch":1,"frozen":true,"pendingOperation":{"operationID":"a978c294-4e5e-4bb8-9daa-f5b5ac3414bf","kind":"core.start","subjectID":"88703794-1a97-4c99-a9f6-7d9ee0252e39"}},"execution":{"inFlightRunIDs":[],"quarantinedRunIDs":["88703794-1a97-4c99-a9f6-7d9ee0252e39"],"unknownOperations":[{"runID":"88703794-1a97-4c99-a9f6-7d9ee0252e39","operationID":"a978c294-4e5e-4bb8-9daa-f5b5ac3414bf"}],"haltReason":"CORE_CONFIRMATION_UNKNOWN","pausedOperationID":null}}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 930.1684

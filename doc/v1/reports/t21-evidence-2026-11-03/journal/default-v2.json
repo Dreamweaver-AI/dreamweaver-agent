@@ -1,0 +1,16 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-caller"
+  },
+  "request": {
+    "requestKey": "d9975029-8302-477a-b1fe-bb0c44330394",
+    "agent": {
+      "id": "t21.text-agent",
+      "version": "1"
+    },
+    "input": "  new default  ",
+    "config": {}
+  }
+}

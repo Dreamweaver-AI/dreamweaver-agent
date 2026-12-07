@@ -1,0 +1,356 @@
+{
+  "commands": [
+    {
+      "args": [
+        "examples/t21/scripts/demo.mjs",
+        "prepare",
+        "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "examples/t21/scripts/demo.mjs",
+        "run",
+        "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03",
+        "normal"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "dist/normal.js"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "dist/recover.js",
+        "normal"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "examples/t21/scripts/demo.mjs",
+        "stop",
+        "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03"
+      ],
+      "code": 0
+    },
+    {
+      "args": [
+        "examples/t21/scripts/demo.mjs",
+        "start",
+        "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03"
+      ],
+      "code": 0
+    }
+  ],
+  "directory": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t21-manual-command-2026-11-03",
+  "startedAt": "2026-11-02T17:04:58.817Z",
+  "normalCLI": {
+    "state": "completed",
+    "requestKey": "2f3c6116-b2e8-441b-8211-df718e783434",
+    "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "run": {
+      "id": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "rootID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "parentActionID": null,
+      "revision": 5,
+      "agent": {
+        "id": "t21.text-agent",
+        "version": "1"
+      },
+      "input": "  hello harness  ",
+      "config": {},
+      "lifecycle": "completed",
+      "continuation": {
+        "entry": "finish",
+        "state": {
+          "actionKey": "process"
+        }
+      },
+      "wait": null,
+      "outcome": {
+        "kind": "succeeded",
+        "value": "HELLO HARNESS"
+      },
+      "cancelRequested": false,
+      "cancellation": null,
+      "blocked": null,
+      "limits": {
+        "maxDepth": 16,
+        "maxActions": 1000,
+        "maxFrames": 1000,
+        "maxExecutionsPerAction": 3,
+        "defaultWaitTimeoutMs": null
+      },
+      "rootActionCount": 1,
+      "frameCount": 2,
+      "createdAt": 1793639117298,
+      "updatedAt": 1793639118438,
+      "completedAt": 1793639118438
+    },
+    "actions": [
+      {
+        "id": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+        "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+        "revision": 4,
+        "original": {
+          "key": "process",
+          "kind": "capacity",
+          "target": {
+            "id": "t21.process-text"
+          },
+          "input": "  hello harness  ",
+          "config": {}
+        },
+        "request": {
+          "key": "process",
+          "kind": "capacity",
+          "target": {
+            "id": "t21.process-text",
+            "version": "1"
+          },
+          "input": "hello harness",
+          "config": {},
+          "policies": [
+            {
+              "ref": {
+                "id": "t21.text-policy",
+                "version": "1"
+              },
+              "config": {}
+            }
+          ]
+        },
+        "status": "settled",
+        "latestAttempt": {
+          "id": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+          "number": 1,
+          "nodeID": "t21-worker",
+          "recovering": false,
+          "mode": "automatic-recovery",
+          "executeDispatched": true,
+          "startedAt": 1793639117850,
+          "finishedAt": 1793639118033
+        },
+        "executionCount": 1,
+        "checkpoint": {
+          "revision": 1,
+          "value": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854"
+          }
+        },
+        "outcome": {
+          "kind": "succeeded",
+          "value": "HELLO HARNESS"
+        },
+        "outcomeObservationID": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+        "cancelRequested": false,
+        "cancellation": null,
+        "blocked": null,
+        "recheckRequested": false,
+        "remoteRunID": null,
+        "latestObservation": {
+          "id": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+          "attemptID": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+          "source": "execute",
+          "observedAt": 1793639117910,
+          "result": {
+            "kind": "succeeded",
+            "value": "HELLO HARNESS"
+          },
+          "evidence": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+            "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+          },
+          "validationError": null,
+          "measurements": [
+            {
+              "name": "text.characters",
+              "value": 13,
+              "unit": "character"
+            }
+          ],
+          "reported": {
+            "evidence": {
+              "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+              "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+            },
+            "measurements": [
+              {
+                "name": "text.characters",
+                "unit": "character",
+                "value": 13
+              }
+            ],
+            "payload": {
+              "kind": "succeeded",
+              "value": "HELLO HARNESS"
+            }
+          },
+          "validated": true,
+          "acceptedAsOutcome": true
+        },
+        "createdAt": 1793639117815,
+        "updatedAt": 1793639118033,
+        "settledAt": 1793639118033
+      }
+    ]
+  },
+  "recoveryCLI": {
+    "state": "completed",
+    "requestKey": "2f3c6116-b2e8-441b-8211-df718e783434",
+    "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+    "run": {
+      "id": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "rootID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+      "parentActionID": null,
+      "revision": 5,
+      "agent": {
+        "id": "t21.text-agent",
+        "version": "1"
+      },
+      "input": "  hello harness  ",
+      "config": {},
+      "lifecycle": "completed",
+      "continuation": {
+        "entry": "finish",
+        "state": {
+          "actionKey": "process"
+        }
+      },
+      "wait": null,
+      "outcome": {
+        "kind": "succeeded",
+        "value": "HELLO HARNESS"
+      },
+      "cancelRequested": false,
+      "cancellation": null,
+      "blocked": null,
+      "limits": {
+        "maxDepth": 16,
+        "maxActions": 1000,
+        "maxFrames": 1000,
+        "maxExecutionsPerAction": 3,
+        "defaultWaitTimeoutMs": null
+      },
+      "rootActionCount": 1,
+      "frameCount": 2,
+      "createdAt": 1793639117298,
+      "updatedAt": 1793639118438,
+      "completedAt": 1793639118438
+    },
+    "actions": [
+      {
+        "id": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+        "runID": "9ee78ed4-6f96-48a4-965a-f6354c8f59c8",
+        "revision": 4,
+        "original": {
+          "key": "process",
+          "kind": "capacity",
+          "target": {
+            "id": "t21.process-text"
+          },
+          "input": "  hello harness  ",
+          "config": {}
+        },
+        "request": {
+          "key": "process",
+          "kind": "capacity",
+          "target": {
+            "id": "t21.process-text",
+            "version": "1"
+          },
+          "input": "hello harness",
+          "config": {},
+          "policies": [
+            {
+              "ref": {
+                "id": "t21.text-policy",
+                "version": "1"
+              },
+              "config": {}
+            }
+          ]
+        },
+        "status": "settled",
+        "latestAttempt": {
+          "id": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+          "number": 1,
+          "nodeID": "t21-worker",
+          "recovering": false,
+          "mode": "automatic-recovery",
+          "executeDispatched": true,
+          "startedAt": 1793639117850,
+          "finishedAt": 1793639118033
+        },
+        "executionCount": 1,
+        "checkpoint": {
+          "revision": 1,
+          "value": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854"
+          }
+        },
+        "outcome": {
+          "kind": "succeeded",
+          "value": "HELLO HARNESS"
+        },
+        "outcomeObservationID": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+        "cancelRequested": false,
+        "cancellation": null,
+        "blocked": null,
+        "recheckRequested": false,
+        "remoteRunID": null,
+        "latestObservation": {
+          "id": "ff13ba4f-41c6-4df1-adc1-e417c36feba5",
+          "attemptID": "e476c71a-dbb9-4b7a-889c-7e28a6b226c4",
+          "source": "execute",
+          "observedAt": 1793639117910,
+          "result": {
+            "kind": "succeeded",
+            "value": "HELLO HARNESS"
+          },
+          "evidence": {
+            "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+            "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+          },
+          "validationError": null,
+          "measurements": [
+            {
+              "name": "text.characters",
+              "value": 13,
+              "unit": "character"
+            }
+          ],
+          "reported": {
+            "evidence": {
+              "providerKey": "e8efb4bc-e452-40db-9f99-c910bc7e3854",
+              "receiptID": "10668bef-42e1-4ae5-b321-ab655967eecc"
+            },
+            "measurements": [
+              {
+                "name": "text.characters",
+                "unit": "character",
+                "value": 13
+              }
+            ],
+            "payload": {
+              "kind": "succeeded",
+              "value": "HELLO HARNESS"
+            }
+          },
+          "validated": true,
+          "acceptedAsOutcome": true
+        },
+        "createdAt": 1793639117815,
+        "updatedAt": 1793639118033,
+        "settledAt": 1793639118033
+      }
+    ]
+  },
+  "credentialsWritten": false,
+  "stoppedAt": "2026-11-02T17:05:20.847Z"
+}

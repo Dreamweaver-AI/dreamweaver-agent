@@ -1,0 +1,253 @@
+✔ T20 a fixed Action and checkpoint survive a lower-limit restart and a long recovery node identity (866.3528ms)
+ℹ {"runID":"ee17a052-0f5b-4577-9041-1b542a703dc2","actionID":"038bbcf3-657a-4fb7-a473-3432bf2b12bb","firstAttempt":"9a4905ba-78a4-40a6-aa2b-c5f29c798b9f","recoveryAttempt":"c0b23ac4-bed0-4019-b3f4-04c629f0971a","publishedMaxResponseBytes":2105185,"inputBytes":4000,"configBytes":1000,"checkpointBytes":2000,"recoveryNodeIDBytes":10005,"effects":["da7cd8a0-22ba-460f-9403-6ab5bbd50fcb"],"executeCalls":1}
+✔ T20 ancestor cancellation must not make descendant Actions unreadable (1326.466ms)
+ℹ {"requestKey":"ancestor-size-cancel","runID":"91552d4f-f139-4d97-b2c4-185a45858d80","childRunID":"a1a85e3b-e30a-4e8c-a72b-93857e12e1f8","childActionID":"a5f1affd-8bc6-4386-90dd-189f011a1516","grandRunID":"cde69415-9376-4b2b-8359-370c6d92dd46","publishedMaxResponseBytes":8000,"actionViewBytes":13382,"accepted":true,"descendantQuery":"success"}
+✔ T20 SDK handshake accepts a legal principal under a larger published response limit (220.3369ms)
+ℹ {"responseBytes":4400543,"publishedMaxResponseBytes":10691992,"sdkInitialLimit":4194304,"sdkFailure":null}
+✖ T20 a new authenticated principal after startup can negotiate and use its session (83.0667ms)
+ℹ {"previousMaxResponseBytes":8000,"maxPayloadBytes":1048576,"principalBytes":12004,"replacementAccepted":true,"handshake":{"code":"TRANSPORT_UNCERTAIN","message":"A valid RPC response was not confirmed","details":null,"disposition":"uncertain","retryAfterMs":null}}
+✔ T20 Action fragments recheck current task and target authorization (717.7158ms)
+✔ T20 cached version snapshots recheck the originally returned Ref (38.5746ms)
+✔ T20 handshake budget header is validated and agrees with DomainInfo (55.9518ms)
+T20_HTTP_ID_OBSERVED {"requestKey":"oversized-request-id","requestIDBytes":3000,"command":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_ENVELOPE_GUARD {"requestKey":"oversized-request-id","requestIDBytes":3000,"maxResponseBytes":2500,"commandStatus":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an impossible correlated HTTP envelope is rejected before submit writes (133.3535ms)
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_PRINCIPAL_GUARD {"principalBytes":3000,"maxResponseBytes":2500,"existingRunID":"long-root","commandCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (69.3517ms)
+T20_HTTP_CANCEL_WINDOW_OBSERVED {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"commands":[],"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null}}
+T20_HTTP_CANCEL_BUDGET {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"maxResponseBytes":2500,"initialError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null},"replayError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null},"commandStatusAfterShortRequest":"applied"}
+✔ T20 cancellation checks the actual response before writing but preserves existing receipts (81.5351ms)
+T20_HTTP_SUBMIT_WINDOW_OBSERVED {"requestKey":"submit-window","requestIDBytes":2150,"refVersionBytes":400,"commandStatus":null,"result":null,"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the response limit","retryAfterMs":null}}
+T20_HTTP_DEFAULT_SUBMIT_WINDOW {"requestKey":"default-submit-window","commandStatus":"rejected","requestIDBytes":2150,"refVersionBytes":400,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the original response budget","retryAfterMs":null}}
+✔ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (328.5377ms)
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (404.9187ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"06683377-7ef1-475d-99aa-29dec031da38","actionID":"b6961b76-ac84-4e74-8452-a94218a762ff","attemptID":"d1a21da7-7c06-4ef6-a356-0f441545c9d1","reportID":"fdbce148-c77a-409d-a8d1-2db4dfc3b7b1","oldV":5000,"newV":128,"oldB":8000,"newB":49625,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["09649ab6-cc70-4986-8b3d-5600561736ad"]}
+✔ T20 a report formed under the original value limit survives lower-limit coordinator restart (407.4009ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"d9facbd5-281b-4439-9d33-8c1fd6fd75d5","actionID":"2ab9b439-f274-46d4-94e7-2460036a6b53","attemptID":"4de886f8-5748-41ae-ae95-6441c7667e2a","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"2ab9b439-f274-46d4-94e7-2460036a6b53 4de886f8-5748-41ae-ae95-6441c7667e2a"}
+✔ T20 legacy unknown-limit report is quarantined (282.9422ms)
+ℹ {"requestKey":"inflight-lower-v","runID":"7a3369b2-eeb0-48f5-9ffe-9383ce36b6e9","actionID":"690f1693-a38e-46a5-ba78-27de7d990475","attemptID":"1c5b05fc-05b3-4b2a-9bfe-3e7a86e092a5","reportBytes":3741,"beforeV":5000,"afterV":128,"recordedKind":"report","executions":1,"provider":"690f1693-a38e-46a5-ba78-27de7d990475 1c5b05fc-05b3-4b2a-9bfe-3e7a86e092a5"}
+✔ T20 initial frame is checked before Run admission at the UTF-8 byte boundary (247.312ms)
+ℹ {"requestKeys":["frame-exact","frame-over"],"runID":"07a85fcb-0f3d-46fb-a791-87b43a19bfb4","frameID":"7b93a621-07c4-4ca8-841d-42d84665ddf1","acceptedBytes":512,"rejectedBytes":513,"runCount":1,"rejectedStatus":"rejected","invoked":1}
+✔ T20 cancellation plus legal late observation remains queryable (847.0996ms)
+ℹ {"requestKey":"late-size-cancel","runID":"b36e6e07-b692-44ec-8e1c-5da5b3c19ac3","actionID":"41e72e33-aef1-47d6-a140-6f60983c5bb7","attemptID":"4d0a87d4-d224-412b-a6d8-d8732cc371a7","reportBytes":1923,"actionViewBytes":11025,"maxValueBytes":4096,"maxResponseBytes":8000,"response":"success","resultRetained":true,"provider":{"requests":[{"sequence":1,"key":"41e72e33-aef1-47d6-a140-6f60983c5bb7","value":"effect","writerPID":41524,"reportedWriter":{"attemptID":"4d0a87d4-d224-412b-a6d8-d8732cc371a7","epoch":1,"pid":41524},"observedProviderPID":41524}],"effects":[{"id":"19a9e837-c6d7-4c76-b399-05d44072da9b","key":"41e72e33-aef1-47d6-a140-6f60983c5bb7","value":"effect","createdAt":1793259908242,"reportedWriter":{"attemptID":"4d0a87d4-d224-412b-a6d8-d8732cc371a7","epoch":1,"pid":41524},"observedProviderPID":41524}]}}
+✔ T20 a pre-watermark upgrade preserves the old version pointer (100.9999ms)
+ℹ {"existingWatermark":false,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":4194304,"valueLimit":128}
+✔ T20 an existing low watermark preserves the old version pointer (77.4728ms)
+ℹ {"existingWatermark":true,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":6541,"valueLimit":128}
+✔ T20 existing low watermark preserves long command keys and their original rejected receipt (76.9816ms)
+ℹ {"keyBytes":6004,"status":"rejected","responseLimit":6638}
+✔ T20 compatibility scan yields and detects a record enlarged behind its cursor before fencing (89.0638ms)
+ℹ {"pointerCount":400,"changedID":"a0000","evidenceBytes":12002,"firstStartup":"STATE_CONFLICT","secondLimit":12531}
+✔ T20 coordinator keeps the endpoint gated while the post-fence compatibility scan yields (161.1107ms)
+ℹ {"pointerCount":20000,"postClaimProbe":"EXECUTION_FENCED","handshakeAfterActivation":"alice"}
+✔ T20 a legal report retains its complete observation and metrics when the original response budget is small (718.994ms)
+ℹ {"runID":"aac5c8b0-c51a-4360-8dfe-3e4ca4f96607","actionID":"db768f3a-6a6c-47e4-be21-7cb42d4145aa","attemptID":"b18e31e2-cca6-4e19-a0c6-a09a27f3b5f0","reportID":"77d8ca1a-0c3c-4b2f-8fc9-b6f009203e9a","reportBytes":1112,"publishedMaxResponseBytes":2500,"storedKind":"report","providerCalls":1}
+✔ T20 a legal report larger than public P survives node transport with its original identity (407.3873ms)
+ℹ {"requestKey":"legal-report-over-p","runID":"e11939e8-dd5c-4457-88df-4252f6a075ae","actionID":"a3b9e39a-fb6d-4713-b11d-edd57e264e88","attemptID":"ede69f39-79d1-467c-a2f7-22bf7493c615","reportBytes":4490,"maxPayloadBytes":4096,"maxValueBytes":5000,"calls":1,"publicOversize":413,"nodeRegistrationOversize":413,"provider":"a3b9e39a-fb6d-4713-b11d-edd57e264e88 ede69f39-79d1-467c-a2f7-22bf7493c615"}
+ℹ node error: REVISION_CONFLICT: Atomic write condition failed
+✔ T20 private node transport enforces its exact finite byte boundary (9.7559ms)
+ℹ {"privateLimitBytes":13312,"exactBytes":13312,"rejectedBytes":13313,"dispatched":1}
+✔ T20 SDK handshake accepts a legal principal within the published response limit (129.926ms)
+ℹ {"requestBytes":115,"principalBytes":650000,"responseBytes":1300542,"publishedMaxResponseBytes":4194304,"sdkInitialLimit":4194304,"sdkFailure":null}
+✔ T20 private claim budgets require valid correlated responses and preserve legacy fallback (43.3975ms)
+✖ T20 a fragmented Driver decision survives a dropped fragment without partial admission (30029.927ms)
+✔ T20 an existing worker Session uses the new Attempt value limit after an increase (436.1619ms)
+ℹ {"requestKey":"raised-v-old-session","runID":"66ef7c18-cca2-4cab-898a-721bc1095c3c","actionID":"9b30b63b-4662-4bf1-981e-611f38f1da51","attemptID":"6891cdd2-c9f4-468b-b9dd-6481fab9cad9","oldNodeLimit":24704,"oldResponseLimit":1024,"assignmentResponseBytes":2632,"newAttemptValueLimit":28800,"reportRequestBytes":26619,"calls":1}
+✖ T20 oversized operator settlement is rejected before command registration (1641.3317ms)
+✖ T20 oversized remote outcome leaves original child and parent queryable without partial settlement (843.1419ms)
+✔ T20 operator receipt replays after restart with a lower value limit (727.4341ms)
+ℹ {"runID":"73891408-603b-44b0-95e6-600af866f35e","actionID":"aa40444e-756b-4d23-a817-aed9b94103ff","attemptID":"0d8f0332-566e-40fc-b239-36dc34c6f789","requestKey":"operator-replay","provider":{"requests":[{"sequence":1,"key":"aa40444e-756b-4d23-a817-aed9b94103ff","value":"done","writerPID":67404,"reportedWriter":{"attemptID":"0d8f0332-566e-40fc-b239-36dc34c6f789","epoch":1,"pid":67404},"observedProviderPID":67404}],"effects":[{"id":"c7bc41a2-a576-4b58-97aa-bd02472746bb","key":"aa40444e-756b-4d23-a817-aed9b94103ff","value":"done","createdAt":1793259913932,"reportedWriter":{"attemptID":"0d8f0332-566e-40fc-b239-36dc34c6f789","epoch":1,"pid":67404},"observedProviderPID":67404}]}}
+✖ T20 oversized child cancellation reason is rejected before the original cancellation is accepted (720.5947ms)
+ℹ {"runID":"0f140072-b57c-4d85-a568-a5a5f979c40b","actionID":"2dd340e5-8fdc-452c-a1f0-09a14f7d1bbf","childRunID":"02cc772a-c4a8-4942-bf3e-b623a478d7d8","requestKey":"oversize-cancel","accepted":true,"parentQuery":"success"}
+✔ T20 a pending original report survives lower limits after restart after cancellation cleanup (722.0697ms)
+ℹ {"runID":"cb5b1e6a-a11b-4073-bb7d-e518cd8772bb","actionID":"e4ef1b81-ed3c-45e4-9e2e-98e42aa327c3","attemptID":"18c2e78a-0d29-4f52-8341-6fc51b9d987c","reportID":"74aa433c-c033-4b30-a42d-9519cf346e13","observationID":"74aa433c-c033-4b30-a42d-9519cf346e13","originalReportBytes":2012,"publishedMaxResponseBytes":1060499,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"e4ef1b81-ed3c-45e4-9e2e-98e42aa327c3","value":"performed","writerPID":10656,"reportedWriter":null,"observedProviderPID":10656}],"effects":[{"id":"19a81920-14fa-435e-b25a-f07fee11d4d7","key":"e4ef1b81-ed3c-45e4-9e2e-98e42aa327c3","value":"performed","createdAt":1793259915785,"reportedWriter":null,"observedProviderPID":10656}]}}
+✔ T20 a pending original report survives lower limits after restart before cancellation cleanup (773.9242ms)
+ℹ {"runID":"fd2a9b45-17fa-4048-a031-4843c98060cf","actionID":"7ad35ae0-e5b6-4768-8943-69db53c723e7","attemptID":"9204c818-3154-419b-a37b-af3a12a6646d","reportID":"db6926be-1ac8-4dbf-b9b0-1f4479e3a9e4","observationID":"db6926be-1ac8-4dbf-b9b0-1f4479e3a9e4","originalReportBytes":2012,"publishedMaxResponseBytes":1060502,"persistedReportKind":"report","observedValidationError":null,"provider":{"requests":[{"sequence":1,"key":"7ad35ae0-e5b6-4768-8943-69db53c723e7","value":"performed","writerPID":10656,"reportedWriter":null,"observedProviderPID":10656}],"effects":[{"id":"da50491e-6258-4018-9289-243ba5981ca7","key":"7ad35ae0-e5b6-4768-8943-69db53c723e7","value":"performed","createdAt":1793259916592,"reportedWriter":null,"observedProviderPID":10656}]}}
+✔ T20 a persisted input validation remains claimable after a lower-limit restart (206.321ms)
+ℹ {"requestKey":"pending-validation-restart","jobID":"4d26d273-6988-4d10-9f12-fa55e8ed0fb3","originalValueBytes":4002,"validationPayloadBytes":8303,"maxResponseBytes":1057330,"commandResult":{"runID":"8259f6da-7b20-47f7-b33e-9c0828461844","acceptedAt":1793259917205,"agent":{"id":"test.agent","version":"1"}},"validatedOriginalValue":true,"errorCount":0}
+✔ T20 explicitly raised payload limit supports long bindings without bypassing authentication or the body limit (292.6046ms)
+ℹ {"principalBytes":2200000,"maxPayloadBytes":4194304,"forgedStatus":200,"oversizedBytes":4300164,"oversizedStatus":413,"replacement":"SESSION_MISMATCH"}
+✔ T20 a newly added long principal negotiates a stable handshake without changing another Session (385.9534ms)
+ℹ {"principalBytes":2250000,"priorResponseBytes":4194304,"negotiatedResponseBytes":10791992,"handshakeBytes":4500533,"existingSession":"unchanged","longBinding":"LIMIT_EXCEEDED"}
+✖ T20 an added principal whose binding fits the request limit also completes its handshake (46.8131ms)
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (305.9144ms)
+ℹ {"requestKey":"report-envelope","runID":"df62dbbe-23b5-4c97-9adf-fccaa8f88166","actionID":"3b1da0c3-4174-47d2-9285-cc493d4778b3","attemptID":"02d3791b-8d57-4a5d-9196-1963db6cfeea","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"3b1da0c3-4174-47d2-9285-cc493d4778b3 02d3791b-8d57-4a5d-9196-1963db6cfeea","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (351.9061ms)
+ℹ {"requestKey":"frame-bytes","runID":"8888b01c-1f6b-4a7e-84e0-455fbf9fbca3","frameID":"1e032386-10fd-45e0-b925-02706d42715f","actionIDs":["50685003-e8d3-4b79-8bd5-d81350a31d31","9e6263e4-3764-491f-b24b-6b4ad91acc66"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (203.4102ms)
+ℹ {"requestKey":"compat","runID":"e1e8bbea-d126-4dc5-a743-09117db807bd","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+✖ T20 oversized report projection pauses with finite diagnostic and replays the original source (3211.7456ms)
+✔ T20 negotiated response fragments preserve complete UTF-8 results and recheck each source (108.2178ms)
+✔ T20 fragment snapshots expire and explicit release removes them (0.6303ms)
+T20_RESPONSE_GUARD {"requestKey":"response-admission-repro","runID":"67c40b8a-5346-4960-a3a0-2b582496be2b","actionID":"967035ad-fc38-4816-8dfa-f8e035b54a0f","publishedMaxResponseBytes":2500,"inputBytes":202,"checkpointBytes":1902,"viewBytes":1267,"durableCommandStatus":"applied","rejected":"LIMIT_EXCEEDED","executeCalls":1,"committedCheckpoints":1}
+✔ T20 checkpoint response budget rejects before committing and permits a smaller checkpoint (698.5648ms)
+✔ T20 refuses an unrepresentable response budget before claiming coordinator authority (39.9958ms)
+✖ T20 oversized Driver completion blocks without making the Run unqueryable and remains cancellable (218.5088ms)
+ℹ {"requestKey":"large-driver-completion","runID":"41fffd13-a8a5-4388-9815-113a52ba4ef4","state":{"agent":{"id":"test.agent","version":"1"},"blocked":null,"cancelRequested":false,"cancellation":null,"completedAt":1793259925791,"config":null,"continuation":{"entry":"start","state":null},"createdAt":1793259925710,"frameCount":1,"id":"41fffd13-a8a5-4388-9815-113a52ba4ef4","input":null,"lifecycle":"completed","limits":{"defaultWaitTimeoutMs":null,"maxActions":1000,"maxDepth":16,"maxExecutionsPerAction":3,"maxFrames":1000},"outcome":{"error":{"code":"FAIL","details":null,"message":"界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界"},"kind":"failed"},"parentActionID":null,"revision":2,"rootActionCount":0,"rootID":"41fffd13-a8a5-4388-9815-113a52ba4ef4","updatedAt":1793259925791,"wait":null},"runBytes":3648,"driverCalls":1}
+T20_SUBMIT_BUDGET_RESTART {"requestKey":"pending-budget","originalRequestIDBytes":2150,"roundID":"f29759d2-efc7-41ea-b824-b851597d7b22","responseBudget":200,"createdAt":1000,"deadline":31000,"adoptedRevision":2,"versionBytes":400,"commandStatus":"rejected","runCount":0,"frameCount":0}
+✔ T20 original submit response budget survives pointer reprepare, competing caller, and coordinator restart (265.0852ms)
+T20_LEGACY_SUBMIT_UPGRADE {"requestKey":"legacy-pending","runID":"5ae025a2-f3cf-435d-a9aa-f63bd13586c5","roundID":"legacy-round","responseBudget":null,"createdAt":1000,"deadline":31000}
+✔ T20 schema 23 pending submit upgrades without inventing a response budget or extending its round (129.5086ms)
+T20_TIMEOUT_COLD {"runID":"4a12cfbc-5397-4ee4-830f-e315cbcd634c","waitID":"a869494a-8204-45cd-b336-a7f685878b9c","deadline":1500,"frameID":"3badad50-7394-4a36-9a16-dee30f1ef73f","facts":[{"id":"1ef91ade-4af2-40d4-a606-27339f392078","action_id":"afc32347-ea15-44c7-a39b-eacf45bcdf06"},{"id":"3e5b60c7-573c-401f-9ec9-a3a50d75434e","action_id":"9e60aeaa-d56a-4657-beb4-c49323e1dba1"},{"id":"49a02dd4-d01a-4fe1-b7ca-5971e14b2541","action_id":"c3f5e0ee-2d2b-47c8-a92a-867a71e7c723"},{"id":"663bfa2f-31cc-41d6-94ad-ae72c4126e52","action_id":"205f2511-0bbf-4775-95a0-4ac196394e4f"},{"id":"7307da72-4095-4f97-b6f3-e7c455f645ed","action_id":"31611df9-b0b9-4965-990d-fc655b535a3e"},{"id":"9102705f-0af9-4bb6-8c81-d7bb7b81f484","action_id":"cafa1062-5d5a-4339-8162-caf2c3006089"},{"id":"bba74220-75c0-4e0a-97a2-e8be463ca4ba","action_id":"2d155ff4-7f27-45e2-99c5-08126f4b90e9"}],"pending":["item-7"],"effects":[{"id":"04d242f7-8222-48bf-9c4e-7f6c7cd105a9","key":"205f2511-0bbf-4775-95a0-4ac196394e4f"},{"id":"6717e27e-655e-4df6-880c-3f3c7cc25a06","key":"2d155ff4-7f27-45e2-99c5-08126f4b90e9"},{"id":"ed855162-d715-4daa-b3cf-ac3c7d9314e0","key":"31611df9-b0b9-4965-990d-fc655b535a3e"},{"id":"d6126f55-3814-4a72-8148-968330696e5c","key":"9e60aeaa-d56a-4657-beb4-c49323e1dba1"},{"id":"3cced3c3-59f3-478f-b003-ea4d37a6c1c7","key":"afc32347-ea15-44c7-a39b-eacf45bcdf06"},{"id":"64631a5e-5d72-47a0-b155-aa55daf80ad8","key":"c3f5e0ee-2d2b-47c8-a92a-867a71e7c723"},{"id":"ded54042-f32b-4261-a596-b910dc1aeeee","key":"cafa1062-5d5a-4339-8162-caf2c3006089"}],"executeCalls":8}
+✔ T20 split timeout history preserves original frame and deadline through active Core cold recovery (962.0122ms)
+T20_WAIT_HISTORY_GUARD {"runID":"05dc18af-ea4d-4e8a-a10e-2c05e685d972","waitID":"5127b549-a963-4a65-be24-4b0040f5a55e","eventID":"2bee0b8a-6ed6-4cb4-a85a-ba41be5d4813","sequence":154,"eventDataBytes":108,"maxResponseBytes":2500,"facts":[{"id":"055d0d42-5a1c-4dca-a566-8198fe6a97d7","action_id":"819f043a-cae9-412d-b9d6-5398122023e6"},{"id":"2335f8d9-bc92-44ab-9616-df7b01d50bf5","action_id":"79a7be34-6bb7-4208-b8da-4431e77ae0ed"},{"id":"3fc7bdd3-d4d3-4d07-b9ee-4d5dc8c03f4b","action_id":"3956d1ff-ad68-4206-944b-8e4d7639b6e7"},{"id":"542e4807-d0e7-467a-aa1c-d7a65b52c019","action_id":"f0fc3434-43c2-4f91-8d8d-c4ff0e83befa"},{"id":"73f7e7de-ff5a-4371-94a2-73d0ede278e8","action_id":"9cc78e94-2095-4d85-add5-4ae1fd39523d"},{"id":"943f79ed-26b6-4b17-b0cf-d04223b016ca","action_id":"ec66fbb8-2124-4f8e-936e-67846434686c"},{"id":"bca6fb73-477a-4613-9f15-7755a9b18433","action_id":"c975bff0-7734-4c33-808c-4869411871d9"},{"id":"eaa395ca-7f8a-40d8-abe6-a8c70d7d862c","action_id":"5498d377-4be6-46ee-814b-0f7bd4ff2e0e"}],"effects":[{"id":"d5939f3f-cecf-44bd-b962-548b91e35712","key":"3956d1ff-ad68-4206-944b-8e4d7639b6e7"},{"id":"ee4478bf-d6db-4e44-b594-ff89a98b26d7","key":"5498d377-4be6-46ee-814b-0f7bd4ff2e0e"},{"id":"c591260a-fa09-43e4-9fa1-0727cb68f1b1","key":"79a7be34-6bb7-4208-b8da-4431e77ae0ed"},{"id":"477639b3-2902-4101-af7c-76e29973350d","key":"819f043a-cae9-412d-b9d6-5398122023e6"},{"id":"6f51acc6-53b6-451b-bdef-fb22485b591d","key":"9cc78e94-2095-4d85-add5-4ae1fd39523d"},{"id":"59e92bf1-577a-4ea6-93f9-5042ea239e1b","key":"c975bff0-7734-4c33-808c-4869411871d9"},{"id":"3f4ba7cb-16ed-46fe-bcc7-6b5dc210d6c0","key":"ec66fbb8-2124-4f8e-936e-67846434686c"},{"id":"fe39687b-2410-41bb-a9e5-60b6d8914058","key":"f0fc3434-43c2-4f91-8d8d-c4ff0e83befa"}],"calls":8}
+✔ T20 oversized wait history preserves every fact in ordered SDK pages (1052.0916ms)
+✔ T20 timeout history proof reconstructs ordered facts and pending keys after reopening (55.3261ms)
+✔ T20 wait history remains complete for a long administrator identity and request ID, including after restart (1093.9125ms)
+ℹ {"runID":"7e3485c4-b5d6-4520-a536-ee3cfd0fb9df","waitID":"785b7c82-e5d1-4ec9-bbcd-be0eacdac87c","eventBytes":6486,"maxResponseBytes":8000,"adminPrincipalBytes":2806,"facts":["13851592-06ca-456f-8ec0-3fc599f7dcfa","2c08d379-68e9-44e8-8dab-53eca3a9ca70","ca17878a-e228-4e97-a73a-a4839e566047","973a7893-a0d7-4ac5-93ce-3075a9532b7b","bea9b9c0-8342-418b-b98a-ec787907d610","8438f3d8-af93-495d-aa2a-dcfb6795aa21","98c2ee20-c11a-4f29-8506-201395bb38df","47a2d2f9-04b5-4a50-b325-f8e94af899b8"]}
+ℹ {"adminQuery":"success","longRequestIDQuery":"success"}
+ℹ tests 53
+ℹ suites 0
+ℹ pass 45
+ℹ fail 7
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36868.2759
+
+✖ failing tests:
+
+test at harness\test\t20-dynamic-principal.test.ts:1:496
+✖ T20 a new authenticated principal after startup can negotiate and use its session (83.0667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + HarnessError: A valid RPC response was not confirmed
+  +     at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+  +     at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:186:44)
+  +     at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:411:33)
+  +     at IncomingMessage.emit (node:events:521:24)
+  +     at endReadableNT (node:internal/streams/readable:1735:12)
+  +     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  +   info: {
+  +     code: 'TRANSPORT_UNCERTAIN',
+  +     details: null,
+  +     disposition: 'uncertain',
+  +     message: 'A valid RPC response was not confirmed',
+  +     retryAfterMs: null
+  +   }
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-dynamic-principal.test.ts:31:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: A valid RPC response was not confirmed
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:186:44)
+        at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:411:33)
+        at IncomingMessage.emit (node:events:521:24)
+        at endReadableNT (node:internal/streams/readable:1735:12)
+        at process.processTicksAndRejections (node:internal/process/task_queues:90:21),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-node-fragment-http.test.ts:1:777
+✖ T20 a fragmented Driver decision survives a dropped fragment without partial admission (30029.927ms)
+  'test timed out after 30000ms'
+
+test at harness\test\t20-operator-remote-size.test.ts:1:2385
+✖ T20 oversized operator settlement is rejected before command registration (1641.3317ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  HarnessError: RPC wait ended after the request may have been sent
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:44:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: RPC wait ended after the request may have been sent
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at abort (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:188:19)
+        at Timeout.wait (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:202:25)
+        at listOnTimeout (node:internal/timers:605:17)
+        at process.processTimers (node:internal/timers:541:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-operator-remote-size.test.ts:1:4951
+✖ T20 oversized remote outcome leaves original child and parent queryable without partial settlement (843.1419ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'LIMIT_EXCEEDED'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:64:10)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'LIMIT_EXCEEDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-operator-remote-size.test.ts:1:10301
+✖ T20 oversized child cancellation reason is rejected before the original cancellation is accepted (720.5947ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(failure instanceof HarnessError && failure.info.code === "LIMIT_EXCEEDED" && failure.info.disposition === "rejected")
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-operator-remote-size.test.ts:123:5)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at harness\test\t20-replaced-principal-handshake.test.ts:1:3212
+✖ T20 an added principal whose binding fits the request limit also completes its handshake (46.8131ms)
+  Error [HarnessError]: A valid RPC response was not confirmed
+      at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+      at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:186:44)
+      at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:411:33)
+      at IncomingMessage.emit (node:events:521:24)
+      at endReadableNT (node:internal/streams/readable:1735:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    info: { code: 'TRANSPORT_UNCERTAIN', message: 'A valid RPC response was not confirmed', details: null, disposition: 'uncertain', retryAfterMs: null }
+  }
+
+test at harness\test\t20-report-view-repro.test.ts:1:797
+✖ T20 oversized report projection pauses with finite diagnostic and replays the original source (3211.7456ms)
+  Error: Timed out waiting for oversized report diagnostic
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-report-view-repro.test.ts:51:17)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t20-run-response.test.ts:1:556
+✖ T20 oversized Driver completion blocks without making the Run unqueryable and remains cancellable (218.5088ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'LIMIT_EXCEEDED'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-run-response.test.ts:39:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'LIMIT_EXCEEDED',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

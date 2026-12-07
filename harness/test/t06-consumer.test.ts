@@ -1,0 +1,36 @@
+﻿import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { connectHarness } from "@dreamweaver_ai/agent/harness";
+import { nodesFixture } from "./fixtures/node.js";
+
+test("T06 independent consumer registers an echo Agent and completes through SDK, HTTP and SQLite; receipt survives restart", { timeout: 20_000 }, async t => {
+  const f = await nodesFixture(t, undefined, { sessionTTLms: 10_000, assignmentTTLms: 2_000 });
+  const consumer = join(f.directory, "consumer-t06");
+  const installed = join(consumer, "node_modules", "@dreamweaver_ai", "agent");
+  mkdirSync(installed, { recursive: true });
+  writeFileSync(join(consumer, "package.json"), JSON.stringify({ private: true, type: "module" }));
+  cpSync(fileURLToPath(new URL("../../package.json", import.meta.url)), join(installed, "package.json"));
+  cpSync(fileURLToPath(new URL("../../dist/", import.meta.url)), join(installed, "dist"), { recursive: true });
+  writeFileSync(join(consumer, "consumer.mjs"), readFileSync(new URL("./consumer/t06-runtime.ts", import.meta.url), "utf8"));
+  const { stdout } = await promisify(execFile)(process.execPath, ["consumer.mjs", f.endpoint], { cwd: consumer, windowsHide: true, timeout: 15_000 });
+  const evidence = JSON.parse(stdout);
+  assert.notEqual(evidence.pid, process.pid);
+  const frames = f.observer.query("SELECT * FROM frames WHERE run_id=?", [evidence.receipt.runID]);
+  assert.equal(frames.length, 1);
+  assert.equal(frames[0]!.state, "committed");
+  assert.deepEqual(JSON.parse(frames[0]!.input_json as string), evidence.seen.frames[0]);
+  const operations = f.observer.query("SELECT type,operation_id FROM history WHERE subject_id=? AND type IN ('core.start','core.complete') ORDER BY sequence", [evidence.receipt.runID]);
+  assert.deepEqual(operations.map(x => x.type), ["core.start", "core.complete"]);
+  assert(operations.every(x => typeof x.operation_id === "string" && x.operation_id.length > 0));
+  assert.notEqual(operations[0]!.operation_id, operations[1]!.operation_id);
+  await f.restart();
+  const client = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "alice-token" }));
+  const request = { requestKey: "consumer-echo", agent: { id: "test.agent", version: "1" }, input: { message: "echo" }, config: { fixed: true }, limits: { maxFrames: 1 } };
+  assert.deepEqual(await client.client.submit(request), evidence.receipt);
+  assert.deepEqual(await client.client.getRun({ runID: evidence.receipt.runID }), evidence.run);
+});

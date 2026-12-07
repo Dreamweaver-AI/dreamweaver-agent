@@ -1,0 +1,103 @@
+{
+  "baseline": "ba62c15cf3892fc742e434b08d6fd3dc6d5f7583",
+  "collectedAt": "2026-11-02T17:06:51.278Z",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.17.0",
+    "npm": "11.13.0",
+    "typescript": "6.0.2",
+    "nodeTypes": "24.19.2"
+  },
+  "sdkTarballSHA256": "41ace878de94cd196629bd21e4c242a96b2127e6b05befc10725c18609300e8b",
+  "sourceFiles": [
+    {
+      "path": "examples/t21/caller/admin.ts",
+      "sha256": "22df9cc88ecd5b11d155238d2a5c32c3df8e3cde682aa1be33cbd45c26c8e8b7"
+    },
+    {
+      "path": "examples/t21/caller/normal.ts",
+      "sha256": "1a1a16e9d59ce058db58704e33a2bc4986eee6ec26e65c7d36a0899c18e32aa4"
+    },
+    {
+      "path": "examples/t21/caller/package.json",
+      "sha256": "7b3241a065f29ac7f034565bc728753a8484b91039b3cdb26582a364adfc1b6c"
+    },
+    {
+      "path": "examples/t21/caller/recover.ts",
+      "sha256": "01c9b6049443800117b45e999cbdf4e0167ebad09dc9efa1d53208241b3ae6b9"
+    },
+    {
+      "path": "examples/t21/caller/state.ts",
+      "sha256": "eac5b4d5b3c80cf12be59db7496ec62215f99c435a6b6b4da90bdbf0b0bc4520"
+    },
+    {
+      "path": "examples/t21/caller/tsconfig.json",
+      "sha256": "15df494f38d6534c4b0b854b6021a7f973972b0c65a00883b980d7eee62d880f"
+    },
+    {
+      "path": "examples/t21/host/coordinator.mjs",
+      "sha256": "4a3f57300267ed331b2496c55e64ac10871f99b75189f39b501d017596ea17e3"
+    },
+    {
+      "path": "examples/t21/host/effects.mjs",
+      "sha256": "848b89bb6d8f72f9f107e3f32243e3807eb84ad54e0c4818e91e1b196ef2d3c0"
+    },
+    {
+      "path": "examples/t21/host/fault-proxy.mjs",
+      "sha256": "5f7decb762099cb307fbc334ccc2cc0bfe54edea787b6409994a99cdfcc6c6db"
+    },
+    {
+      "path": "examples/t21/scripts/acceptance.ts",
+      "sha256": "d26f236799098735abfdd274833910400f5f4bfce0b49206be525ca6f852f712"
+    },
+    {
+      "path": "examples/t21/scripts/demo.mjs",
+      "sha256": "b84703f0816e9761beca5bcfc7ef245522e9ee1d726bc2e24d961f1b8b29e2bd"
+    },
+    {
+      "path": "examples/t21/worker/agent.ts",
+      "sha256": "2c972fb313e7a602088e1d0eb7f37f4b6b1a66030a90b54174449331d85bddc3"
+    },
+    {
+      "path": "examples/t21/worker/capacity.ts",
+      "sha256": "25464cf33431b141f85ebac5a9bd2a227d33c5c78c7f768df69f8472fa3ee7c5"
+    },
+    {
+      "path": "examples/t21/worker/main.ts",
+      "sha256": "725bdda3cbfe5aaf75c042a8c643d471e45c713d58f2150735366714994f1736"
+    },
+    {
+      "path": "examples/t21/worker/package.json",
+      "sha256": "ee933ff3d0f808cbf991424412f8a1ca42352596b19d13bda886e80686b30073"
+    },
+    {
+      "path": "examples/t21/worker/tsconfig.json",
+      "sha256": "c55ab79e96923d0b3904791ebce14eb24f536328d855b326b718f633a1e68ac2"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node examples/t21/scripts/demo.mjs all .artifacts/t21-delivery-2026-11-03",
+      "exitCode": 0,
+      "businessResult": {
+        "mode": "all"
+      },
+      "providerRequests": 8,
+      "providerReceipts": 8
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc -p harness/test/consumer/tsconfig.json",
+      "exitCode": 0
+    },
+    {
+      "command": "node .artifacts/t21-manual-verify.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "node examples/t21/scripts/demo.mjs clean .artifacts/t21-manual-command-2026-11-03",
+      "exitCode": 0,
+      "targetExistsAfter": false
+    }
+  ],
+  "formalSourceChanges": false
+}

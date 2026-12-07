@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-admin"
+  },
+  "request": {
+    "requestKey": "08a31938-edf5-46d3-8cba-d0332fd617fb",
+    "kind": "capacity",
+    "ref": {
+      "id": "t21.process-text",
+      "version": "1"
+    },
+    "expectedRevision": 2,
+    "evidence": {
+      "reason": "Demonstrate controlled rollback to baseline without undoing effects",
+      "previousProbeRunID": "7f94dbcf-c657-419f-bb37-b19e9ab0fb11"
+    }
+  }
+}

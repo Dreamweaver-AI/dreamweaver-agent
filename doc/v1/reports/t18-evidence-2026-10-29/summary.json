@@ -1,0 +1,8 @@
+{
+  "source": "harness/src/execution/adopt-version.ts",
+  "target": "pointer.revision !== request.expectedRevision ||",
+  "replacement": "false ||",
+  "originalHash": "8be518ce5e0d9d98a4a7837fb6c052d70312459e45bfd1db89cc259132388b35",
+  "baselineExit": 0,
+  "mutantExit": 1
+}

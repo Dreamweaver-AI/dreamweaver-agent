@@ -1,0 +1,50 @@
+✔ V02 rejects duplicate decoded keys at every depth, including escaped keys (1.8922ms)
+✔ V02 rejects numeric overflow, unsafe binary64 integers, and nonzero underflow (0.3137ms)
+✔ V02 normalization follows independent expected encodings and preserves Unicode (0.2858ms)
+✔ JSON syntax validation does not accept partial or nonstandard tokens (0.2587ms)
+✔ memory JSON rejects behavior and lossy values without invoking getters or Proxy traps (0.2952ms)
+✔ SDK copies values and omits undefined only at declared optional fields (0.4038ms)
+✔ V02 public schemas reject unknown fields, including nested structures (0.3985ms)
+✔ public RPC only permits Client/Admin methods and correct handshake bindings (0.223ms)
+✔ all fourteen public RPC parameter shapes are callable and strict (0.6875ms)
+✔ public identifiers, revision, counts and timeout types follow the contract (0.4633ms)
+✔ T01 frame and Decision schemas keep frameCount budget types separate from Core handles (0.4401ms)
+✔ Report validates execute versus reconciliation outcomes and independent metrics (0.3979ms)
+✔ management evidence is nonempty; command error receipts cannot claim uncertainty (0.3857ms)
+✔ recheck reasons preserve free text but reject whitespace-only content (0.1408ms)
+✔ V40 error metadata keeps deterministic rejection separate from commit uncertainty (0.3244ms)
+✔ response validation checks unknown fields and refuses malformed error envelopes (0.1921ms)
+✔ Run responses require consistent lifecycle, outcome and completion time (0.5597ms)
+✔ applied command receipts contain the original operation return shape (1.0591ms)
+✔ runtime SDK exports only the contracted connection and error class (0.0558ms)
+✔ copyJson iteratively preserves shared children without treating them as cycles (0.9769ms)
+✔ copyJson continues rejecting cycles, custom prototypes, accessors and sparse arrays (0.4231ms)
+✔ copyJson handles deeply nested legal plain JSON without recursive call-stack overflow (13.0947ms)
+✔ copyJson preserves a non-stack RangeError from a snapshot resource failure (0.1802ms)
+✔ only errors from this invocation's validators are classified as invalid JSON (0.2788ms)
+✔ retains original report after first interrupted (1312.6431ms)
+ℹ {"runID":"95112886-2715-4348-a00b-597bbbe44ece","actionID":"fd07bdc8-5101-4ad0-866b-a1ac25eeda19","attemptID":"4f1c3f91-5b0f-444b-b6a5-26418e815dc8","failure":"interrupted","calls":1}
+✔ retains original report after first forbidden (1268.1688ms)
+ℹ {"runID":"6dd9c3c9-42e4-4e1f-95f3-7e63f4ea60d8","actionID":"3d1d215c-0026-402f-a6e2-d4c0503e59b7","attemptID":"77bde95b-54ed-4433-ac21-aa13b50f4fba","failure":"forbidden","calls":1}
+✔ retains original report after first serialization (310.482ms)
+✔ retains original report after first transport-serialization (1308.5744ms)
+✔ T20 a report that exceeds the value limit leaves a bounded diagnostic without re-execution (279.6003ms)
+ℹ {"requestKey":"report-envelope","runID":"787d634d-598d-4c7e-be8a-76099785cec8","actionID":"fd76d5d3-e07a-403e-9a4e-bcc21f205fc4","attemptID":"38d42775-3ce4-4498-ae3f-4f517606901e","reportDigest":"8fc54550e26bed2553c54e9b0af4beefb6785eaf2f46b1b5235fdfea5096c904","providerLog":"fd76d5d3-e07a-403e-9a4e-bcc21f205fc4 38d42775-3ce4-4498-ae3f-4f517606901e","executeCalls":1}
+✔ T20 oversized wake frame preserves every committed fact and does not advance the driver (321.1031ms)
+ℹ {"requestKey":"frame-bytes","runID":"6d1a1f43-53a2-4021-aeb9-404f69958502","frameID":"4a4f0f2b-d864-4ec9-9d0c-febe02afa8ba","actionIDs":["5d48ede9-6adf-41a1-a031-84c86b12a567","1f86ad10-2d84-42a3-9e30-b5f3d750eb8c"],"providerCalls":["one","two"],"frameCount":1,"blocked":"LIMIT_EXCEEDED"}
+✔ T20 lower limits after restart retain the published response budget for an existing Run (217.0173ms)
+ℹ {"requestKey":"compat","runID":"992324b3-63a2-45d1-827f-b001d9d60d48","responseBytes":2410,"maxResponseBytes":16384,"maxValueBytes":128}
+✔ T20 unisolated report remains unknown after resource (739.0601ms)
+ℹ {"failure":"resource","runID":"a2f981d9-9e31-48f4-88f7-5b0589a072e3","actionID":"d52b6840-20d3-4b99-b44e-b5d89a0e3e21","attemptID":"53412922-6be3-4042-8824-41e9e4a1da3a","issues":[{"code":"INTERNAL_ERROR","message":"Report could not be isolated; its original result is unconfirmed","details":null,"disposition":"uncertain","retryAfterMs":null}],"reportCount":0,"calls":1,"remaining":["d52b6840-20d3-4b99-b44e-b5d89a0e3e21"]}
+✔ T20 unisolated report remains unknown after forged-invalid (665.3331ms)
+ℹ {"failure":"forged-invalid","runID":"e3e0b513-d525-49d4-a05a-5c7e759aaf8a","actionID":"2673a805-2533-43b3-9f85-7d8631612948","attemptID":"3767a667-f72f-4b7e-810e-f0d399465816","issues":[{"code":"INTERNAL_ERROR","message":"Report could not be isolated; its original result is unconfirmed","details":null,"disposition":"uncertain","retryAfterMs":null}],"reportCount":0,"calls":1,"remaining":["2673a805-2533-43b3-9f85-7d8631612948"]}
+✔ T20 unisolated report remains unknown after cached-invalid (651.3939ms)
+ℹ {"failure":"cached-invalid","runID":"9c3b65af-ec0c-44b2-98b8-d71ef8a31eb0","actionID":"178dde34-52c5-4db1-99ff-63f827ede257","attemptID":"a2031c7f-bb65-4a71-b8ba-19831c05384c","issues":[{"code":"INTERNAL_ERROR","message":"Report could not be isolated; its original result is unconfirmed","details":null,"disposition":"uncertain","retryAfterMs":null}],"reportCount":0,"calls":1,"remaining":["178dde34-52c5-4db1-99ff-63f827ede257"]}
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4757.3281

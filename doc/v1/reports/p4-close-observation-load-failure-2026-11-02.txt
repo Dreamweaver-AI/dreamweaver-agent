@@ -1,0 +1,14 @@
+Captured excerpt from the first observation-focused invocation, before the concurrent submit async wiring was complete.
+The initial full file was overwritten by the successful affected-test rerun; this is an excerpt retained from the tool output, not the original full log.
+
+Error: Transform failed with 1 error:
+C:\Dev\dreamWeaver\package\harness\src\execution\submit.ts:250:23: ERROR: "await" can only be used inside an "async" function
+
+Node.js v24.17.0
+✖ harness\test\t09-observer-callbacks.test.ts (681.6591ms)
+✖ harness\test\t10-late-report.test.ts (665.9953ms)
+ℹ tests 2
+ℹ pass 0
+ℹ fail 2
+
+Root corrected the async wiring; p4-close-observation-focused-2026-11-02.txt records the 2/2 rerun.

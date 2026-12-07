@@ -1,0 +1,364 @@
+{
+  "passed": true,
+  "startedAt": "2026-10-23T16:23:16.956906+00:00",
+  "sshHost": "sz-s.suanjiayun.com",
+  "sshPort": 56927,
+  "nodeRuntime": {
+    "version": "v24.22.1",
+    "filename": "node-v24.22.1-linux-x64.tar.xz",
+    "sha256": "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6",
+    "source": "https://nodejs.org/dist/v24.22.1/node-v24.22.1-linux-x64.tar.xz"
+  },
+  "scenarios": {
+    "normal": {
+      "passed": true,
+      "scenario": "normal",
+      "requestKey": "20261023T162316Z-453c4d:normal",
+      "startedAt": "2026-10-23T16:23:55.057Z",
+      "completedAt": "2026-10-23T16:23:56.440Z",
+      "local": {
+        "hostname": "hz",
+        "platform": "win32",
+        "pid": 81732
+      },
+      "remote": {
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "greeting": "two-host Harness probe",
+          "requestKey": "20261023T162316Z-453c4d:normal"
+        },
+        "pid": 322,
+        "platform": "linux",
+        "runID": "remote-d09b3286a5d893fcbabb6490eb016c25"
+      },
+      "rootRunID": "9d6cc5e2-65a4-47ce-9f05-c51dd0d8948c",
+      "remoteRunID": "remote-d09b3286a5d893fcbabb6490eb016c25",
+      "outerActionID": "a-db0a129ac00ab762cb18b29ece870348",
+      "epochs": {
+        "caller": 2,
+        "remote": 1,
+        "outerAction": 0
+      },
+      "remoteActions": [],
+      "remoteReceipt": null,
+      "reconnectErrors": 0,
+      "observedErrors": 0,
+      "replayRunID": "9d6cc5e2-65a4-47ce-9f05-c51dd0d8948c",
+      "checks": {
+        "differentHost": true,
+        "expectedHost": true,
+        "stableRequest": true,
+        "oneOuterAction": true,
+        "remoteResultMatches": true
+      }
+    },
+    "networkDisconnect": {
+      "passed": true,
+      "scenario": "effect",
+      "requestKey": "20261023T162316Z-453c4d:network-disconnect",
+      "startedAt": "2026-10-23T16:23:56.945Z",
+      "completedAt": "2026-10-23T16:23:59.458Z",
+      "local": {
+        "hostname": "hz",
+        "platform": "win32",
+        "pid": 31312
+      },
+      "remote": {
+        "effect": {
+          "actionID": "a-9b3c126b9b78676c69b44db2a0d3bc0f",
+          "effectID": 1,
+          "hostname": "c3a01e0db42b",
+          "input": {
+            "mode": "effect",
+            "payload": {
+              "requestKey": "20261023T162316Z-453c4d:network-disconnect"
+            }
+          },
+          "pid": 322,
+          "platform": "linux"
+        },
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "mode": "effect",
+          "payload": {
+            "requestKey": "20261023T162316Z-453c4d:network-disconnect"
+          }
+        },
+        "pid": 322,
+        "platform": "linux",
+        "runID": "remote-9dba70d809bd8ce59fc090a311ba47c5"
+      },
+      "rootRunID": "2381a999-73cd-4510-b884-99d97a7a8db0",
+      "remoteRunID": "remote-9dba70d809bd8ce59fc090a311ba47c5",
+      "outerActionID": "a-0b8876eec29ab61eb2537b35008ebce7",
+      "epochs": {
+        "caller": 2,
+        "remote": 2,
+        "outerAction": 0
+      },
+      "remoteActions": [
+        {
+          "id": "a-9b3c126b9b78676c69b44db2a0d3bc0f",
+          "epoch": 1,
+          "attempt": {
+            "id": "c19bff67-c002-48d6-a462-39d571619d76",
+            "lease": {
+              "epoch": 1,
+              "expiresAt": 1792772641232,
+              "owner": "remote-linux"
+            },
+            "recovering": false
+          },
+          "status": "settled",
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "actionID": "a-9b3c126b9b78676c69b44db2a0d3bc0f",
+              "effectID": 1,
+              "hostname": "c3a01e0db42b",
+              "input": {
+                "mode": "effect",
+                "payload": {
+                  "requestKey": "20261023T162316Z-453c4d:network-disconnect"
+                }
+              },
+              "pid": 322,
+              "platform": "linux"
+            }
+          }
+        }
+      ],
+      "remoteReceipt": {
+        "actionID": "a-9b3c126b9b78676c69b44db2a0d3bc0f",
+        "effectID": 1,
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "mode": "effect",
+          "payload": {
+            "requestKey": "20261023T162316Z-453c4d:network-disconnect"
+          }
+        },
+        "pid": 322,
+        "platform": "linux"
+      },
+      "reconnectErrors": 12,
+      "observedErrors": 12,
+      "replayRunID": "2381a999-73cd-4510-b884-99d97a7a8db0",
+      "checks": {
+        "differentHost": true,
+        "expectedHost": true,
+        "stableRequest": true,
+        "oneOuterAction": true,
+        "remoteResultMatches": true
+      }
+    },
+    "coordinatorCrash": {
+      "passed": true,
+      "scenario": "normal",
+      "requestKey": "20261023T162316Z-453c4d:coordinator-crash",
+      "startedAt": "2026-10-23T16:23:59.744Z",
+      "completedAt": "2026-10-23T16:24:04.472Z",
+      "local": {
+        "hostname": "hz",
+        "platform": "win32",
+        "pid": 79628
+      },
+      "remote": {
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "greeting": "two-host Harness probe",
+          "requestKey": "20261023T162316Z-453c4d:coordinator-crash"
+        },
+        "pid": 357,
+        "platform": "linux",
+        "runID": "remote-d0b54c52c9bd5c7711e715768485bb1c"
+      },
+      "rootRunID": "f2d21943-43d6-45f6-96dd-22230655b478",
+      "remoteRunID": "remote-d0b54c52c9bd5c7711e715768485bb1c",
+      "outerActionID": "a-cc7452470cb60385444d201e2ef38fcd",
+      "epochs": {
+        "caller": 3,
+        "remote": 1,
+        "outerAction": 0
+      },
+      "remoteActions": [],
+      "remoteReceipt": null,
+      "reconnectErrors": 4,
+      "observedErrors": 4,
+      "replayRunID": "f2d21943-43d6-45f6-96dd-22230655b478",
+      "checks": {
+        "differentHost": true,
+        "expectedHost": true,
+        "stableRequest": true,
+        "oneOuterAction": true,
+        "remoteResultMatches": true
+      }
+    },
+    "workerCrash": {
+      "passed": true,
+      "scenario": "effect",
+      "requestKey": "20261023T162316Z-453c4d:worker-crash",
+      "startedAt": "2026-10-23T16:24:04.840Z",
+      "completedAt": "2026-10-23T16:24:09.762Z",
+      "local": {
+        "hostname": "hz",
+        "platform": "win32",
+        "pid": 82612
+      },
+      "remote": {
+        "effect": {
+          "actionID": "a-ec9a1568e581c1a26f10dd58e1aea49f",
+          "effectID": 2,
+          "hostname": "c3a01e0db42b",
+          "input": {
+            "mode": "effect",
+            "payload": {
+              "requestKey": "20261023T162316Z-453c4d:worker-crash"
+            }
+          },
+          "pid": 357,
+          "platform": "linux"
+        },
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "mode": "effect",
+          "payload": {
+            "requestKey": "20261023T162316Z-453c4d:worker-crash"
+          }
+        },
+        "pid": 377,
+        "platform": "linux",
+        "runID": "remote-419202d40e6635d16d8a68e76f887a3a"
+      },
+      "rootRunID": "59fc81e5-1377-4301-b091-e622114e3ceb",
+      "remoteRunID": "remote-419202d40e6635d16d8a68e76f887a3a",
+      "outerActionID": "a-00658e61e752b19fc7260ae046db6244",
+      "epochs": {
+        "caller": 2,
+        "remote": 2,
+        "outerAction": 0
+      },
+      "remoteActions": [
+        {
+          "id": "a-ec9a1568e581c1a26f10dd58e1aea49f",
+          "epoch": 2,
+          "attempt": {
+            "id": "bd8e455a-697c-40e4-9980-4e1f2fdb8a79",
+            "lease": {
+              "epoch": 2,
+              "expiresAt": 1792772652065,
+              "owner": "remote-linux"
+            },
+            "recovering": true
+          },
+          "status": "settled",
+          "outcome": {
+            "kind": "succeeded",
+            "value": {
+              "actionID": "a-ec9a1568e581c1a26f10dd58e1aea49f",
+              "effectID": 2,
+              "hostname": "c3a01e0db42b",
+              "input": {
+                "mode": "effect",
+                "payload": {
+                  "requestKey": "20261023T162316Z-453c4d:worker-crash"
+                }
+              },
+              "pid": 357,
+              "platform": "linux"
+            }
+          }
+        }
+      ],
+      "remoteReceipt": {
+        "actionID": "a-ec9a1568e581c1a26f10dd58e1aea49f",
+        "effectID": 2,
+        "hostname": "c3a01e0db42b",
+        "input": {
+          "mode": "effect",
+          "payload": {
+            "requestKey": "20261023T162316Z-453c4d:worker-crash"
+          }
+        },
+        "pid": 357,
+        "platform": "linux"
+      },
+      "reconnectErrors": 0,
+      "observedErrors": 0,
+      "replayRunID": "59fc81e5-1377-4301-b091-e622114e3ceb",
+      "checks": {
+        "differentHost": true,
+        "expectedHost": true,
+        "stableRequest": true,
+        "oneOuterAction": true,
+        "remoteResultMatches": true
+      }
+    }
+  },
+  "faults": [
+    {
+      "type": "caller-path-disconnected",
+      "actionID": "a-9b3c126b9b78676c69b44db2a0d3bc0f"
+    },
+    {
+      "type": "SIGKILL",
+      "label": "coordinator",
+      "pid": 308
+    },
+    {
+      "type": "SIGKILL",
+      "label": "worker",
+      "pid": 357
+    }
+  ],
+  "remoteDirectory": "/root/sj-tmp/harness-v1-validation-20261023T162316Z-453c4d",
+  "remoteHostname": "c3a01e0db42b",
+  "remoteNodeVersion": "v24.22.1",
+  "localNodeVersion": "v24.17.0",
+  "processes": [
+    {
+      "label": "coordinator",
+      "pid": 308
+    },
+    {
+      "label": "worker",
+      "pid": 322
+    },
+    {
+      "label": "coordinator",
+      "pid": 343
+    },
+    {
+      "label": "worker",
+      "pid": 357
+    },
+    {
+      "label": "worker",
+      "pid": 377
+    }
+  ],
+  "independentEffects": [
+    {
+      "actionID": "a-9b3c126b9b78676c69b44db2a0d3bc0f",
+      "count": 1
+    },
+    {
+      "actionID": "a-ec9a1568e581c1a26f10dd58e1aea49f",
+      "count": 1
+    }
+  ],
+  "completedAt": "2026-10-23T16:24:10.854116+00:00",
+  "authorityAudit": {
+    "runs": 8,
+    "actions": 6,
+    "remoteRunsPerAction": {
+      "a-00658e61e752b19fc7260ae046db6244": 1,
+      "a-0b8876eec29ab61eb2537b35008ebce7": 1,
+      "a-db0a129ac00ab762cb18b29ece870348": 1,
+      "a-cc7452470cb60385444d201e2ef38fcd": 1
+    },
+    "allRunsSucceeded": true,
+    "allActionsSucceeded": true
+  },
+  "authorityAuditedAt": "2026-10-23T16:27:41.744376+00:00"
+}

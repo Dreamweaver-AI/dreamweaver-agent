@@ -1,0 +1,20 @@
+✖ T20 a persisted input validation remains claimable after a lower-limit restart (3141.7491ms)
+ℹ {"requestKey":"pending-validation-restart","jobID":"3f66ad68-420d-491d-b050-613a1ac5c3d3","originalValueBytes":4002,"validationPayloadBytes":8303,"maxResponseBytes":8000,"errors":[{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"uncertain","details":null,"retryAfterMs":null},{"code":"LIMIT_EXCEEDED","message":"RPC response exceeds the published response limit","disposition":"uncertain","details":null,"retryAfterMs":null}],"errorCount":59,"currentJobs":[{"id":"3f66ad68-420d-491d-b050-613a1ac5c3d3","state":"assigned","assignment_epoch":2}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3536.3321
+
+✖ failing tests:
+
+test at harness\test\t20-pending-validation-restart.test.ts:1:556
+✖ T20 a persisted input validation remains claimable after a lower-limit restart (3141.7491ms)
+  Error: Timed out waiting for original validation completed after restart
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-pending-validation-restart.test.ts:40:19)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)

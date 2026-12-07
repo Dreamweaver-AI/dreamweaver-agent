@@ -1,0 +1,34 @@
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1068.8618ms)
+✔ T11 timeout preserves fixed facts and reuses the original Action key (1026.0228ms)
+✔ T11 timeout preserves fixed facts and retries a changed fact snapshot (1012.5479ms)
+✔ T11 timeout preserves fixed facts and rewaits the pending key (1423.5177ms)
+✔ T13 child failed preserves remote outcome and root limits (516.7792ms)
+✔ T13 child blocked preserves remote outcome and root limits (351.9758ms)
+✔ T13 child cancelled preserves remote outcome and root limits (460.3038ms)
+✔ T13 child depth preserves remote outcome and root limits (414.9583ms)
+✔ T13 child actions preserves remote outcome and root limits (360.2783ms)
+✔ T13 child frames preserves remote outcome and root limits (487.8942ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (444.3967ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (392.0692ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (341.3338ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (313.6072ms)
+✔ T15 operator validation report is fenced when management scope is revoked (285.4089ms)
+✔ T16 cold bridge core.recovery_suspend before COMMIT resolves original identity (265.576ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"before","runID":"a7deb9cd-b1f3-4452-bfde-597e8a28d859","frameID":"c1bd0c45-1aa5-4bd0-8fcd-7ad4ef60806c","originalOperationID":"d9333e99-bcb5-461f-b0d0-bafb16283ac3","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_suspend after COMMIT resolves original identity (209.3826ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_suspend","boundary":"after","runID":"9fde08e0-c02e-41a3-b546-467a1786fca1","frameID":"bd7fcbbd-47e4-483c-9d49-51399215090f","originalOperationID":"4e376195-c32d-4e07-ac6e-ed527798e52b","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume before COMMIT resolves original identity (246.9901ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"before","runID":"eec069bb-adeb-419d-9841-aa6f4f5b28be","frameID":"fa14514d-838f-4a98-b633-3c5f9c17b4af","originalOperationID":"66306731-0ccd-4916-9698-356f0fedd31d","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+✔ T16 cold bridge core.recovery_resume after COMMIT resolves original identity (227.7745ms)
+ℹ cold bridge unknown: {"kind":"core.recovery_resume","boundary":"after","runID":"686ee534-2c0f-42bd-b780-28d4f4059de4","frameID":"adf25452-dca6-498d-a49e-c2dea1b2b264","originalOperationID":"0cc861a5-f53a-4b50-a2ee-71363b5211e6","coordinatorEpochBefore":1,"coordinatorEpochAfter":3}
+T20_WAIT_HISTORY_GUARD {"runID":"603ef190-d625-4606-ae47-e4e4a1b3eed4","waitID":"e5d28c8b-7264-4eb3-bc58-e7e7379fb31c","eventID":"e424ac73-1bf6-42d0-a008-975e3051d0e3","sequence":157,"eventDataBytes":108,"maxResponseBytes":2500,"facts":[{"id":"34a258e4-84af-402a-a3f0-e5044a8d0ee3","action_id":"773b73c7-2acd-415d-8ff1-be9632aaed68"},{"id":"617b2da8-11d7-453c-b8f6-65af1d4291b5","action_id":"3ad4e8eb-b86a-4797-bec5-021bd4bfd4b8"},{"id":"79482411-2b37-4f41-bd60-a574d007a357","action_id":"85c3ebe6-fdcf-4fc7-b6c1-c12e041cdd8a"},{"id":"a2d24c31-c01a-4754-ab59-9d4ffb7cd437","action_id":"6823107c-a2c6-42aa-8361-533811a19668"},{"id":"ba1fdb8b-759b-4e1c-aa5e-986a2985621d","action_id":"6821cc4d-775f-445f-909e-913feae40df8"},{"id":"c68746bc-0ae6-4419-a552-8e7553482dbf","action_id":"8e5e07c2-2e21-4e92-9cc2-6628d169ad1c"},{"id":"caa38379-59ea-40ee-903d-61b3ea87c8f0","action_id":"425034a2-60d3-4933-bfdc-da494c59e338"},{"id":"ff3cc389-b052-42e7-a53f-458b210f9ca4","action_id":"f2ea4fc7-bd21-45c4-a03d-5a6e4346d168"}],"effects":[{"id":"69f7fffc-07ed-4072-b880-8c1e7329b31f","key":"3ad4e8eb-b86a-4797-bec5-021bd4bfd4b8"},{"id":"db25f6b7-5f7d-4fd0-a250-46159fd7f23a","key":"425034a2-60d3-4933-bfdc-da494c59e338"},{"id":"c1613540-f444-4564-abf5-8500eb6ec127","key":"6821cc4d-775f-445f-909e-913feae40df8"},{"id":"868c7b02-bf4a-4121-a663-9159e79b4db8","key":"6823107c-a2c6-42aa-8361-533811a19668"},{"id":"620933c1-93f0-4cb5-b9d4-cb9d86a2b6f6","key":"773b73c7-2acd-415d-8ff1-be9632aaed68"},{"id":"f7670292-2ca7-4b09-9266-f30674ab89c3","key":"85c3ebe6-fdcf-4fc7-b6c1-c12e041cdd8a"},{"id":"0575a45e-9949-4ea2-a4e1-4f90c6d20ab7","key":"8e5e07c2-2e21-4e92-9cc2-6628d169ad1c"},{"id":"cbe8ae87-518b-4037-9733-ca726fe4aabc","key":"f2ea4fc7-bd21-45c4-a03d-5a6e4346d168"}],"calls":8}
+✔ T20 oversized wait history preserves every fact in ordered SDK pages (1076.2844ms)
+✔ T20 timeout history proof reconstructs ordered facts and pending keys after reopening (46.9503ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6597.6051

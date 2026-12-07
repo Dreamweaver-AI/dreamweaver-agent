@@ -1,0 +1,75 @@
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (127.468ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (860.3662ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (88.7201ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (174.5695ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (91.7021ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (80.4198ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (67.1396ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (73.9833ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (70.7221ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (186.6222ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (68.3797ms)
+✔ empty file initialization pins WAL/FULL/foreign keys and stable domain identity (82.7474ms)
+✔ formal v1 database upgrades with original state and migration checksums intact (42.5803ms)
+✔ T05 v7 upgrade preserves pending commands and uses a covering index for bounded submit scans (58.8285ms)
+✔ T03 v4 upgrade preserves published migrations and records without fabricating action views (48.6252ms)
+✔ submit preparation migration retains existing records and fixes its owner, round and limits (44.2743ms)
+✔ absence conditions and mutations share the write lock, and receipt replay skips current conditions (39.3947ms)
+✔ domain history is atomic with its operation and is not duplicated by replay (49.6171ms)
+✔ failed migration rolls back all DDL and version markers; incompatible and prototype schemas stop (48.2072ms)
+✔ startup rejects a missing schema object even with matching migration metadata (39.2789ms)
+✔ database open, read and SQL compilation failures use the uniform error boundary (30.6399ms)
+✔ authoritative state, fact, frame acknowledgement, work and operation evidence commit together (42.836ms)
+✔ failure at every write boundary rolls back state, facts, work and evidence (39.7187ms)
+✔ independent SQLite connections enforce revision/epoch CAS, foreign keys and immutable facts/frames (44.9925ms)
+✔ busy timeout is finite and does not leave a partial commit (62.0567ms)
+✔ COMMIT errors before/after SQLite commit remain uncertain and freeze further writes (37.931ms)
+✔ transaction boundary accepts plain SQL data only and never invokes getters or plugin callbacks (30.5803ms)
+✔ restricted canonical JSON applies to persisted SQL literals and parameters, not only envelopes (31.6184ms)
+✔ SQL comments and caller RETURNING cannot hide changed rows or JSON checks (29.2165ms)
+✔ command identity/rejection constraints and required recovery facts are retained (35.3237ms)
+✔ preparation candidate, round deadline and assignment generation persist without restart extension (45.6695ms)
+✔ rollback oracle self-check detects an out-of-band frame mutation (not V07/V14 mutation coverage) (54.9997ms)
+✔ v2 upgrade preserves jobs and allows never-assigned work to be superseded atomically (60.443ms)
+✔ coordinator takeover fences every old write, while observers never claim authority (78.5296ms)
+✔ semantic operation replay ignores regenerated SQL artifacts and history does not duplicate writes (46.0602ms)
+✔ JSON bindings encode before BEGIN; renewal and receipt replay never parse JSON under the write lock (78.5442ms)
+✔ failed COMMIT plus failed rollback cannot expose dirty receipts or query results (60.9686ms)
+✔ SQL integer literals and arithmetic cannot create unreadable ownership/revision values (36.7247ms)
+✔ deferred coordinator preparation cannot claim or commit before explicit activation (53.476ms)
+✔ explicit activation is monotonic and single-use; read-only observers remain readable (45.0101ms)
+✔ activation acknowledgement loss freezes the prepared store and never rolls the epoch back (64.2248ms)
+✔ T06 Driver queues use bounded route and deadline indexes without sorting (51.2039ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (436.6477ms)
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (428.8445ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (1989.6522ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"2c798582-699f-402e-8f06-20acfc8d9331","actionID":"664d5084-b4b2-4e0d-9979-fcc1df8dc3f5","attemptID":"e3f924cf-db5d-45a3-b957-a7445d1f1b1c","frameIDs":["31e46e48-c784-4658-8235-77693bbb9d74"],"waitID":"3e4ddb80-24a9-4eb2-8453-8f1ffe6a7010","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"f5e4dd57-1cd1-4117-b601-82f7d868a8b5","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["b6fa02ae-5365-4475-bc8e-26eac76a16d2"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (325.823ms)
+✔ T12 a committed complete wins over a later cancellation (133.9441ms)
+✔ T12 cancellation wins over a Driver completion held in flight (162.8447ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (1908.7362ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (251.8558ms)
+T20_HTTP_ID_OBSERVED {"requestKey":"oversized-request-id","requestIDBytes":3000,"command":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_ENVELOPE_GUARD {"requestKey":"oversized-request-id","requestIDBytes":3000,"maxResponseBytes":2500,"commandStatus":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an impossible correlated HTTP envelope is rejected before submit writes (131.8798ms)
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_PRINCIPAL_GUARD {"principalBytes":3000,"maxResponseBytes":2500,"existingRunID":"long-root","commandCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (76.4192ms)
+T20_HTTP_CANCEL_WINDOW_OBSERVED {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"commands":[],"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null}}
+T20_HTTP_CANCEL_BUDGET {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"maxResponseBytes":2500,"initialError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null},"replayError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null},"commandStatusAfterShortRequest":"applied"}
+✔ T20 cancellation checks the actual response before writing but preserves existing receipts (97.2148ms)
+T20_HTTP_SUBMIT_WINDOW_OBSERVED {"requestKey":"submit-window","requestIDBytes":2150,"refVersionBytes":400,"commandStatus":null,"result":null,"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the response limit","retryAfterMs":null}}
+T20_HTTP_DEFAULT_SUBMIT_WINDOW {"requestKey":"default-submit-window","commandStatus":"rejected","requestIDBytes":2150,"refVersionBytes":400,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the original response budget","retryAfterMs":null}}
+✔ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (265.6225ms)
+T20_SUBMIT_BUDGET_RESTART {"requestKey":"pending-budget","originalRequestIDBytes":2150,"roundID":"5f891fa7-7bed-424d-9411-ad7e3917a8ff","responseBudget":200,"createdAt":1000,"deadline":31000,"adoptedRevision":2,"versionBytes":400,"commandStatus":"rejected","runCount":0,"frameCount":0}
+✔ T20 original submit response budget survives pointer reprepare, competing caller, and coordinator restart (267.2997ms)
+T20_LEGACY_SUBMIT_UPGRADE {"requestKey":"legacy-pending","runID":"094a34a6-05c9-4d2d-b552-801ae96b6720","roundID":"legacy-round","responseBudget":null,"createdAt":1000,"deadline":31000}
+✔ T20 schema 23 pending submit upgrades without inventing a response budget or extending its round (121.2628ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7761.3328

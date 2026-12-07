@@ -1,0 +1,3 @@
+{"command": ["C:\\Users\\10766\\AppData\\Local\\nvm\\v24.17.0\\node.exe", "node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json"], "cwd": "C:\\Dev\\dreamWeaver\\package"}
+
+{"exit": 0, "elapsed": 7.2807230949401855}

@@ -1,0 +1,27 @@
+✔ T19 stop between registration response and start continuation cannot revive the node (2.1318ms)
+✖ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (4182.2085ms)
+✔ T19 drain during inline input validation still reports the original validation conclusion (112.6355ms)
+ℹ {"roundID":"770cb3a5-9c9b-4c57-8157-466c606a7cd7","jobID":"bc6f7583-d344-4b44-b20a-49f4962ffb67","assignmentID":"3979ae45-1a15-42a6-a3d5-f5a45fd0bbf9","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (391.0783ms)
+ℹ {"runID":"fb824d3c-559a-45e8-aa00-55cdec602b7b","actionID":"b79ad7b6-a6f5-4a53-85e8-95060fb64cbe","attemptID":"3c09ea67-af99-4acd-8395-1adcfc469beb","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (7.1527ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5089.2375
+
+✖ failing tests:
+
+test at harness\test\t19-stop-races.test.ts:1:1736
+✖ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (4182.2085ms)
+  Error: Timed out waiting for original Run lease released
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:88:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t19-stop-races.test.ts:57:17)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

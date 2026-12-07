@@ -1,0 +1,1 @@
+harness/src/execution/run.ts(720,94): error TS18047: 'view.wait' is possibly 'null'.

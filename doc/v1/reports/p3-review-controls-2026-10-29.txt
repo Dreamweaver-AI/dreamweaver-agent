@@ -1,0 +1,48 @@
+✔ T16 live cancel.control_arm before COMMIT in initial Run (223.0172ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"before","runID":"f799d93f-f4d3-46cb-9071-7c14a56ce1a1","operationID":"7db37c8d-b749-43d7-b677-9cecad74070e","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm after COMMIT in initial Run (141.9259ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"after","runID":"b899398b-77d7-4a51-b5f1-2b0620c51380","operationID":"36b48591-a913-4de7-84c8-ab5de907415e","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in initial Run (167.0463ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"missing-proof","runID":"fd94bac3-b83d-4f81-a50e-b8b11b48bb40","operationID":"95041d24-3e67-471a-a183-3369e82148a9","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in initial Run (150.873ms)
+ℹ {"kind":"cancel.control_arm","state":"initial","boundary":"wrong-proof","runID":"d16bd17b-e5fb-44bf-9e6b-8a1410e134a0","operationID":"53d94620-88ab-4289-abe7-b47a18b0f06c","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm before COMMIT in active Run (170.9542ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"before","runID":"433c0e14-6b5b-4a2d-941f-4754c3dbcc15","operationID":"c8fd2c89-5fb2-400a-8db7-05a6d5d0ae95","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["559478f4-3b94-4ba5-8f02-40cc8432df46"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm after COMMIT in active Run (138.154ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after","runID":"c3d3bda8-b897-455a-b2cd-8a1bf7dceea8","operationID":"62c16360-6a57-4089-9c65-5d82ed4cfa7d","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["aec06421-285d-4ca5-ade4-1528e534f4a8"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_arm missing-proof COMMIT in active Run (172.3304ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"missing-proof","runID":"23fc0420-c0ed-45f8-8388-4d27617a094f","operationID":"7dd901cf-87aa-424c-939b-607f4618ee10","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["ce40d5d3-79a1-4ca8-8a0a-9acb53d1e61d"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_arm wrong-proof COMMIT in active Run (168.4717ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"wrong-proof","runID":"86adb5fc-7898-48c1-a3ac-143cf94246ac","operationID":"26f28cfd-5fb5-4924-af18-d65cbc19c8db","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["0260bbe8-7226-4600-b760-b33a9b14cd65"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in initial Run (152.3362ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"before","runID":"de9e3b10-4c25-44f0-9eef-9044da9fbb70","operationID":"e25ae5e0-1979-42a4-9a65-41359e856a19","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent after COMMIT in initial Run (148.9748ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"after","runID":"e60bf82b-3bd9-4c50-9bb9-1b79e729b8e1","operationID":"9dc84881-e642-479c-83ea-0d383f09f371","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in initial Run (162.3732ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"missing-proof","runID":"8812366a-0e53-4187-b9b2-6336a28bc505","operationID":"5ebcad07-467c-4b7f-a4f0-f968d7471a86","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in initial Run (171.5124ms)
+ℹ {"kind":"cancel.control_intent","state":"initial","boundary":"wrong-proof","runID":"5daa1963-6443-4472-9aa5-a277ee014bfd","operationID":"8a4757aa-c60e-44f6-bd86-fc251d855783","originalEpoch":1,"recoveredEpoch":2,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent before COMMIT in active Run (183.877ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"before","runID":"0d76f636-805d-469d-978e-f47a62dd878d","operationID":"5fc015ab-c238-40e3-a6cd-64b93b93d303","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["f96b2d0a-fef8-48fc-9887-428216a6bf96"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent after COMMIT in active Run (158.329ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after","runID":"5fc6ecce-9f98-42d9-912f-b1b5d4349fa3","operationID":"846cbe19-ada3-4442-85e0-591e4a857332","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["ab968865-73d0-45e0-a452-a7fb0c4c32fc"],"originalCoreState":"started","outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+✔ T16 live cancel.control_intent missing-proof COMMIT in active Run (181.4041ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"missing-proof","runID":"14c24639-beaa-43df-87bc-a701a51b6a86","operationID":"8cb6d6df-e073-470d-a2bc-b1d40226267a","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["c8f04894-1536-43a5-a2b9-f05ec2ed002f"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 live cancel.control_intent wrong-proof COMMIT in active Run (171.942ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"wrong-proof","runID":"21d093b1-793e-45c7-a36f-dbda3a9d469f","operationID":"49aa2bff-3e77-4b32-baa1-9e471bcea93e","originalEpoch":1,"recoveredEpoch":2,"frameIDs":["8be92808-16a6-4a39-b13d-fc22ce179c22"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_arm recovery never releases another live Core unknown (181.0135ms)
+ℹ {"kind":"cancel.control_arm","state":"active","boundary":"after-with-other-live-unknown","runID":"1d60bfc3-6785-4e62-a171-a85816e91f55","unresolvedRunID":"0a438aa9-6c1f-49a9-a405-c1fdcb6415a7","operationID":"db334dcd-0e61-4de9-9c14-525e9e746b9a","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["791a449b-f96f-4f6e-be91-36e5846f928b"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 cancel.control_intent recovery never releases another live Core unknown (188.6502ms)
+ℹ {"kind":"cancel.control_intent","state":"active","boundary":"after-with-other-live-unknown","runID":"f008626b-da9e-45b9-8864-08850bd76c2c","unresolvedRunID":"545781e2-0893-4e61-964c-3f35a9ded787","operationID":"38453f8d-3419-42db-93d2-4540c6b900d5","originalEpoch":1,"recoveredEpoch":1,"frameIDs":["aae4de03-dd2e-429a-818d-6f317937d456"],"originalCoreState":"started","outcome":null,"frozen":true}
+✔ T16 control recovery reset before COMMIT remains evidence bound (156.8831ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"before","runID":"b20c299b-ec7a-4855-853a-a32e967451a5","operationID":"cancel.control_recover:2d62ffcf-119b-47f0-af30-c0eac8fb535b","originalOperationID":"2d62ffcf-119b-47f0-af30-c0eac8fb535b","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":null,"frozen":true}
+✔ T16 control recovery reset after COMMIT remains evidence bound (154.3389ms)
+ℹ {"kind":"cancel.control_recovered_committed","state":"initial","boundary":"after","runID":"fc24ee5e-ceaa-4cb3-a5b7-d108d47e0f04","operationID":"cancel.control_recover:d3581e91-3f9f-4083-9942-f6d731b60b8a","originalOperationID":"d3581e91-3f9f-4083-9942-f6d731b60b8a","originalEpoch":1,"recoveredEpoch":3,"frameIDs":[],"originalCoreState":null,"outcome":{"kind":"cancelled","reason":"stop"},"frozen":false}
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3731.9477

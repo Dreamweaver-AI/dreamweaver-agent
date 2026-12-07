@@ -1,0 +1,14 @@
+✔ T18 adoption during dispatch preparation retains the original deadline through coordinator restart (401.6939ms)
+ℹ {"runID":"939d5f53-ea1c-4acd-8500-f2624fb66294","frameID":"05396155-5807-4b30-8707-d5a9fdbd95f4","roundID":"b134cb70-3bdc-47de-a8c2-2ce791363154","deadlineAt":31000,"oldJobID":"3b391269-4d7a-4d7c-8370-9055510d5c8d","newJobID":"4c16c5ad-e8e8-48a6-ab23-2cc041b742db","requestKeys":["restart-old","restart-new"]}
+✔ T18 request keys conflict across operations but remain scoped to each principal (250.5321ms)
+ℹ {"requestKey":"shared-key","principals":["alice","other"],"submitRunID":"5d35d4e6-17b7-40f1-b16c-5564ed64495f","revision":1}
+✔ T18 reusing an accepted Action after adoption preserves its fixed Ref, input, config and policies (632.4263ms)
+ℹ {"runID":"c168b5af-ab9d-4551-9afb-0d64ff1a9790","actionID":"f79bc0dd-598a-4d32-9bef-8e36675d62ca","frameIDs":["15737a49-59dc-44ac-9aa1-488d8918c0c7","7b3c133f-d149-438e-bf23-4e85bd907099","490ca64c-af76-4279-bf7e-5b7036c019c2"],"requestKeys":["default-old","default-new"],"provider":{"requests":[{"sequence":1,"key":"f79bc0dd-598a-4d32-9bef-8e36675d62ca","value":{"input":{"original":true},"version":"1"},"writerPID":17396,"reportedWriter":null,"observedProviderPID":17396}],"effects":[{"id":"b4f51b74-dba5-472c-bdaf-fb5527f41223","key":"f79bc0dd-598a-4d32-9bef-8e36675d62ca","value":{"input":{"original":true},"version":"1"},"createdAt":1793255124995,"reportedWriter":null,"observedProviderPID":17396}]}}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1095.9881

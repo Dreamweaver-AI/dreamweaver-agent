@@ -1,0 +1,33 @@
+{
+  "path": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\domain\\coordinator.sqlite",
+  "domainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+  "schema": 56,
+  "coordinatorEpoch": 2,
+  "historyHighWater": 725,
+  "quarantined": false,
+  "sizes": {
+    "database": 4423680,
+    "-wal": 4194192,
+    "-shm": 32768
+  },
+  "counts": {
+    "runs": 9,
+    "actions": 9,
+    "business_attempts": 9,
+    "facts": 9,
+    "history": 725,
+    "work_items": 28,
+    "value_manifests": 5,
+    "value_chunks": 10
+  },
+  "valueBytes": 351116,
+  "workStates": [
+    {
+      "stage": "done",
+      "n": 28
+    }
+  ],
+  "elapsedMs": 9205.306499999999,
+  "rssBytes": 188825600,
+  "spoolBytes": 110592
+}

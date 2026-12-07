@@ -1,0 +1,6 @@
+﻿{
+    "harness/scripts/verify-t24.mjs":  "ef08d9cde09078d3a658f21da176fbd6ea17ac539cc29ce30c57a2ffe25a0559",
+    "harness/scripts/t24-step.mjs":  "6284068901232c29395d50b50cb571589c8b43d8840b772e5f3b3a53dc589519",
+    "harness/test/t24-query-race.test.ts":  "418d1e64da85815c3450a8288c1220e0b56c325a68c3867f6bb3748f7910af8c",
+    "harness/test/t24-step.test.mjs":  "8444223b68d302571a97e5e7448cff295d706e7861ccf133ef8b36d21a0b82d7"
+}

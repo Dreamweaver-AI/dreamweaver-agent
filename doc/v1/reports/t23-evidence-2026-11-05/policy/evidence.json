@@ -1,0 +1,1387 @@
+{
+  "scenario": "policy",
+  "topology": "Windows caller/origin; Linux coordinator, target, effect provider",
+  "request": {
+    "requestKey": "t23-policy",
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "value-policy",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "limits": {
+      "maxActions": 2,
+      "maxDepth": 1,
+      "maxFrames": 2
+    }
+  },
+  "receipt": {
+    "runID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "acceptedAt": 1793861036409,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    }
+  },
+  "remoteActionBefore": {
+    "id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+    "runID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "revision": 0,
+    "original": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-policy",
+      "config": {
+        "child": "fixed-1"
+      }
+    },
+    "request": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-policy",
+      "config": {
+        "child": "fixed-1"
+      },
+      "policies": []
+    },
+    "status": "accepted",
+    "latestAttempt": null,
+    "executionCount": 0,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": null,
+    "outcomeObservationID": null,
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+    "latestObservation": null,
+    "createdAt": 1793861036842,
+    "updatedAt": 1793861036842,
+    "settledAt": null
+  },
+  "heldValidation": {
+    "event": "response.held",
+    "at": 1793861037237,
+    "sequence": 5,
+    "path": "/v1/node",
+    "method": "claim",
+    "requestID": "b0ea3e81-b066-4c9a-b4dc-8f0100a846e2",
+    "nodeID": "t23-target",
+    "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+    "requestSHA256": "add2f3f1a347b16bce9384d74e65a803bbe6ab30e0cc713289e66fd3c7091b7e",
+    "status": 200,
+    "responseSHA256": "f51846878169e48dc177b472e097c4b5807501a52a2057d9a2f25d0cfb71f6e4",
+    "returned": {
+      "binding": {
+        "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+        "principalID": "t23-target-worker"
+      },
+      "ok": true,
+      "protocolVersion": "harness/1",
+      "requestID": "b0ea3e81-b066-4c9a-b4dc-8f0100a846e2",
+      "result": {
+        "assignment": {
+          "assignmentEpoch": 1,
+          "assignmentID": "93d1c442-1db9-4af6-8c90-10c4323236ce",
+          "deadlineAt": 1793861047217,
+          "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+          "jobID": "8c2339bd-84b4-495b-bcd1-db1232ac7792",
+          "nodeID": "t23-target",
+          "payload": {
+            "config": {
+              "fixed": "capacity-1"
+            },
+            "context": {
+              "decision": {
+                "actions": [
+                  {
+                    "config": {
+                      "fixed": "capacity-1"
+                    },
+                    "input": "value-policy",
+                    "key": "effect",
+                    "kind": "capacity",
+                    "target": {
+                      "id": "t23.effect",
+                      "version": "1"
+                    }
+                  }
+                ],
+                "continuation": {
+                  "entry": "effect",
+                  "state": {
+                    "fixed": "1"
+                  }
+                },
+                "kind": "dispatch",
+                "wait": {
+                  "all": [
+                    "effect"
+                  ]
+                }
+              },
+              "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+              "frameID": "792d55a8-a544-419b-96cb-4c26ea687c30",
+              "original": {
+                "config": {
+                  "fixed": "capacity-1"
+                },
+                "input": "value-policy",
+                "key": "effect",
+                "kind": "capacity",
+                "target": {
+                  "id": "t23.effect",
+                  "version": "1"
+                }
+              },
+              "pointerRevision": null,
+              "policies": [
+                {
+                  "config": {
+                    "fixed": "policy-1"
+                  },
+                  "ref": {
+                    "id": "t23.target-policy",
+                    "version": "1"
+                  }
+                }
+              ],
+              "prepared": {
+                "config": {
+                  "fixed": "capacity-1"
+                },
+                "input": "value-policy",
+                "key": "effect",
+                "kind": "capacity",
+                "policies": [
+                  {
+                    "config": {
+                      "fixed": "policy-1"
+                    },
+                    "ref": {
+                      "id": "t23.target-policy",
+                      "version": "1"
+                    }
+                  }
+                ],
+                "target": {
+                  "id": "t23.effect",
+                  "version": "1"
+                }
+              },
+              "rootID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+              "runID": "3589705f-ff33-4c23-82ef-7070768d69cc"
+            },
+            "kind": "capacity",
+            "operation": "client.submit",
+            "phase": "admission",
+            "principalID": "t23-caller",
+            "ref": {
+              "id": "t23.effect",
+              "version": "1"
+            },
+            "value": "value-policy"
+          },
+          "roundDeadlineAt": 1793861049099,
+          "roundID": "e28e7ea5-9866-4881-b267-3c30810ba31c"
+        }
+      }
+    }
+  },
+  "originalRound": {
+    "id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+    "owner_kind": "frame",
+    "owner_id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+    "principal_id": "t23-caller",
+    "phase": "dispatch",
+    "number": 1,
+    "prepare_timeout_ms": 12000,
+    "created_at": 1793861037099,
+    "deadline_at": 1793861049099,
+    "state": "pending"
+  },
+  "expiredState": {
+    "domain": [
+      {
+        "singleton": 1,
+        "domain_id": "11f89729-39e9-4b23-8b9c-009b9538677b",
+        "protocol_version": "harness/1",
+        "coordinator_epoch": 1
+      }
+    ],
+    "commands": [
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-policy",
+        "operation": "submit",
+        "request_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-policy\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-policy\"}",
+        "fingerprint": "22c0fd663da22ae3f79c47ecdae7803651043a4cbab394b10c919d45f9703256",
+        "status": "applied",
+        "result_json": "{\"acceptedAt\":1793861036409,\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"}",
+        "error_json": null,
+        "created_at": 1793861036318,
+        "updated_at": 1793861036409
+      }
+    ],
+    "runs": [
+      {
+        "id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "principal_id": "t23-caller",
+        "revision": 2,
+        "epoch": 3,
+        "frame_count": 1,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":null,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793861036409,\"frameCount\":1,\"id\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"input\":\"value-policy\",\"lifecycle\":\"suspended\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":null,\"revision\":2,\"rootActionCount\":1,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"updatedAt\":1793861036842,\"wait\":{\"actionKeys\":[\"child\"],\"deadlineAt\":null,\"id\":\"be5189d1-dd40-4272-bb6f-43138d8b7667\",\"winner\":null}}",
+        "core_json": "{\"executionToken\":null,\"outcome\":null,\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"state\":\"suspended\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "parent_action_id": null,
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      },
+      {
+        "id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "principal_id": "t23-caller",
+        "revision": 2,
+        "epoch": 2,
+        "frame_count": 1,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":{\"code\":\"VERSION_UNAVAILABLE\",\"details\":{\"deadlineAt\":1793861049099,\"phase\":\"dispatch\",\"retryAfterMs\":1000,\"roundID\":\"e28e7ea5-9866-4881-b267-3c30810ba31c\"},\"message\":\"Preparation expired\"},\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":null,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"start\",\"state\":null},\"createdAt\":1793861036842,\"frameCount\":1,\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"lifecycle\":\"started\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"revision\":2,\"rootActionCount\":1,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"updatedAt\":1793861049105,\"wait\":null}",
+        "core_json": "{\"executionToken\":\"94b6fedd-1250-4769-a5d6-f417ce9b8c69\",\"outcome\":null,\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"state\":\"started\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "parent_action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      }
+    ],
+    "actions": [
+      {
+        "creation_sequence": 1,
+        "id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "action_key": "child",
+        "revision": 0,
+        "epoch": 0,
+        "request_json": "{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}",
+        "outcome_json": null,
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793861036842,\"executionCount\":0,\"id\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"latestAttempt\":null,\"latestObservation\":null,\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"outcome\":null,\"outcomeObservationID\":null,\"recheckRequested\":false,\"remoteRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"request\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"revision\":0,\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"settledAt\":null,\"status\":\"accepted\",\"updatedAt\":1793861036842}",
+        "business_cancelled": 0,
+        "business_terminal": 0,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      }
+    ],
+    "frames": [
+      {
+        "id": "904be8e3-a4a2-4ba5-8355-0f2409d46d78",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"904be8e3-a4a2-4ba5-8355-0f2409d46d78\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"run\":{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"config\":{\"child\":\"fixed-1\"},\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "open",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      }
+    ],
+    "facts": [],
+    "frame_facts": [],
+    "remote_run_links": [
+      {
+        "action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "child_run_id": "3589705f-ff33-4c23-82ef-7070768d69cc"
+      }
+    ],
+    "business_attempts": [],
+    "business_leases": [
+      {
+        "kind": "run",
+        "subject_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "epoch": 3,
+        "node_id": "t23-origin",
+        "worker_principal_id": "t23-origin-worker",
+        "incarnation": "334a4194-92c6-46eb-aefa-0962eade15c2",
+        "expires_at": 1793861046790,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "run",
+        "subject_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "epoch": 2,
+        "node_id": "t23-target",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "expires_at": 1793861046990,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      }
+    ],
+    "action_reports": [],
+    "action_observations": [],
+    "prepare_rounds": [
+      {
+        "id": "f931232c-3651-4a29-8ecb-91f4106898d1",
+        "owner_kind": "command",
+        "owner_id": "submit:[\"t23-caller\",\"t23-policy\"]",
+        "principal_id": "t23-caller",
+        "phase": "input",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861036318,
+        "deadline_at": 1793861048318,
+        "state": "accepted"
+      },
+      {
+        "id": "da32fd35-082b-45d5-8800-78e553dbd622",
+        "owner_kind": "frame",
+        "owner_id": "904be8e3-a4a2-4ba5-8355-0f2409d46d78",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861036613,
+        "deadline_at": 1793861048613,
+        "state": "accepted"
+      },
+      {
+        "id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "owner_kind": "frame",
+        "owner_id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861037099,
+        "deadline_at": 1793861049099,
+        "state": "expired"
+      }
+    ],
+    "validation_jobs": [
+      {
+        "id": "76ec45bf-baaf-4e08-ac93-a0853a083718",
+        "round_id": "f931232c-3651-4a29-8ecb-91f4106898d1",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"pointerRevision\":null,\"request\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-policy\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-policy\"}},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"input\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "b2aeee08-c996-4361-a756-cf274ce74111",
+        "assignment_epoch": 1,
+        "node_incarnation": "334a4194-92c6-46eb-aefa-0962eade15c2",
+        "assignment_deadline_at": 1793861046352,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "b66eb87c-354e-4b4d-b5e5-1a52c4ab8a04",
+        "round_id": "da32fd35-082b-45d5-8800-78e553dbd622",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"child\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"904be8e3-a4a2-4ba5-8355-0f2409d46d78\",\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[],\"prepared\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "114f9735-ef93-4761-b895-321fefc4944c",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861046652,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "c8314c8f-2b2c-4eef-9798-ca6c199895a8",
+        "round_id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "payload_json": "{\"config\":null,\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"rewrite\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}]}",
+        "state": "accepted",
+        "assignment_id": "9b64ef93-bedd-4b5a-a694-49991418947a",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861047127,
+        "report_json": "{\"issue\":null,\"rewritten\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"valid\":true}"
+      },
+      {
+        "id": "8c2339bd-84b4-495b-bcd1-db1232ac7792",
+        "round_id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "assigned",
+        "assignment_id": "93d1c442-1db9-4af6-8c90-10c4323236ce",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861047217,
+        "report_json": null
+      }
+    ]
+  },
+  "restoredClaimBarrier": {
+    "event": "claim-completed",
+    "at": 1793861049581,
+    "token": "be5d83c7562842b4aca21735f2a17900",
+    "params": {
+      "nodeID": "t23-replacement",
+      "incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+      "claimRequestID": "4a838128-149e-4b34-b422-6187a1836903",
+      "validationAvailable": true,
+      "runAvailable": true,
+      "actionAvailable": true
+    },
+    "value": {
+      "assignment": null
+    }
+  },
+  "resume": {
+    "id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+    "rootID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "parentActionID": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+    "revision": 3,
+    "agent": {
+      "id": "t23.child",
+      "version": "1"
+    },
+    "input": "value-policy",
+    "config": {
+      "child": "fixed-1"
+    },
+    "lifecycle": "started",
+    "continuation": {
+      "entry": "start",
+      "state": null
+    },
+    "wait": null,
+    "outcome": null,
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 1,
+    "frameCount": 1,
+    "createdAt": 1793861036842,
+    "updatedAt": 1793861049685,
+    "completedAt": null
+  },
+  "root": {
+    "id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "rootID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "parentActionID": null,
+    "revision": 6,
+    "agent": {
+      "id": "t23.parent",
+      "version": "1"
+    },
+    "input": "value-policy",
+    "config": {
+      "fixed": "parent-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "child",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "value-policy"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 2,
+    "frameCount": 2,
+    "createdAt": 1793861036409,
+    "updatedAt": 1793861051163,
+    "completedAt": 1793861051163
+  },
+  "remoteAction": {
+    "id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+    "runID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "revision": 1,
+    "original": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-policy",
+      "config": {
+        "child": "fixed-1"
+      }
+    },
+    "request": {
+      "key": "child",
+      "kind": "agent",
+      "target": {
+        "id": "t23.child",
+        "version": "1"
+      },
+      "input": "value-policy",
+      "config": {
+        "child": "fixed-1"
+      },
+      "policies": []
+    },
+    "status": "settled",
+    "latestAttempt": null,
+    "executionCount": 0,
+    "checkpoint": {
+      "revision": 0,
+      "value": null
+    },
+    "outcome": {
+      "kind": "succeeded",
+      "value": "value-policy"
+    },
+    "outcomeObservationID": "trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269",
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "recheckRequested": false,
+    "remoteRunID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+    "latestObservation": {
+      "id": "trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269",
+      "attemptID": null,
+      "source": "remote",
+      "observedAt": 1793861050736,
+      "result": {
+        "kind": "succeeded",
+        "value": "value-policy"
+      },
+      "evidence": {
+        "childRunID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "operationID": "98399f7b-736c-4954-a3d4-a51d88a097f7"
+      },
+      "validationError": null,
+      "measurements": [],
+      "reported": {
+        "evidence": {
+          "childRunID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+          "operationID": "98399f7b-736c-4954-a3d4-a51d88a097f7"
+        },
+        "measurements": [],
+        "payload": {
+          "kind": "succeeded",
+          "value": "value-policy"
+        }
+      },
+      "validated": true,
+      "acceptedAsOutcome": true
+    },
+    "createdAt": 1793861036842,
+    "updatedAt": 1793861050736,
+    "settledAt": 1793861050736
+  },
+  "child": {
+    "id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+    "rootID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+    "parentActionID": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+    "revision": 7,
+    "agent": {
+      "id": "t23.child",
+      "version": "1"
+    },
+    "input": "value-policy",
+    "config": {
+      "child": "fixed-1"
+    },
+    "lifecycle": "completed",
+    "continuation": {
+      "entry": "effect",
+      "state": {
+        "fixed": "1"
+      }
+    },
+    "wait": null,
+    "outcome": {
+      "kind": "succeeded",
+      "value": "value-policy"
+    },
+    "cancelRequested": false,
+    "cancellation": null,
+    "blocked": null,
+    "limits": {
+      "maxDepth": 1,
+      "maxActions": 2,
+      "maxFrames": 2,
+      "maxExecutionsPerAction": 3,
+      "defaultWaitTimeoutMs": null
+    },
+    "rootActionCount": 2,
+    "frameCount": 2,
+    "createdAt": 1793861036842,
+    "updatedAt": 1793861050736,
+    "completedAt": 1793861050736
+  },
+  "state": {
+    "domain": [
+      {
+        "singleton": 1,
+        "domain_id": "11f89729-39e9-4b23-8b9c-009b9538677b",
+        "protocol_version": "harness/1",
+        "coordinator_epoch": 1
+      }
+    ],
+    "commands": [
+      {
+        "principal_id": "t23-caller",
+        "request_key": "t23-policy",
+        "operation": "submit",
+        "request_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-policy\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-policy\"}",
+        "fingerprint": "22c0fd663da22ae3f79c47ecdae7803651043a4cbab394b10c919d45f9703256",
+        "status": "applied",
+        "result_json": "{\"acceptedAt\":1793861036409,\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"}",
+        "error_json": null,
+        "created_at": 1793861036318,
+        "updated_at": 1793861036409
+      },
+      {
+        "principal_id": "t23-admin",
+        "request_key": "t23-policy-explicit-resume",
+        "operation": "resumeRun",
+        "request_json": "{\"evidence\":{\"nodePID\":4838,\"restoredPolicy\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}},\"expectedRevision\":2,\"requestKey\":\"t23-policy-explicit-resume\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"}",
+        "fingerprint": "1e7a1516a4294be63fc981c5e142f338194b9529a98ef8406a9dbeb19f7579bf",
+        "status": "applied",
+        "result_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":null,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"start\",\"state\":null},\"createdAt\":1793861036842,\"frameCount\":1,\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"lifecycle\":\"started\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":null,\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"revision\":3,\"rootActionCount\":1,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"updatedAt\":1793861049685,\"wait\":null}",
+        "error_json": null,
+        "created_at": 1793861049685,
+        "updated_at": 1793861049685
+      }
+    ],
+    "runs": [
+      {
+        "id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "principal_id": "t23-caller",
+        "revision": 6,
+        "epoch": 6,
+        "frame_count": 2,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":1793861051163,\"config\":{\"fixed\":\"parent-1\"},\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793861036409,\"frameCount\":2,\"id\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"input\":\"value-policy\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"parentActionID\":null,\"revision\":6,\"rootActionCount\":2,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"updatedAt\":1793861051163,\"wait\":null}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"succeeded\",\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "parent_action_id": null,
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      },
+      {
+        "id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "principal_id": "t23-caller",
+        "revision": 7,
+        "epoch": 7,
+        "frame_count": 2,
+        "snapshot_json": "{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"completedAt\":1793861050736,\"config\":{\"child\":\"fixed-1\"},\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"createdAt\":1793861036842,\"frameCount\":2,\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"lifecycle\":\"completed\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"revision\":7,\"rootActionCount\":2,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"updatedAt\":1793861050736,\"wait\":null}",
+        "core_json": "{\"executionToken\":null,\"outcome\":\"succeeded\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"state\":\"completed\",\"suspendRequested\":false}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "parent_action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "outcome_frame_id": null,
+        "outcome_operation_id": null,
+        "input_action_id": null
+      }
+    ],
+    "actions": [
+      {
+        "creation_sequence": 1,
+        "id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "action_key": "child",
+        "revision": 1,
+        "epoch": 0,
+        "request_json": "{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"value-policy\"}",
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793861036842,\"executionCount\":0,\"id\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"latestAttempt\":null,\"latestObservation\":{\"acceptedAsOutcome\":true,\"attemptID\":null,\"evidence\":{\"childRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"operationID\":\"98399f7b-736c-4954-a3d4-a51d88a097f7\"},\"id\":\"trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269\",\"measurements\":[],\"observedAt\":1793861050736,\"reported\":{\"evidence\":{\"childRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"operationID\":\"98399f7b-736c-4954-a3d4-a51d88a097f7\"},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null},\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"outcomeObservationID\":\"trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269\",\"recheckRequested\":false,\"remoteRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"request\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"revision\":1,\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"settledAt\":1793861050736,\"status\":\"settled\",\"updatedAt\":1793861050736}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      },
+      {
+        "creation_sequence": 2,
+        "id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "action_key": "effect",
+        "revision": 3,
+        "epoch": 1,
+        "request_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"value-policy\"}",
+        "snapshot_json": "{\"blocked\":null,\"cancelRequested\":false,\"cancellation\":null,\"checkpoint\":{\"revision\":0,\"value\":null},\"createdAt\":1793861049997,\"executionCount\":1,\"id\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"latestAttempt\":{\"executeDispatched\":true,\"finishedAt\":1793861050370,\"id\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"mode\":\"automatic-recovery\",\"nodeID\":\"t23-replacement\",\"number\":1,\"recovering\":false,\"startedAt\":1793861050071},\"latestObservation\":{\"acceptedAsOutcome\":true,\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"id\":\"b7785bed-7209-4cda-bc33-397dd0182af6\",\"measurements\":[],\"observedAt\":1793861050227,\"reported\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"source\":\"execute\",\"validated\":true,\"validationError\":null},\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"outcomeObservationID\":\"b7785bed-7209-4cda-bc33-397dd0182af6\",\"recheckRequested\":false,\"remoteRunID\":null,\"request\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"revision\":3,\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"settledAt\":1793861050370,\"status\":\"settled\",\"updatedAt\":1793861050370}",
+        "business_cancelled": 0,
+        "business_terminal": 1,
+        "outcome_projection_id": null,
+        "snapshot_projection_id": null,
+        "snapshot_observation_id": null,
+        "request_value_id": null
+      }
+    ],
+    "frames": [
+      {
+        "id": "904be8e3-a4a2-4ba5-8355-0f2409d46d78",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"904be8e3-a4a2-4ba5-8355-0f2409d46d78\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "number": 1,
+        "input_json": "{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"run\":{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"config\":{\"child\":\"fixed-1\"},\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"kind\":\"start\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "03b9cf7d-db08-485c-91c3-eefee41e53b1",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "number": 2,
+        "input_json": "{\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"frameID\":\"03b9cf7d-db08-485c-91c3-eefee41e53b1\",\"run\":{\"agent\":{\"id\":\"t23.child\",\"version\":\"1\"},\"config\":{\"child\":\"fixed-1\"},\"id\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"facts\":[{\"actionID\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"actionKey\":\"effect\",\"id\":\"05405fb4-ef0d-4d09-86d8-4e299dc9a6f8\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}}],\"kind\":\"results\",\"waitID\":\"8137b65c-fdaa-4398-a122-e5df123da777\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      },
+      {
+        "id": "92d0ee4c-d30b-4c66-bf12-29860cd4ae50",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "number": 2,
+        "input_json": "{\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"frameID\":\"92d0ee4c-d30b-4c66-bf12-29860cd4ae50\",\"run\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"id\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"input\":\"value-policy\",\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":2,\"maxDepth\":1,\"maxExecutionsPerAction\":3,\"maxFrames\":2},\"parentActionID\":null,\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"wake\":{\"facts\":[{\"actionID\":\"dc5236c5-ad56-4aa7-910a-dc787ee6e218\",\"actionKey\":\"child\",\"id\":\"858134aa-81bd-47ce-8d0d-7357a9796f35\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}}],\"kind\":\"results\",\"waitID\":\"be5189d1-dd40-4272-bb6f-43138d8b7667\"}}",
+        "state": "committed",
+        "input_encoding": "inline",
+        "input_operation_id": null
+      }
+    ],
+    "facts": [
+      {
+        "id": "05405fb4-ef0d-4d09-86d8-4e299dc9a6f8",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "action_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"value-policy\"}",
+        "outcome_projection_id": null
+      },
+      {
+        "id": "858134aa-81bd-47ce-8d0d-7357a9796f35",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "outcome_json": "{\"kind\":\"succeeded\",\"value\":\"value-policy\"}",
+        "outcome_projection_id": null
+      }
+    ],
+    "frame_facts": [
+      {
+        "frame_id": "03b9cf7d-db08-485c-91c3-eefee41e53b1",
+        "fact_id": "05405fb4-ef0d-4d09-86d8-4e299dc9a6f8",
+        "run_id": "3589705f-ff33-4c23-82ef-7070768d69cc"
+      },
+      {
+        "frame_id": "92d0ee4c-d30b-4c66-bf12-29860cd4ae50",
+        "fact_id": "858134aa-81bd-47ce-8d0d-7357a9796f35",
+        "run_id": "a66df970-01d0-4db3-8194-f901af4ad7bf"
+      }
+    ],
+    "remote_run_links": [
+      {
+        "action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "child_run_id": "3589705f-ff33-4c23-82ef-7070768d69cc"
+      }
+    ],
+    "business_attempts": [
+      {
+        "id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+        "action_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "number": 1,
+        "epoch": 1,
+        "node_id": "t23-replacement",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "started_at": 1793861050067
+      }
+    ],
+    "business_leases": [
+      {
+        "kind": "run",
+        "subject_id": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+        "epoch": 6,
+        "node_id": "t23-origin",
+        "worker_principal_id": "t23-origin-worker",
+        "incarnation": "334a4194-92c6-46eb-aefa-0962eade15c2",
+        "expires_at": 1793861061114,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "run",
+        "subject_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "epoch": 7,
+        "node_id": "t23-replacement",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "expires_at": 1793861060693,
+        "released": 1,
+        "attempt_id": null,
+        "attempt_number": null
+      },
+      {
+        "kind": "action",
+        "subject_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "epoch": 1,
+        "node_id": "t23-replacement",
+        "worker_principal_id": "t23-target-worker",
+        "incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "expires_at": 1793861060067,
+        "released": 1,
+        "attempt_id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+        "attempt_number": 1
+      }
+    ],
+    "action_reports": [
+      {
+        "id": "b7785bed-7209-4cda-bc33-397dd0182af6",
+        "action_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "attempt_id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+        "phase": "execute",
+        "assignment_id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+        "report_json": "{\"kind\":\"report\",\"value\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}}}",
+        "authority_json": "{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"attemptNumber\":1,\"epoch\":1,\"expiresAt\":1793861060067,\"incarnation\":\"f118fb00-a126-452c-8356-71c330db73df\",\"kind\":\"action\",\"nodeID\":\"t23-replacement\",\"subjectID\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"workerPrincipalID\":\"t23-target-worker\"}",
+        "received_at": 1793861050227,
+        "report_value_id": null
+      }
+    ],
+    "action_observations": [
+      {
+        "sequence": 1,
+        "id": "b7785bed-7209-4cda-bc33-397dd0182af6",
+        "action_id": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "attempt_id": "80cef174-8909-4049-876f-0ab1bc676bb7",
+        "source": "execute",
+        "source_id": "b7785bed-7209-4cda-bc33-397dd0182af6",
+        "snapshot_json": "{\"acceptedAsOutcome\":true,\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"id\":\"b7785bed-7209-4cda-bc33-397dd0182af6\",\"measurements\":[],\"observedAt\":1793861050227,\"reported\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"source\":\"execute\",\"validated\":true,\"validationError\":null}",
+        "snapshot_projection_id": null
+      },
+      {
+        "sequence": 2,
+        "id": "trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269",
+        "action_id": "dc5236c5-ad56-4aa7-910a-dc787ee6e218",
+        "attempt_id": null,
+        "source": "remote",
+        "source_id": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "snapshot_json": "{\"acceptedAsOutcome\":true,\"attemptID\":null,\"evidence\":{\"childRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"operationID\":\"98399f7b-736c-4954-a3d4-a51d88a097f7\"},\"id\":\"trusted:d319412c50a2fad9c4e5b97905f8e6bf163c67527ba69ed4d083250217eaf269\",\"measurements\":[],\"observedAt\":1793861050736,\"reported\":{\"evidence\":{\"childRunID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\",\"operationID\":\"98399f7b-736c-4954-a3d4-a51d88a097f7\"},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}},\"result\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"source\":\"remote\",\"validated\":true,\"validationError\":null}",
+        "snapshot_projection_id": null
+      }
+    ],
+    "prepare_rounds": [
+      {
+        "id": "f931232c-3651-4a29-8ecb-91f4106898d1",
+        "owner_kind": "command",
+        "owner_id": "submit:[\"t23-caller\",\"t23-policy\"]",
+        "principal_id": "t23-caller",
+        "phase": "input",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861036318,
+        "deadline_at": 1793861048318,
+        "state": "accepted"
+      },
+      {
+        "id": "da32fd35-082b-45d5-8800-78e553dbd622",
+        "owner_kind": "frame",
+        "owner_id": "904be8e3-a4a2-4ba5-8355-0f2409d46d78",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861036613,
+        "deadline_at": 1793861048613,
+        "state": "accepted"
+      },
+      {
+        "id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "owner_kind": "frame",
+        "owner_id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861037099,
+        "deadline_at": 1793861049099,
+        "state": "expired"
+      },
+      {
+        "id": "abc9f347-ebba-4040-b272-36d64b3b3de0",
+        "owner_kind": "frame",
+        "owner_id": "792d55a8-a544-419b-96cb-4c26ea687c30",
+        "principal_id": "t23-caller",
+        "phase": "dispatch",
+        "number": 2,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861049685,
+        "deadline_at": 1793861061685,
+        "state": "accepted"
+      },
+      {
+        "id": "09748915-84c8-431e-bdd6-bc80c3ac1751",
+        "owner_kind": "report",
+        "owner_id": "b7785bed-7209-4cda-bc33-397dd0182af6",
+        "principal_id": "t23-caller",
+        "phase": "report-output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861050250,
+        "deadline_at": 1793861062250,
+        "state": "accepted"
+      },
+      {
+        "id": "408591ed-0c5f-46c1-a4a1-e0374911e2da",
+        "owner_kind": "frame",
+        "owner_id": "03b9cf7d-db08-485c-91c3-eefee41e53b1",
+        "principal_id": "t23-caller",
+        "phase": "output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861050628,
+        "deadline_at": 1793861062628,
+        "state": "accepted"
+      },
+      {
+        "id": "69032187-0ffa-47a4-95c7-ffe74605d70e",
+        "owner_kind": "frame",
+        "owner_id": "92d0ee4c-d30b-4c66-bf12-29860cd4ae50",
+        "principal_id": "t23-caller",
+        "phase": "output",
+        "number": 1,
+        "prepare_timeout_ms": 12000,
+        "created_at": 1793861050994,
+        "deadline_at": 1793861062994,
+        "state": "accepted"
+      }
+    ],
+    "validation_jobs": [
+      {
+        "id": "76ec45bf-baaf-4e08-ac93-a0853a083718",
+        "round_id": "f931232c-3651-4a29-8ecb-91f4106898d1",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"pointerRevision\":null,\"request\":{\"agent\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"config\":{\"fixed\":\"parent-1\"},\"input\":\"value-policy\",\"limits\":{\"maxActions\":2,\"maxDepth\":1,\"maxFrames\":2},\"requestKey\":\"t23-policy\"}},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"input\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "b2aeee08-c996-4361-a756-cf274ce74111",
+        "assignment_epoch": 1,
+        "node_incarnation": "334a4194-92c6-46eb-aefa-0962eade15c2",
+        "assignment_deadline_at": 1793861046352,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "b66eb87c-354e-4b4d-b5e5-1a52c4ab8a04",
+        "round_id": "da32fd35-082b-45d5-8800-78e553dbd622",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"child\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"child\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"904be8e3-a4a2-4ba5-8355-0f2409d46d78\",\"original\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[],\"prepared\":{\"config\":{\"child\":\"fixed-1\"},\"input\":\"value-policy\",\"key\":\"child\",\"kind\":\"agent\",\"policies\":[],\"target\":{\"id\":\"t23.child\",\"version\":\"1\"}},\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "114f9735-ef93-4761-b895-321fefc4944c",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861046652,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "c8314c8f-2b2c-4eef-9798-ca6c199895a8",
+        "round_id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "payload_json": "{\"config\":null,\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"rewrite\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}]}",
+        "state": "accepted",
+        "assignment_id": "9b64ef93-bedd-4b5a-a694-49991418947a",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861047127,
+        "report_json": "{\"issue\":null,\"rewritten\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"valid\":true}"
+      },
+      {
+        "id": "8c2339bd-84b4-495b-bcd1-db1232ac7792",
+        "round_id": "e28e7ea5-9866-4881-b267-3c30810ba31c",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "assigned",
+        "assignment_id": "93d1c442-1db9-4af6-8c90-10c4323236ce",
+        "assignment_epoch": 1,
+        "node_incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "assignment_deadline_at": 1793861047217,
+        "report_json": null
+      },
+      {
+        "id": "3efa7372-6cab-422d-ab36-ab5cc748dcde",
+        "round_id": "abc9f347-ebba-4040-b272-36d64b3b3de0",
+        "payload_json": "{\"config\":null,\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"rewrite\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}]}",
+        "state": "accepted",
+        "assignment_id": "a03241ff-715a-449b-875e-febe1e50583b",
+        "assignment_epoch": 1,
+        "node_incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "assignment_deadline_at": 1793861059709,
+        "report_json": "{\"issue\":null,\"rewritten\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"valid\":true}"
+      },
+      {
+        "id": "d18c1f5a-f08f-49b4-91bb-1f7ef8761063",
+        "round_id": "abc9f347-ebba-4040-b272-36d64b3b3de0",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"decision\":{\"actions\":[{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}}],\"continuation\":{\"entry\":\"effect\",\"state\":{\"fixed\":\"1\"}},\"kind\":\"dispatch\",\"wait\":{\"all\":[\"effect\"]}},\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"original\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"pointerRevision\":null,\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"admission\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "d0863e53-176e-4c36-9fa6-f9661bc7f677",
+        "assignment_epoch": 1,
+        "node_incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "assignment_deadline_at": 1793861059808,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "86dba5d3-4814-4692-8116-057f4c541e20",
+        "round_id": "09748915-84c8-431e-bdd6-bc80c3ac1751",
+        "payload_json": "{\"config\":{\"fixed\":\"capacity-1\"},\"context\":{\"actionID\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"domainID\":\"11f89729-39e9-4b23-8b9c-009b9538677b\",\"frameID\":\"792d55a8-a544-419b-96cb-4c26ea687c30\",\"originalReport\":{\"evidence\":{\"receipt\":{\"createdAt\":1793861050191,\"id\":\"32a58105-342e-4c41-a16c-3989cf0434e5\",\"key\":\"7d0cbddd-31fb-4ab2-9017-87ff0287c5e5\",\"observedProviderPID\":4789,\"reportedWriter\":{\"attemptID\":\"80cef174-8909-4049-876f-0ab1bc676bb7\",\"epoch\":1,\"pid\":4838},\"value\":\"value-policy\"}},\"measurements\":[],\"payload\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"}},\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"prepared\":{\"config\":{\"fixed\":\"capacity-1\"},\"input\":\"value-policy\",\"key\":\"effect\",\"kind\":\"capacity\",\"policies\":[{\"config\":{\"fixed\":\"policy-1\"},\"ref\":{\"id\":\"t23.target-policy\",\"version\":\"1\"}}],\"target\":{\"id\":\"t23.effect\",\"version\":\"1\"}},\"reportID\":\"b7785bed-7209-4cda-bc33-397dd0182af6\",\"reportPhase\":\"execute\",\"rootID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"capacity\",\"operation\":\"client.submit\",\"phase\":\"report-output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.effect\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "6fe74278-7ed3-41bd-ba06-b79dc3c36b81",
+        "assignment_epoch": 1,
+        "node_incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "assignment_deadline_at": 1793861060304,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "0990f463-b21f-4e8e-bb47-150b30dadade",
+        "round_id": "408591ed-0c5f-46c1-a4a1-e0374911e2da",
+        "payload_json": "{\"config\":{\"child\":\"fixed-1\"},\"context\":{\"decision\":{\"kind\":\"complete\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"remainingActions\":\"cancel\"},\"frameID\":\"03b9cf7d-db08-485c-91c3-eefee41e53b1\",\"runID\":\"3589705f-ff33-4c23-82ef-7070768d69cc\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.child\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "9e1dc879-745e-4326-a556-a62a15537dd7",
+        "assignment_epoch": 1,
+        "node_incarnation": "f118fb00-a126-452c-8356-71c330db73df",
+        "assignment_deadline_at": 1793861060648,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      },
+      {
+        "id": "7e6bf6b8-355a-4bef-b99b-a617c0abecea",
+        "round_id": "69032187-0ffa-47a4-95c7-ffe74605d70e",
+        "payload_json": "{\"config\":{\"fixed\":\"parent-1\"},\"context\":{\"decision\":{\"kind\":\"complete\",\"outcome\":{\"kind\":\"succeeded\",\"value\":\"value-policy\"},\"remainingActions\":\"cancel\"},\"frameID\":\"92d0ee4c-d30b-4c66-bf12-29860cd4ae50\",\"runID\":\"a66df970-01d0-4db3-8194-f901af4ad7bf\"},\"kind\":\"agent\",\"operation\":\"client.submit\",\"phase\":\"output\",\"principalID\":\"t23-caller\",\"ref\":{\"id\":\"t23.parent\",\"version\":\"1\"},\"value\":\"value-policy\"}",
+        "state": "accepted",
+        "assignment_id": "fc1b7573-51b9-4855-ba44-2e948ed555e2",
+        "assignment_epoch": 1,
+        "node_incarnation": "334a4194-92c6-46eb-aefa-0962eade15c2",
+        "assignment_deadline_at": 1793861061026,
+        "report_json": "{\"issue\":null,\"valid\":true}"
+      }
+    ]
+  },
+  "provider": {
+    "requests": [
+      {
+        "sequence": 1,
+        "key": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "value": "value-policy",
+        "writerPID": 4789,
+        "reportedWriter": {
+          "attemptID": "80cef174-8909-4049-876f-0ab1bc676bb7",
+          "epoch": 1,
+          "pid": 4838
+        },
+        "observedProviderPID": 4789
+      }
+    ],
+    "effects": [
+      {
+        "id": "32a58105-342e-4c41-a16c-3989cf0434e5",
+        "key": "7d0cbddd-31fb-4ab2-9017-87ff0287c5e5",
+        "value": "value-policy",
+        "createdAt": 1793861050191,
+        "reportedWriter": {
+          "attemptID": "80cef174-8909-4049-876f-0ab1bc676bb7",
+          "epoch": 1,
+          "pid": 4838
+        },
+        "observedProviderPID": 4789
+      }
+    ]
+  },
+  "targetTraffic": [
+    {
+      "sequence": 1,
+      "at": 1793861036291,
+      "event": "fault.armed",
+      "mode": "hold-response",
+      "method": "claim",
+      "assignment": "validation",
+      "targetID": "t23.effect",
+      "phase": "admission",
+      "hits": 1,
+      "delayMs": 18000
+    },
+    {
+      "sequence": 2,
+      "at": 1793861037047,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "db889620-2ea0-4368-b012-2f53001fc79f",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861046990,
+        "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+      "requestSHA256": "6fb7d1c576b15e73f7c5a1bdff6644e27228d5b37985182aa0420e86d6cfd202",
+      "status": 200,
+      "responseSHA256": "34aca0c0f86c42f45abc047c04824588250b3201b2b8d542d4d7a85f631c37f2",
+      "returned": {
+        "binding": {
+          "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "db889620-2ea0-4368-b012-2f53001fc79f",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 3,
+      "at": 1793861037051,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "95b38ed2-446c-4091-956f-542f3058ca31",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861046990,
+        "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+      "requestSHA256": "94750a27562723d18dc6742af7893159bab909a4de5e305bb0c672855e9ca179",
+      "status": 200,
+      "responseSHA256": "fb6f2ed173fd774f24acb9f0bd81eb8cc81fbb7302bd354aa0bbf5689ab525d1",
+      "returned": {
+        "binding": {
+          "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "95b38ed2-446c-4091-956f-542f3058ca31",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "at": 1793861037055,
+      "event": "response.forwarded",
+      "path": "/v1/node",
+      "method": "verifyLease",
+      "requestID": "ce56c42e-f3ad-4bf8-923d-815925f57d5c",
+      "nodeID": "t23-target",
+      "grant": {
+        "attemptID": null,
+        "attemptNumber": null,
+        "epoch": 2,
+        "expiresAt": 1793861046990,
+        "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+        "kind": "run",
+        "nodeID": "t23-target",
+        "subjectID": "3589705f-ff33-4c23-82ef-7070768d69cc",
+        "workerPrincipalID": "t23-target-worker"
+      },
+      "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+      "requestSHA256": "8df876aa93e131e115da866113e8a5bd05af68125ab3216452affc5bdd501205",
+      "status": 200,
+      "responseSHA256": "f400d7f0a6dcf7f5176a201c9a6d084889b5c84491ba81ae79a6083fea6d610c",
+      "returned": {
+        "binding": {
+          "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "ce56c42e-f3ad-4bf8-923d-815925f57d5c",
+        "result": {
+          "valid": true
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "at": 1793861037237,
+      "event": "response.held",
+      "path": "/v1/node",
+      "method": "claim",
+      "requestID": "b0ea3e81-b066-4c9a-b4dc-8f0100a846e2",
+      "nodeID": "t23-target",
+      "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+      "requestSHA256": "add2f3f1a347b16bce9384d74e65a803bbe6ab30e0cc713289e66fd3c7091b7e",
+      "status": 200,
+      "responseSHA256": "f51846878169e48dc177b472e097c4b5807501a52a2057d9a2f25d0cfb71f6e4",
+      "returned": {
+        "binding": {
+          "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+          "principalID": "t23-target-worker"
+        },
+        "ok": true,
+        "protocolVersion": "harness/1",
+        "requestID": "b0ea3e81-b066-4c9a-b4dc-8f0100a846e2",
+        "result": {
+          "assignment": {
+            "assignmentEpoch": 1,
+            "assignmentID": "93d1c442-1db9-4af6-8c90-10c4323236ce",
+            "deadlineAt": 1793861047217,
+            "incarnation": "02a78009-ac00-4666-ab9b-9ce83902752e",
+            "jobID": "8c2339bd-84b4-495b-bcd1-db1232ac7792",
+            "nodeID": "t23-target",
+            "payload": {
+              "config": {
+                "fixed": "capacity-1"
+              },
+              "context": {
+                "decision": {
+                  "actions": [
+                    {
+                      "config": {
+                        "fixed": "capacity-1"
+                      },
+                      "input": "value-policy",
+                      "key": "effect",
+                      "kind": "capacity",
+                      "target": {
+                        "id": "t23.effect",
+                        "version": "1"
+                      }
+                    }
+                  ],
+                  "continuation": {
+                    "entry": "effect",
+                    "state": {
+                      "fixed": "1"
+                    }
+                  },
+                  "kind": "dispatch",
+                  "wait": {
+                    "all": [
+                      "effect"
+                    ]
+                  }
+                },
+                "domainID": "11f89729-39e9-4b23-8b9c-009b9538677b",
+                "frameID": "792d55a8-a544-419b-96cb-4c26ea687c30",
+                "original": {
+                  "config": {
+                    "fixed": "capacity-1"
+                  },
+                  "input": "value-policy",
+                  "key": "effect",
+                  "kind": "capacity",
+                  "target": {
+                    "id": "t23.effect",
+                    "version": "1"
+                  }
+                },
+                "pointerRevision": null,
+                "policies": [
+                  {
+                    "config": {
+                      "fixed": "policy-1"
+                    },
+                    "ref": {
+                      "id": "t23.target-policy",
+                      "version": "1"
+                    }
+                  }
+                ],
+                "prepared": {
+                  "config": {
+                    "fixed": "capacity-1"
+                  },
+                  "input": "value-policy",
+                  "key": "effect",
+                  "kind": "capacity",
+                  "policies": [
+                    {
+                      "config": {
+                        "fixed": "policy-1"
+                      },
+                      "ref": {
+                        "id": "t23.target-policy",
+                        "version": "1"
+                      }
+                    }
+                  ],
+                  "target": {
+                    "id": "t23.effect",
+                    "version": "1"
+                  }
+                },
+                "rootID": "a66df970-01d0-4db3-8194-f901af4ad7bf",
+                "runID": "3589705f-ff33-4c23-82ef-7070768d69cc"
+              },
+              "kind": "capacity",
+              "operation": "client.submit",
+              "phase": "admission",
+              "principalID": "t23-caller",
+              "ref": {
+                "id": "t23.effect",
+                "version": "1"
+              },
+              "value": "value-policy"
+            },
+            "roundDeadlineAt": 1793861049099,
+            "roundID": "e28e7ea5-9866-4881-b267-3c30810ba31c"
+          }
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "at": 1793861051250,
+      "event": "gate.released"
+    },
+    {
+      "sequence": 8,
+      "at": 1793861051250,
+      "event": "fault.restored"
+    }
+  ],
+  "effectTraffic": [],
+  "passed": true
+}

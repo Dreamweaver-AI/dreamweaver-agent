@@ -1,0 +1,184 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { DatabaseSync } from "node:sqlite";
+import { test } from "node:test";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { connectHarness, HarnessError } from "@dreamweaver_ai/agent/harness";
+import { startCoordinator } from "../src/bootstrap.js";
+import { StaticAuthentication } from "../src/message/index.js";
+import { agentRef, eventually, nodeCredentials, nodesFixture, rejects } from "./fixtures/node.js";
+
+test("T18 durable adoption, CAS, offline rollback, lost response and authorization", async t => {
+  const f = await nodesFixture(t);
+  const credentials = nodeCredentials();
+  credentials.push({ token: "admin-token", grant: { principalID: "admin", roles: ["admin"], operations: ["client.getVersion", "client.getCommand", "admin.adoptVersion"], domainVersion: true, definitions: [{ kind: "agent", id: agentRef.id }] } });
+  f.auth.replace(credentials);
+  const worker = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "worker-token" }));
+  const node = worker.createNode({ nodeID: "node-a", concurrency: { runs: 1, actions: 1 } });
+  for (const version of ["1", "2"]) node.registerAgent({ ref: { ...agentRef, version }, validateInput() {}, validateOutput() {}, advance() { throw new Error("not called"); } });
+  const admin = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "admin-token" }));
+  assert.deepEqual(await admin.client.getVersion({ kind: "agent", id: agentRef.id }), { kind: "agent", id: agentRef.id, ref: null, revision: 0, evidence: null, updatedAt: null });
+  const unknown = { requestKey: "unknown", kind: "agent" as const, ref: { ...agentRef, version: "3" }, expectedRevision: 0, evidence: { test: "unknown" } };
+  await assert.rejects(admin.admin.adoptVersion(unknown), rejects("VERSION_UNAVAILABLE"));
+  assert.equal((await admin.client.getCommand({ requestKey: "unknown" }))?.status, "rejected");
+  await node.start();
+  const first = { requestKey: "first", kind: "agent" as const, ref: agentRef, expectedRevision: 0, evidence: { test: "initial" } };
+  const [a, b] = await Promise.all([admin.admin.adoptVersion(first), admin.admin.adoptVersion(first)]);
+  assert.deepEqual(a, b); assert.equal(a.revision, 1);
+  await assert.rejects(admin.admin.adoptVersion({ ...first, evidence: { test: "changed" } }), rejects("REQUEST_CONFLICT"));
+  const contenders = ["cas-a", "cas-b"].map(requestKey => ({ requestKey, kind: "agent" as const, ref: { ...agentRef, version: "2" }, expectedRevision: 1, evidence: { test: requestKey } }));
+  const outcomes = await Promise.allSettled(contenders.map(value => admin.admin.adoptVersion(value)));
+  assert.equal(outcomes.filter(value => value.status === "fulfilled").length, 1);
+  const failed = outcomes.find(value => value.status === "rejected");
+  assert(failed?.status === "rejected"); assert(rejects("REVISION_CONFLICT")(failed.reason));
+  assert.equal((await admin.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 2);
+  await node.stop({ mode: "interrupt", timeoutMs: 500 });
+  const rollback = { requestKey: "rollback", kind: "agent" as const, ref: agentRef, expectedRevision: 2, evidence: { test: "rollback" } };
+  let drop = true;
+  const proxy = createServer((incoming, outgoing) => { void (async () => {
+    const chunks: Buffer[] = []; for await (const chunk of incoming) chunks.push(Buffer.from(chunk));
+    const body = Buffer.concat(chunks); const request = JSON.parse(body.toString());
+    const response = await fetch(`${f.endpoint}${incoming.url}`, { method: "POST", headers: { "content-type": "application/json", authorization: incoming.headers.authorization! }, body });
+    const reply = await response.text();
+    if (drop && request.method === "admin.adoptVersion") { drop = false; outgoing.destroy(); return; }
+    outgoing.writeHead(response.status, { "content-type": "application/json" }); outgoing.end(reply);
+  })().catch(() => outgoing.destroy()); });
+  proxy.listen(0, "127.0.0.1"); await once(proxy, "listening");
+  t.after(() => new Promise<void>(resolve => { proxy.close(() => resolve()); proxy.closeAllConnections(); }));
+  const address = proxy.address(); assert(address && typeof address !== "string");
+  const proxied = f.track(await connectHarness({ endpoint: `http://127.0.0.1:${address.port}`, tokenProvider: () => "admin-token" }));
+  await assert.rejects(proxied.admin.adoptVersion(rollback), (error: unknown) => error instanceof HarnessError && error.info.disposition === "uncertain");
+  const receipt = await admin.client.getCommand({ requestKey: "rollback" });
+  assert.equal(receipt?.status, "applied"); assert.equal((receipt?.result as { revision: number }).revision, 3);
+  await f.restart();
+  const recovered = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "admin-token" }));
+  assert.deepEqual(await recovered.admin.adoptVersion(rollback), receipt?.result);
+  assert.equal((await recovered.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 3);
+  assert.equal(f.observer.query("SELECT * FROM history WHERE type='version.adopted'").length, 3);
+  assert.equal(f.observer.query("SELECT * FROM definition_catalog WHERE kind='agent'").length, 2);
+  const denied = nodeCredentials();
+  denied.push({ ...credentials[2]!, grant: { ...credentials[2]!.grant, domainVersion: false } }); f.auth.replace(denied);
+  await assert.rejects(recovered.admin.adoptVersion(rollback), rejects("FORBIDDEN"));
+});
+
+test("T18 pointer, command and history roll back together on a history write failure", async t => {
+  const f = await nodesFixture(t);
+  const credentials = nodeCredentials();
+  credentials.push({ token: "admin-token", grant: { principalID: "admin", roles: ["admin"], operations: ["client.getVersion", "client.getCommand", "admin.adoptVersion"], domainVersion: true, definitions: [{ kind: "agent", id: agentRef.id }] } });
+  f.auth.replace(credentials);
+  const worker = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "worker-token" }));
+  const node = worker.createNode({ nodeID: "node-a", concurrency: { runs: 1, actions: 1 } });
+  node.registerAgent({ ref: agentRef, validateInput() {}, validateOutput() {}, advance() { throw new Error("not called"); } });
+  await node.start();
+  const admin = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "admin-token" }));
+  const db = f.track(new DatabaseSync(f.databasePath));
+  db.exec("CREATE TRIGGER t18_fault BEFORE INSERT ON history WHEN NEW.type='version.adopted' BEGIN SELECT RAISE(ABORT,'fault'); END");
+  const request = { requestKey: "atomic", kind: "agent" as const, ref: agentRef, expectedRevision: 0, evidence: { test: "atomic" } };
+  await assert.rejects(admin.admin.adoptVersion(request), rejects("INTERNAL_ERROR"));
+  assert.equal((await admin.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 0);
+  assert.equal(await admin.client.getCommand({ requestKey: request.requestKey }), null);
+  assert.equal(f.observer.query("SELECT * FROM history WHERE type='version.adopted'").length, 0);
+  db.exec("DROP TRIGGER t18_fault");
+  assert.equal((await admin.admin.adoptVersion(request)).revision, 1);
+});
+
+test("T18 accepted Run keeps its old Ref and reports unavailable when only the new version remains online", async t => {
+  const f = await nodesFixture(t);
+  const credentials = nodeCredentials();
+  credentials.push({ token: "admin-token", grant: { principalID: "admin", roles: ["admin"], operations: ["client.getVersion", "admin.adoptVersion"], domainVersion: true, definitions: [{ kind: "agent", id: agentRef.id }] } });
+  f.auth.replace(credentials);
+  const worker = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "worker-token" }));
+  const old = worker.createNode({ nodeID: "node-a", concurrency: { runs: 1, actions: 1 } });
+  let oldCalls = 0, newCalls = 0;
+  old.registerAgent({ ref: agentRef, validateInput() {}, validateOutput() {}, advance() { oldCalls++; throw new Error("unexpected old invocation"); } });
+  await old.start();
+  const db = f.track(new DatabaseSync(f.databasePath));
+  db.exec("CREATE TRIGGER t18_hold_start BEFORE INSERT ON frames BEGIN SELECT RAISE(ABORT,'hold accepted Run'); END");
+  const client = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "alice-token" }));
+  const receipt = await client.client.submit({ requestKey: "fixed-old", agent: agentRef, input: { original: true }, config: { fixed: true } });
+  await old.stop({ mode: "interrupt", timeoutMs: 500 });
+  f.clock.advance(30_001);
+  const newer = worker.createNode({ nodeID: "node-b", concurrency: { runs: 1, actions: 1 } });
+  newer.registerAgent({ ref: { ...agentRef, version: "2" }, validateInput() {}, validateOutput() {}, advance() { newCalls++; throw new Error("new version must not replace old"); } });
+  await newer.start();
+  const admin = f.track(await connectHarness({ endpoint: f.endpoint, tokenProvider: () => "admin-token" }));
+  await admin.admin.adoptVersion({ requestKey: "new-default", kind: "agent", ref: { ...agentRef, version: "2" }, expectedRevision: 0, evidence: { test: "new" } });
+  db.exec("DROP TRIGGER t18_hold_start");
+  await eventually(() => {
+    const row = f.observer.query("SELECT snapshot_json FROM runs WHERE id=?", [receipt.runID])[0];
+    return row && JSON.parse(row.snapshot_json as string).blocked?.code === "VERSION_UNAVAILABLE" || false;
+  }, "fixed old version blocked");
+  const view = await client.client.getRun({ runID: receipt.runID });
+  assert.equal(f.observer.query("SELECT COUNT(*) AS n FROM node_definitions d JOIN node_sessions s ON s.incarnation=d.incarnation WHERE d.kind='agent' AND d.id=? AND d.version='2' AND s.state='online' AND s.expires_at>?", [agentRef.id, f.clock.now()])[0]!.n, 1);
+  assert.deepEqual(view.agent, agentRef); assert.deepEqual(view.input, { original: true }); assert.deepEqual(view.config, { fixed: true });
+  assert.equal(view.blocked?.code, "VERSION_UNAVAILABLE");
+  assert.equal(view.blocked?.message, "Fixed Agent version unavailable");
+  assert.equal(oldCalls, 0); assert.equal(newCalls, 0);
+});
+
+test("T18 preserves value limits and legacy rejection while v2 returns complete version receipts", async t => {
+  const directory = mkdtempSync(join(tmpdir(), "harness-t18-budget-"));
+  const credentials = nodeCredentials();
+  credentials.push({ token: "admin-token", grant: { principalID: "admin", roles: ["admin"], operations: ["client.getVersion", "client.getCommand", "client.getHistory", "admin.adoptVersion"], domainVersion: true, definitions: [{ kind: "agent", id: agentRef.id }] } });
+  const service = await startCoordinator({ databasePath: join(directory, "db.sqlite"), authentication: new StaticAuthentication(credentials), limits: { maxResponseBytes: 1024, maxValueBytes: 4096 } });
+  const worker = await connectHarness({ endpoint: service.endpoint, tokenProvider: () => "worker-token" });
+  const admin = await connectHarness({ endpoint: service.endpoint, tokenProvider: () => "admin-token" });
+  t.after(async () => { await worker.close(); await admin.close(); await service.close(); rmSync(directory, { recursive: true, force: true }); });
+  const node = worker.createNode({ nodeID: "node-a", concurrency: { runs: 1, actions: 1 } });
+  node.registerAgent({ ref: agentRef, validateInput() {}, validateOutput() {}, advance() { throw new Error("not called"); } });
+  await node.start();
+  const make = (requestKey: string, evidence: string) => ({ requestKey, kind: "agent" as const, ref: agentRef, expectedRevision: 0, evidence });
+  const legacy = async (request: ReturnType<typeof make>) => {
+    const response = await fetch(`${service.endpoint}/v1/rpc`, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer admin-token" },
+      body: JSON.stringify({ protocolVersion: "harness/1", requestID: "legacy-adoption", binding: admin.binding, method: "admin.adoptVersion", params: request }) });
+    return response.json() as Promise<{ ok: boolean; error: { code: string; disposition: string } }>;
+  };
+  const largeEvidence = make("large-evidence", "界".repeat(400)), longKey = make("k".repeat(700), "ok");
+  const unknownLongKey = { ...make("m".repeat(900), "ok"), ref: { ...agentRef, version: "missing" } };
+  for (const request of [largeEvidence, longKey, unknownLongKey]) {
+    const response = await legacy(request);
+    assert.equal(response.ok, false); assert.equal(response.error.code, "LIMIT_EXCEEDED"); assert.equal(response.error.disposition, "rejected");
+    assert.equal(await admin.client.getCommand({ requestKey: request.requestKey }), null);
+    assert.equal((await admin.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 0);
+  }
+  const valueLimit = make("value-limit", "界".repeat(1400));
+  await assert.rejects(admin.admin.adoptVersion(valueLimit), rejects("LIMIT_EXCEEDED"));
+  assert.equal(await admin.client.getCommand({ requestKey: valueLimit.requestKey }), null);
+  const unknownOversize = { ...make("unknown-oversize", "界".repeat(1400)), ref: { ...agentRef, version: "missing" } };
+  await assert.rejects(admin.admin.adoptVersion(unknownOversize), rejects("LIMIT_EXCEEDED"));
+  assert.equal(await admin.client.getCommand({ requestKey: unknownOversize.requestKey }), null);
+  assert.equal((await admin.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 0);
+
+  const firstResult = await admin.admin.adoptVersion(largeEvidence);
+  assert.equal(firstResult.revision, 1); assert.equal(firstResult.evidence, largeEvidence.evidence);
+  assert.deepEqual(await admin.admin.adoptVersion(largeEvidence), firstResult);
+  assert.deepEqual((await admin.client.getCommand({ requestKey: largeEvidence.requestKey }))?.result, firstResult);
+  const longRequest = { ...longKey, expectedRevision: 1 };
+  const secondResult = await admin.admin.adoptVersion(longRequest);
+  assert.equal(secondResult.revision, 2); assert.deepEqual(await admin.admin.adoptVersion(longRequest), secondResult);
+  assert.deepEqual((await admin.client.getCommand({ requestKey: longRequest.requestKey }))?.result, secondResult);
+  const conflict = { ...make("conflicting-cas", "ok"), expectedRevision: 0 };
+  await assert.rejects(admin.admin.adoptVersion(conflict), rejects("REVISION_CONFLICT"));
+  assert.equal((await admin.client.getCommand({ requestKey: conflict.requestKey }))?.status, "rejected");
+  const unknownRequest = { ...unknownLongKey, expectedRevision: 2 };
+  await assert.rejects(admin.admin.adoptVersion(unknownRequest), rejects("VERSION_UNAVAILABLE"));
+  await assert.rejects(admin.admin.adoptVersion(unknownRequest), rejects("VERSION_UNAVAILABLE"));
+  const unknownCommand = await admin.client.getCommand({ requestKey: unknownRequest.requestKey });
+  assert.equal(unknownCommand?.status, "rejected"); assert.equal(unknownCommand.error?.code, "VERSION_UNAVAILABLE");
+  assert.equal((await admin.client.getVersion({ kind: "agent", id: agentRef.id })).revision, 2);
+  const result = await admin.admin.adoptVersion({ ...make("small", "ok"), expectedRevision: 2 });
+  assert.equal(result.revision, 3);
+  assert.deepEqual((await admin.client.getCommand({ requestKey: "small" }))?.result, result);
+  await admin.admin.adoptVersion({ ...make("small-2", "ok"), expectedRevision: 3 });
+  const subject = { kind: "version" as const, definitionKind: "agent" as const, id: agentRef.id };
+  const first = await admin.client.getHistory({ subject, limit: 1 });
+  assert.equal(first.items.length, 1); assert(first.nextCursor);
+  assert.deepEqual((first.items[0]!.data as { pointer: { evidence: unknown } }).pointer.evidence, largeEvidence.evidence);
+  const records = [...first.items]; let cursor: string | undefined = first.nextCursor;
+  while (cursor) { const page = await admin.client.getHistory({ subject, limit: 1, cursor }); records.push(...page.items); cursor = page.nextCursor ?? undefined; }
+  assert.equal(records.length, 4);
+  assert.deepEqual(records.map(record => (record.data as { pointer: { revision: number } }).pointer.revision), [1, 2, 3, 4]);
+});

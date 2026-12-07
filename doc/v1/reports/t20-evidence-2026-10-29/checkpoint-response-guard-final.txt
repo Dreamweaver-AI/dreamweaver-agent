@@ -1,0 +1,40 @@
+✔ T09 recheck-only Attempt cannot upgrade a retryable suggestion into execute (44.6917ms)
+✔ T09 exhausted execution budget blocks atomically without creating an execute intent (42.7459ms)
+✔ T09 exact-limit full report is preserved (50.0923ms)
+✔ T09 oversized full report is diagnosed without settlement (47.7251ms)
+✔ T09 a stale Attempt's late report is stored without changing the new owner's work or outcome (52.6056ms)
+✔ T09 report that loses ownership at commit is retained without changing the replacement owner (47.6408ms)
+✔ T09 before unknown report commit never falls back as a definite rejection (41.6708ms)
+✔ T09 after unknown report commit never falls back as a definite rejection (46.1483ms)
+✔ T09 execute-intent unknown after commit replays the original identity without another dispatch (41.6606ms)
+✔ T09 checkpoint unknown is looked up by original identity and an old Attempt cannot overwrite it (49.0383ms)
+✔ T20 checkpoint replay retains the original receipt after lowering admission limits (41.9688ms)
+✔ T20 checkpoint response check cannot bypass a concurrent Action revision (43.3477ms)
+✔ T09 run cancellation before dispatch fences execute intent and checkpoint (42.3392ms)
+✔ T09 action cancellation before dispatch fences execute intent and checkpoint (41.5268ms)
+✔ T16 action.execute_intent before COMMIT recovers original node identity and independent effect (678.0534ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"before","runID":"82fa7a12-bf72-4a79-8af7-296aa8aae23a","actionID":"e52734fe-aa41-4d3f-a6a6-3864147e4c1f","attemptID":"5e6404db-af76-4895-9efd-1bcab59f4c94","originalOperationID":"action.dispatch:696aa32ddff28c8d247e0d06fcf9c596812369489e1ce453f305bb57893e76aa","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.execute_intent after COMMIT recovers original node identity and independent effect (532.8197ms)
+ℹ non-Core effect recovery: {"target":"action.execute_intent","boundary":"after","runID":"b94489a7-0b81-4f0d-a28e-34783687d30f","actionID":"a7ea368f-dfde-4155-80cb-5ee65e38abc3","attemptID":"49fcdf98-8b17-4f2d-a8c5-7966ddc86eda","originalOperationID":"action.dispatch:29414a9bbe929ae00a98f46d62edf78bfb495d213cc6c3bb7446b455d2ad3ed8","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received before COMMIT recovers original node identity and independent effect (491.8119ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"before","runID":"dc20cc7b-f205-4948-9c81-59a6b6fb6805","actionID":"9ea63576-fcb2-422e-bac9-530b6ec2d6d1","attemptID":"50d55be2-514e-4a33-8fcb-7cf098af1b40","originalOperationID":"action.report:a30341a0e7e8367e6895b00e95a79d803f6ea9ceebced23012688bca08e6f1d2","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.report_received after COMMIT recovers original node identity and independent effect (464.5332ms)
+ℹ non-Core effect recovery: {"target":"action.report_received","boundary":"after","runID":"d09a134d-7116-40dd-9f3a-78bfaa04cbe9","actionID":"8d06caf4-d6bc-44cf-8acf-3347a9293b37","attemptID":"30201392-c865-4a56-89d0-7d46e7894ee2","originalOperationID":"action.report:c16e750f9ca76247ad5957d939ee97fb02d35cdc0347c1493da8ac83d3522771","nodeCalls":2,"executionCount":1,"checkpointRevision":0,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint before COMMIT recovers original node identity and independent effect (459.7215ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"before","runID":"8b5602ed-fcae-4f67-a5bd-ec563c218a52","actionID":"6fcc1fef-704d-400f-92a1-a86c3cd0363a","attemptID":"e0992f29-a1e7-437f-a846-f24d5869c8f5","originalOperationID":"action.checkpoint:c0742bb473ba3566efb35fed1283b504b28cc2e86310a226c4c4c2b1e6f11ec8","nodeCalls":2,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 action.checkpoint after COMMIT recovers original node identity and independent effect (953.1994ms)
+ℹ non-Core effect recovery: {"target":"action.checkpoint","boundary":"after","runID":"d267dd16-9194-4d34-827b-e3a1ea666c16","actionID":"8f323489-3c52-4918-b34f-f4f552fc227c","attemptID":"1b329f4b-0c42-4f24-9e61-aa1c2af21673","originalOperationID":"action.checkpoint:2fb3cabdc4c514be6674ae4d0dd86ba3644f5a340a7cc17e47740a18c41e9686","nodeCalls":1,"executionCount":1,"checkpointRevision":1,"providerRequests":1,"effects":1}
+✔ T16 missing checkpoint receipt cannot revive the original operation after expire (616.4914ms)
+ℹ stale checkpoint refused: {"invalidation":"expire","actionID":"3d5295c6-b6de-40d3-9ba8-9e289c9b7190","attemptID":"50963f76-6522-44b4-a09b-90ab738cdb49","operationID":"action.checkpoint:bd412dd8c09b945da6a277e9f4d0f78b5489e8ec4c9693fc56fc380bd9309501","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+✔ T16 missing checkpoint receipt cannot revive the original operation after cancel (387.8446ms)
+ℹ stale checkpoint refused: {"invalidation":"cancel","actionID":"e8b57f58-ad26-4639-ac0e-ef494ab2221d","attemptID":"197c5e46-bb71-4882-95cf-4736235d568e","operationID":"action.checkpoint:4bf591ae12ec1dc3165968c2595ca2f4497014d48d2097de8cdbd4c18948b822","checkpointError":"EXECUTION_FENCED","saves":1,"effects":0}
+T20_RESPONSE_GUARD {"requestKey":"response-admission-repro","runID":"acfb62fa-8f25-4c88-8cda-d897c41a8e7f","actionID":"dd945d67-6158-49f7-a700-d1225d4351ec","publishedMaxResponseBytes":2500,"inputBytes":202,"checkpointBytes":1902,"viewBytes":1267,"durableCommandStatus":"applied","rejected":"LIMIT_EXCEEDED","executeCalls":1,"committedCheckpoints":1}
+✔ T20 checkpoint response budget rejects before committing and permits a smaller checkpoint (665.1213ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5084.4432

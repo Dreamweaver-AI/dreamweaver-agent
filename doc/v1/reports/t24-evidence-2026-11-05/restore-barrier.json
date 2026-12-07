@@ -1,0 +1,88 @@
+{
+  "stage": "before database open/migrate/claim/listen/scheduler",
+  "rejectedEntrypoints": [
+    "default-store",
+    "deferred-store",
+    "attached-store",
+    "startCoordinator"
+  ],
+  "before": {
+    "path": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\restored\\coordinator.sqlite",
+    "domainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+    "schema": 56,
+    "coordinatorEpoch": 1,
+    "historyHighWater": 57,
+    "quarantined": true,
+    "sizes": {
+      "database": 1310720,
+      "-wal": 0,
+      "-shm": 32768
+    },
+    "counts": {
+      "runs": 1,
+      "actions": 1,
+      "business_attempts": 0,
+      "facts": 0,
+      "history": 57,
+      "work_items": 3,
+      "value_manifests": 3,
+      "value_chunks": 6
+    },
+    "valueBytes": 210336,
+    "workStates": [
+      {
+        "stage": "accepted",
+        "n": 1
+      },
+      {
+        "stage": "done",
+        "n": 1
+      },
+      {
+        "stage": "waiting",
+        "n": 1
+      }
+    ]
+  },
+  "after": {
+    "path": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t24-20261105-08\\restored\\coordinator.sqlite",
+    "domainID": "b79523e2-73bf-4411-9c80-020287ed372e",
+    "schema": 56,
+    "coordinatorEpoch": 1,
+    "historyHighWater": 57,
+    "quarantined": true,
+    "sizes": {
+      "database": 1310720,
+      "-wal": 0,
+      "-shm": 32768
+    },
+    "counts": {
+      "runs": 1,
+      "actions": 1,
+      "business_attempts": 0,
+      "facts": 0,
+      "history": 57,
+      "work_items": 3,
+      "value_manifests": 3,
+      "value_chunks": 6
+    },
+    "valueBytes": 210336,
+    "workStates": [
+      {
+        "stage": "accepted",
+        "n": 1
+      },
+      {
+        "stage": "done",
+        "n": 1
+      },
+      {
+        "stage": "waiting",
+        "n": 1
+      }
+    ]
+  },
+  "missingIntentDespiteExternalReceipt": "b4d291cc-6a75-497b-b0e4-4830848c7320",
+  "claimsBefore": 216,
+  "claimsAfter": 216
+}

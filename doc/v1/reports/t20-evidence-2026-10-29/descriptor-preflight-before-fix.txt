@@ -1,0 +1,30 @@
+✖ T20 Action fragment descriptor checks large ancestry bytes before materializing dependencies (130.0668ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401.7641
+
+✖ failing tests:
+
+test at harness\test\t20-descriptor-preflight.test.ts:1:373
+✖ T20 Action fragment descriptor checks large ancestry bytes before materializing dependencies (130.0668ms)
+  AssertionError [ERR_ASSERTION]: oversized ancestry must not be fetched into descriptor dependencies
+
+  1 !== 0
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-descriptor-preflight.test.ts:31:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1306:25)
+      at Test.start (node:internal/test_runner/test:1177:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

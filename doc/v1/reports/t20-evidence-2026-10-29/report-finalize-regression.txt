@@ -1,0 +1,23 @@
+✔ disk fragments accept over 128 MiB with exact replay, isolation and bounded reservation (1588.4037ms)
+✔ disk staging rejects corrupted final digest and restarts without accepting a later offset (17.3326ms)
+✔ disk staging checks bytes actually read after a staged file is modified (39.2358ms)
+✔ T20 large checkpoint upload confirms the original receipt (5597.3798ms)
+ℹ {"runID":"c0decd5a-50b6-49f3-b5b1-72e12acaedb6","actionID":"46ae106a-0239-40aa-ae9f-3fe80b9f18e0","attemptID":"b2349fc7-0466-4c48-a2d9-dc46441ac4f3","operationID":"efa6f6f2-e11c-4864-b09c-5f4a379cbd32","requestID":"31ef131e-1f73-422f-9806-1d1c36735965","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":false,"lookupOperationID":null,"checkpointCount":1,"executed":1}
+✔ T20 large checkpoint upload confirms the original receipt after response loss (5563.6909ms)
+ℹ {"runID":"f3834fee-ea6c-4908-950d-51749a66a37d","actionID":"8c27909b-97f5-454a-8433-3ad4711beb88","attemptID":"ab2b8bc9-eb62-4c5d-8afa-e460faee4455","operationID":"7c53c44e-c623-4417-87be-1adf9c23fbdb","requestID":"c1075844-60b0-4cfd-baae-e3951f42ecde","valueBytes":1100000,"requestVersion":"2","requestLimit":"10000","responseVersion":"2","lost":true,"lookupOperationID":"7c53c44e-c623-4417-87be-1adf9c23fbdb","checkpointCount":1,"executed":1}
+✔ T20 a fragmented Driver decision survives a dropped fragment without partial admission (13312.9831ms)
+ℹ {"requestKey":"t20-node-fragment","runID":"170b68f5-f1dd-4324-b2bb-b4a23e006da7","frameID":"2337bdaf-c68d-4027-9e5c-3fc485f3038e","assignmentID":"763bf81c-005f-449a-8a47-6bd523826ec0","actionID":"38c3014e-ab3f-4acf-b510-6b95cd2ad9f2","keyBytes":600000,"transferID":"6d1f940e-49f2-49f1-9089-1027a97b5365","digest":"1eadea5108063160fe0a4397a9e4bf307f344a77e78d965027133a2ad6d7f049","originalRequestID":"bf857abc-c9b1-46d7-9fd6-f9f536f98504","fragments":7,"advances":1,"rejected":["REQUEST_CONFLICT","INVALID_ARGUMENT","INVALID_ARGUMENT","INVALID_ARGUMENT","SESSION_MISMATCH"],"concurrentFinals":2,"provider":[{"action_id":"38c3014e-ab3f-4acf-b510-6b95cd2ad9f2","attempt_id":"7fb8f0cc-4ac4-4600-a372-eea1575d164c"}]}
+✔ T20 v3 report finalization protects observation-first and rejects forged source (1877.8422ms)
+ℹ {"scenario":"observation-first","runID":"539ea6a9-8e26-4ee6-a804-644a867fc66d","actionID":"d29377ff-495b-4718-8629-fff4cea762d8","attemptID":"ba18997b-d004-4f6a-8e49-080b1e891e61","transferID":"c5e7f5d1-c46a-4123-9a28-17337b42673a","forbidden":"FORBIDDEN","forgedBinding":"SESSION_MISMATCH","forgedEpoch":"FORBIDDEN","forgedExpiry":9007199254740991,"originalRequestID":"2ca58e8c-031d-438d-b9ac-5519df4fdf0c","laterAuthority":null,"reportCount":1,"providerEffects":1}
+✔ T20 v3 report finalization protects forged-expiry and rejects forged source (1775.4224ms)
+ℹ {"scenario":"forged-expiry","runID":"626425df-c75b-4516-aeeb-1d56918c3c0f","actionID":"ac545b68-6943-4b53-a34d-e1ef780a8ecd","attemptID":"3515cb51-cdea-4b13-975f-b552a333f440","transferID":"9499a318-1b00-4834-9f95-7d2b196aebf1","forbidden":"FORBIDDEN","forgedBinding":"SESSION_MISMATCH","forgedEpoch":"FORBIDDEN","forgedExpiry":9007199254740991,"originalRequestID":"760968e7-092e-4728-8f29-4d6a23006817","laterAuthority":null,"reportCount":1,"providerEffects":1}
+✔ legal report resumes its confirmed offset across a five-second call deadline (5709.1771ms)
+ℹ {"first":{"id":"1880b46c-af1c-49b3-b4c4-2d1d5cf3f914","offset":0,"digest":"6beb77031930f7dc3febede0ae3256c8fcb190867720d75d3dbaead849199655","expiry":1793264857503},"next":{"id":"1880b46c-af1c-49b3-b4c4-2d1d5cf3f914","offset":1048576,"digest":"6beb77031930f7dc3febede0ae3256c8fcb190867720d75d3dbaead849199655","expiry":1793264861566},"independentEffects":1}
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37059.3041

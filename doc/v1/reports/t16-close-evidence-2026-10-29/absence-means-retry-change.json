@@ -1,0 +1,5 @@
+{
+  "file": "harness/src/capacity/node.ts",
+  "from": "const returned = phase === \"execute\" ? await definition.execute(copyJson(assignment.request.input), context) : await definition.reconcile!(copyJson(assignment.request.input), context);",
+  "to": "let returned = phase === \"execute\" ? await definition.execute(copyJson(assignment.request.input), context) : await definition.reconcile!(copyJson(assignment.request.input), context);\n        if (phase === \"reconcile\" && \"payload\" in returned && returned.payload.kind === \"unresolved\") returned = { payload: { kind: \"retryable\" }, evidence: { unsafe: \"absence implies safe\" }, measurements: [] };"
+}

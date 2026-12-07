@@ -1,0 +1,12 @@
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["node_modules/typescript/bin/tsc","-p","tsconfig.build.json"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:37:08.725Z"}
+
+{"exit":0,"ended":"2026-11-05T05:37:13.107Z"}
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["-e","require('node:fs').copyFileSync('core/package.json','dist/core/package.json')"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:37:13.108Z"}
+
+{"exit":0,"ended":"2026-11-05T05:37:13.201Z"}
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["node_modules/typescript/bin/tsc","-p","tsconfig.json"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:37:13.202Z"}
+
+{"exit":0,"ended":"2026-11-05T05:37:22.149Z"}
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["node_modules/typescript/bin/tsc","-p","harness/test/consumer/tsconfig.json"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:37:22.151Z"}
+
+{"exit":0,"ended":"2026-11-05T05:37:22.951Z"}

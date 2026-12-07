@@ -1,0 +1,16 @@
+✖ legal report resumes its confirmed offset across a five-second call deadline (25277.4198ms)
+ℹ {"first":{"id":"d1a6e46f-d690-4983-acbb-ec2e83674486","offset":0,"digest":"0f6629f9626ba603c68e828d3f74d48a5685b9eca66a26a4b46fefbfdcd73b2e","expiry":1793265183531},"next":{"id":"d1a6e46f-d690-4983-acbb-ec2e83674486","offset":1048576,"digest":"0f6629f9626ba603c68e828d3f74d48a5685b9eca66a26a4b46fefbfdcd73b2e","expiry":1793265187612},"independentEffects":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25745.6581
+
+✖ failing tests:
+
+test at harness\test\t20-report-resume.test.ts:1:777
+✖ legal report resumes its confirmed offset across a five-second call deadline (25277.4198ms)
+  'test timed out after 25000ms'

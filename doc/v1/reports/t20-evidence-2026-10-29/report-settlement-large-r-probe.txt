@@ -1,0 +1,10 @@
+✔ legal report resumes its confirmed offset across a five-second call deadline (7738.1072ms)
+ℹ {"first":{"id":"ece9ac8d-4361-4472-b0a1-4f076f92b882","offset":0,"digest":"470107c0d54b951dbadbe79bcaaf2d221021c722dac811a51522487295e201fa","expiry":1793265124525},"next":{"id":"ece9ac8d-4361-4472-b0a1-4f076f92b882","offset":1048576,"digest":"470107c0d54b951dbadbe79bcaaf2d221021c722dac811a51522487295e201fa","expiry":1793265128600},"independentEffects":1}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8105.0997

@@ -1,0 +1,30 @@
+✖ T16 AbortError after an external effect remains unresolved across restart (330.5759ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 979.3212
+
+✖ failing tests:
+
+test at harness\test\t16-engine-competition.test.ts:1:7407
+✖ T16 AbortError after an external effect remains unresolved across restart (330.5759ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t16-close-mutations-a2045471-0d63-4862-861e-91f2d760b1c1\abort-means-retry\harness\test\t16-engine-competition.test.ts:111:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

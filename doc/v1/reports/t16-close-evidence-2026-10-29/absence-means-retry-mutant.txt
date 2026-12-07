@@ -1,0 +1,32 @@
+✖ T16 real coordinator process termination with independent absent-query evidence (1414.6498ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2042.6896
+
+✖ failing tests:
+
+test at harness\test\t16-effect-process.test.ts:1:1466
+✖ T16 real coordinator process termination with independent absent-query evidence (1414.6498ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - 'PROVIDER_NOT_FOUND'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t16-close-mutations-a2045471-0d63-4862-861e-91f2d760b1c1\absence-means-retry\harness\test\t16-effect-process.test.ts:120:12)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'PROVIDER_NOT_FOUND',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

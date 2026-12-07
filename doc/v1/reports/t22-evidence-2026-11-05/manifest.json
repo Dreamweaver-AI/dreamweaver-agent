@@ -1,0 +1,2324 @@
+{
+  "baseline": "8b1352888e010b58ce57ee983cf6b0d38fb32b6f",
+  "createdAt": "2026-11-05T05:42:26.163Z",
+  "timezone": "Asia/Shanghai",
+  "hashAlgorithm": "SHA256",
+  "files": {
+    "doc/v1/SPEC.md": "278fd93ff041f7b6b838a00eef34d873af49fa223eaaf9fca9e5d3af9de7cfe6",
+    "doc/v1/CONTRACT.md": "22088f9f7c02b118895ed30b8e0c2b9644ebacf029ade4aadb91cc2c31cb8cb7",
+    "doc/v1/DESIGN.md": "6dda76d85124c562c7ccb6e1a7f0e4573ab94b4e5668ba84594556d351a6aad6",
+    "harness/test/t22-process-boundaries.test.ts": "6ead7c89d67242fee9d8c2455937c66930aaff764a6b935522b30c9074adeddf",
+    "harness/test/fixtures/t22-process.ts": "f56c75caa1e9418a181f33131dd667b664c86ade30db0d06aef3506dc57b168b",
+    "harness/test/fixtures/t22-control.ts": "52d5f89880ac38bf67e67a1fbfa18c742dbdf7f65887c99ead3b7aac98bc1ea5",
+    "harness/scripts/verify-t22.mjs": "db9f87432b4123e56b9afec5d9d076a175daa504ba97c732fdd88c58b3c34bf2",
+    "harness/test/t07-lease.test.ts": "3452d027716eb15e47ec1d033ae81f2d5fc2c5d1536d805dc98d0a501e6be813",
+    "harness/test/t10-execute-dedupe-negative.test.ts": "e2752ad09324091bcbe96678c4c1557df9a812527bfa42c07b894d0aab3e3c9d",
+    "harness/test/t12-cancellation-guard.test.ts": "ee12c7b75421341a29d8c79a6d420d632b31eaa998eeb53c2a2a8508ef36eb72"
+  },
+  "scenarios": [
+    {
+      "name": "S1-accepted-before-dispatch",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S1-accepted-before-dispatch",
+      "requestKey": "t22-S1-accepted-before-dispatch",
+      "processes": [
+        {
+          "pid": 58660,
+          "role": "provider"
+        },
+        {
+          "pid": 26656,
+          "role": "coordinator"
+        },
+        {
+          "pid": 50516,
+          "role": "node"
+        },
+        {
+          "pid": 8852,
+          "role": "coordinator"
+        },
+        {
+          "pid": 39700,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 26656,
+          "reason": "reached committed/precommit barrier",
+          "command": "process.kill(26656, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 50516,
+          "reason": "cleanup",
+          "command": "process.kill(50516, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 39700,
+          "reason": "cleanup",
+          "command": "process.kill(39700, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 8852,
+          "reason": "cleanup",
+          "command": "process.kill(8852, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 58660,
+          "reason": "cleanup",
+          "command": "process.kill(58660, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "f2aa90df-4fc5-48ee-9716-17047f65d0a7",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "20ec2c3f-05e0-4b01-aea4-fdd50873bbbb",
+          "runID": "f2aa90df-4fc5-48ee-9716-17047f65d0a7",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "ea94ba91-bada-4bfa-8079-2fe321905dfd"
+        }
+      ],
+      "frames": [
+        {
+          "id": "31d1d72b-f881-4f61-91c8-ae43dc2484ff",
+          "runID": "f2aa90df-4fc5-48ee-9716-17047f65d0a7",
+          "number": 1
+        },
+        {
+          "id": "6f15e6c7-d198-4ff4-9a3f-cb04b4050385",
+          "runID": "f2aa90df-4fc5-48ee-9716-17047f65d0a7",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "0653ad19-6c6f-4bef-af30-c0e80cfbfe4b",
+          "action_id": "20ec2c3f-05e0-4b01-aea4-fdd50873bbbb",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "893b8941-dc12-4187-871a-b797a0890c07",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "b0a13804-cd67-49c9-b1b9-7f7a9a9bdff1"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:04.518Z",
+      "endedAt": "2026-11-05T05:34:08.047Z"
+    },
+    {
+      "name": "S1-active-core-cold-bridge",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S1-active-core-cold-bridge",
+      "requestKey": "t22-S1-active-core-cold-bridge",
+      "processes": [
+        {
+          "pid": 23032,
+          "role": "provider"
+        },
+        {
+          "pid": 57496,
+          "role": "coordinator"
+        },
+        {
+          "pid": 46804,
+          "role": "node"
+        },
+        {
+          "pid": 52084,
+          "role": "coordinator"
+        },
+        {
+          "pid": 58864,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 57496,
+          "reason": "active Core with committed start frame; Driver not returned",
+          "command": "process.kill(57496, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 46804,
+          "reason": "cleanup",
+          "command": "process.kill(46804, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 58864,
+          "reason": "cleanup",
+          "command": "process.kill(58864, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 52084,
+          "reason": "cleanup",
+          "command": "process.kill(52084, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 23032,
+          "reason": "cleanup",
+          "command": "process.kill(23032, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "9c5eb11e-f879-45fe-9b43-6790cfa9446f",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "6f782365-9244-4cd8-b7de-143e47638fad",
+          "runID": "9c5eb11e-f879-45fe-9b43-6790cfa9446f",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "8d96a3a5-f030-4db7-86f2-5b9d11138cb8"
+        }
+      ],
+      "frames": [
+        {
+          "id": "cf960ffa-e1bf-4723-a580-17cc59fe6823",
+          "runID": "9c5eb11e-f879-45fe-9b43-6790cfa9446f",
+          "number": 1
+        },
+        {
+          "id": "a70858b7-5378-44a2-bcb5-5d5b46ef49ba",
+          "runID": "9c5eb11e-f879-45fe-9b43-6790cfa9446f",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "830678da-06fb-4d7f-895b-06ac9beb0c59",
+          "action_id": "6f782365-9244-4cd8-b7de-143e47638fad",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "739be5f5-9803-4f71-bc2a-ca4a55ae7ae1",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "dc2fcdd8-6ff9-4c1c-90bb-d68f7fb83c9e"
+        ]
+      },
+      "startedAt": "2026-11-05T05:33:57.385Z",
+      "endedAt": "2026-11-05T05:34:00.991Z"
+    },
+    {
+      "name": "S1-after-accept-lost-response",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-lost-response-2026-11-05\\S1-after-accept-lost-response",
+      "requestKey": "t22-S1-after-accept-lost-response",
+      "processes": [
+        {
+          "pid": 50900,
+          "role": "provider"
+        },
+        {
+          "pid": 39128,
+          "role": "coordinator"
+        },
+        {
+          "pid": 41784,
+          "role": "node"
+        },
+        {
+          "pid": 25180,
+          "role": "coordinator"
+        },
+        {
+          "pid": 51348,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 39128,
+          "reason": "reached committed/precommit barrier",
+          "command": "process.kill(39128, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 41784,
+          "reason": "cleanup",
+          "command": "process.kill(41784, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 51348,
+          "reason": "cleanup",
+          "command": "process.kill(51348, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 25180,
+          "reason": "cleanup",
+          "command": "process.kill(25180, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 50900,
+          "reason": "cleanup",
+          "command": "process.kill(50900, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "1559f608-666d-49a5-b3a9-7e4b7de6c2f5",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "28e4b3c8-c7ac-4a37-9f87-579e3e6ebc5e",
+          "runID": "1559f608-666d-49a5-b3a9-7e4b7de6c2f5",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "e8991082-eaf0-44eb-8265-a87b213704e9"
+        }
+      ],
+      "frames": [
+        {
+          "id": "c1c987bf-c6a3-4b23-a7ca-723ee3a239c1",
+          "runID": "1559f608-666d-49a5-b3a9-7e4b7de6c2f5",
+          "number": 1
+        },
+        {
+          "id": "5e9e32a8-1c0e-462b-9856-4302fc0601b8",
+          "runID": "1559f608-666d-49a5-b3a9-7e4b7de6c2f5",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "38a1d1c2-5f12-4e47-8204-ad7da49f459d",
+          "action_id": "28e4b3c8-c7ac-4a37-9f87-579e3e6ebc5e",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "73951030-24c0-40e4-aa25-1107c636f3fc",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "f7e4ae52-b157-4b68-a086-484fc1204eed"
+        ]
+      },
+      "startedAt": "2026-11-05T05:38:07.649Z",
+      "endedAt": "2026-11-05T05:38:11.385Z"
+    },
+    {
+      "name": "S1-before-accept",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S1-before-accept",
+      "requestKey": "t22-S1-before-accept",
+      "processes": [
+        {
+          "pid": 49688,
+          "role": "provider"
+        },
+        {
+          "pid": 53320,
+          "role": "coordinator"
+        },
+        {
+          "pid": 48736,
+          "role": "node"
+        },
+        {
+          "pid": 55788,
+          "role": "coordinator"
+        },
+        {
+          "pid": 54424,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 53320,
+          "reason": "reached committed/precommit barrier",
+          "command": "process.kill(53320, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 48736,
+          "reason": "cleanup",
+          "command": "process.kill(48736, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 54424,
+          "reason": "cleanup",
+          "command": "process.kill(54424, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 55788,
+          "reason": "cleanup",
+          "command": "process.kill(55788, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 49688,
+          "reason": "cleanup",
+          "command": "process.kill(49688, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "1c729c36-cf6f-4077-8566-895e24162c56",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "29ad02b8-4fc9-4b8d-95a4-bb2a6911eaf2",
+          "runID": "1c729c36-cf6f-4077-8566-895e24162c56",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "ec6fdf71-ad2b-4e37-a67f-59b7c88e24d4"
+        }
+      ],
+      "frames": [
+        {
+          "id": "056f6dd3-63cf-4b6b-bbef-ef1be5ea48a7",
+          "runID": "1c729c36-cf6f-4077-8566-895e24162c56",
+          "number": 1
+        },
+        {
+          "id": "1cb8c274-e3f8-49f2-a9ca-de947d47afc1",
+          "runID": "1c729c36-cf6f-4077-8566-895e24162c56",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "f995c23c-8fcb-4cec-9cbf-9447c9c187cd",
+          "action_id": "29ad02b8-4fc9-4b8d-95a4-bb2a6911eaf2",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "c9bd922d-5bd9-4bd1-bf05-1d737c2721de",
+          "started_at": 1001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "f9af44d6-61af-4195-916c-fa7d29a4cd2a"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:01.018Z",
+      "endedAt": "2026-11-05T05:34:04.496Z"
+    },
+    {
+      "name": "S2-after-intent",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S2-after-intent",
+      "requestKey": "t22-S2-after-intent",
+      "processes": [
+        {
+          "pid": 56624,
+          "role": "provider"
+        },
+        {
+          "pid": 27152,
+          "role": "coordinator"
+        },
+        {
+          "pid": 43452,
+          "role": "node"
+        },
+        {
+          "pid": 48352,
+          "role": "coordinator"
+        },
+        {
+          "pid": 42972,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 27152,
+          "reason": "reached committed/precommit barrier",
+          "command": "process.kill(27152, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 43452,
+          "reason": "cleanup",
+          "command": "process.kill(43452, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 42972,
+          "reason": "cleanup",
+          "command": "process.kill(42972, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 48352,
+          "reason": "cleanup",
+          "command": "process.kill(48352, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 56624,
+          "reason": "cleanup",
+          "command": "process.kill(56624, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "2329a8c6-12ce-465f-8e94-03c1f0830596",
+          "outcome": null,
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "79e15363-94e2-40c3-b12a-608ea73acef3",
+          "runID": "2329a8c6-12ce-465f-8e94-03c1f0830596",
+          "outcome": null,
+          "blocked": {
+            "code": "NO_EXTERNAL_PROOF",
+            "details": null,
+            "message": "Absence is not safe retry evidence"
+          },
+          "executionCount": 1,
+          "outcomeObservationID": null
+        }
+      ],
+      "frames": [
+        {
+          "id": "dd1fe1b6-dc40-4413-85c5-def75d756993",
+          "runID": "2329a8c6-12ce-465f-8e94-03c1f0830596",
+          "number": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "f976beeb-7f9d-4fbe-8596-e73cead8eb3c",
+          "action_id": "79e15363-94e2-40c3-b12a-608ea73acef3",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "c3645e72-4371-4420-8008-00991874b236",
+          "started_at": 1000
+        },
+        {
+          "id": "96b4b95a-516b-4bcc-b4f5-1db61fb8bbc8",
+          "action_id": "79e15363-94e2-40c3-b12a-608ea73acef3",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "226cc6da-186a-4be5-bf2d-11a7b9731304",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 0,
+        "effects": 0,
+        "receiptIDs": []
+      },
+      "startedAt": "2026-11-05T05:34:11.772Z",
+      "endedAt": "2026-11-05T05:34:15.057Z"
+    },
+    {
+      "name": "S2-before-intent",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S2-before-intent",
+      "requestKey": "t22-S2-before-intent",
+      "processes": [
+        {
+          "pid": 55052,
+          "role": "provider"
+        },
+        {
+          "pid": 56532,
+          "role": "coordinator"
+        },
+        {
+          "pid": 10912,
+          "role": "node"
+        },
+        {
+          "pid": 47416,
+          "role": "coordinator"
+        },
+        {
+          "pid": 52540,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 56532,
+          "reason": "reached committed/precommit barrier",
+          "command": "process.kill(56532, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 10912,
+          "reason": "cleanup",
+          "command": "process.kill(10912, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 52540,
+          "reason": "cleanup",
+          "command": "process.kill(52540, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 47416,
+          "reason": "cleanup",
+          "command": "process.kill(47416, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 55052,
+          "reason": "cleanup",
+          "command": "process.kill(55052, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "0e7e6473-fa1d-48ed-8da2-9ef30a7d34a5",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "fd847bd7-4f80-4c01-8e9c-0200039c778a",
+          "runID": "0e7e6473-fa1d-48ed-8da2-9ef30a7d34a5",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "895f1ba9-09f6-43db-9732-dad3900346f1"
+        }
+      ],
+      "frames": [
+        {
+          "id": "d04ca4f9-6c00-422c-bc49-bffad17666d3",
+          "runID": "0e7e6473-fa1d-48ed-8da2-9ef30a7d34a5",
+          "number": 1
+        },
+        {
+          "id": "8d804ea9-f4a1-43aa-9ebd-3e4502ca2bcf",
+          "runID": "0e7e6473-fa1d-48ed-8da2-9ef30a7d34a5",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "1ac683b7-7e3c-4822-aa10-ee5fea02dadf",
+          "action_id": "fd847bd7-4f80-4c01-8e9c-0200039c778a",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "bf1a933a-f529-4c74-9594-ab018b97569f",
+          "started_at": 1000
+        },
+        {
+          "id": "89877010-ecce-4451-b45d-15f9c2d68e00",
+          "action_id": "fd847bd7-4f80-4c01-8e9c-0200039c778a",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "33378776-f63a-4732-8323-f36e937a4ad7",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "af7a2db0-5465-4c63-ae97-b3d429bccf41"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:08.071Z",
+      "endedAt": "2026-11-05T05:34:11.752Z"
+    },
+    {
+      "name": "S3-effect-idempotent",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-targeted-2026-11-05-g\\S3-effect-idempotent",
+      "requestKey": "t22-S3-effect-idempotent",
+      "processes": [
+        {
+          "pid": 50976,
+          "role": "provider"
+        },
+        {
+          "pid": 38144,
+          "role": "coordinator"
+        },
+        {
+          "pid": 55744,
+          "role": "node"
+        },
+        {
+          "pid": 42600,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 55744,
+          "reason": "provider effect confirmed; report not delivered",
+          "command": "process.kill(55744, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 42600,
+          "reason": "cleanup",
+          "command": "process.kill(42600, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 38144,
+          "reason": "cleanup",
+          "command": "process.kill(38144, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 50976,
+          "reason": "cleanup",
+          "command": "process.kill(50976, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "17d71db6-911c-4e89-96a8-596af63efe83",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "ed57adbe-fa51-4ca4-954a-9d6e2d858a88",
+          "runID": "17d71db6-911c-4e89-96a8-596af63efe83",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 2,
+          "outcomeObservationID": "603ca93d-591d-496c-a979-1f0bec9991c1"
+        }
+      ],
+      "frames": [
+        {
+          "id": "4be910ed-22a4-47c0-a18f-75d532ac4c9f",
+          "runID": "17d71db6-911c-4e89-96a8-596af63efe83",
+          "number": 1
+        },
+        {
+          "id": "d1271c02-711d-4f3f-8e8e-f01ab8497687",
+          "runID": "17d71db6-911c-4e89-96a8-596af63efe83",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "43b528cb-4716-4104-9ce0-2021f9ebdd63",
+          "action_id": "ed57adbe-fa51-4ca4-954a-9d6e2d858a88",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "0c70bc29-a3b1-4232-80fe-35aa1611d5b3",
+          "started_at": 1000
+        },
+        {
+          "id": "d6a3c071-00a0-4473-9913-818dff29e38f",
+          "action_id": "ed57adbe-fa51-4ca4-954a-9d6e2d858a88",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "6c1bfee0-6bdb-48b5-ae86-b2e541323368",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 2,
+        "effects": 1,
+        "receiptIDs": [
+          "167770cf-9cdf-4556-9261-6644305b464d"
+        ]
+      },
+      "startedAt": "2026-11-05T05:36:17.803Z",
+      "endedAt": "2026-11-05T05:36:20.921Z"
+    },
+    {
+      "name": "S3-effect-opaque",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-recheck-2026-11-05\\S3-effect-opaque",
+      "requestKey": "t22-S3-effect-opaque",
+      "processes": [
+        {
+          "pid": 43484,
+          "role": "provider"
+        },
+        {
+          "pid": 21764,
+          "role": "coordinator"
+        },
+        {
+          "pid": 52852,
+          "role": "node"
+        },
+        {
+          "pid": 45784,
+          "role": "node"
+        },
+        {
+          "pid": 11536,
+          "role": "coordinator"
+        },
+        {
+          "pid": 57244,
+          "role": "node"
+        },
+        {
+          "pid": 59280,
+          "role": "coordinator"
+        },
+        {
+          "pid": 39188,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 52852,
+          "reason": "provider effect confirmed; report not delivered",
+          "command": "process.kill(52852, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 21764,
+          "reason": "cancelled unknown effect restart",
+          "command": "process.kill(21764, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 45784,
+          "reason": "cleanup",
+          "command": "process.kill(45784, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 57244,
+          "reason": "recheck-only active",
+          "command": "process.kill(57244, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 11536,
+          "reason": "recheck-only coordinator restart",
+          "command": "process.kill(11536, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 39188,
+          "reason": "cleanup",
+          "command": "process.kill(39188, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 59280,
+          "reason": "cleanup",
+          "command": "process.kill(59280, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 43484,
+          "reason": "cleanup",
+          "command": "process.kill(43484, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "4f76fd4b-b230-40b3-bd3f-a07ea99597c0",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": "stop"
+          },
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "d01abad1-d01f-4c6b-8f12-7a75a69ccd07",
+          "runID": "4f76fd4b-b230-40b3-bd3f-a07ea99597c0",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": "stop"
+          },
+          "blocked": {
+            "code": "OPAQUE_EFFECT",
+            "details": null,
+            "message": "External effect cannot be established by this capability"
+          },
+          "executionCount": 1,
+          "outcomeObservationID": null
+        }
+      ],
+      "frames": [
+        {
+          "id": "841eb0ae-3e88-4e75-a5fa-b038431c5567",
+          "runID": "4f76fd4b-b230-40b3-bd3f-a07ea99597c0",
+          "number": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "a2c2821e-6b6d-4960-8761-ab715a1feb14",
+          "action_id": "d01abad1-d01f-4c6b-8f12-7a75a69ccd07",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "6edf51f4-90b1-4950-8091-517202047b69",
+          "started_at": 1000
+        },
+        {
+          "id": "8718714b-0587-4b02-bbd4-6d73f807cc86",
+          "action_id": "d01abad1-d01f-4c6b-8f12-7a75a69ccd07",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "c8fc0024-2ba8-4245-a585-8425ff2a3637",
+          "started_at": 22001
+        },
+        {
+          "id": "0acae2da-8bfe-4f08-8ed7-ee7d03a9b72c",
+          "action_id": "d01abad1-d01f-4c6b-8f12-7a75a69ccd07",
+          "number": 3,
+          "epoch": 3,
+          "node_id": "node-c",
+          "worker_principal_id": "worker",
+          "incarnation": "5bd8fb0a-7151-4e24-8f32-7dcc0f9a66a7",
+          "started_at": 22002
+        },
+        {
+          "id": "23cdca3f-21fa-4851-a842-6b14b25390ed",
+          "action_id": "d01abad1-d01f-4c6b-8f12-7a75a69ccd07",
+          "number": 4,
+          "epoch": 4,
+          "node_id": "node-d",
+          "worker_principal_id": "worker",
+          "incarnation": "04930cd9-dfb7-4268-9446-4fafb859771c",
+          "started_at": 45000
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "53ca72dc-92dd-4e46-847c-c2008869a8cf"
+        ]
+      },
+      "startedAt": "2026-11-05T05:41:13.653Z",
+      "endedAt": "2026-11-05T05:41:19.736Z"
+    },
+    {
+      "name": "S3-effect-spooled",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-targeted-2026-11-05-g\\S3-effect-spooled",
+      "requestKey": "t22-S3-effect-spooled",
+      "processes": [
+        {
+          "pid": 13980,
+          "role": "provider"
+        },
+        {
+          "pid": 51888,
+          "role": "coordinator"
+        },
+        {
+          "pid": 11660,
+          "role": "node"
+        },
+        {
+          "pid": 51612,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 11660,
+          "reason": "provider effect confirmed; report not delivered",
+          "command": "process.kill(11660, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 51612,
+          "reason": "cleanup",
+          "command": "process.kill(51612, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 51888,
+          "reason": "cleanup",
+          "command": "process.kill(51888, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 13980,
+          "reason": "cleanup",
+          "command": "process.kill(13980, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "c5835211-e0d9-484e-a2d9-a0ea2ad32e24",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "2cab541a-bbff-4dea-b71a-6bd0d585f905",
+          "runID": "c5835211-e0d9-484e-a2d9-a0ea2ad32e24",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "0b199b77-1da2-48a2-947c-75a1cb8c7f11"
+        }
+      ],
+      "frames": [
+        {
+          "id": "82f9b8b5-d1df-4126-826e-8e0f1c99ed86",
+          "runID": "c5835211-e0d9-484e-a2d9-a0ea2ad32e24",
+          "number": 1
+        },
+        {
+          "id": "645453cd-dca5-4556-b61c-1721fa338a78",
+          "runID": "c5835211-e0d9-484e-a2d9-a0ea2ad32e24",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "df40fbf5-e12e-4c36-8b17-c220a1ae80f9",
+          "action_id": "2cab541a-bbff-4dea-b71a-6bd0d585f905",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "3b415d13-5ada-4e0c-9d26-52284ef2f6db",
+          "started_at": 1000
+        },
+        {
+          "id": "f53378dd-6475-48c8-8122-482feda87d3a",
+          "action_id": "2cab541a-bbff-4dea-b71a-6bd0d585f905",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "4c92e0bd-59d4-4926-b644-12c27f41444a",
+          "started_at": 121001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "791c2db9-991e-46c2-9bbb-881eae7fe1bf"
+        ]
+      },
+      "startedAt": "2026-11-05T05:36:26.947Z",
+      "endedAt": "2026-11-05T05:36:30.290Z"
+    },
+    {
+      "name": "S4-long-wait-timeout",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S4-long-wait-timeout",
+      "requestKey": "t22-S4-long-wait-timeout",
+      "processes": [
+        {
+          "pid": 41124,
+          "role": "provider"
+        },
+        {
+          "pid": 57008,
+          "role": "coordinator"
+        },
+        {
+          "pid": 37360,
+          "role": "node"
+        },
+        {
+          "pid": 47812,
+          "role": "coordinator"
+        },
+        {
+          "pid": 49432,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 57008,
+          "reason": "long wait committed",
+          "command": "process.kill(57008, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 37360,
+          "reason": "cleanup",
+          "command": "process.kill(37360, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 49432,
+          "reason": "cleanup",
+          "command": "process.kill(49432, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 47812,
+          "reason": "cleanup",
+          "command": "process.kill(47812, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 41124,
+          "reason": "cleanup",
+          "command": "process.kill(41124, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "9c44331a-9f07-4690-bc78-ba402c15cb5d",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "323bf8fe-0b62-4e9e-8f72-ce60cfc153c6",
+          "runID": "9c44331a-9f07-4690-bc78-ba402c15cb5d",
+          "outcome": null,
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": null
+        }
+      ],
+      "frames": [
+        {
+          "id": "78142023-6431-4719-915f-7dde3d2c3f09",
+          "runID": "9c44331a-9f07-4690-bc78-ba402c15cb5d",
+          "number": 1
+        },
+        {
+          "id": "3650c561-ff24-493a-9231-81740cac8097",
+          "runID": "9c44331a-9f07-4690-bc78-ba402c15cb5d",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "e8e40cea-17e1-4a2e-8bee-22fd296939d6",
+          "action_id": "323bf8fe-0b62-4e9e-8f72-ce60cfc153c6",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "bc0a8446-6863-42ec-974a-be88a37cc71c",
+          "started_at": 3601001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "0a17cbd6-8a15-43ab-b022-bc6fc5657948"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:24.360Z",
+      "endedAt": "2026-11-05T05:34:27.585Z"
+    },
+    {
+      "name": "S4-result-before-followup",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S4-result-before-followup",
+      "requestKey": "t22-S4-result-before-followup",
+      "processes": [
+        {
+          "pid": 23920,
+          "role": "provider"
+        },
+        {
+          "pid": 54756,
+          "role": "coordinator"
+        },
+        {
+          "pid": 47788,
+          "role": "node"
+        },
+        {
+          "pid": 11496,
+          "role": "coordinator"
+        },
+        {
+          "pid": 38560,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 54756,
+          "reason": "result committed, driver not consumed",
+          "command": "process.kill(54756, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 47788,
+          "reason": "cleanup",
+          "command": "process.kill(47788, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 38560,
+          "reason": "cleanup",
+          "command": "process.kill(38560, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 11496,
+          "reason": "cleanup",
+          "command": "process.kill(11496, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 23920,
+          "reason": "cleanup",
+          "command": "process.kill(23920, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "75caf2ba-3f97-4073-9fb1-a5005f2a54ae",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "d76b430c-58b7-46ba-b432-87c2c0b1f1e5",
+          "runID": "75caf2ba-3f97-4073-9fb1-a5005f2a54ae",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "53814ab4-fc71-4c56-891a-438f9cfbe4f3"
+        }
+      ],
+      "frames": [
+        {
+          "id": "8c22a4d4-70e5-4b23-b041-61b5d9161148",
+          "runID": "75caf2ba-3f97-4073-9fb1-a5005f2a54ae",
+          "number": 1
+        },
+        {
+          "id": "a386b90b-f8bb-44a2-ad9b-c7bb07e1ccde",
+          "runID": "75caf2ba-3f97-4073-9fb1-a5005f2a54ae",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "dda90a23-5c95-4817-80a7-ae71fd33bfc3",
+          "action_id": "d76b430c-58b7-46ba-b432-87c2c0b1f1e5",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "2a62885a-e1a1-47fc-b867-ce30ee13ce65",
+          "started_at": 1000
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "82abc5dd-771a-446c-8021-9349ca637fb3"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:21.173Z",
+      "endedAt": "2026-11-05T05:34:24.332Z"
+    },
+    {
+      "name": "S5-cancel-first-late-success",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-targeted-2026-11-05-g\\S5-cancel-first-late-success",
+      "requestKey": "t22-S5-cancel-first-late-success",
+      "processes": [
+        {
+          "pid": 53288,
+          "role": "provider"
+        },
+        {
+          "pid": 49644,
+          "role": "coordinator"
+        },
+        {
+          "pid": 13844,
+          "role": "node"
+        },
+        {
+          "pid": 45020,
+          "role": "coordinator"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 49644,
+          "reason": "cancel barrier committed, cleanup not completed",
+          "command": "process.kill(49644, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 45020,
+          "reason": "cleanup",
+          "command": "process.kill(45020, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 13844,
+          "reason": "cleanup",
+          "command": "process.kill(13844, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 53288,
+          "reason": "cleanup",
+          "command": "process.kill(53288, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "066485bf-26cd-4792-9c82-9c8feaafc759",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": "first cause"
+          },
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "a4935322-6986-4dea-a40a-072cf964cc10",
+          "runID": "066485bf-26cd-4792-9c82-9c8feaafc759",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": "first cause"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": null
+        }
+      ],
+      "frames": [
+        {
+          "id": "14f25922-5c26-4630-84ce-91e9f41d93d1",
+          "runID": "066485bf-26cd-4792-9c82-9c8feaafc759",
+          "number": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "4962ef9b-4bdb-4233-bae2-be9f25a58c24",
+          "action_id": "a4935322-6986-4dea-a40a-072cf964cc10",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "e486a513-9caf-43ff-a44e-5d97aa54da9f",
+          "started_at": 1000
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "736e23d0-da81-49ff-856d-dadbdb2e1882"
+        ]
+      },
+      "startedAt": "2026-11-05T05:36:30.311Z",
+      "endedAt": "2026-11-05T05:36:33.530Z"
+    },
+    {
+      "name": "S5-deep-cleanup-restart",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S5-deep-cleanup-restart",
+      "requestKey": "t14-process-tree",
+      "processes": [
+        {
+          "pid": 44288,
+          "role": "provider"
+        },
+        {
+          "pid": 57176,
+          "role": "t14-cleanup-coordinator.ts"
+        },
+        {
+          "pid": 23736,
+          "role": "t14-cleanup-coordinator.ts"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 57176,
+          "reason": "one descendant cleanup committed, next held",
+          "command": "process.kill(57176, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 23736,
+          "reason": "cleanup",
+          "command": "process.kill(23736, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 44288,
+          "reason": "cleanup",
+          "command": "process.kill(44288, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "39ca4bdd-8e61-4308-a158-bf6a29c2e909",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": "later root cancellation"
+          },
+          "frameCount": 1
+        },
+        {
+          "id": "692ae24e-4796-4319-8e2f-83bfd684b061",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "middle-result"
+          },
+          "frameCount": 2
+        },
+        {
+          "id": "4f450efa-d8a2-4d12-b60b-8e3613844fd8",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": null
+          },
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "dd96b666-ea46-4e33-942b-737abfae6378",
+          "runID": "39ca4bdd-8e61-4308-a158-bf6a29c2e909",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "middle-result"
+          },
+          "blocked": null,
+          "executionCount": 0,
+          "outcomeObservationID": "trusted:850f248fcc4a41943ed01690716bb49775876a8450e109460f6d0984398acdbb"
+        },
+        {
+          "id": "d1a910a1-a37b-41fd-8fa6-af8ba0c13677",
+          "runID": "692ae24e-4796-4319-8e2f-83bfd684b061",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": null
+          },
+          "blocked": null,
+          "executionCount": 0,
+          "outcomeObservationID": null
+        },
+        {
+          "id": "4704cfef-87b7-4c7d-844f-565230054811",
+          "runID": "4f450efa-d8a2-4d12-b60b-8e3613844fd8",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": null
+          },
+          "blocked": null,
+          "executionCount": 0,
+          "outcomeObservationID": null
+        },
+        {
+          "id": "2c392531-effb-41ad-851a-ae5b9cbc1539",
+          "runID": "4f450efa-d8a2-4d12-b60b-8e3613844fd8",
+          "outcome": {
+            "kind": "cancelled",
+            "reason": null
+          },
+          "blocked": {
+            "code": "RECONCILIATION_REQUIRED",
+            "details": {
+              "actionID": "2c392531-effb-41ad-851a-ae5b9cbc1539",
+              "attemptID": "8f5b86cc-b500-4e8e-a494-479ff233ecd0",
+              "source": "cancellation"
+            },
+            "message": "External effect remains unknown after cancellation"
+          },
+          "executionCount": 1,
+          "outcomeObservationID": null
+        }
+      ],
+      "frames": [
+        {
+          "id": "76f62562-c962-480c-b56d-d645d382770d",
+          "runID": "39ca4bdd-8e61-4308-a158-bf6a29c2e909",
+          "number": 1
+        },
+        {
+          "id": "fbd25192-51fc-4e94-b121-e494bc54cb1c",
+          "runID": "692ae24e-4796-4319-8e2f-83bfd684b061",
+          "number": 1
+        },
+        {
+          "id": "16267877-e8b1-4a66-b05b-5f2282eef6c3",
+          "runID": "4f450efa-d8a2-4d12-b60b-8e3613844fd8",
+          "number": 1
+        },
+        {
+          "id": "c1d78012-8ec8-4753-8835-90568ef9ed16",
+          "runID": "692ae24e-4796-4319-8e2f-83bfd684b061",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "8f5b86cc-b500-4e8e-a494-479ff233ecd0",
+          "action_id": "2c392531-effb-41ad-851a-ae5b9cbc1539",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "0966f467-fce8-496d-a891-864d6d27fec2",
+          "started_at": 1000
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "166f177e-e124-4dd1-aa9f-ef2e6f121298"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:57.459Z",
+      "endedAt": "2026-11-05T05:35:01.054Z"
+    },
+    {
+      "name": "S6-recheck-only-retryable-restart",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-recheck-2026-11-05\\S6-recheck-only-retryable-restart",
+      "requestKey": "t22-S6-recheck-only-retryable-restart",
+      "processes": [
+        {
+          "pid": 56480,
+          "role": "provider"
+        },
+        {
+          "pid": 16328,
+          "role": "coordinator"
+        },
+        {
+          "pid": 56832,
+          "role": "node"
+        },
+        {
+          "pid": 57808,
+          "role": "node"
+        },
+        {
+          "pid": 32700,
+          "role": "coordinator"
+        },
+        {
+          "pid": 38820,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 56832,
+          "reason": "original executor stopped after completion diagnostic",
+          "command": "process.kill(56832, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 57808,
+          "reason": "recheck-only processing active",
+          "command": "process.kill(57808, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 16328,
+          "reason": "persisted recheck-only attempt",
+          "command": "process.kill(16328, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 38820,
+          "reason": "cleanup",
+          "command": "process.kill(38820, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 32700,
+          "reason": "cleanup",
+          "command": "process.kill(32700, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 56480,
+          "reason": "cleanup",
+          "command": "process.kill(56480, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "0e1cf8fe-9a88-470e-b090-f83932b482d9",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "done"
+          },
+          "frameCount": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "7c83485e-ac87-4000-a1d7-1fc96fc5b233",
+          "runID": "0e1cf8fe-9a88-470e-b090-f83932b482d9",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "9d1ef9e7-104b-4181-9d15-7f4d39a73b79"
+        }
+      ],
+      "frames": [
+        {
+          "id": "ca588db2-8898-4155-86f0-22710f06b6ff",
+          "runID": "0e1cf8fe-9a88-470e-b090-f83932b482d9",
+          "number": 1
+        },
+        {
+          "id": "bad662e5-982f-466c-bd6a-9858ef3bcd60",
+          "runID": "0e1cf8fe-9a88-470e-b090-f83932b482d9",
+          "number": 2
+        }
+      ],
+      "attempts": [
+        {
+          "id": "c50e42e3-bb47-476d-ab9b-e6c0cac13e3b",
+          "action_id": "7c83485e-ac87-4000-a1d7-1fc96fc5b233",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "a4eb670d-4c0d-4229-b3db-3b3136bd8e02",
+          "started_at": 1000
+        },
+        {
+          "id": "b33b2469-a082-4ef2-8ac2-f78f98071576",
+          "action_id": "7c83485e-ac87-4000-a1d7-1fc96fc5b233",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "5b9fc4a5-cfc3-41c9-be93-8bd0b8f4957c",
+          "started_at": 1000
+        },
+        {
+          "id": "4dc21464-9656-4879-ba1b-77a2a70576ea",
+          "action_id": "7c83485e-ac87-4000-a1d7-1fc96fc5b233",
+          "number": 3,
+          "epoch": 3,
+          "node_id": "node-c",
+          "worker_principal_id": "worker",
+          "incarnation": "e93cc039-a375-4dc4-9a1a-2a22bea1f7fa",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "1a9ce94a-0feb-44ba-ac54-3439d84e48b2"
+        ]
+      },
+      "startedAt": "2026-11-05T05:41:19.751Z",
+      "endedAt": "2026-11-05T05:41:24.386Z"
+    },
+    {
+      "name": "S7-preparation-total-deadline",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S7-preparation-total-deadline",
+      "requestKey": "t22-S7-preparation-total-deadline",
+      "processes": [
+        {
+          "pid": 16184,
+          "role": "provider"
+        },
+        {
+          "pid": 46172,
+          "role": "coordinator"
+        },
+        {
+          "pid": 46988,
+          "role": "node"
+        },
+        {
+          "pid": 51280,
+          "role": "coordinator"
+        },
+        {
+          "pid": 37252,
+          "role": "node"
+        },
+        {
+          "pid": 50500,
+          "role": "coordinator"
+        },
+        {
+          "pid": 2864,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 46172,
+          "reason": "validation assignment committed, report not returned",
+          "command": "process.kill(46172, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 46988,
+          "reason": "cleanup",
+          "command": "process.kill(46988, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 51280,
+          "reason": "reassigned within original preparation round",
+          "command": "process.kill(51280, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 37252,
+          "reason": "cleanup",
+          "command": "process.kill(37252, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 2864,
+          "reason": "cleanup",
+          "command": "process.kill(2864, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 50500,
+          "reason": "cleanup",
+          "command": "process.kill(50500, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 16184,
+          "reason": "cleanup",
+          "command": "process.kill(16184, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [],
+      "actions": [],
+      "frames": [],
+      "attempts": [],
+      "provider": {
+        "requests": 0,
+        "effects": 0,
+        "receiptIDs": []
+      },
+      "startedAt": "2026-11-05T05:34:27.609Z",
+      "endedAt": "2026-11-05T05:34:31.972Z"
+    },
+    {
+      "name": "S8-restart-lease-expired",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-targeted-2026-11-05-g\\S8-restart-lease-expired",
+      "requestKey": "t22-S8-restart-lease-expired",
+      "processes": [
+        {
+          "pid": 26840,
+          "role": "provider"
+        },
+        {
+          "pid": 1736,
+          "role": "coordinator"
+        },
+        {
+          "pid": 56728,
+          "role": "node"
+        },
+        {
+          "pid": 25180,
+          "role": "coordinator"
+        },
+        {
+          "pid": 56564,
+          "role": "node"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 1736,
+          "reason": "inflight external effect, original node remains alive",
+          "command": "process.kill(1736, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 56564,
+          "reason": "cleanup",
+          "command": "process.kill(56564, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 25180,
+          "reason": "cleanup",
+          "command": "process.kill(25180, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 56728,
+          "reason": "cleanup",
+          "command": "process.kill(56728, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 26840,
+          "reason": "cleanup",
+          "command": "process.kill(26840, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "ac923c8e-e7a0-438b-85b8-9593675400ad",
+          "outcome": null,
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "3bbb667c-b205-4a70-945d-056d596f4d90",
+          "runID": "ac923c8e-e7a0-438b-85b8-9593675400ad",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "9347a748-937e-49c0-b226-679954076a01"
+        }
+      ],
+      "frames": [
+        {
+          "id": "f15d54fc-5dc7-4f82-afe3-459f7249222a",
+          "runID": "ac923c8e-e7a0-438b-85b8-9593675400ad",
+          "number": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "3b99178e-372e-4a9c-a3ee-e9a2b5e30405",
+          "action_id": "3bbb667c-b205-4a70-945d-056d596f4d90",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "288d2eff-24cd-4397-b855-e385a80167ca",
+          "started_at": 1000
+        },
+        {
+          "id": "0d336579-e253-4eb4-a894-fea3b88a9393",
+          "action_id": "3bbb667c-b205-4a70-945d-056d596f4d90",
+          "number": 2,
+          "epoch": 2,
+          "node_id": "node-b",
+          "worker_principal_id": "worker",
+          "incarnation": "8825182a-395a-4432-84c0-34a4d74a4958",
+          "started_at": 22001
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "914cc15f-60b1-4598-9acc-3c225e97838e"
+        ]
+      },
+      "startedAt": "2026-11-05T05:36:33.554Z",
+      "endedAt": "2026-11-05T05:36:37.764Z"
+    },
+    {
+      "name": "S8-restart-lease-valid",
+      "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-final-2026-11-05\\S8-restart-lease-valid",
+      "requestKey": "t22-S8-restart-lease-valid",
+      "processes": [
+        {
+          "pid": 52868,
+          "role": "provider"
+        },
+        {
+          "pid": 22600,
+          "role": "coordinator"
+        },
+        {
+          "pid": 45064,
+          "role": "node"
+        },
+        {
+          "pid": 56808,
+          "role": "coordinator"
+        }
+      ],
+      "kills": [
+        {
+          "pid": 22600,
+          "reason": "inflight external effect, original node remains alive",
+          "command": "process.kill(22600, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 56808,
+          "reason": "cleanup",
+          "command": "process.kill(56808, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 45064,
+          "reason": "cleanup",
+          "command": "process.kill(45064, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        },
+        {
+          "pid": 52868,
+          "reason": "cleanup",
+          "command": "process.kill(52868, 'SIGKILL')",
+          "exit": [
+            null,
+            "SIGKILL"
+          ]
+        }
+      ],
+      "runs": [
+        {
+          "id": "000ee982-b5a2-494e-8c38-711705ff3fb6",
+          "outcome": null,
+          "frameCount": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "272a9234-4c14-4c7b-82ef-c79709126dc7",
+          "runID": "000ee982-b5a2-494e-8c38-711705ff3fb6",
+          "outcome": {
+            "kind": "succeeded",
+            "value": "effect-result"
+          },
+          "blocked": null,
+          "executionCount": 1,
+          "outcomeObservationID": "4934cd66-ce6e-4413-b38e-c762f74e4502"
+        }
+      ],
+      "frames": [
+        {
+          "id": "21a4545f-5d19-4565-8d64-b14d66e94114",
+          "runID": "000ee982-b5a2-494e-8c38-711705ff3fb6",
+          "number": 1
+        }
+      ],
+      "attempts": [
+        {
+          "id": "3172e004-ed3a-4341-9222-eddad7f45d26",
+          "action_id": "272a9234-4c14-4c7b-82ef-c79709126dc7",
+          "number": 1,
+          "epoch": 1,
+          "node_id": "node-a",
+          "worker_principal_id": "worker",
+          "incarnation": "542f2e54-9b3f-48f0-8008-b4762c1c96db",
+          "started_at": 1000
+        }
+      ],
+      "provider": {
+        "requests": 1,
+        "effects": 1,
+        "receiptIDs": [
+          "4e4ad4dd-c24d-4e8a-bae9-aeaf8a45c3e4"
+        ]
+      },
+      "startedAt": "2026-11-05T05:34:44.848Z",
+      "endedAt": "2026-11-05T05:34:53.551Z"
+    }
+  ],
+  "finalSourceAuditAt": "2026-11-05T05:47:21.622Z",
+  "artifactContainmentSmoke": {
+    "source": "C:\\Dev\\dreamWeaver\\package\\.artifacts\\t22-contained-2026-11-05\\S1-after-accept-lost-response",
+    "distinctScenario": false,
+    "passed": true
+  }
+}

@@ -1,0 +1,25 @@
+✖ T17 version history checks each adopted Ref and rechecks permissions on later pages (138.133ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 684.6609
+
+✖ failing tests:
+
+test at harness\test\t17-version-history-auth.test.ts:1:589
+✖ T17 version history checks each adopted Ref and rechecks permissions on later pages (138.133ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (forbidden).
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t17-version-auth-mutation-483795b1-3eb7-423b-93e1-48035d016f52\mutant\harness\test\t17-version-history-auth.test.ts:31:3)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

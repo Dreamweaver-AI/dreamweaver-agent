@@ -1,0 +1,19 @@
+{
+  "identity": {
+    "endpoint": "http://127.0.0.1:63460",
+    "domainID": "7121a4b6-b984-49ab-bba9-b416f2287544",
+    "principalID": "t21-admin"
+  },
+  "request": {
+    "requestKey": "b065a02b-367a-46ed-ab96-d0eb1cf46fc5",
+    "kind": "capacity",
+    "ref": {
+      "id": "t21.process-text",
+      "version": "1"
+    },
+    "expectedRevision": 0,
+    "evidence": {
+      "reason": "Local baseline: reviewed ASCII uppercase contract, version 1; not a production evaluation"
+    }
+  }
+}

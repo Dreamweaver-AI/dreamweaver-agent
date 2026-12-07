@@ -1,0 +1,25 @@
+✔ T19 stop between registration response and start continuation cannot revive the node (2.3494ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1227.2258ms)
+ℹ {"requestKey":"t19-start-held","runID":"0b36c65c-7513-40e2-a93c-d67d7d022bf2","assignmentID":"15ef45c2-1f8d-4402-b0c6-23234422cf18","incarnation":"480866ce-b2f5-49bf-ac1c-24b398d48851","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (87.5714ms)
+ℹ {"roundID":"751e9c91-ac0f-4e68-be82-689ab3ceae78","jobID":"1d5a34c0-6ba0-4e3a-af7b-8a1b6ff7bd8a","assignmentID":"88e17d66-2ddc-4c7f-9ddb-c23fd39a82d9","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (314.4875ms)
+ℹ {"runID":"8690f58a-5852-4128-8cac-9ee266c5aa66","actionID":"5536df3c-d703-4f02-b30b-8b9cb2f4888c","attemptID":"694959ea-de6f-405b-a86f-ede415a0bda7","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (1.7787ms)
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (453.4947ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"221be025-3751-48a1-bb9e-c1c666221745","actionID":"0d2e7c7d-8be1-4b05-b2df-3671e9851e57","attemptID":"7237d52a-b3f2-49e5-b426-bbcbb4220eb7","reportID":"1a2c4620-b1f8-4595-90f2-ac16e0e99eba","oldV":5000,"newV":128,"oldB":8000,"newB":10964,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["100ea62c-de8f-4474-8b74-4a6b4e19762a"]}
+✔ T20 retained report survives drain and a lost acknowledgement (3390.1114ms)
+ℹ {"mode":"drain","runID":"d4c0aca9-feef-4ae3-a9fa-dd18689167c7","actionID":"b6d31b8b-1be2-473a-8011-328714578166","attemptID":"acda8f02-5c3f-47b5-bd22-81ef1bd31a37","calls":1,"reports":4}
+✔ T20 retained report survives interrupt and a lost acknowledgement (3285.431ms)
+ℹ {"mode":"interrupt","runID":"9924deba-d74f-4fd8-abd0-3a7c8880e4ae","actionID":"223fb365-5fb0-4513-b993-669e91f77bdb","attemptID":"3feca04c-6d28-416a-a63d-c43cc7965f2b","calls":1,"reports":4}
+✔ T20 retained report survives close and a lost acknowledgement (2806.6312ms)
+✔ T20 retained report survives cancel and a lost acknowledgement (3267.7197ms)
+ℹ {"mode":"cancel","runID":"f6633a97-0ebd-40c8-9474-dc8b34a25818","actionID":"1d6df7f6-c6d5-4e1f-bbbc-5d05015c3069","attemptID":"74fb2b84-e763-41e9-b5d9-19bd82dd1989","calls":1,"reports":4}
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13247.6531

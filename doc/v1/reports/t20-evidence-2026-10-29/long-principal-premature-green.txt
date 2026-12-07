@@ -1,0 +1,37 @@
+✔ reused options changed to another signal: success removes the original abort listener (36.3973ms)
+✔ reused options changed to another signal: rejected removes the original abort listener (6.6294ms)
+✔ reused options changed to another signal: disconnect removes the original abort listener (5.0697ms)
+✔ reused options changed to another signal: close removes the original abort listener (4.1057ms)
+✔ credential provider pending with another signal: original abort stays pre-send and cleans up (4.0281ms)
+✔ credential provider pending with another signal: close stays pre-send and cleans up (3.6ms)
+✔ reused options changed to undefined: success removes the original abort listener (4.7133ms)
+✔ reused options changed to undefined: rejected removes the original abort listener (4.9986ms)
+✔ reused options changed to undefined: disconnect removes the original abort listener (4.696ms)
+✔ reused options changed to undefined: close removes the original abort listener (6.1153ms)
+✔ credential provider pending with undefined: original abort stays pre-send and cleans up (3.1893ms)
+✔ credential provider pending with undefined: close stays pre-send and cleans up (3.3952ms)
+✔ pre-aborted signal and zero timeout retain rejected pre-send classification (3.1631ms)
+✔ signal and timeout are read once before credential and network work (3.5387ms)
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (151.0336ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (926.9403ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (85.0705ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (131.3992ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (75.7843ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (89.9186ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (65.8274ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (72.0113ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (75.806ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (179.1679ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (77.4664ms)
+✔ T20 SDK handshake accepts a legal principal within the published response limit (110.6884ms)
+ℹ {"requestBytes":115,"principalBytes":650000,"responseBytes":1300542,"publishedMaxResponseBytes":4194304,"sdkInitialLimit":4194304,"sdkFailure":null}
+✔ T20 custom handshake above the bounded bootstrap budget remains uncertain (105.983ms)
+ℹ {"responseBytes":4400542,"publishedMaxResponseBytes":8388608,"sdkInitialLimit":4194304,"remaining":"custom upper limit unknown before handshake"}
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2372.6076

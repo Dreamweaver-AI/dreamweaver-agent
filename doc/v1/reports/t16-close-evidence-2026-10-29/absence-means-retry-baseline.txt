@@ -1,0 +1,10 @@
+✔ T16 real coordinator process termination with independent absent-query evidence (1265.3022ms)
+ℹ {"mode":"absent-query","oldPID":70768,"recoveryPID":71556,"runID":"4e317f91-d8f2-45c4-a444-d8804ccbc4a4","actionID":"acad6e9d-1feb-4de4-97c7-32b459389509","oldAttemptID":"f99efa28-a2fe-4db8-9b2b-ed7e413f8f49","recoveryCalls":[{"phase":"reconcile","attemptID":"1b24513e-e954-47ee-b27c-de8e091f09e6","actionID":"acad6e9d-1feb-4de4-97c7-32b459389509"}],"oldWriterStopped":true,"initialFrame":{"id":"39feb1d6-15af-42dd-9afe-95d2aa597c88","number":1,"input_json":"{\"continuation\":{\"entry\":\"start\",\"state\":null},\"frameID\":\"39feb1d6-15af-42dd-9afe-95d2aa597c88\",\"run\":{\"agent\":{\"id\":\"test.agent\",\"version\":\"1\"},\"config\":null,\"id\":\"4e317f91-d8f2-45c4-a444-d8804ccbc4a4\",\"input\":null,\"limits\":{\"defaultWaitTimeoutMs\":null,\"maxActions\":1000,\"maxDepth\":16,\"maxExecutionsPerAction\":3,\"maxFrames\":1000},\"parentActionID\":null,\"rootID\":\"4e317f91-d8f2-45c4-a444-d8804ccbc4a4\"},\"wake\":{\"kind\":\"start\"}}"},"outcome":null,"blocked":{"code":"PROVIDER_NOT_FOUND","details":null,"message":"lookup absence cannot prove no effect"},"evidenceDirectory":null,"provider":{"requests":[{"sequence":1,"key":"acad6e9d-1feb-4de4-97c7-32b459389509","value":"once","writerPID":71556,"reportedWriter":null,"observedProviderPID":71556}],"effects":[{"id":"1ed29106-3f10-45ac-96bf-26254ea5e470","key":"acad6e9d-1feb-4de4-97c7-32b459389509","value":"once","createdAt":1793252648651,"reportedWriter":null,"observedProviderPID":71556}]}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1701.2488

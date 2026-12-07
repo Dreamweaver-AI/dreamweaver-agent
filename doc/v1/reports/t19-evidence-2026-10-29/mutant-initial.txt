@@ -1,0 +1,29 @@
+✖ T19 a delayed claim arriving after quiesce cannot assign more work (5412.3893ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6018.2923
+
+✖ failing tests:
+
+test at harness\test\t19-lifecycle.test.ts:1:11234
+✖ T19 a delayed claim arriving after quiesce cannot assign more work (5412.3893ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t19-gate-mutation-5804b190-262b-4ca3-960d-e9c28562804d\mutant\harness\test\t19-lifecycle.test.ts:193:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,39 @@
+✔ T15 conflicting fixed Capacity capability registrations compete under the write lock (49.0431ms)
+✔ T15 upgrade backfills known support and keeps older declarations unknown (40.5429ms)
+✔ T15 recheck admission and current authority: settle (469.83ms)
+✔ T15 recheck admission and current authority: revoke (391.8344ms)
+✔ T15 recheck admission and current authority: unsupported (299.7428ms)
+✔ T15 recheck admission and current authority: business-revoke (365.9175ms)
+✔ T15 recheck admission and current authority: diagnostic (408.3395ms)
+✔ T15 authorized recheck after cancellation observes provider success without replacing terminal outcome (555.8471ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: succeeded (458.0364ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: invalid (359.4439ms)
+✔ T15 operator settlement via HTTP uses fixed output validation: failed (347.5834ms)
+✔ T15 allow_retry uses a prior authorized recheck with idempotent provider evidence (458.511ms)
+✔ T15 operator validation report is fenced when management scope is revoked (434.5866ms)
+✔ operator report remains pending then atomically accepts valid output (65.8345ms)
+✔ operator report remains pending then atomically accepts invalid output (65.7544ms)
+✔ operator timeout is a durable rejection and a late validator cannot apply the command (49.6142ms)
+✔ operator command loses revision race to cancellation without adding an observation (59.5627ms)
+✔ operator loses authority while pending: caller receives uncertain and no output is accepted (62.1601ms)
+✔ cancelled operator settlement preserves the prior unknown reason and terminal time (61.6776ms)
+✔ pending operator work times out even after manager authority is revoked (45.0406ms)
+✔ operator admission rereads a lease that changes at the commit boundary: release (63.7293ms)
+✔ operator admission rereads a lease that changes at the commit boundary: expire (51.2532ms)
+✔ recheck admission rereads a lease changed at the commit boundary: release (44.4953ms)
+✔ recheck admission rereads a lease changed at the commit boundary: expire (42.553ms)
+✔ T15 resume reuses expired dispatch candidate and frame with durable receipt (508.7248ms)
+✔ T15 output preparation resumes original frame and fences late validation (300.4486ms)
+✔ T15 cancellation wins against resume and the terminal rejection is replayed (193.6114ms)
+✔ T15 v17 upgrade preserves candidate and only advances its expired preparation (61.9944ms)
+✔ T15 resumes original dispatch candidate after business authorization is restored (273.7957ms)
+✔ T15 child resume receipt projects the root budget and retries a concurrent root update (47.5364ms)
+✔ T15 resumes the original child frame after its fixed execution policy allows it (388.7277ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5130.1434

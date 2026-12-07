@@ -1,0 +1,12 @@
+✔ Run result succeeded reads only after authorization and rechecks after yielding (618.1423ms)
+✔ Run result failed reads only after authorization and rechecks after yielding (390.5972ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (440.695ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (205.8285ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3238.6308

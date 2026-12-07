@@ -1,0 +1,20 @@
+✔ T20 an in-flight legal report and original cancellation remain queryable after lowering limits (368.3046ms)
+ℹ {"requestKey":"inflight-capacity-run","runID":"732bed9c-5f8b-4cc9-8592-4f951e2c2d58","actionID":"99a486dc-6f2b-4add-819f-3205414f0dff","attemptID":"7b998158-5e9a-44ae-b882-581e786d9a25","reportID":"85fde8a2-8f53-4fd9-b294-ca2cfa3da5eb","oldV":5000,"newV":128,"oldB":8000,"newB":10964,"reportBytes":3610,"viewBytes":14393,"executeCalls":1,"effects":["3262f207-7d06-476e-a3bc-92d47422c297"]}
+✔ T20 a legal report larger than public P survives node transport with its original identity (356.5081ms)
+ℹ {"requestKey":"legal-report-over-p","runID":"180716b6-0712-4044-a3f0-3411e6d74762","actionID":"c4b4eb39-54e8-48cc-aeb3-08307388fa90","attemptID":"c149ccd4-4e70-4802-9f8d-388176bb51e4","reportBytes":4490,"maxPayloadBytes":4096,"maxValueBytes":5000,"calls":1,"publicOversize":413,"nodeRegistrationOversize":413,"provider":"c4b4eb39-54e8-48cc-aeb3-08307388fa90 c149ccd4-4e70-4802-9f8d-388176bb51e4"}
+ℹ node error: REVISION_CONFLICT: Atomic write condition failed
+✔ T20 private node transport enforces its exact finite byte boundary (9.0773ms)
+ℹ {"privateLimitBytes":13312,"exactBytes":13312,"rejectedBytes":13313,"dispatched":1}
+✔ T20 response projection does not reject a small in-flight record on lower-limit restart (700.4704ms)
+ℹ {"scenario":"response projection","runID":"61632234-26bf-4440-92f7-a8fa0f64451e","actionID":"3614ad05-a9ad-4b16-8624-0456839b0aaf","attemptID":"d44deb4c-2c03-4eba-b8e1-2439e8deff4d","reportID":"93fed477-7481-4fb1-85a4-72e4b9a15c75","oldValue":200000000,"oldResponse":8000,"publishedResponse":9231,"actualActionBytes":868,"effects":["bfdd8c09-0da0-4da5-9417-d49a3ec017c0"]}
+✔ T20 node transport projection does not reject a small in-flight record on lower-limit restart (550.8456ms)
+ℹ {"scenario":"node transport projection","runID":"69ccaa99-4c00-4654-813c-36a96c107169","actionID":"58595296-ed51-4cb7-b10f-69bd3d4dbc16","attemptID":"72711630-c3fe-4ca0-878c-390790c24ebe","reportID":"50a9b22e-23b9-47d5-8e45-097038e1783f","oldValue":80000000,"oldResponse":20000000,"publishedResponse":20000000,"actualActionBytes":868,"effects":["b3166a12-729f-424a-8f4d-c568dd0ac3a2"]}
+✔ T20 a representable response budget does not fail startup on a larger node transport estimate (36.7058ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2962.5505

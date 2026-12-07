@@ -1,0 +1,67 @@
+✖ T13 normal child admission history shares the unique dispatch transaction (520.2712ms)
+✖ T13 rollback child admission history shares the unique dispatch transaction (441.4257ms)
+✖ T13 unknown-after child admission history shares the unique dispatch transaction (439.3393ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1817.1437
+
+✖ failing tests:
+
+test at harness\test\t13-child-history.test.ts:1:496
+✖ T13 normal child admission history shares the unique dispatch transaction (520.2712ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-child-history.test.ts:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-child-history.test.ts:1:496
+✖ T13 rollback child admission history shares the unique dispatch transaction (441.4257ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-child-history.test.ts:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at harness\test\t13-child-history.test.ts:1:496
+✖ T13 unknown-after child admission history shares the unique dispatch transaction (439.3393ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t13-child-history.test.ts:59:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

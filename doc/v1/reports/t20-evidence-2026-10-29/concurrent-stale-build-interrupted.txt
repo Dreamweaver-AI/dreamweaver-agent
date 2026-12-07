@@ -1,0 +1,2 @@
+✖ T08 continuation state exact enforces canonical JSON byte limit before dispatch (15030.175ms)
+✖ T08 continuation state ascii-over enforces canonical JSON byte limit before dispatch (15034.3698ms)

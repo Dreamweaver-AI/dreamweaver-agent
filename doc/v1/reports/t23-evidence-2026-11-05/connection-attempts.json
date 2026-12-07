@@ -1,0 +1,90 @@
+[
+  {
+    "source": ".artifacts/t23-dual-2026-11-05-50041",
+    "summary": {
+      "passed": false,
+      "fullT23Acceptance": false,
+      "group": "dual",
+      "errorType": "SSHException",
+      "error": "Error reading SSH protocol banner"
+    },
+    "ssh": {
+      "host": "sz-s.suanjiayun.com",
+      "port": 50041,
+      "authenticated": false,
+      "errorType": "SSHException",
+      "error": "Error reading SSH protocol banner",
+      "elapsed": 5.033074378967285
+    }
+  },
+  {
+    "source": ".artifacts/t23-dual-2026-11-05-xna",
+    "summary": {
+      "passed": false,
+      "fullT23Acceptance": false,
+      "group": "dual",
+      "errorType": "SSHException",
+      "error": "Error reading SSH protocol banner"
+    },
+    "ssh": {
+      "host": "xn-a.suanjiayun.com",
+      "port": 60486,
+      "authenticated": false,
+      "errorType": "SSHException",
+      "error": "Error reading SSH protocol banner",
+      "elapsed": 5.01844048500061
+    }
+  },
+  {
+    "source": ".artifacts/t23-dual-2026-11-05-xna-50470",
+    "summary": {
+      "passed": false,
+      "fullT23Acceptance": false,
+      "group": "dual",
+      "errorType": "RuntimeError",
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nAssertionError: No existing Node 24; install a pinned runtime inside this deployment\n"
+    },
+    "ssh": {
+      "host": "xn-a.suanjiayun.com",
+      "port": 50470,
+      "authenticated": true,
+      "hostKeySHA256": "d43831c517c2aeb0ffde8d8f010f5b7bd0019fffe1162d82b42f7f371350298b"
+    }
+  },
+  {
+    "source": ".artifacts/t23-matrix-execution-2026-11-05/cancel-before-claim",
+    "summary": {
+      "passed": false,
+      "fullT23Acceptance": false,
+      "group": "dual",
+      "errorType": "AuthenticationException",
+      "error": "Authentication failed."
+    },
+    "ssh": {
+      "host": "xn-a.suanjiayun.com",
+      "port": 50470,
+      "authenticated": false,
+      "errorType": "AuthenticationException",
+      "error": "Authentication failed.",
+      "elapsed": 0.13593673706054688
+    }
+  },
+  {
+    "source": ".artifacts/t23-matrix-execution-2026-11-05-auth/cancel-late",
+    "summary": {
+      "passed": false,
+      "fullT23Acceptance": false,
+      "group": "dual",
+      "errorType": "AuthenticationException",
+      "error": "Authentication failed: transport shut down or saw EOF"
+    },
+    "ssh": {
+      "host": "xn-a.suanjiayun.com",
+      "port": 50470,
+      "authenticated": false,
+      "errorType": "AuthenticationException",
+      "error": "Authentication failed: transport shut down or saw EOF",
+      "elapsed": 19.633692502975464
+    }
+  }
+]

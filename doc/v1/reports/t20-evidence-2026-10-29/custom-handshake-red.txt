@@ -1,0 +1,60 @@
+✖ T20 SDK handshake accepts a legal principal under a larger published response limit (138.9893ms)
+ℹ {"responseBytes":4400542,"publishedMaxResponseBytes":8388608,"sdkInitialLimit":4194304,"sdkFailure":{"code":"TRANSPORT_UNCERTAIN","message":"A valid RPC response was not confirmed","details":null,"disposition":"uncertain","retryAfterMs":null}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 498.9716
+
+✖ failing tests:
+
+test at harness\test\t20-custom-handshake.test.ts:1:448
+✖ T20 SDK handshake accepts a legal principal under a larger published response limit (138.9893ms)
+  AssertionError [ERR_ASSERTION]: a response within the published limit must be usable by the SDK
+  + actual - expected
+
+  + HarnessError: A valid RPC response was not confirmed
+  +     at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+  +     at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:172:44)
+  +     at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:223:33)
+  +     at IncomingMessage.emit (node:events:509:28)
+  +     at addChunk (node:internal/streams/readable:563:12)
+  +     at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+  +     at Readable.push (node:internal/streams/readable:394:5)
+  +     at HTTPParser.parserOnBody (node:_http_common:137:24)
+  +     at Socket.socketOnData (node:_http_client:633:22)
+  +     at Socket.emit (node:events:509:28) {
+  +   info: {
+  +     code: 'TRANSPORT_UNCERTAIN',
+  +     details: null,
+  +     disposition: 'uncertain',
+  +     message: 'A valid RPC response was not confirmed',
+  +     retryAfterMs: null
+  +   }
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-custom-handshake.test.ts:25:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: HarnessError: A valid RPC response was not confirmed
+        at harnessError (file:///C:/Dev/dreamWeaver/package/dist/harness/src/contract/errors.js:12:12)
+        at uncertain (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:172:44)
+        at IncomingMessage.<anonymous> (file:///C:/Dev/dreamWeaver/package/dist/harness/src/message/client.js:223:33)
+        at IncomingMessage.emit (node:events:509:28)
+        at addChunk (node:internal/streams/readable:563:12)
+        at readableAddChunkPushByteMode (node:internal/streams/readable:514:3)
+        at Readable.push (node:internal/streams/readable:394:5)
+        at HTTPParser.parserOnBody (node:_http_common:137:24)
+        at Socket.socketOnData (node:_http_client:633:22)
+        at Socket.emit (node:events:509:28),
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

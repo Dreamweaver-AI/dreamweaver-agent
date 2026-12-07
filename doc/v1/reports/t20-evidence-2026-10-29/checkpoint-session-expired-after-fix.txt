@@ -1,0 +1,16 @@
+✔ T20 checkpoint fragments preserve the original receipt: authorization (536.1491ms)
+ℹ {"scenario":"authorization","actionID":"c49803e6-04db-4fc1-875d-e19eaf2a00bb","attemptID":"ecca8ac7-fc75-4fef-a1a2-6dbbcb0f23a8","operationID":"e83b4d54-c2f6-4ba7-a2c3-9dcb3b90e25c","requestID":"d7edd9ee-50db-41d1-bab1-587c8cf7076b","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: expired (410.8358ms)
+ℹ {"scenario":"expired","actionID":"c5c35085-e797-4a81-acf1-cac3001ba879","attemptID":"e931ab06-c7b8-4f06-bc50-eb247de20ea1","operationID":"c1233512-97dd-414c-9f25-5467e5f47ffb","requestID":"bed68314-c63a-4da6-b312-4b1c55a9f75b","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: session-expired (349.3409ms)
+ℹ {"scenario":"session-expired","actionID":"a660d7c7-b636-4b87-9a91-4a0fd76ff5f6","attemptID":"2f5f1e63-39a1-46e1-972f-831b842c90bd","operationID":"bc7fa149-298e-4ece-8a5a-73f47d9cb0ef","requestID":"baa048f3-f60b-4acb-877a-4a4f4692c7cb","fragments":9,"resultCode":"EXECUTION_FENCED","sdkLookups":0,"checkpointCommits":1}
+✔ T20 checkpoint fragments preserve the original receipt: lost-response (390.3152ms)
+ℹ {"scenario":"lost-response","actionID":"14a4b7e9-571a-436c-a8e5-b05ffcd41614","attemptID":"fb8f51b6-e79e-46fb-8042-e104ea4232f2","operationID":"29245dd7-eac8-4216-afe0-b8178b85f686","requestID":"9ef8a290-0cfe-42e6-a2cc-61e12969e494","fragments":9,"resultCode":"FORBIDDEN","sdkLookups":1,"checkpointCommits":1}
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2119.4055

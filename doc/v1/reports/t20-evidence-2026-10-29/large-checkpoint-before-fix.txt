@@ -1,0 +1,30 @@
+✖ T20 large checkpoint upload negotiates a fragmented original receipt (488.4917ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 866.3212
+
+✖ failing tests:
+
+test at harness\test\t20-large-checkpoint.test.ts:1:619
+✖ T20 large checkpoint upload negotiates a fragmented original receipt (488.4917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== '2'
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t20-large-checkpoint.test.ts:62:10)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

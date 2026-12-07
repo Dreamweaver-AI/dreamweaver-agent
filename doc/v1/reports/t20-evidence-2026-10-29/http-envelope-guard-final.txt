@@ -1,0 +1,44 @@
+✔ T03 one SDK Session reuses the coordinator connection across successful and rejected RPCs (156.3484ms)
+✔ T03 independent consumer imports the package and reads a real coordinator database over HTTP (1029.3352ms)
+✔ T03 queries return durable views, principal-scoped command states and contract absence semantics (86.6233ms)
+✔ T03 HTTP rejects incompatible protocol, wrong domain/principal binding and malformed envelopes (138.5934ms)
+✔ T03 credentials, roles, operation grants, definition versions and root ownership are independently enforced (128.3003ms)
+✔ T03 admin task scope never confers other principals' command keys, cursors or domain adoption (91.3187ms)
+✔ T03 each request rechecks active credentials and grants while SessionBinding stays fixed (85.4611ms)
+✔ T03 connecting, querying and closing sessions preserve coordinator epoch and Run business state (91.7488ms)
+✔ T03 valid error envelopes stay rejected while lost, malformed and uncorrelated responses are uncertain (69.6775ms)
+✔ T03 pre-send abort is rejected, sent-call timeout is uncertain, and neither cancels persisted Run (363.8178ms)
+✔ T03 a restarted coordinator retains records and requires the original domain binding (66.1658ms)
+✔ T12 cancels a maxFrames-blocked Run without losing its fact or creating a frame (488.3676ms)
+✔ T12 cancel-before-dispatch preserves cancellation and real provider evidence (407.8919ms)
+✔ T12 cancel-before-report preserves cancellation and real provider evidence (1966.3118ms)
+ℹ T12 evidence {"submitRequestKey":"cancel-before-report","cancelRequestKey":"cancel-cancel-before-report","runID":"8df9d446-8a11-4d3b-a8b0-7d5d75160fbe","actionID":"ccacb6a8-7652-403c-9184-66472dde5fcb","attemptID":"81751476-c539-4f60-b1de-be906d7101ad","frameIDs":["936ede9a-3823-4d40-a97e-42676a23b7ed"],"waitID":"5bc90af2-abfc-48e7-9bec-898b64cfa575","winner":null,"runOutcome":"cancelled","actionOutcome":"cancelled","observationID":"d4bbbdd6-13d9-4ee6-9389-34738d60e364","observationResult":"succeeded","acceptedAsOutcome":false,"providerRequests":1,"providerEffects":1,"providerReceiptIDs":["ebb6dae0-b043-4e55-8d1e-3ea437d93b4f"]}
+✔ T12 report-before-cancel preserves cancellation and real provider evidence (353.0238ms)
+✔ T12 a committed complete wins over a later cancellation (144.5861ms)
+✔ T12 cancellation wins over a Driver completion held in flight (176.9741ms)
+✔ T12 complete with remainingActions cancel keeps cleanup and a late provider observation (1925.9146ms)
+✔ T12 cancellation retains an existing Action block without inventing an unknown effect (232.6594ms)
+✔ T12 cancellation Core completion unknown before commit preserves the original operation (298.7215ms)
+✔ T12 cancellation Core completion unknown after commit preserves the original operation (239.1046ms)
+✔ T12 unstarted cancellation Core.start unknown before commit keeps control identity through service restart (153.2119ms)
+✔ T12 unstarted cancellation Core.start unknown after commit keeps control identity through service restart (138.5177ms)
+T20_HTTP_ID_OBSERVED {"requestKey":"oversized-request-id","requestIDBytes":3000,"command":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_ENVELOPE_GUARD {"requestKey":"oversized-request-id","requestIDBytes":3000,"maxResponseBytes":2500,"commandStatus":null,"runCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an impossible correlated HTTP envelope is rejected before submit writes (107.8897ms)
+T20_HTTP_PRINCIPAL_OBSERVED {"principalBytes":3000,"commands":[],"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+T20_HTTP_PRINCIPAL_GUARD {"principalBytes":3000,"maxResponseBytes":2500,"existingRunID":"long-root","commandCount":0,"responseRequestID":null,"responseBinding":null,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"RPC error response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 an oversized authenticated principal cannot trigger a write with an impossible envelope (59.4323ms)
+T20_HTTP_CANCEL_WINDOW_OBSERVED {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"commands":[],"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null}}
+T20_HTTP_CANCEL_BUDGET {"requestKey":"envelope-window","runID":"window-root","requestIDBytes":2100,"maxResponseBytes":2500,"initialError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Cancellation response exceeds the response limit","retryAfterMs":null},"replayError":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null},"commandStatusAfterShortRequest":"applied"}
+✔ T20 cancellation checks the actual response before writing but preserves existing receipts (82.1442ms)
+T20_HTTP_SUBMIT_WINDOW_OBSERVED {"requestKey":"submit-window","requestIDBytes":2150,"refVersionBytes":400,"commandStatus":null,"result":null,"responseRequestIDMatches":true,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"rejected","message":"Submit receipt cannot fit in the response limit","retryAfterMs":null}}
+T20_HTTP_DEFAULT_SUBMIT_WINDOW {"requestKey":"default-submit-window","commandStatus":"applied","runID":"51a34dc9-06af-4e82-a389-a7225951623a","requestIDBytes":2150,"refVersionBytes":400,"error":{"code":"LIMIT_EXCEEDED","details":null,"disposition":"uncertain","message":"RPC response exceeds the published response limit","retryAfterMs":null}}
+✔ T20 explicit submit rejects an impossible receipt before registration and preserves an existing receipt (268.0418ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6487.8129

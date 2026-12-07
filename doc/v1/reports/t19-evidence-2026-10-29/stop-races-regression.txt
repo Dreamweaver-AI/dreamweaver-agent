@@ -1,0 +1,33 @@
+✔ T07 real node replays a Driver claim whose HTTP response was lost (227.9672ms)
+✔ T07 lost renewal responses cannot extend local lifetime or send a late Driver report after reconnection (519.7094ms)
+✔ T07 lost Driver report response revalidates the original grant before replaying the report (243.8143ms)
+✔ T07 accepted Driver report survives expired owner before candidate commit (244.7526ms)
+✔ T07 expired Driver owner cannot report after a second node takes over (246.4424ms)
+✔ T07 expired finalize acknowledgement cannot commit until a new owner reclaims the same frame (250.0036ms)
+✔ T07 lost claim response replays the original Action attempt and expiry without extending it (57.244ms)
+✔ T07 an empty claim receipt remains empty after the owner releases (44.7337ms)
+✔ T07 Run and Action leases are independent and stale transaction guard rolls back business writes (46.3719ms)
+✔ T07 revoked incarnation cannot assert, renew, release, or commit under its old grant (36.0375ms)
+✔ T07 renewal requires the exact owner and extends only the confirmed grant (39.7996ms)
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (40.4783ms)
+✔ T07 v10 upgrade derives terminal state from an already completed Run (47.1345ms)
+✔ T07 formal completion atomically marks the Run terminal for business claims (220.9979ms)
+✔ T07 concurrent identical claim requests return the persisted receipt to both callers (272.3148ms)
+✔ T07 concurrent identical renew requests return the persisted receipt to both callers (275.4188ms)
+✔ release accepts an unexpired prior renewal grant only for the same owner epoch (45.975ms)
+✔ T19 stop between registration response and start continuation cannot revive the node (2.4519ms)
+✔ T19 pending start acknowledgement is reported as remaining Run and released on interrupt (1223.0596ms)
+ℹ {"requestKey":"t19-start-held","runID":"df09064d-97d5-4db9-9182-1f95b719d8e1","assignmentID":"ade08804-2cb2-4d6a-9586-a36b94b4eae3","incarnation":"b68cbba2-ec74-4dc0-b867-1296bb45e9de","released":1,"epoch":1,"beforeRenewal":4000,"renewedExpiry":4500}
+✔ T19 drain during inline input validation still reports the original validation conclusion (93.9834ms)
+ℹ {"roundID":"b4d7d668-f817-48b8-a624-e27c6af9eabf","jobID":"9eb5b125-3be2-4251-b2d1-af04323b23b6","assignmentID":"2fc08e29-abb8-4c90-b88a-63b1e8042942","state":"accepted"}
+✔ T19 a fatal claim failure interrupts active Action and releases its original lease (287.7079ms)
+ℹ {"runID":"9f7dcaec-34cd-4f3c-bcef-7427953b623f","actionID":"edcbc743-cde2-4e52-a600-201cd107015a","attemptID":"11613e1f-4e73-4206-be7c-29b58ddede62","released":1,"epoch":1}
+✔ T19 pending Action report validation identifies its Run and Action in stop report (2.2441ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3460.5235

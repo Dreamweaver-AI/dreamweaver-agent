@@ -1,0 +1,13 @@
+[
+  {
+    "event": "force-kill",
+    "pid": 4913,
+    "script": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host/host.mjs",
+    "cwd": "/root/sj-tmp/t23-20261105-144522-71e9e7f3/bundle/host"
+  },
+  {
+    "event": "confirmed-dead",
+    "pid": 4913,
+    "exit": -1
+  }
+]

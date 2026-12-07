@@ -1,0 +1,28 @@
+✔ invalid coordinator limits and port do not fence the running coordinator (111.4526ms)
+✔ an occupied listener port does not acquire coordinator authority (79.4299ms)
+✔ takeover fences the old RPC endpoint while the new endpoint and observer read current data (116.9664ms)
+✔ takeover while the request body is arriving is fenced before dispatch (65.193ms)
+✔ a read-only handler paused across takeover cannot return data from the old endpoint (65.9459ms)
+✔ a prepared listener rejects handshakes until the deferred store claims authority (75.1659ms)
+✔ the transport preserves a known mutation receipt instead of rejecting it after authority changes (7.7313ms)
+✔ failed authority activation closes the prepared listener without rolling the epoch back (68.6816ms)
+✔ T17 SDK pages fix membership and history watermark, authenticate cursors and recheck access after restart (211.3026ms)
+✔ T17 history pagination counts UTF-8 bytes in the complete HTTP response (135.6632ms)
+✔ T20 a pre-watermark upgrade preserves the old version pointer (113.7199ms)
+ℹ {"existingWatermark":false,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":4194304,"valueLimit":128}
+✔ T20 an existing low watermark preserves the old version pointer (76.7614ms)
+ℹ {"existingWatermark":true,"kind":"agent","id":"test.agent","version":"1","evidenceBytes":6002,"responseLimit":6541,"valueLimit":128}
+✔ T20 existing low watermark preserves long command keys and their original rejected receipt (67.5351ms)
+ℹ {"keyBytes":6004,"status":"rejected","responseLimit":6638}
+✔ T20 compatibility scan yields and detects a record enlarged behind its cursor before fencing (82.9465ms)
+ℹ {"pointerCount":400,"changedID":"a0000","evidenceBytes":12002,"firstStartup":"STATE_CONFLICT","secondLimit":12531}
+✔ T20 coordinator keeps the endpoint gated while the post-fence compatibility scan yields (162.89ms)
+ℹ {"pointerCount":20000,"postClaimProbe":"EXECUTION_FENCED","handshakeAfterActivation":"alice"}
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 963.1397

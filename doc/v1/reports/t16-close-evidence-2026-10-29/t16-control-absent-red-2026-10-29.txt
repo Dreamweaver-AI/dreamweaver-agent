@@ -1,0 +1,65 @@
+✖ T16 live cancel.control_arm before COMMIT in initial Run (3167.3527ms)
+✖ T16 live cancel.control_arm before COMMIT in active Run (3204.621ms)
+✖ T16 live cancel.control_intent before COMMIT in initial Run (3197.092ms)
+✖ T16 live cancel.control_intent before COMMIT in active Run (3262.0483ms)
+✖ T16 control recovery reset before COMMIT remains evidence bound (3220.6742ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16445.1836
+
+✖ failing tests:
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm before COMMIT in initial Run (3167.3527ms)
+  Error: Timed out waiting for committed control operation recovers cancellation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-control-storage-unknown.test.ts:59:31)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_arm before COMMIT in active Run (3204.621ms)
+  Error: Timed out waiting for committed control operation recovers cancellation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-control-storage-unknown.test.ts:59:31)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent before COMMIT in initial Run (3197.092ms)
+  Error: Timed out waiting for committed control operation recovers cancellation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-control-storage-unknown.test.ts:59:31)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:630
+✖ T16 live cancel.control_intent before COMMIT in active Run (3262.0483ms)
+  Error: Timed out waiting for committed control operation recovers cancellation
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-control-storage-unknown.test.ts:59:31)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+
+test at harness\test\t16-control-storage-unknown.test.ts:1:8592
+✖ T16 control recovery reset before COMMIT remains evidence bound (3220.6742ms)
+  Error: Timed out waiting for control recovery also recovers its own uncommitted reset
+      at eventually (C:\Dev\dreamWeaver\package\harness\test\fixtures\node.ts:87:9)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async TestContext.<anonymous> (C:\Dev\dreamWeaver\package\harness\test\t16-control-storage-unknown.test.ts:163:21)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)

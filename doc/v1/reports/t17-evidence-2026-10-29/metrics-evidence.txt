@@ -1,0 +1,8 @@
+✖ T09 real-time progress and metric callbacks may throw without changing business result or checkpoint (15052.009ms)
+✖ T10 late success from an old Attempt is observable but cannot overwrite the new owner's terminal outcome (15047.0726ms)
+✖ T10 success report preserves observation, deduplicates and settles through SDK (15061.8824ms)
+✖ T10 failure report preserves observation, deduplicates and settles through SDK (15043.659ms)
+✖ T10 invalid-success report preserves observation, deduplicates and settles through SDK (15047.4442ms)
+✖ T10 retryable reconciliation retry honors the safe evidence and dispatch gates (15048.193ms)
+✖ T10 retryable reconciliation budget honors the safe evidence and dispatch gates (15039.4884ms)
+✖ T10 retryable reconciliation cancel honors the safe evidence and dispatch gates (15044.2111ms)

@@ -1,0 +1,10 @@
+T20_WAIT_HISTORY_REPRO {"runID":"93b7f26f-9ffd-4f54-baf1-1630b40cdd72","waitID":"3410cf18-678d-4d21-b94e-4bbfcb9c6f72","eventID":"93a9575c-60d4-415d-878d-5d35ec3678c2","sequence":155,"eventDataBytes":2886,"maxResponseBytes":2500,"facts":[{"id":"043bb9a2-2941-4e10-9def-91fce4549d32","action_id":"86b079f5-c561-470a-9ac9-a5002036034a"},{"id":"088dbb20-66e6-44b5-91d8-d648614e8076","action_id":"3337d61c-4cdb-447c-8a3b-b3d2f0301ea6"},{"id":"251c54aa-8b45-4d07-8b88-9ecfa4daff4e","action_id":"8191b26b-794a-4b82-9c69-422792dfd28c"},{"id":"50a6a96d-f832-4fa9-ad1b-6a1679ceb7c1","action_id":"68dd7edc-0a37-4a5c-ab4d-ee9096e60d47"},{"id":"648868cf-980b-45ce-b713-daeba5c452af","action_id":"454ab136-3020-4a68-bf2e-13401cdf5e31"},{"id":"8e66416d-4891-4658-9148-d2167cf91431","action_id":"a86ddffc-0c94-4347-b920-4bfeb4ea2a4a"},{"id":"c1960579-bda5-4a99-b900-bb15b1a8f294","action_id":"cad6085a-ebf0-4413-a2e9-2af874579a83"},{"id":"d781e31d-8de5-4aa3-bc2e-3d288d595c65","action_id":"7a0a8c21-534a-4ef6-a32d-6faa4a1d0ee5"}],"effects":[{"id":"139df551-f688-4dbd-9377-b74a7e94b92e","key":"3337d61c-4cdb-447c-8a3b-b3d2f0301ea6"},{"id":"faaa615a-0380-47ac-ba2a-71e9265fdfde","key":"454ab136-3020-4a68-bf2e-13401cdf5e31"},{"id":"6ef56745-f64a-461b-b98d-67ce48cb693d","key":"68dd7edc-0a37-4a5c-ab4d-ee9096e60d47"},{"id":"45dbd55d-1598-4919-8167-deca5fcc77be","key":"7a0a8c21-534a-4ef6-a32d-6faa4a1d0ee5"},{"id":"0321479e-9f4e-4022-a210-f2d5490ed881","key":"8191b26b-794a-4b82-9c69-422792dfd28c"},{"id":"e7620def-61d4-4652-90cb-8e1abcb64f7f","key":"86b079f5-c561-470a-9ac9-a5002036034a"},{"id":"ae2fede6-c9a4-4ecf-9129-d0b242e4ef31","key":"a86ddffc-0c94-4347-b920-4bfeb4ea2a4a"},{"id":"ae0f1f39-adaf-414c-a042-3d1f8bec6c91","key":"cad6085a-ebf0-4413-a2e9-2af874579a83"}],"calls":8}
+✔ T20 reproduction: a wait history event can exceed response while every fact remains committed (992.5694ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1364.2205

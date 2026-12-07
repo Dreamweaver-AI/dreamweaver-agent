@@ -1,0 +1,17 @@
+{"executable":"C:\\nvm4w\\nodejs\\node.exe","args":["--import","tsx","--test","--test-concurrency=1","--test-name-pattern=negative control|removing it breaks","harness/test/t07-lease.test.ts","harness/test/t12-cancellation-guard.test.ts","harness/test/t10-execute-dedupe-negative.test.ts"],"cwd":"C:\\Dev\\dreamWeaver\\package","started":"2026-11-05T05:36:33.049Z"}
+✔ T07 negative control: bypassing the actual transaction guard makes the stale-owner assertion fail (142.6458ms)
+ℹ {"negativeControl":"authority-guard","baseline":"stale commit rejected","mutant":"stale commit accepted","detected":true,"assertion":"Missing expected exception.","oldAttemptID":"ff146896-226b-45fe-a361-21acdb710c7d","currentAttemptID":"764285b8-18a3-4153-bb9f-f9b2c5b015f7"}
+✔ T10 negative control: bypassing execute source receipt and uniqueness duplicates the same report's observation and metrics (1054.2521ms)
+ℹ {"negativeControl":"report-dedupe","baseline":"same source replay kept one observation","mutant":"same source replay created duplicate observation and metrics","detected":true,"actionID":"1ec5a4db-2ed4-4f1f-9fda-d3382173e801","assertion":"Expected values to be strictly equal:\n\n2 !== 1\n"}
+✔ T12 locked effectiveCancellation guard rejects a barrier introduced after dispatch precheck; removing it breaks the same oracle (135.9328ms)
+ℹ {"negativeControl":"cancellation-guard","baseline":"intent rejected","mutant":"execute intent committed after cancellation barrier","detected":true,"operationID":"action.dispatch:1a1f0b76357dcb53ffe1e44d2fa4c860e8059bfa4317ee617188c62e4d60140d","assertion":"Expected values to be strictly equal:\n\n1 !== 0\n"}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3740.2968
+
+{"exit":0,"ended":"2026-11-05T05:36:36.897Z"}

@@ -1,0 +1,18 @@
+{"event":"effect.request","actionID":"61fc68e0-17e7-437b-841f-b6ca2765bad9","input":"hello harness","output":"HELLO HARNESS","version":"1","mode":"normal"}
+{"event":"effect.committed","receipt":{"id":"4c6cb73d-f3d1-44d2-b483-02307d951bc9","actionID":"61fc68e0-17e7-437b-841f-b6ca2765bad9","input":"hello harness","output":"HELLO HARNESS","version":"1"}}
+{"event":"effect.request","actionID":"4b4412df-1795-4f02-a131-7949ec58137c","input":"same request","output":"SAME REQUEST","version":"1","mode":"normal"}
+{"event":"effect.committed","receipt":{"id":"5f8bbf4a-a0ec-460f-b7fa-20e72f001eb6","actionID":"4b4412df-1795-4f02-a131-7949ec58137c","input":"same request","output":"SAME REQUEST","version":"1"}}
+{"event":"effect.request","actionID":"dca32e80-e7cb-4a16-982d-2f64d58d9d52","input":"inspect receipt","output":"INSPECT RECEIPT","version":"1","mode":"drop"}
+{"event":"effect.committed","receipt":{"id":"25dc22f1-ab2f-40e2-bd0e-4fd94a73d506","actionID":"dca32e80-e7cb-4a16-982d-2f64d58d9d52","input":"inspect receipt","output":"INSPECT RECEIPT","version":"1"}}
+{"event":"effect.lookup","actionID":"dca32e80-e7cb-4a16-982d-2f64d58d9d52","visible":false}
+{"event":"effect.request","actionID":"711b67d8-320c-4284-baf0-d8db2f0ffa5e","input":"late effect","output":"LATE EFFECT","version":"1","mode":"hold"}
+{"event":"effect.committed","receipt":{"id":"09249092-5f25-49c3-b39c-2a2f0ef834c8","actionID":"711b67d8-320c-4284-baf0-d8db2f0ffa5e","input":"late effect","output":"LATE EFFECT","version":"1"}}
+{"event":"effect.lookup","actionID":"711b67d8-320c-4284-baf0-d8db2f0ffa5e","visible":true}
+{"event":"effect.request","actionID":"5d5ac1b5-f91a-4db5-95a4-252bf7b339a4","input":"pinned version","output":"PINNED VERSION","version":"1","mode":"hold"}
+{"event":"effect.request","actionID":"bcbb3386-7c00-4fff-a2de-c5cee88fe6ba","input":"version probe","output":"VERSION PROBE","version":"2","mode":"normal"}
+{"event":"effect.committed","receipt":{"id":"64df5ba0-d94e-4206-863d-97f85d567e75","actionID":"bcbb3386-7c00-4fff-a2de-c5cee88fe6ba","input":"version probe","output":"VERSION PROBE","version":"2"}}
+{"event":"effect.request","actionID":"f1ce8080-6d35-40cb-aa4d-78204880acb3","input":"new default","output":"NEW DEFAULT","version":"2","mode":"normal"}
+{"event":"effect.committed","receipt":{"id":"0fc860f5-74e7-40f6-bd19-0ff347d6d7cd","actionID":"f1ce8080-6d35-40cb-aa4d-78204880acb3","input":"new default","output":"NEW DEFAULT","version":"2"}}
+{"event":"effect.committed","receipt":{"id":"99d42172-9be3-4dfe-aa91-0edf969b2370","actionID":"5d5ac1b5-f91a-4db5-95a4-252bf7b339a4","input":"pinned version","output":"PINNED VERSION","version":"1"}}
+{"event":"effect.request","actionID":"d8f99bd5-7a24-4a8a-81b7-b73f009acead","input":"rolled back","output":"ROLLED BACK","version":"1","mode":"normal"}
+{"event":"effect.committed","receipt":{"id":"547423ac-ab56-415a-87f4-96b5663583a4","actionID":"d8f99bd5-7a24-4a8a-81b7-b73f009acead","input":"rolled back","output":"ROLLED BACK","version":"1"}}

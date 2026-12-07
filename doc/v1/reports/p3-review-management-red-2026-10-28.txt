@@ -1,0 +1,91 @@
+✖ review: resolveAction on Agent Action must reject INVALID_ARGUMENT rather than INTERNAL_ERROR (295.6872ms)
+ℹ {"code":"INTERNAL_ERROR","message":"Action state is inconsistent","disposition":"rejected","details":null,"retryAfterMs":null}
+ℹ action work rows=0
+✖ review: known cancelled effect clears blocked via operator (324.8355ms)
+ℹ {"source":"operator","effect":1,"before":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"b5f7bfbc-8b32-4542-a4ea-d612539756ef"},"message":"Capacity outcome requires reconciliation"},"after":{"code":"RECONCILIATION_REQUIRED","message":"Capacity outcome requires reconciliation","details":{"reportID":"b5f7bfbc-8b32-4542-a4ea-d612539756ef"}},"observation":{"id":"d22fa488-a028-4406-b991-24cbbbaedc14","attemptID":null,"source":"operator","observedAt":1000,"result":{"kind":"succeeded","value":"known"},"evidence":{"actionID":"75536c92-c53a-4a24-b980-b39f00af72d9","complete":true,"providerReceipt":1},"validationError":null,"measurements":[],"reported":{"evidence":{"actionID":"75536c92-c53a-4a24-b980-b39f00af72d9","complete":true,"providerReceipt":1},"measurements":[],"payload":{"kind":"succeeded","value":"known"}},"validated":true,"acceptedAsOutcome":false}}
+✖ review: known cancelled effect clears blocked via reconcile (355.682ms)
+ℹ {"source":"reconcile","effect":1,"before":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"d980f709-c131-45f8-b0bc-b2f2f0ad67db"},"message":"Capacity outcome requires reconciliation"},"after":{"code":"RECONCILIATION_REQUIRED","details":{"reportID":"d980f709-c131-45f8-b0bc-b2f2f0ad67db"},"message":"Capacity outcome requires reconciliation"},"observation":{"acceptedAsOutcome":false,"attemptID":"1db9f5c8-b079-4c5d-9f19-31edc274a005","evidence":{"actionID":"357bd85d-d0c1-4489-a1c5-4e7863fb32c5","complete":true,"providerReceipt":1},"id":"f5c9424a-5ca9-49ec-b6e1-25458797ffb5","measurements":[],"observedAt":1000,"reported":{"evidence":{"actionID":"357bd85d-d0c1-4489-a1c5-4e7863fb32c5","complete":true,"providerReceipt":1},"measurements":[],"payload":{"kind":"settled","result":{"kind":"succeeded","value":"known"}}},"result":{"kind":"succeeded","value":"known"},"source":"reconcile","validated":true,"validationError":null}}
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1321.2005
+
+✖ failing tests:
+
+test at .artifacts\t15-review-probes.test.ts:1:816
+✖ review: resolveAction on Agent Action must reject INVALID_ARGUMENT rather than INTERNAL_ERROR (295.6872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'INTERNAL_ERROR'
+  - 'INVALID_ARGUMENT'
+       ^
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t15-review-probes.test.ts:30:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'INTERNAL_ERROR',
+    expected: 'INVALID_ARGUMENT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .artifacts\t15-review-probes.test.ts:1:2911
+✖ review: known cancelled effect clears blocked via operator (324.8355ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   code: 'RECONCILIATION_REQUIRED',
+  +   details: {
+  +     reportID: 'b5f7bfbc-8b32-4542-a4ea-d612539756ef'
+  +   },
+  +   message: 'Capacity outcome requires reconciliation'
+  + }
+  - null
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t15-review-probes.test.ts:55:152)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'RECONCILIATION_REQUIRED', message: 'Capacity outcome requires reconciliation', details: { reportID: 'b5f7bfbc-8b32-4542-a4ea-d612539756ef' } },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at .artifacts\t15-review-probes.test.ts:1:2911
+✖ review: known cancelled effect clears blocked via reconcile (355.682ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   code: 'RECONCILIATION_REQUIRED',
+  +   details: {
+  +     reportID: 'd980f709-c131-45f8-b0bc-b2f2f0ad67db'
+  +   },
+  +   message: 'Capacity outcome requires reconciliation'
+  + }
+  - null
+
+      at TestContext.<anonymous> (C:\Dev\dreamWeaver\package\.artifacts\t15-review-probes.test.ts:55:152)
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:472:9)
+      at async Test.run (node:internal/test_runner/test:1313:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:897:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 'RECONCILIATION_REQUIRED', details: { reportID: 'd980f709-c131-45f8-b0bc-b2f2f0ad67db' }, message: 'Capacity outcome requires reconciliation' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
